@@ -67,3 +67,14 @@ def check_no_leak(inputs: pd.DataFrame, rcm: pd.DataFrame, docs: pd.DataFrame) -
         # The strictest check: the text must be exactly the note that race control sent at that moment.
         if not (log.time[log.text == r.note] == r.note_time).any():
             raise LeakError(f"{r.id}: the text is not the race control note sent at {r.note_time}")
+
+
+def check_features(table: pd.DataFrame) -> None:
+    """Telemetry inputs must be exactly the fixed list. Anything else, such as a missing-file flag or an FIA time, is a leak."""
+    from .features import FEATURES
+
+    extra = [c for c in table.columns if c not in (*FEATURES, "id")]
+    if extra:
+        raise LeakError(f"not allowed as telemetry inputs: {extra}")
+    if table[FEATURES].isna().any().any():
+        raise LeakError("an empty value would tell the model that something is missing")

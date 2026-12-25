@@ -19,7 +19,7 @@ Every rule fixed in advance, and every choice made after seeing a result, with i
 
 ## Pass or fail for "Does telemetry help?" (copied from the plan)
 
-Use two-car incidents in races and sprints, 2024 and 2025 together, each season predicted from earlier ones. Planning had 161 of these.
+Use two-car incidents in races and sprints, 2024 and 2025 together, each season predicted from earlier ones. Milestone 1 found 171 of these.
 
 - **Pass:** text plus telemetry beats text only by at least 0.05 AUC, **and** the 95% interval of the difference (10,000 resamples of whole race weekends) stays above zero.
 - **Anything else is a fail.** Do not add features and try again until it passes.
@@ -27,7 +27,9 @@ Use two-car incidents in races and sprints, 2024 and 2025 together, each season 
 | Result | What happens |
 |---|---|
 | Pass | The steward agent uses the note, telemetry and past cases. |
-| Fail | The steward agent uses the note and past cases only, and the app says that telemetry did not help. It is still finished to the same standard as every other feature. |
+| Fail | The steward agent uses the note and past cases only, and the app says that we could not show that telemetry helps. It is still finished to the same standard as every other feature. |
+
+**A fail is not proof that telemetry is useless.** With 171 cases, a rough simulation gives a 40% chance of passing if the true AUC is 0.65, and 78% if it is 0.70. Put this next to the result.
 
 ## Log
 
@@ -85,3 +87,55 @@ to check it. "Within 1 minute" means at most 60 seconds from the time printed in
 
 The last version is frozen. The rule about missing telemetry was relaxed because the cases it threw out were found correctly 25 times out of 28.
 Whether a file is missing is never an input. Outcomes were loaded only afterwards, to count the cases left out.
+
+### 2026-12-25, Milestone 2, step 2: fixed before the first score
+
+The plan's section on pass or fail was updated before anything was scored: logistic regression decides, and a fail means "not shown",
+not "useless". The section above is the updated text.
+
+**Question.** Does text plus telemetry beat text only at telling `penalty` from `no penalty`? Warnings, reprimands and fines count as
+`penalty`, as decided in Milestone 1.
+
+**Cases.** Notes from races and sprints that name exactly two cars, have a known outcome, do not state their own result, and were placed by the
+finder. 2024 is predicted from 2022 and 2023, and 2025 from 2022 to 2024. Cases that were not placed are left out of every model, in
+training and in scoring.
+
+**Telemetry inputs (24).** All are measured from 60 seconds before to 15 seconds after the incident, and never after the note. "Larger" and
+"smaller" mean of the two cars, so neither car is marked as the suspect. "Usual" is the middle of the same driver's up to 10 most recent earlier passes of the same place in the
+same race, within 30 minutes before the note.
+
+| Input | Meaning |
+|---|---|
+| `closest_m` | Closest distance within 15 s either side, at most 50 m |
+| `close_seconds` | Seconds within 50 m of each other in the 60 s before |
+| `order_changed` | The car behind 8 s before is ahead 8 s after |
+| `gap_before_s`, `gap_change_s` | Gap in seconds 8 s before, and how it changed by 8 s after; gaps are limited to 7 s |
+| `closing_speed` | Fastest drop in the distance between them over one second in the last 5 s, in km/h |
+| `speed_difference` | Speed of the car behind minus the car ahead, 3 s before, in km/h |
+| `min_speed_hi`, `_lo` | Slowest speed within 150 m, minus usual: larger and smaller |
+| `brake_later_hi`, `_lo` | Where braking starts, minus usual, in metres: larger and smaller |
+| `off_line_hi`, `_lo` | Furthest distance from the usual line within 150 m: larger and smaller |
+| `metres_lost_after_hi`, `_lo` | Metres lost against usual in the 15 s after: larger and smaller |
+| `places_gained`, `places_lost` | Largest gain and loss of either car, from laps that ended before the note |
+| `first_lap`, `sprint`, `safety_car`, `rain` | Yes or no. Safety car includes virtual safety car and red flag |
+| `tyre_age_hi`, `_lo` | Laps on the tyres: larger and smaller |
+| `no_usual_laps` | Yes when there are fewer than two earlier passes; the "usual" inputs are then 0 |
+
+**Models.**
+
+- Usual rate for the offence: share of penalties in earlier seasons, pulled towards the average with weight 5.
+- Text only: TF-IDF of words and word pairs (`min_df=2`) and logistic regression with scikit-learn's default strength, as in Milestone 1.
+- Telemetry only: the 24 inputs, standardised on the training rows, limited to 3 standard deviations and multiplied by 0.3 (which shrinks their weights more), with
+  the same logistic regression.
+- Text plus telemetry: both sets of columns side by side in one logistic regression of the same kind.
+- LightGBM on the same columns, reported only: 100 trees, learning rate 0.05, 7 leaves, at least 15 rows a leaf, L2 of 5, seed 0.
+
+**Score.** AUC over 2024 and 2025 together. The interval comes from 10,000 resamples of whole race weekends (seed 0), 2.5% to 97.5%, with both models scored
+on the same resample.
+
+**Rule.** Pass if logistic regression with text plus telemetry beats logistic regression with text only by at least 0.05 **and** the interval of the difference stays
+above zero. Anything else is a fail. LightGBM cannot change this.
+
+**Once.** `scripts/14_telemetry_test.py` was rehearsed on random labels only. It scores once and then refuses to run again. No input or setting changes afterwards.
+
+Fingerprints of the local tables: found `97f96a89be73fdbd`, features `9cc11a572681a254`.
