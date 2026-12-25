@@ -1,0 +1,44 @@
+{
+ "all_2022_to_2025": {
+  "no known outcome": {
+   "cases": 20,
+   "left_out": 1
+  },
+  "no penalty": {
+   "cases": 163,
+   "left_out": 4
+  },
+  "penalty": {
+   "cases": 127,
+   "left_out": 6
+  }
+ },
+ "scored_seasons_2024_2025": {
+  "no known outcome": {
+   "cases": 6,
+   "left_out": 1
+  },
+  "no penalty": {
+   "cases": 95,
+   "left_out": 4
+  },
+  "penalty": {
+   "cases": 76,
+   "left_out": 5
+  }
+ },
+ "reasons": {
+  "never close at that turn": {
+   "penalty": 1,
+   "no penalty": 1
+  },
+  "no telemetry": {
+   "penalty": 1,
+   "no known outcome": 1
+  },
+  "telemetry missing at the incident": {
+   "penalty": 4,
+   "no penalty": 3
+  }
+ }
+}

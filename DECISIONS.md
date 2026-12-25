@@ -69,3 +69,19 @@ Then 60 new links (round 2) were read on the final table: 0 wrong.
   maximum delta time hardly existed before 2024. See `explain_all_incidents_2025` in `results/baselines.json`.
 - The score would be clearly higher if warnings, reprimands and fines counted as `no penalty`. The rule was fixed before
   scoring, so it stays. Changing it now would be a choice made after seeing a result.
+
+### 2026-12-25, Milestone 2, step 1: the incident finder
+
+Built on all 310 two-car notes from races and sprints, 2022 to 2025, with no outcome loaded. FIA times (157 cases) were used only
+to check it. "Within 1 minute" means at most 60 seconds from the time printed in the document, counted over all 157 cases.
+
+| Version | Within 1 minute |
+|---|---|
+| Most recent pass within 25 m at the stated turn, closest approach when no turn is given | 117 of 156 with telemetry |
+| Most recent pass within 10 m, else 25 m, else 50 m. Pit lane notes: only while both cars are at pit lane speed. Left out when telemetry was missing between the pass and the note | 108 of 157 |
+| Left out only when telemetry is missing at the incident itself | 125 of 157 |
+| The lap is used when the note states one | 125 of 157 |
+| At the race start, the time before lap 1 no longer counts as missing telemetry | **126 of 157** |
+
+The last version is frozen. The rule about missing telemetry was relaxed because the cases it threw out were found correctly 25 times out of 28.
+Whether a file is missing is never an input. Outcomes were loaded only afterwards, to count the cases left out.

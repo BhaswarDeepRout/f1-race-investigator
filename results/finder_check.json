@@ -1,0 +1,46 @@
+{
+ "finder": {
+  "checked": 157,
+  "found": 148,
+  "within_1_min": 126,
+  "share_of_all": 0.802547770700637,
+  "share_of_found": 0.8513513513513513,
+  "too_late": 21,
+  "too_early": 1
+ },
+ "rejected_because_telemetry_was_missing": {
+  "checked": 7,
+  "found": 7,
+  "within_1_min": 7,
+  "share_of_all": 1.0,
+  "share_of_found": 1.0,
+  "too_late": 0,
+  "too_early": 0
+ },
+ "by_kind": {
+  "turn_given": {
+   "checked": 141,
+   "found": 134,
+   "within_1_min": 115,
+   "share_of_all": 0.8156028368794326,
+   "share_of_found": 0.8582089552238806,
+   "too_late": 18,
+   "too_early": 1
+  },
+  "no_turn": {
+   "checked": 16,
+   "found": 14,
+   "within_1_min": 11,
+   "share_of_all": 0.6875,
+   "share_of_found": 0.7857142857142857,
+   "too_late": 3,
+   "too_early": 0
+  }
+ },
+ "note_delay_minutes": {
+  "25": 1.8,
+  "50": 2.9,
+  "75": 5.3,
+  "100": 27.9
+ }
+}
