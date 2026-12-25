@@ -148,3 +148,10 @@ Scored once, at commit `c61e37d`. **Fail:** the gain is below 0.05 AUC and its i
 - No input or setting was changed afterwards.
 - One check was made after scoring: `no_usual_laps` might have fired because readings stop, which would have been a missing-file flag in disguise. It never did
   (`results/no_usual_check.json`).
+
+### 2026-12-26: second look at telemetry, fixed before any 2026 data is opened (copied from the plan)
+
+**Second look at telemetry, fixed in advance:** in the same run, also score the exact text-only and text-plus-telemetry models from Milestone 2 (commit `c61e37d`) on 2026, trained on 2022 to 2025 with no other change. Report it next to the Milestone 2 result. It cannot change what the app uses.
+
+The inputs, settings and model code are the ones in commit `c61e37d`. The incident finder and the label rules also stay as they were in that commit.
+At this point no 2026 race control message, lap, telemetry file or document had been opened. Only lists of file names had been fetched.
