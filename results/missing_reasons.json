@@ -1,0 +1,30 @@
+{
+ "last_message": {
+  "after": 89,
+  "nothing after the note": 79,
+  "under_investigation": 14
+ },
+ "offence": {
+  "none stated": 63,
+  "max_delta": 31,
+  "collision": 14,
+  "impeding": 11,
+  "instructions": 7,
+  "yellow_flag": 6,
+  "unsafe_release": 5,
+  "moving": 5
+ },
+ "offence_of_unnoted_documents": {
+  "erratic": 18,
+  "advantage": 8,
+  "collision": 8,
+  "safety_car": 8,
+  "red_flag": 7,
+  "yellow_flag": 7,
+  "unsafe_release": 6,
+  "start": 6
+ },
+ "events_without_documents": [
+  "2021 styrian-grand-prix"
+ ]
+}

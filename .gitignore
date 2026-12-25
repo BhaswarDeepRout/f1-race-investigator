@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+dist/
+# never commit: plan, planning scripts, raw data, FIA documents or their text, credentials
+PROMPT.md
+planning/
+data/
+f1data/
+*.pdf
+*.parquet
+kaggle.json
+.kaggle/
+.env*

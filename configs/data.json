@@ -1,0 +1,18 @@
+{
+  "data_dir": "~/f1data",
+  "max_data_gb": 8,
+  "min_free_gb": 12,
+  "locked_seasons": [2026],
+  "repos": {
+    "DDocs": "f994318c09838df144cb77184539eb80262e2c4f",
+    "2018": "cc7d069f5d50707fae9a6f714a2f8a9943a93bcd",
+    "2019": "c9ad63d820268bf93d94ea9894859f655c9fea2e",
+    "2020": "b0cebf1565e1f7d7939cee3b9343bd8e7f0468a5",
+    "2021": "0a1514d8eebed2bbe3e4a48e9680203943c72fdd",
+    "2022": "051a16b39bafbc5bf699f1d47873a3aa9f317af9",
+    "2023": "e2cfc1bd4ccf34621779c162adc960b313f929ec",
+    "2024": "968e5c2b1ef1957676e10ad1a0bb6dbe7356d19b",
+    "2025": "bace43f9f87b4b7468b52441a3ab152583213743",
+    "2026": "6132a0b09e447a5ab4b0edb3f7cda9811249958c"
+  }
+}

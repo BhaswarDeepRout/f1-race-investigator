@@ -1,0 +1,9 @@
+{
+ "read_by": "Claude Code, from both source texts",
+ "limit": 3,
+ "rounds": [
+  {"round": 1, "date": "2026-12-25", "read": 60, "wrong_or_uncertain": 1, "ids": ["2022-miami-grand-prix-race-61"], "then": "rules tightened"},
+  {"round": 2, "date": "2026-12-25", "read": 60, "wrong_or_uncertain": 0, "ids": [], "then": "final table"}
+ ],
+ "also_read": {"what": "every link from the looser second document pass", "read": 47, "wrong_or_uncertain": 0}
+}

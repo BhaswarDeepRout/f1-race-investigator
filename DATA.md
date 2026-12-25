@@ -1,0 +1,35 @@
+# Data
+
+No raw data, FIA document or document text is stored in this repository. The scripts fetch what they need into a folder outside it
+(`f1data` in your home folder, or the folder named in the `F1DATA` environment variable).
+
+## Sources
+
+| Source | Used for | Licence file found |
+|---|---|---|
+| [TracingInsights/2018](https://github.com/TracingInsights/2018) | Race control messages, sessions, telemetry | MIT and Apache-2.0 |
+| TracingInsights/2019 to 2024 | Same | MIT |
+| TracingInsights/2025 and 2026 | Same | Apache-2.0 |
+| [TracingInsights/DDocs](https://github.com/TracingInsights/DDocs) | FIA decision documents as text: **labels only, read locally, not republished** | None found |
+| [fia.com documents](https://www.fia.com/documents) | The original of each decision. Linked, never hosted | Site terms: personal, non-commercial use with credit |
+
+Thanks to TracingInsights for collecting and sharing this data.
+
+## Pinned commits
+
+The commits are in `configs/data.json`. All of them could be fetched on 25 December 2026.
+
+The plan listed the commits of 2023 and 2025 the wrong way round: `e2cfc1bd…` belongs to the 2023 repo and `bace43f9…` to the 2025 repo.
+Each exists only in the repo named here, so nothing was replaced by a newer version.
+
+## What the data is like
+
+- **Message times are in UTC**, as full dates. (The plan expected seconds from the start of the session.) `session_info.json` gives each
+  session's offset from UTC, which is needed because FIA documents use local track time.
+- Telemetry has about 7.5 rows a second. Car data and position data arrive separately, at roughly half that rate each, and the gaps between
+  them are filled by interpolation. It cannot show light contact or centimetres of space.
+- Fields are the same in every season from 2018 to 2025. A driver has no file for a lap that was not completed, so the lap of a crash is
+  sometimes missing.
+- The document repo has no documents for the 2021 Styrian Grand Prix. There are no race control files for the 2018 Australian Grand Prix.
+- Some documents are only partly turned into text. Ones without a readable decision are not used.
+- **2026 is locked.** Only lists of file names have been fetched, and the 2026 names were not read.

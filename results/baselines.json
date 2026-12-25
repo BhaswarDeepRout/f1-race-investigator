@@ -1,0 +1,173 @@
+{
+ "leak": {
+  "documents": 877,
+  "no_action": 300,
+  "no_action_with_hedge": 288,
+  "others": 577,
+  "others_with_hedge": 19,
+  "accuracy_2025": {
+   "usual outcome for the offence": 0.4748603351955307,
+   "with those words": 0.7430167597765364,
+   "without those words": 0.5251396648044693
+  },
+  "n_2025": 179,
+  "title_says_decision_when_no_action": 0.9566666666666667,
+  "title_says_decision_otherwise": 0.008665511265164644
+ },
+ "planning_setup": {
+  "all incidents, 2025": {
+   "usual rate for the offence": {
+    "cases": 318,
+    "penalties": 113,
+    "auc_by_season": {
+     "2025": 0.7103388733002374
+    },
+    "auc": 0.7103388733002374,
+    "accuracy": 0.6761006289308176,
+    "always_majority": 0.6446540880503144,
+    "interval": [
+     0.654005988140224,
+     0.7682160312867228
+    ]
+   },
+   "text only": {
+    "cases": 318,
+    "penalties": 113,
+    "auc_by_season": {
+     "2025": 0.6985754370818045
+    },
+    "auc": 0.6985754370818045,
+    "accuracy": 0.6446540880503144,
+    "always_majority": 0.6446540880503144,
+    "interval": [
+     0.6295330688612106,
+     0.7617957855358759
+    ]
+   }
+  },
+  "two or more cars, 2025": {
+   "usual rate for the offence": {
+    "cases": 99,
+    "penalties": 42,
+    "auc_by_season": {
+     "2025": 0.5119047619047619
+    },
+    "auc": 0.5119047619047619,
+    "accuracy": 0.5151515151515151,
+    "always_majority": 0.5757575757575757,
+    "interval": [
+     0.4070485257985258,
+     0.6110249955838191
+    ]
+   },
+   "text only": {
+    "cases": 99,
+    "penalties": 42,
+    "auc_by_season": {
+     "2025": 0.54156223893066
+    },
+    "auc": 0.54156223893066,
+    "accuracy": 0.5151515151515151,
+    "always_majority": 0.5757575757575757,
+    "interval": [
+     0.3967950490926624,
+     0.6815699124477376
+    ]
+   }
+  }
+ },
+ "development": {
+  "all incidents": {
+   "usual rate for the offence": {
+    "cases": 570,
+    "penalties": 222,
+    "auc_by_season": {
+     "2024": 0.6337332392378264,
+     "2025": 0.7182818907835096
+    },
+    "auc": 0.685293051672362,
+    "accuracy": 0.6508771929824562,
+    "always_majority": 0.6105263157894737,
+    "interval": [
+     0.632290358503584,
+     0.7340045530487308
+    ]
+   },
+   "text only": {
+    "cases": 570,
+    "penalties": 222,
+    "auc_by_season": {
+     "2024": 0.5080836594598063,
+     "2025": 0.7316857327865314
+    },
+    "auc": 0.6380475302889097,
+    "accuracy": 0.6157894736842106,
+    "always_majority": 0.6105263157894737,
+    "interval": [
+     0.5797494268743388,
+     0.6932857213758818
+    ]
+   }
+  },
+  "two-car, races and sprints": {
+   "usual rate for the offence": {
+    "cases": 171,
+    "penalties": 76,
+    "auc_by_season": {
+     "2024": 0.6717836257309941,
+     "2025": 0.5028508771929825
+    },
+    "auc": 0.5539473684210526,
+    "accuracy": 0.5730994152046783,
+    "always_majority": 0.5555555555555556,
+    "interval": [
+     0.4678037163353386,
+     0.6381422201902452
+    ]
+   },
+   "text only": {
+    "cases": 171,
+    "penalties": 76,
+    "auc_by_season": {
+     "2024": 0.6732456140350876,
+     "2025": 0.5451754385964912
+    },
+    "auc": 0.5731301939058172,
+    "accuracy": 0.543859649122807,
+    "always_majority": 0.5555555555555556,
+    "interval": [
+     0.4831685726418044,
+     0.6634342932274654
+    ]
+   }
+  }
+ },
+ "explain_all_incidents_2025": {
+  "linked_by_race_control": [
+   238,
+   0.746628421900161
+  ],
+  "linked_by_document": [
+   80,
+   0.47659402744148505
+  ],
+  "without_maximum_delta_time": [
+   267,
+   0.6074884792626727
+  ],
+  "only_sporting_penalties_count": [
+   318,
+   0.8100083869164103
+  ],
+  "maximum_delta_time_cases": {
+   "2022": 0,
+   "2023": 1,
+   "2024": 41,
+   "2025": 51
+  }
+ },
+ "training_rows": {
+  "all": 895,
+  "two_car": 290
+ }
+}

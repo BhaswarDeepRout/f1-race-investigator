@@ -1,0 +1,85 @@
+# F1 Race Investigator
+
+An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one
+milestone at a time. Small models only, all of them running in the visitor's browser.
+
+**Status:** the incident table is built and checked. There is no app yet.
+
+Unofficial and non-commercial. Not connected to Formula 1, the FIA or any team.
+
+## The first question
+
+Race control notes an incident before anyone decides on it. Can a model say whether a penalty will follow, and does telemetry help?
+
+Official decision documents look like the obvious input, but their wording gives the answer away. So this project uses them only as labels,
+and takes its input from race control messages sent **before** the decision.
+
+## Results so far
+
+These are development numbers from seasons up to 2025. The 2026 season is locked for one final test.
+
+<!-- results -->
+### Incidents noted by race control
+
+| Season | Noted | No penalty | Penalty | No known outcome | Two-car, race or sprint: no penalty / penalty | Notes that state an offence |
+|---|---|---|---|---|---|---|
+| 2018 | 17 | 12 | 2 | 3 | 6 / 1 | 12% |
+| 2019 | 75 | 48 | 16 | 11 | 18 / 5 | 16% |
+| 2020 | 37 | 18 | 11 | 8 | 15 / 7 | 11% |
+| 2021 | 74 | 50 | 15 | 9 | 17 / 10 | 4% |
+| 2022 | 192 | 83 | 73 | 36 | 35 / 29 | 83% |
+| 2023 | 220 | 89 | 86 | 45 | 33 / 22 | 91% |
+| 2024 | 298 | 143 | 110 | 45 | 38 / 36 | 90% |
+| 2025 | 345 | 206 | 114 | 25 | 57 / 40 | 89% |
+
+Links between a note and its outcome were checked by reading random samples: 1 of 60, then 0 of 60 were wrong or uncertain. The second sample was drawn after the rules were tightened.
+
+### Decision documents leak the answer
+
+| On-track decision documents, 2018 to 2025 | Contain "alleged" or similar |
+|---|---|
+| No further action | 288 of 300 |
+| Any penalty | 19 of 577 |
+
+| Predicting the outcome of 179 documents from 2025 | Correct |
+|---|---|
+| Usual outcome for the offence | 47% |
+| With those words | 74% |
+| Without those words | 53% |
+
+### What the race control note alone can tell
+
+Each season is predicted from earlier seasons only. AUC is 0.50 for guessing and 1.00 for perfect. The range is a 95% interval from resampling race weekends.
+
+| 2024 and 2025 together | Cases | Usual rate for the offence | Text only |
+|---|---|---|---|
+| All incidents | 570 | 0.69 (0.63 to 0.73) | 0.64 (0.58 to 0.69) |
+| Two-car, races and sprints | 171 | 0.55 (0.47 to 0.64) | 0.57 (0.48 to 0.66) |
+<!-- /results -->
+
+`penalty` means that the stewards imposed anything on the official list, including a reprimand, warning or fine.
+Rules and choices are in [DECISIONS.md](DECISIONS.md), sources and licences in [DATA.md](DATA.md).
+
+## Limits
+
+- Before 2022, most notes do not say what the offence was, and many investigations were never noted first. The steward models are fitted on 2022 onwards.
+- Some noted incidents have no outcome that could be matched with certainty. They are left out, not guessed.
+- The link samples were read by the AI assistant that wrote the code, not by an independent person.
+
+## Run it
+
+Python 3.12 on Windows, about 200 MB of data.
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+$env:PYTHONUTF8 = "1"
+.venv\Scripts\python scripts\01_fetch_small.py
+```
+
+Then run `02_build_tables.py`, `03_build_incidents.py`, `05_check_seasons.py`, `06_baselines.py`, `07_report.py` and `08_readme.py` from
+`scripts` in that order. `04_link_sample.py` draws links to read by hand. Tests: `.venv\Scripts\python -m pytest`.
+
+## Licence
+
+The code is MIT. The data belongs to its sources.
