@@ -1,0 +1,5 @@
+[
+  {"id": "2024-sao-paulo", "year": 2024, "event": "São Paulo Grand Prix", "why": "Rain and a red flag"},
+  {"id": "2025-abu-dhabi", "year": 2025, "event": "Abu Dhabi Grand Prix", "why": "A normal race"},
+  {"id": "2025-monaco", "year": 2025, "event": "Monaco Grand Prix", "why": "A street circuit"}
+]

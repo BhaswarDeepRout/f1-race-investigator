@@ -1,0 +1,232 @@
+{
+ "all": {
+  "laps completed": {
+   "sessions": 173,
+   "compared": 3441,
+   "mismatches": 62,
+   "sessions_with_mismatch": 7
+  },
+  "finishing order": {
+   "sessions": 172,
+   "compared": 3335,
+   "mismatches": 47,
+   "sessions_with_mismatch": 7,
+   "explained": {
+    "time penalty after the race": 299,
+    "disqualification": 18
+   }
+  },
+  "fastest lap time": {
+   "sessions": 163,
+   "compared": 3153,
+   "mismatches": 82,
+   "sessions_with_mismatch": 43
+  },
+  "fastest lap number": {
+   "sessions": 163,
+   "compared": 3153,
+   "mismatches": 49,
+   "sessions_with_mismatch": 16
+  },
+  "number of stops": {
+   "sessions": 117,
+   "compared": 2202,
+   "mismatches": 59,
+   "sessions_with_mismatch": 21
+  },
+  "total pit lane time": {
+   "sessions": 109,
+   "compared": 1929,
+   "mismatches": 88,
+   "sessions_with_mismatch": 44
+  },
+  "pit stop lap": {
+   "sessions": 34,
+   "compared": 1076,
+   "mismatches": 11,
+   "sessions_with_mismatch": 7
+  },
+  "pit lane time": {
+   "sessions": 34,
+   "compared": 1059,
+   "mismatches": 6,
+   "sessions_with_mismatch": 6
+  },
+  "lap time": {
+   "sessions": 11,
+   "compared": 13026,
+   "mismatches": 0,
+   "sessions_with_mismatch": 0
+  },
+  "position each lap": {
+   "sessions": 11,
+   "compared": 13026,
+   "mismatches": 0,
+   "sessions_with_mismatch": 0
+  }
+ },
+ "examples": {
+  "laps completed": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 17,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 20,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 20,
+    "mismatches": 0
+   }
+  },
+  "finishing order": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 16,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 20,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 20,
+    "mismatches": 0
+   }
+  },
+  "fastest lap time": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 17,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 20,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 20,
+    "mismatches": 0
+   }
+  },
+  "fastest lap number": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 17,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 20,
+    "mismatches": 2
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 20,
+    "mismatches": 10
+   }
+  },
+  "number of stops": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 0,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 0,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 0,
+    "mismatches": 0
+   }
+  },
+  "total pit lane time": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 0,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 0,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 0,
+    "mismatches": 0
+   }
+  },
+  "pit stop lap": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 33,
+    "mismatches": 1
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 27,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 39,
+    "mismatches": 1
+   }
+  },
+  "pit lane time": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 17,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 27,
+    "mismatches": 1
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 39,
+    "mismatches": 0
+   }
+  },
+  "lap time": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 1133,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 1156,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 1423,
+    "mismatches": 0
+   }
+  },
+  "position each lap": {
+   "2024/sao-paulo-grand-prix": {
+    "compared": 1133,
+    "mismatches": 0
+   },
+   "2025/abu-dhabi-grand-prix": {
+    "compared": 1156,
+    "mismatches": 0
+   },
+   "2025/monaco-grand-prix": {
+    "compared": 1423,
+    "mismatches": 0
+   }
+  }
+ },
+ "not_compared": {
+  "2019/austrian-grand-prix": "no FIA table",
+  "2019/mexican-grand-prix": "no FIA table",
+  "2020/bahrain-grand-prix": "no FIA table",
+  "2023/belgian-grand-prix (sprint)": "no FIA table",
+  "2023/sao-paulo-grand-prix": "no FIA table",
+  "2023/sao-paulo-grand-prix (sprint)": "no FIA table",
+  "2024/abu-dhabi-grand-prix": "no FIA table",
+  "2024/belgian-grand-prix": "no FIA table",
+  "2024/chinese-grand-prix (sprint)": "no FIA table",
+  "2024/italian-grand-prix": "no FIA table",
+  "2024/mexico-city-grand-prix": "no FIA table",
+  "2024/monaco-grand-prix": "no FIA table",
+  "2024/spanish-grand-prix": "no FIA table",
+  "2025/bahrain-grand-prix": "no FIA table",
+  "2025/belgian-grand-prix (sprint)": "no FIA table",
+  "2025/miami-grand-prix": "no FIA table",
+  "2025/miami-grand-prix (sprint)": "no FIA table",
+  "2025/qatar-grand-prix (sprint)": "no FIA table",
+  "2025/sao-paulo-grand-prix (sprint)": "no FIA table",
+  "2025/united-states-grand-prix (sprint)": "no FIA table"
+ }
+}

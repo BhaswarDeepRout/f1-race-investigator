@@ -1,0 +1,722 @@
+check,race,driver,lap,ours,official
+laps completed,2018/abu-dhabi-grand-prix,OCO,,45,44
+total pit lane time,2018/azerbaijan-grand-prix,LEC,,41.4,43.088
+total pit lane time,2018/azerbaijan-grand-prix,ERI,,119.7,117.112
+laps completed,2018/bahrain-grand-prix,RAI,,34,35
+finishing order (time penalty after the race),2018/bahrain-grand-prix,LEC,,14,12
+finishing order (time penalty after the race),2018/bahrain-grand-prix,GRO,,15,13
+finishing order,2018/bahrain-grand-prix,STR,,17,14
+finishing order,2018/bahrain-grand-prix,SIR,,16,15
+finishing order,2018/bahrain-grand-prix,PER,,12,16
+finishing order,2018/bahrain-grand-prix,HAR,,13,17
+fastest lap time,2018/bahrain-grand-prix,SIR,42.0,94.053,94.563
+fastest lap time,2018/bahrain-grand-prix,HAR,44.0,94.563,94.689
+fastest lap time,2018/bahrain-grand-prix,STR,32.0,95.058,95.26599999999999
+total pit lane time,2018/bahrain-grand-prix,HAM,,25.0,24.302
+total pit lane time,2018/bahrain-grand-prix,ERI,,25.8,25.194
+total pit lane time,2018/bahrain-grand-prix,BOT,,26.6,26.105
+total pit lane time,2018/bahrain-grand-prix,HUL,,47.5,48.836
+total pit lane time,2018/bahrain-grand-prix,SAI,,49.9,51.075
+total pit lane time,2018/belgian-grand-prix,RAI,,60.7,61.818
+finishing order (time penalty after the race),2018/brazilian-grand-prix,SIR,,17,16
+finishing order (time penalty after the race),2018/brazilian-grand-prix,ALO,,16,17
+finishing order (time penalty after the race),2018/british-grand-prix,PER,,11,10
+finishing order (time penalty after the race),2018/british-grand-prix,VAN,,12,11
+finishing order (time penalty after the race),2018/british-grand-prix,STR,,13,12
+finishing order (time penalty after the race),2018/british-grand-prix,GAS,,10,13
+number of stops,2018/british-grand-prix,LEC,,0,1
+laps completed,2018/canadian-grand-prix,VET,,70,68
+laps completed,2018/canadian-grand-prix,BOT,,70,68
+laps completed,2018/canadian-grand-prix,VER,,70,68
+laps completed,2018/canadian-grand-prix,RIC,,70,68
+laps completed,2018/canadian-grand-prix,HAM,,70,68
+laps completed,2018/canadian-grand-prix,RAI,,70,68
+laps completed,2018/canadian-grand-prix,HUL,,69,67
+laps completed,2018/canadian-grand-prix,SAI,,69,67
+laps completed,2018/canadian-grand-prix,OCO,,69,67
+laps completed,2018/canadian-grand-prix,LEC,,69,67
+laps completed,2018/canadian-grand-prix,GAS,,69,67
+laps completed,2018/canadian-grand-prix,GRO,,69,67
+laps completed,2018/canadian-grand-prix,MAG,,69,67
+laps completed,2018/canadian-grand-prix,PER,,69,67
+laps completed,2018/canadian-grand-prix,ERI,,68,66
+laps completed,2018/canadian-grand-prix,VAN,,68,66
+laps completed,2018/canadian-grand-prix,SIR,,68,66
+finishing order,2018/canadian-grand-prix,MAG,,14,13
+finishing order,2018/canadian-grand-prix,PER,,13,14
+fastest lap time,2018/canadian-grand-prix,RIC,59.0,73.835,74.159
+fastest lap time,2018/canadian-grand-prix,LEC,65.0,75.351,75.48
+fastest lap time,2018/canadian-grand-prix,HUL,64.0,75.488,75.588
+fastest lap time,2018/canadian-grand-prix,OCO,61.0,75.498,75.61
+total pit lane time,2018/canadian-grand-prix,RIC,,22.2,23.279
+total pit lane time,2018/canadian-grand-prix,HAM,,24.0,23.335
+finishing order (time penalty after the race),2018/chinese-grand-prix,HAM,,5,4
+finishing order (time penalty after the race),2018/chinese-grand-prix,VER,,4,5
+finishing order (time penalty after the race),2018/chinese-grand-prix,SIR,,16,15
+finishing order (time penalty after the race),2018/chinese-grand-prix,ERI,,17,16
+finishing order (time penalty after the race),2018/chinese-grand-prix,GRO,,18,17
+finishing order (time penalty after the race),2018/chinese-grand-prix,GAS,,15,18
+total pit lane time,2018/french-grand-prix,ERI,,23.6,24.295
+total pit lane time,2018/french-grand-prix,BOT,,57.3,58.621
+finishing order (time penalty after the race),2018/german-grand-prix,HAR,,11,10
+finishing order (time penalty after the race),2018/german-grand-prix,MAG,,12,11
+finishing order (time penalty after the race),2018/german-grand-prix,SAI,,10,12
+total pit lane time,2018/german-grand-prix,PER,,26.1,25.13
+number of stops,2018/german-grand-prix,SIR,,1,2
+number of stops,2018/hungarian-grand-prix,BOT,,1,2
+total pit lane time,2018/hungarian-grand-prix,VET,,22.6,23.111
+total pit lane time,2018/hungarian-grand-prix,HUL,,46.8,44.616
+finishing order (time penalty after the race),2018/italian-grand-prix,BOT,,4,3
+finishing order (time penalty after the race),2018/italian-grand-prix,VET,,5,4
+finishing order (time penalty after the race),2018/italian-grand-prix,VER,,3,5
+fastest lap time,2018/italian-grand-prix,SAI,52.0,83.529,84.056
+fastest lap time,2018/italian-grand-prix,HUL,47.0,84.209,84.059
+fastest lap time,2018/italian-grand-prix,LEC,52.0,83.768,84.504
+fastest lap time,2018/italian-grand-prix,STR,39.0,84.056,84.58
+fastest lap time,2018/italian-grand-prix,GAS,46.0,84.059,84.767
+fastest lap time,2018/italian-grand-prix,VAN,47.0,84.504,84.77199999999999
+fastest lap time,2018/italian-grand-prix,MAG,46.0,83.768,85.69200000000001
+fastest lap time,2018/italian-grand-prix,ALO,6.0,85.229,87.009
+total pit lane time,2018/italian-grand-prix,HUL,,43.2,49.69
+total pit lane time,2018/japanese-grand-prix,RIC,,23.6,22.864
+finishing order (time penalty after the race),2018/mexican-grand-prix,STR,,13,12
+finishing order (time penalty after the race),2018/mexican-grand-prix,SIR,,14,13
+finishing order (time penalty after the race),2018/mexican-grand-prix,HAR,,12,14
+total pit lane time,2018/mexican-grand-prix,RIC,,20.9,22.022
+total pit lane time,2018/mexican-grand-prix,LEC,,21.9,22.588
+total pit lane time,2018/mexican-grand-prix,HUL,,21.1,23.037
+finishing order (time penalty after the race),2018/monaco-grand-prix,LEC,,19,18
+finishing order (time penalty after the race),2018/monaco-grand-prix,HAR,,18,19
+finishing order (time penalty after the race),2018/singapore-grand-prix,GAS,,14,13
+finishing order (time penalty after the race),2018/singapore-grand-prix,STR,,15,14
+finishing order (time penalty after the race),2018/singapore-grand-prix,GRO,,13,15
+total pit lane time,2018/singapore-grand-prix,HAM,,30.0,28.946
+total pit lane time,2018/singapore-grand-prix,HAR,,61.8,59.376
+total pit lane time,2018/singapore-grand-prix,PER,,87.2,84.879
+total pit lane time,2018/singapore-grand-prix,MAG,,91.2,89.443
+finishing order,2018/united-states-grand-prix,PER,,10,8
+finishing order,2018/united-states-grand-prix,HAR,,11,9
+finishing order,2018/united-states-grand-prix,ERI,,12,10
+finishing order,2018/united-states-grand-prix,VAN,,13,11
+finishing order,2018/united-states-grand-prix,GAS,,14,12
+finishing order,2018/united-states-grand-prix,SIR,,15,13
+finishing order,2018/united-states-grand-prix,STR,,16,14
+finishing order,2018/united-states-grand-prix,LEC,,17,15
+finishing order,2018/united-states-grand-prix,RIC,,18,16
+finishing order,2018/united-states-grand-prix,GRO,,19,17
+finishing order,2018/united-states-grand-prix,ALO,,20,18
+finishing order,2018/united-states-grand-prix,OCO,,8,19
+finishing order,2018/united-states-grand-prix,MAG,,9,20
+fastest lap time,2018/united-states-grand-prix,HAR,52.0,98.963,99.91499999999999
+fastest lap time,2018/united-states-grand-prix,ERI,33.0,99.569,100.098
+fastest lap time,2018/united-states-grand-prix,STR,49.0,99.646,100.43299999999999
+fastest lap time,2018/united-states-grand-prix,SIR,12.0,99.24,100.52199999999999
+fastest lap time,2018/united-states-grand-prix,RIC,5.0,100.433,100.93299999999999
+fastest lap time,2018/united-states-grand-prix,LEC,12.0,100.522,101.982
+total pit lane time,2018/united-states-grand-prix,LEC,,34.0,34.812
+total pit lane time,2019/abu-dhabi-grand-prix,KUB,,21.0,21.688
+total pit lane time,2019/abu-dhabi-grand-prix,VET,,49.6,47.629
+total pit lane time,2019/australian-grand-prix,GAS,,20.3,21.269
+total pit lane time,2019/australian-grand-prix,HAM,,21.0,21.515
+total pit lane time,2019/australian-grand-prix,VET,,24.2,21.995
+total pit lane time,2019/australian-grand-prix,LEC,,21.8,22.306
+total pit lane time,2019/australian-grand-prix,PER,,20.7,23.234
+total pit lane time,2019/azerbaijan-grand-prix,HAM,,20.6,19.993
+number of stops,2019/belgian-grand-prix,SAI,,0,1
+finishing order (time penalty after the race),2019/brazilian-grand-prix,SAI,,4,3
+finishing order (time penalty after the race),2019/brazilian-grand-prix,RAI,,5,4
+finishing order (time penalty after the race),2019/brazilian-grand-prix,GIO,,6,5
+finishing order (time penalty after the race),2019/brazilian-grand-prix,RIC,,7,6
+finishing order (time penalty after the race),2019/brazilian-grand-prix,HAM,,3,7
+finishing order (time penalty after the race),2019/brazilian-grand-prix,RUS,,13,12
+finishing order (time penalty after the race),2019/brazilian-grand-prix,GRO,,14,13
+finishing order (time penalty after the race),2019/brazilian-grand-prix,ALB,,15,14
+finishing order (time penalty after the race),2019/brazilian-grand-prix,HUL,,12,15
+total pit lane time,2019/brazilian-grand-prix,SAI,,21.8,22.77
+total pit lane time,2019/brazilian-grand-prix,RAI,,49.7,47.304
+total pit lane time,2019/brazilian-grand-prix,VER,,66.3,68.068
+finishing order (time penalty after the race),2019/british-grand-prix,KUB,,16,15
+finishing order (time penalty after the race),2019/british-grand-prix,VET,,15,16
+total pit lane time,2019/british-grand-prix,SAI,,27.4,27.98
+total pit lane time,2019/british-grand-prix,RUS,,29.0,30.245
+finishing order (time penalty after the race),2019/canadian-grand-prix,HAM,,2,1
+finishing order (time penalty after the race),2019/canadian-grand-prix,VET,,1,2
+finishing order (time penalty after the race),2019/french-grand-prix,RAI,,8,7
+finishing order (time penalty after the race),2019/french-grand-prix,HUL,,9,8
+finishing order (time penalty after the race),2019/french-grand-prix,NOR,,10,9
+finishing order (time penalty after the race),2019/french-grand-prix,GAS,,11,10
+finishing order (time penalty after the race),2019/french-grand-prix,RIC,,7,11
+fastest lap time,2019/french-grand-prix,RAI,46.0,94.873,94.95
+fastest lap time,2019/french-grand-prix,NOR,47.0,94.754,95.197
+total pit lane time,2019/french-grand-prix,VER,,29.4,30.118
+total pit lane time,2019/french-grand-prix,LEC,,31.6,30.203
+total pit lane time,2019/french-grand-prix,STR,,31.5,30.849
+total pit lane time,2019/french-grand-prix,HUL,,35.3,30.884
+total pit lane time,2019/french-grand-prix,GIO,,58.0,62.539
+total pit lane time,2019/french-grand-prix,RUS,,75.5,69.444
+finishing order (time penalty after the race),2019/german-grand-prix,GRO,,9,7
+finishing order (time penalty after the race),2019/german-grand-prix,MAG,,10,8
+finishing order (time penalty after the race),2019/german-grand-prix,HAM,,11,9
+finishing order (time penalty after the race),2019/german-grand-prix,KUB,,12,10
+finishing order (time penalty after the race),2019/german-grand-prix,RUS,,13,11
+finishing order (time penalty after the race),2019/german-grand-prix,RAI,,7,12
+finishing order (time penalty after the race),2019/german-grand-prix,GIO,,8,13
+fastest lap time,2019/german-grand-prix,GRO,64.0,77.746,78.811
+fastest lap time,2019/german-grand-prix,MAG,63.0,77.507,79.062
+fastest lap time,2019/german-grand-prix,RUS,60.0,77.485,79.3
+fastest lap time,2019/german-grand-prix,KUB,60.0,79.062,79.563
+number of stops,2019/german-grand-prix,NOR,,1,2
+number of stops,2019/german-grand-prix,LEC,,2,3
+number of stops,2019/german-grand-prix,RUS,,5,4
+number of stops,2019/german-grand-prix,VER,,5,4
+number of stops,2019/german-grand-prix,MAG,,6,4
+number of stops,2019/german-grand-prix,VET,,5,4
+number of stops,2019/german-grand-prix,KUB,,5,4
+number of stops,2019/german-grand-prix,STR,,5,4
+total pit lane time,2019/german-grand-prix,KVY,,87.2,89.559
+number of stops,2019/german-grand-prix,GRO,,5,4
+number of stops,2019/german-grand-prix,HAM,,6,4
+total pit lane time,2019/hungarian-grand-prix,KVY,,24.4,23.002
+total pit lane time,2019/hungarian-grand-prix,HAM,,42.8,44.27
+total pit lane time,2019/italian-grand-prix,GAS,,22.8,24.363
+number of stops,2019/italian-grand-prix,SAI,,0,1
+laps completed,2019/japanese-grand-prix,BOT,,53,52
+laps completed,2019/japanese-grand-prix,VET,,53,52
+laps completed,2019/japanese-grand-prix,HAM,,53,52
+laps completed,2019/japanese-grand-prix,ALB,,53,52
+laps completed,2019/japanese-grand-prix,SAI,,53,52
+laps completed,2019/japanese-grand-prix,RIC,,52,51
+laps completed,2019/japanese-grand-prix,LEC,,52,51
+laps completed,2019/japanese-grand-prix,GAS,,52,51
+laps completed,2019/japanese-grand-prix,HUL,,52,51
+laps completed,2019/japanese-grand-prix,STR,,52,51
+laps completed,2019/japanese-grand-prix,KVY,,52,51
+laps completed,2019/japanese-grand-prix,NOR,,52,51
+laps completed,2019/japanese-grand-prix,RAI,,52,51
+laps completed,2019/japanese-grand-prix,GRO,,52,51
+laps completed,2019/japanese-grand-prix,GIO,,52,51
+laps completed,2019/japanese-grand-prix,MAG,,52,51
+laps completed,2019/japanese-grand-prix,RUS,,51,50
+laps completed,2019/japanese-grand-prix,KUB,,51,50
+finishing order,2019/japanese-grand-prix,RIC,,7,6
+finishing order,2019/japanese-grand-prix,LEC,,6,7
+finishing order,2019/japanese-grand-prix,PER,,17,9
+finishing order,2019/japanese-grand-prix,HUL,,9,10
+finishing order,2019/japanese-grand-prix,STR,,10,11
+finishing order,2019/japanese-grand-prix,KVY,,11,12
+finishing order,2019/japanese-grand-prix,NOR,,12,13
+finishing order,2019/japanese-grand-prix,RAI,,13,14
+finishing order,2019/japanese-grand-prix,GRO,,14,15
+finishing order,2019/japanese-grand-prix,GIO,,15,16
+finishing order,2019/japanese-grand-prix,MAG,,16,17
+total pit lane time,2019/japanese-grand-prix,RIC,,22.4,23.292
+total pit lane time,2019/japanese-grand-prix,SAI,,26.5,23.476
+total pit lane time,2019/japanese-grand-prix,VET,,46.2,47.245
+finishing order (time penalty after the race),2019/monaco-grand-prix,VET,,3,2
+finishing order (time penalty after the race),2019/monaco-grand-prix,BOT,,4,3
+finishing order (time penalty after the race),2019/monaco-grand-prix,VER,,2,4
+finishing order (time penalty after the race),2019/monaco-grand-prix,RIC,,10,9
+finishing order (time penalty after the race),2019/monaco-grand-prix,GRO,,9,10
+finishing order (time penalty after the race),2019/monaco-grand-prix,PER,,13,12
+finishing order (time penalty after the race),2019/monaco-grand-prix,HUL,,14,13
+finishing order (time penalty after the race),2019/monaco-grand-prix,MAG,,12,14
+total pit lane time,2019/monaco-grand-prix,PER,,27.2,28.463
+finishing order (time penalty after the race),2019/russian-grand-prix,NOR,,9,8
+finishing order (time penalty after the race),2019/russian-grand-prix,MAG,,8,9
+number of stops,2019/russian-grand-prix,RUS,,0,1
+number of stops,2019/russian-grand-prix,VET,,0,1
+total pit lane time,2019/russian-grand-prix,KVY,,59.2,60.324
+total pit lane time,2019/russian-grand-prix,KUB,,59.7,60.764
+total pit lane time,2019/russian-grand-prix,RAI,,60.2,61.55
+total pit lane time,2019/singapore-grand-prix,VER,,28.3,28.846
+total pit lane time,2019/spanish-grand-prix,GIO,,44.3,45.888
+finishing order (time penalty after the race),2019/united-states-grand-prix,PER,,11,10
+finishing order (time penalty after the race),2019/united-states-grand-prix,RAI,,12,11
+finishing order (time penalty after the race),2019/united-states-grand-prix,KVY,,10,12
+fastest lap time,2020/70th-anniversary-grand-prix,STR,45.0,90.379,90.877
+total pit lane time,2020/70th-anniversary-grand-prix,KVY,,53.6,56.401
+total pit lane time,2020/70th-anniversary-grand-prix,GAS,,58.8,56.662
+laps completed,2020/austrian-grand-prix,KVY,,69,67
+finishing order (time penalty after the race),2020/austrian-grand-prix,LEC,,3,2
+finishing order (time penalty after the race),2020/austrian-grand-prix,NOR,,4,3
+finishing order (time penalty after the race),2020/austrian-grand-prix,HAM,,2,4
+fastest lap time,2020/austrian-grand-prix,OCO,64.0,68.912,68.932
+total pit lane time,2020/belgian-grand-prix,MAG,,47.6,50.495
+finishing order (time penalty after the race),2020/british-grand-prix,RUS,,13,12
+finishing order (time penalty after the race),2020/british-grand-prix,SAI,,14,13
+finishing order (time penalty after the race),2020/british-grand-prix,GIO,,12,14
+total pit lane time,2020/british-grand-prix,GIO,,31.5,28.355
+total pit lane time,2020/british-grand-prix,LAT,,27.2,31.371
+finishing order (time penalty after the race),2020/emilia-romagna-grand-prix,VET,,13,12
+finishing order (time penalty after the race),2020/emilia-romagna-grand-prix,STR,,14,13
+finishing order (time penalty after the race),2020/emilia-romagna-grand-prix,GRO,,12,14
+total pit lane time,2020/emilia-romagna-grand-prix,OCO,,31.7,30.559
+total pit lane time,2020/emilia-romagna-grand-prix,MAG,,30.1,30.708
+finishing order (time penalty after the race),2020/hungarian-grand-prix,SAI,,10,9
+finishing order (time penalty after the race),2020/hungarian-grand-prix,MAG,,9,10
+finishing order (time penalty after the race),2020/hungarian-grand-prix,RAI,,16,15
+finishing order (time penalty after the race),2020/hungarian-grand-prix,GRO,,15,16
+fastest lap time,2020/hungarian-grand-prix,MAG,68.0,79.457,80.477
+fastest lap time,2020/hungarian-grand-prix,GRO,67.0,80.232,80.889
+total pit lane time,2020/hungarian-grand-prix,HAM,,69.8,67.01
+number of stops,2020/hungarian-grand-prix,LAT,,5,4
+fastest lap time,2020/italian-grand-prix,ALB,48.0,84.888,84.926
+number of stops,2020/italian-grand-prix,LEC,,2,1
+finishing order (time penalty after the race),2020/portuguese-grand-prix,MAG,,17,16
+finishing order (time penalty after the race),2020/portuguese-grand-prix,GRO,,16,17
+total pit lane time,2020/portuguese-grand-prix,VET,,24.0,26.666
+total pit lane time,2020/portuguese-grand-prix,LAT,,28.7,26.739
+total pit lane time,2020/russian-grand-prix,GIO,,30.5,29.767
+total pit lane time,2020/russian-grand-prix,GAS,,60.9,59.179
+total pit lane time,2020/russian-grand-prix,GRO,,57.1,60.042
+finishing order (time penalty after the race),2020/spanish-grand-prix,STR,,5,4
+finishing order (time penalty after the race),2020/spanish-grand-prix,PER,,4,5
+fastest lap time,2020/styrian-grand-prix,ALB,67.0,67.109,67.299
+fastest lap time,2020/styrian-grand-prix,LEC,3.0,92.548,95.37899999999999
+total pit lane time,2020/styrian-grand-prix,ALB,,20.2,21.505
+total pit lane time,2020/styrian-grand-prix,RUS,,22.3,21.697
+laps completed,2020/turkish-grand-prix,MAG,,55,57
+laps completed,2020/turkish-grand-prix,GRO,,49,57
+laps completed,2020/turkish-grand-prix,LAT,,39,57
+laps completed,2020/turkish-grand-prix,GIO,,11,57
+total pit lane time,2020/turkish-grand-prix,STR,,48.6,47.38
+finishing order (time penalty after the race),2020/tuscan-grand-prix,LEC,,9,8
+finishing order (time penalty after the race),2020/tuscan-grand-prix,RAI,,8,9
+fastest lap time,2020/tuscan-grand-prix,LAT,6.0,129.418,131.365
+fastest lap time,2020/tuscan-grand-prix,OCO,6.0,123.478,131.793
+fastest lap time,2020/tuscan-grand-prix,GIO,4.0,130.612,133.809
+fastest lap time,2020/tuscan-grand-prix,MAG,4.0,128.433,133.812
+number of stops,2020/tuscan-grand-prix,GRO,,5,4
+number of stops,2020/tuscan-grand-prix,VET,,5,4
+number of stops,2020/tuscan-grand-prix,RAI,,5,4
+fastest lap time,2021/abu-dhabi-grand-prix,LEC,40.0,88.338,88.43299999999999
+finishing order (time penalty after the race),2021/austrian-grand-prix,SAI,,6,5
+finishing order (time penalty after the race),2021/austrian-grand-prix,PER,,5,6
+finishing order (time penalty after the race),2021/austrian-grand-prix,RAI,,16,15
+finishing order (time penalty after the race),2021/austrian-grand-prix,LAT,,15,16
+fastest lap time,2021/austrian-grand-prix,LAT,69.0,68.52,68.874
+total pit lane time,2021/austrian-grand-prix,GIO,,45.0,48.251
+finishing order (time penalty after the race),2021/azerbaijan-grand-prix,MSC,,14,13
+finishing order (time penalty after the race),2021/azerbaijan-grand-prix,MAZ,,15,14
+finishing order (time penalty after the race),2021/azerbaijan-grand-prix,HAM,,16,15
+finishing order (time penalty after the race),2021/azerbaijan-grand-prix,LAT,,13,16
+number of stops,2021/azerbaijan-grand-prix,MAZ,,6,4
+total pit lane time,2021/bahrain-grand-prix,STR,,51.8,50.409
+total pit lane time,2021/bahrain-grand-prix,GIO,,54.6,56.221
+laps completed,2021/belgian-grand-prix,VER,,3,1
+laps completed,2021/belgian-grand-prix,RUS,,3,1
+laps completed,2021/belgian-grand-prix,HAM,,3,1
+laps completed,2021/belgian-grand-prix,RIC,,3,1
+laps completed,2021/belgian-grand-prix,VET,,3,1
+laps completed,2021/belgian-grand-prix,GAS,,3,1
+laps completed,2021/belgian-grand-prix,OCO,,3,1
+laps completed,2021/belgian-grand-prix,LEC,,3,1
+laps completed,2021/belgian-grand-prix,LAT,,3,1
+laps completed,2021/belgian-grand-prix,SAI,,3,1
+laps completed,2021/belgian-grand-prix,ALO,,3,1
+laps completed,2021/belgian-grand-prix,BOT,,3,1
+laps completed,2021/belgian-grand-prix,GIO,,3,1
+laps completed,2021/belgian-grand-prix,NOR,,3,1
+laps completed,2021/belgian-grand-prix,TSU,,3,1
+laps completed,2021/belgian-grand-prix,MSC,,3,1
+laps completed,2021/belgian-grand-prix,MAZ,,3,1
+laps completed,2021/belgian-grand-prix,STR,,3,1
+laps completed,2021/belgian-grand-prix,RAI,,2,1
+laps completed,2021/belgian-grand-prix,PER,,2,1
+fastest lap time,2021/british-grand-prix,NOR,44.0,91.418,91.42
+finishing order (time penalty after the race),2021/emilia-romagna-grand-prix,GAS,,8,7
+finishing order (time penalty after the race),2021/emilia-romagna-grand-prix,STR,,7,8
+finishing order,2021/emilia-romagna-grand-prix,OCO,,11,9
+finishing order (time penalty after the race),2021/emilia-romagna-grand-prix,PER,,12,11
+finishing order (time penalty after the race),2021/emilia-romagna-grand-prix,TSU,,13,12
+finishing order (time penalty after the race),2021/emilia-romagna-grand-prix,RAI,,9,13
+fastest lap time,2021/emilia-romagna-grand-prix,TSU,62.0,78.334,78.35300000000001
+fastest lap time,2021/emilia-romagna-grand-prix,STR,52.0,78.782,78.994
+fastest lap time,2021/emilia-romagna-grand-prix,ALO,62.0,79.417,79.396
+fastest lap time,2021/emilia-romagna-grand-prix,OCO,62.0,79.422,79.417
+fastest lap time,2021/emilia-romagna-grand-prix,RAI,62.0,78.353,79.422
+number of stops,2021/emilia-romagna-grand-prix,VET,,5,4
+number of stops,2021/emilia-romagna-grand-prix,OCO,,5,4
+total pit lane time,2021/french-grand-prix,MSC,,29.9,31.457
+number of stops,2021/hungarian-grand-prix,NOR,,2,1
+number of stops,2021/hungarian-grand-prix,VER,,5,4
+number of stops,2021/hungarian-grand-prix,GIO,,5,4
+finishing order (time penalty after the race),2021/italian-grand-prix,BOT,,4,3
+finishing order (time penalty after the race),2021/italian-grand-prix,LEC,,5,4
+finishing order (time penalty after the race),2021/italian-grand-prix,PER,,3,5
+total pit lane time,2021/italian-grand-prix,BOT,,25.0,24.308
+total pit lane time,2021/italian-grand-prix,KUB,,29.1,24.501
+number of stops,2021/italian-grand-prix,HAM,,0,1
+number of stops,2021/italian-grand-prix,TSU,,0,1
+total pit lane time,2021/monaco-grand-prix,NOR,,22.9,23.874
+fastest lap time,2021/portuguese-grand-prix,VER,62.0,79.849,80.695
+total pit lane time,2021/portuguese-grand-prix,STR,,68.8,70.467
+total pit lane time,2021/portuguese-grand-prix,MSC,,67.4,70.718
+number of stops,2021/sao-paulo-grand-prix,NOR,,3,4
+total pit lane time,2021/sao-paulo-grand-prix,HAM,,84.3,81.924
+number of stops,2021/sao-paulo-grand-prix,PER,,3,4
+total pit lane time,2021/sao-paulo-grand-prix,SAI,,85.1,82.899
+number of stops,2021/sao-paulo-grand-prix,TSU,,3,4
+number of stops,2021/sao-paulo-grand-prix,MSC,,3,4
+finishing order (time penalty after the race),2021/saudi-arabian-grand-prix,ALO,,14,13
+finishing order (time penalty after the race),2021/saudi-arabian-grand-prix,TSU,,13,14
+total pit lane time,2021/spanish-grand-prix,STR,,44.6,43.188
+total pit lane time,2021/spanish-grand-prix,GIO,,78.8,77.544
+fastest lap time,2021/united-states-grand-prix,GIO,44.0,100.792,101.14500000000001
+total pit lane time,2021/united-states-grand-prix,GAS,,28.2,23.745
+total pit lane time,2021/united-states-grand-prix,RUS,,49.9,48.552
+fastest lap time,2022/abu-dhabi-grand-prix,GAS,16.0,91.018,91.081
+finishing order (time penalty after the race),2022/austrian-grand-prix,TSU,,17,16
+finishing order (time penalty after the race),2022/austrian-grand-prix,VET,,16,17
+fastest lap number,2022/austrian-grand-prix,VET,62.0,70,62
+fastest lap time,2022/austrian-grand-prix,STR,64.0,70.004,70.048
+finishing order (time penalty after the race),2022/austrian-grand-prix (sprint),STR,,14,13
+finishing order (time penalty after the race),2022/austrian-grand-prix (sprint),ZHO,,15,14
+finishing order (time penalty after the race),2022/austrian-grand-prix (sprint),GAS,,16,15
+finishing order (time penalty after the race),2022/austrian-grand-prix (sprint),ALB,,13,16
+fastest lap time,2022/austrian-grand-prix (sprint),PER,14.0,69.085,69.137
+finishing order (time penalty after the race),2022/belgian-grand-prix,ALO,,6,5
+finishing order (time penalty after the race),2022/belgian-grand-prix,LEC,,5,6
+fastest lap time,2022/belgian-grand-prix,MSC,35.0,112.212,112.646
+fastest lap time,2022/british-grand-prix,VER,44.0,92.135,92.354
+fastest lap time,2022/british-grand-prix,GAS,18.0,94.275,94.614
+fastest lap time,2022/canadian-grand-prix,ALO,64.0,76.578,77.01
+number of stops,2022/canadian-grand-prix,TSU,,1,2
+finishing order (time penalty after the race),2022/dutch-grand-prix,PER,,6,5
+finishing order (time penalty after the race),2022/dutch-grand-prix,ALO,,7,6
+finishing order (time penalty after the race),2022/dutch-grand-prix,NOR,,8,7
+finishing order (time penalty after the race),2022/dutch-grand-prix,SAI,,5,8
+finishing order (time penalty after the race),2022/dutch-grand-prix,MSC,,14,13
+finishing order (time penalty after the race),2022/dutch-grand-prix,VET,,13,14
+number of stops,2022/dutch-grand-prix,RIC,,5,4
+number of stops,2022/dutch-grand-prix,TSU,,2,3
+finishing order (time penalty after the race),2022/emilia-romagna-grand-prix,ALB,,12,11
+finishing order (time penalty after the race),2022/emilia-romagna-grand-prix,GAS,,13,12
+finishing order (time penalty after the race),2022/emilia-romagna-grand-prix,HAM,,14,13
+finishing order (time penalty after the race),2022/emilia-romagna-grand-prix,OCO,,11,14
+fastest lap time,2022/french-grand-prix,NOR,43.0,98.985,99.037
+finishing order (time penalty after the race),2022/hungarian-grand-prix,ZHO,,14,13
+finishing order (time penalty after the race),2022/hungarian-grand-prix,MSC,,15,14
+finishing order (time penalty after the race),2022/hungarian-grand-prix,RIC,,13,15
+fastest lap time,2022/hungarian-grand-prix,RIC,63.0,83.59,83.654
+fastest lap time,2022/italian-grand-prix,SAI,41.0,84.42,84.446
+finishing order (time penalty after the race),2022/japanese-grand-prix,PER,,3,2
+finishing order (time penalty after the race),2022/japanese-grand-prix,LEC,,2,3
+finishing order,2022/japanese-grand-prix,VET,,7,6
+finishing order,2022/japanese-grand-prix,ALO,,6,7
+finishing order (time penalty after the race),2022/japanese-grand-prix,MSC,,18,17
+finishing order (time penalty after the race),2022/japanese-grand-prix,GAS,,17,18
+fastest lap time,2022/japanese-grand-prix,MSC,13.0,105.387,106.545
+finishing order (time penalty after the race),2022/miami-grand-prix,OCO,,9,8
+finishing order (time penalty after the race),2022/miami-grand-prix,ALB,,10,9
+finishing order (time penalty after the race),2022/miami-grand-prix,STR,,12,10
+finishing order (time penalty after the race),2022/miami-grand-prix,ALO,,8,11
+finishing order (time penalty after the race),2022/miami-grand-prix,TSU,,13,12
+finishing order (time penalty after the race),2022/miami-grand-prix,RIC,,11,13
+finishing order (time penalty after the race),2022/monaco-grand-prix,BOT,,10,9
+finishing order (time penalty after the race),2022/monaco-grand-prix,VET,,11,10
+finishing order (time penalty after the race),2022/monaco-grand-prix,GAS,,12,11
+finishing order (time penalty after the race),2022/monaco-grand-prix,OCO,,9,12
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix,ZHO,,13,12
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix,MSC,,14,13
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix,GAS,,12,14
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix (sprint),MSC,,13,12
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix (sprint),ZHO,,14,13
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix (sprint),BOT,,15,14
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix (sprint),TSU,,17,15
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix (sprint),STR,,12,16
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix (sprint),OCO,,18,17
+finishing order (time penalty after the race),2022/sao-paulo-grand-prix (sprint),ALO,,16,18
+finishing order (time penalty after the race),2022/united-states-grand-prix,VET,,8,7
+finishing order (time penalty after the race),2022/united-states-grand-prix,MAG,,9,8
+finishing order (time penalty after the race),2022/united-states-grand-prix,TSU,,10,9
+finishing order (time penalty after the race),2022/united-states-grand-prix,OCO,,12,10
+finishing order (time penalty after the race),2022/united-states-grand-prix,ZHO,,14,11
+finishing order (time penalty after the race),2022/united-states-grand-prix,ALB,,13,12
+finishing order (time penalty after the race),2022/united-states-grand-prix,GAS,,11,13
+finishing order (time penalty after the race),2022/united-states-grand-prix,MSC,,15,14
+finishing order (time penalty after the race),2022/united-states-grand-prix,ALO,,7,15
+fastest lap time,2022/united-states-grand-prix,GAS,55.0,102.069,101.674
+fastest lap time,2022/united-states-grand-prix,ALO,51.0,101.538,101.804
+fastest lap time,2022/united-states-grand-prix,TSU,36.0,101.243,102.206
+fastest lap time,2022/united-states-grand-prix,MSC,55.0,101.804,102.32
+fastest lap time,2022/united-states-grand-prix,ALB,46.0,101.674,102.471
+fastest lap time,2022/united-states-grand-prix,MAG,35.0,102.206,102.54599999999999
+finishing order (time penalty after the race),2023/abu-dhabi-grand-prix,LEC,,3,2
+finishing order (time penalty after the race),2023/abu-dhabi-grand-prix,RUS,,4,3
+finishing order (time penalty after the race),2023/abu-dhabi-grand-prix,PER,,2,4
+finishing order (time penalty after the race),2023/australian-grand-prix,STR,,5,4
+finishing order (time penalty after the race),2023/australian-grand-prix,PER,,6,5
+finishing order (time penalty after the race),2023/australian-grand-prix,NOR,,7,6
+finishing order (time penalty after the race),2023/australian-grand-prix,HUL,,8,7
+finishing order (time penalty after the race),2023/australian-grand-prix,PIA,,9,8
+finishing order (time penalty after the race),2023/australian-grand-prix,ZHO,,10,9
+finishing order (time penalty after the race),2023/australian-grand-prix,TSU,,11,10
+finishing order (time penalty after the race),2023/australian-grand-prix,BOT,,12,11
+finishing order (time penalty after the race),2023/australian-grand-prix,SAI,,4,12
+number of stops,2023/australian-grand-prix,SAR,,6,4
+number of stops,2023/australian-grand-prix,BOT,,6,4
+number of stops,2023/australian-grand-prix,ZHO,,5,4
+number of stops,2023/australian-grand-prix,PER,,5,4
+finishing order (time penalty after the race),2023/austrian-grand-prix,PIA,,18,17
+finishing order (time penalty after the race),2023/austrian-grand-prix,TSU,,17,18
+fastest lap time,2023/bahrain-grand-prix,NOR,51.0,95.257,95.822
+fastest lap time,2023/bahrain-grand-prix,RUS,33.0,97.035,97.221
+number of stops,2023/bahrain-grand-prix,NOR,,6,4
+fastest lap time,2023/belgian-grand-prix,SAR,37.0,110.236,110.48599999999999
+finishing order (time penalty after the race),2023/british-grand-prix,SAR,,12,11
+finishing order (time penalty after the race),2023/british-grand-prix,BOT,,13,12
+finishing order (time penalty after the race),2023/british-grand-prix,HUL,,14,13
+finishing order (time penalty after the race),2023/british-grand-prix,STR,,11,14
+fastest lap time,2023/british-grand-prix,OCO,4.0,93.846,93.941
+finishing order (time penalty after the race),2023/canadian-grand-prix,STR,,10,9
+finishing order (time penalty after the race),2023/canadian-grand-prix,BOT,,11,10
+finishing order (time penalty after the race),2023/canadian-grand-prix,PIA,,12,11
+finishing order (time penalty after the race),2023/canadian-grand-prix,GAS,,13,12
+finishing order (time penalty after the race),2023/canadian-grand-prix,NOR,,9,13
+finishing order (time penalty after the race),2023/dutch-grand-prix,GAS,,4,3
+finishing order (time penalty after the race),2023/dutch-grand-prix,PER,,3,4
+finishing order (time penalty after the race),2023/dutch-grand-prix,LAW,,14,13
+finishing order (time penalty after the race),2023/dutch-grand-prix,MAG,,15,14
+finishing order (time penalty after the race),2023/dutch-grand-prix,BOT,,16,15
+finishing order (time penalty after the race),2023/dutch-grand-prix,TSU,,13,16
+number of stops,2023/dutch-grand-prix,VER,,6,4
+number of stops,2023/dutch-grand-prix,NOR,,6,4
+number of stops,2023/dutch-grand-prix,SAI,,5,4
+number of stops,2023/dutch-grand-prix,STR,,7,4
+number of stops,2023/dutch-grand-prix,HAM,,5,4
+number of stops,2023/dutch-grand-prix,OCO,,6,4
+number of stops,2023/dutch-grand-prix,RUS,,7,4
+number of stops,2023/dutch-grand-prix,ALO,,5,4
+number of stops,2023/dutch-grand-prix,PER,,6,4
+number of stops,2023/dutch-grand-prix,GAS,,5,4
+number of stops,2023/dutch-grand-prix,MAG,,6,4
+number of stops,2023/dutch-grand-prix,LAW,,7,4
+number of stops,2023/dutch-grand-prix,BOT,,5,4
+number of stops,2023/dutch-grand-prix,HUL,,5,4
+number of stops,2023/dutch-grand-prix,TSU,,5,4
+number of stops,2023/dutch-grand-prix,PIA,,5,4
+finishing order (time penalty after the race),2023/hungarian-grand-prix,RUS,,7,6
+finishing order (time penalty after the race),2023/hungarian-grand-prix,LEC,,6,7
+fastest lap time,2023/japanese-grand-prix,BOT,5.0,106.852,122.755
+finishing order (time penalty after the race),2023/las-vegas-grand-prix,OCO,,5,4
+finishing order (time penalty after the race),2023/las-vegas-grand-prix,STR,,6,5
+finishing order (time penalty after the race),2023/las-vegas-grand-prix,SAI,,7,6
+finishing order (time penalty after the race),2023/las-vegas-grand-prix,HAM,,8,7
+finishing order (time penalty after the race),2023/las-vegas-grand-prix,RUS,,4,8
+finishing order (time penalty after the race),2023/monaco-grand-prix,PER,,17,16
+finishing order (time penalty after the race),2023/monaco-grand-prix,HUL,,16,17
+number of stops,2023/monaco-grand-prix,PER,,5,4
+finishing order (time penalty after the race),2023/qatar-grand-prix,ZHO,,12,9
+finishing order (time penalty after the race),2023/qatar-grand-prix,PER,,11,10
+finishing order (time penalty after the race),2023/qatar-grand-prix,STR,,9,11
+finishing order (time penalty after the race),2023/qatar-grand-prix,GAS,,10,12
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),ALB,,8,7
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),ALO,,9,8
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),GAS,,10,9
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),BOT,,11,10
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),TSU,,12,11
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),LEC,,7,12
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),MAG,,14,13
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),ZHO,,15,14
+finishing order (time penalty after the race),2023/qatar-grand-prix (sprint),STR,,13,15
+finishing order (time penalty after the race),2023/spanish-grand-prix,ZHO,,10,9
+finishing order (time penalty after the race),2023/spanish-grand-prix,GAS,,11,10
+finishing order (time penalty after the race),2023/spanish-grand-prix,LEC,,12,11
+finishing order (time penalty after the race),2023/spanish-grand-prix,TSU,,9,12
+fastest lap time,2023/united-states-grand-prix,ALB,40.0,101.318,101.37100000000001
+finishing order (time penalty after the race),2023/united-states-grand-prix (sprint),GAS,,8,7
+finishing order (time penalty after the race),2023/united-states-grand-prix (sprint),RUS,,7,8
+finishing order (time penalty after the race),2023/united-states-grand-prix (sprint),BOT,,17,16
+finishing order (time penalty after the race),2023/united-states-grand-prix (sprint),ZHO,,16,17
+fastest lap time,2023/united-states-grand-prix (sprint),ALB,17.0,100.067,100.094
+finishing order (time penalty after the race),2024/australian-grand-prix,STR,,7,6
+finishing order (time penalty after the race),2024/australian-grand-prix,TSU,,8,7
+finishing order (time penalty after the race),2024/australian-grand-prix,ALO,,6,8
+finishing order (time penalty after the race),2024/austrian-grand-prix,TSU,,15,14
+finishing order (time penalty after the race),2024/austrian-grand-prix,ALB,,14,15
+finishing order (time penalty after the race),2024/austrian-grand-prix (sprint),RIC,,15,14
+finishing order (time penalty after the race),2024/austrian-grand-prix (sprint),ALO,,16,15
+finishing order (time penalty after the race),2024/austrian-grand-prix (sprint),SAR,,17,16
+finishing order (time penalty after the race),2024/austrian-grand-prix (sprint),ALB,,18,17
+finishing order (time penalty after the race),2024/austrian-grand-prix (sprint),BOT,,19,18
+finishing order (time penalty after the race),2024/austrian-grand-prix (sprint),HUL,,14,19
+pit stop lap,2024/azerbaijan-grand-prix,BEA,14.0,stop of 21.1,no stop
+fastest lap time,2024/bahrain-grand-prix,PIA,39.0,94.774,94.983
+pit lane time,2024/canadian-grand-prix,ALO,44.0,22.3,24.346
+finishing order (time penalty after the race),2024/chinese-grand-prix,STR,,16,15
+finishing order (time penalty after the race),2024/chinese-grand-prix,MAG,,15,16
+finishing order (time penalty after the race),2024/dutch-grand-prix,RIC,,13,12
+finishing order (time penalty after the race),2024/dutch-grand-prix,STR,,12,13
+finishing order (time penalty after the race),2024/miami-grand-prix,PER,,5,4
+finishing order (time penalty after the race),2024/miami-grand-prix,SAI,,4,5
+finishing order (time penalty after the race),2024/miami-grand-prix,PIA,,14,13
+finishing order (time penalty after the race),2024/miami-grand-prix,ZHO,,15,14
+finishing order (time penalty after the race),2024/miami-grand-prix,RIC,,16,15
+finishing order (time penalty after the race),2024/miami-grand-prix,BOT,,17,16
+finishing order (time penalty after the race),2024/miami-grand-prix,STR,,13,17
+finishing order (time penalty after the race),2024/miami-grand-prix,ALB,,19,18
+finishing order (time penalty after the race),2024/miami-grand-prix,MAG,,18,19
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),TSU,,9,8
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),GAS,,11,9
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),SAR,,12,10
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),ZHO,,13,11
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),RUS,,14,12
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),ALB,,15,13
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),BOT,,16,14
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),OCO,,17,15
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),HAM,,8,16
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),ALO,,18,17
+finishing order (time penalty after the race),2024/miami-grand-prix (sprint),MAG,,10,18
+fastest lap time,2024/miami-grand-prix (sprint),HUL,8.0,91.939,91.963
+pit lane time,2024/qatar-grand-prix,ZHO,35.0,29.8,29.085
+fastest lap time,2024/qatar-grand-prix (sprint),PIA,17.0,84.454,84.494
+finishing order (time penalty after the race),2024/sao-paulo-grand-prix,TSU,,8,7
+finishing order (time penalty after the race),2024/sao-paulo-grand-prix,PIA,,7,8
+pit stop lap,2024/sao-paulo-grand-prix,BEA,27.0,stop of 35.9,no stop
+finishing order (time penalty after the race),2024/sao-paulo-grand-prix (sprint),LEC,,4,3
+finishing order (time penalty after the race),2024/sao-paulo-grand-prix (sprint),VER,,3,4
+finishing order (time penalty after the race),2024/saudi-arabian-grand-prix,ALB,,11,10
+finishing order (time penalty after the race),2024/saudi-arabian-grand-prix,MAG,,10,11
+finishing order (time penalty after the race),2024/saudi-arabian-grand-prix,SAR,,14,13
+finishing order (time penalty after the race),2024/saudi-arabian-grand-prix,TSU,,13,14
+fastest lap time,2024/singapore-grand-prix,MAG,52.0,94.754,97.425
+finishing order (time penalty after the race),2024/united-states-grand-prix,VER,,4,3
+finishing order (time penalty after the race),2024/united-states-grand-prix,NOR,,3,4
+fastest lap time,2024/united-states-grand-prix (sprint),RUS,4.0,98.192,98.301
+fastest lap time,2024/united-states-grand-prix (sprint),HAM,17.0,98.323,98.372
+finishing order (time penalty after the race),2025/abu-dhabi-grand-prix,HUL,,11,9
+finishing order (time penalty after the race),2025/abu-dhabi-grand-prix,STR,,9,10
+finishing order (time penalty after the race),2025/abu-dhabi-grand-prix,BOR,,12,11
+finishing order (time penalty after the race),2025/abu-dhabi-grand-prix,BEA,,10,12
+fastest lap number,2025/abu-dhabi-grand-prix,COL,43.0,42,43
+fastest lap number,2025/abu-dhabi-grand-prix,GAS,47.0,46,47
+pit lane time,2025/abu-dhabi-grand-prix,ANT,32.0,22.8,22.155
+pit stop lap,2025/australian-grand-prix,ALB,2.0,stop of 14.9,no stop
+pit stop lap,2025/australian-grand-prix,LAW,3.0,stop of 16.2,no stop
+pit stop lap,2025/australian-grand-prix,STR,2.0,stop of 15.7,no stop
+pit stop lap,2025/australian-grand-prix,STR,3.0,stop of 16.1,no stop
+pit stop lap,2025/australian-grand-prix,STR,4.0,stop of 14.5,no stop
+finishing order (time penalty after the race),2025/azerbaijan-grand-prix,BOR,,12,11
+finishing order (time penalty after the race),2025/azerbaijan-grand-prix,BEA,,13,12
+finishing order (time penalty after the race),2025/azerbaijan-grand-prix,ALB,,11,13
+fastest lap number,2025/belgian-grand-prix,HAD,44.0,43,44
+pit lane time,2025/belgian-grand-prix,COL,12.0,23.0,23.665
+pit stop lap,2025/belgian-grand-prix,ALB,12.0,stop of 23.9,no stop
+fastest lap number,2025/british-grand-prix,TSU,50.0,49,50
+fastest lap time,2025/british-grand-prix,ANT,8.0,99.336,105.576
+fastest lap time,2025/british-grand-prix,BOR,3.0,135.202,136.121
+fastest lap number,2025/canadian-grand-prix,SAI,60.0,59,60
+fastest lap number,2025/canadian-grand-prix,OCO,62.0,61,62
+fastest lap number,2025/canadian-grand-prix,STR,58.0,57,58
+fastest lap number,2025/canadian-grand-prix,GAS,64.0,63,64
+fastest lap number,2025/canadian-grand-prix,TSU,60.0,59,60
+fastest lap number,2025/canadian-grand-prix,BEA,63.0,62,63
+fastest lap number,2025/canadian-grand-prix,BOR,57.0,56,57
+fastest lap number,2025/canadian-grand-prix,LAW,53.0,52,53
+pit lane time,2025/canadian-grand-prix,ANT,14.0,23.2,2.332
+finishing order,2025/chinese-grand-prix,VER,,4,3
+finishing order,2025/chinese-grand-prix,RUS,,3,4
+finishing order,2025/chinese-grand-prix,ANT,,6,5
+finishing order,2025/chinese-grand-prix,ALB,,7,6
+finishing order,2025/chinese-grand-prix,OCO,,5,7
+finishing order,2025/chinese-grand-prix,STR,,9,8
+finishing order,2025/chinese-grand-prix,TSU,,16,9
+finishing order,2025/chinese-grand-prix,HUL,,15,11
+finishing order,2025/chinese-grand-prix,BEA,,8,12
+finishing order,2025/chinese-grand-prix,HAD,,12,13
+finishing order,2025/chinese-grand-prix,ALO,,17,14
+finishing order,2025/chinese-grand-prix,LAW,,13,15
+finishing order,2025/chinese-grand-prix,DOO,,11,16
+finishing order,2025/chinese-grand-prix,BOR,,14,17
+fastest lap number,2025/chinese-grand-prix,TSU,50.0,49,50
+fastest lap time,2025/chinese-grand-prix (sprint),NOR,4.0,96.708,80.0
+finishing order (time penalty after the race),2025/dutch-grand-prix,BEA,,7,6
+finishing order (time penalty after the race),2025/dutch-grand-prix,STR,,8,7
+finishing order (time penalty after the race),2025/dutch-grand-prix,ALO,,9,8
+finishing order (time penalty after the race),2025/dutch-grand-prix,TSU,,10,9
+finishing order (time penalty after the race),2025/dutch-grand-prix,OCO,,11,10
+finishing order (time penalty after the race),2025/dutch-grand-prix,COL,,12,11
+finishing order (time penalty after the race),2025/dutch-grand-prix,LAW,,13,12
+finishing order (time penalty after the race),2025/dutch-grand-prix,SAI,,14,13
+finishing order (time penalty after the race),2025/dutch-grand-prix,HUL,,15,14
+finishing order (time penalty after the race),2025/dutch-grand-prix,BOR,,16,15
+finishing order (time penalty after the race),2025/dutch-grand-prix,ANT,,6,16
+pit stop lap,2025/dutch-grand-prix,ANT,53.0,stop of 21.4,no stop
+finishing order (time penalty after the race),2025/hungarian-grand-prix,TSU,,18,17
+finishing order (time penalty after the race),2025/hungarian-grand-prix,COL,,19,18
+finishing order (time penalty after the race),2025/hungarian-grand-prix,GAS,,17,19
+fastest lap number,2025/hungarian-grand-prix,SAI,54.0,53,54
+fastest lap number,2025/hungarian-grand-prix,HUL,68.0,67,68
+fastest lap number,2025/hungarian-grand-prix,ALB,50.0,49,50
+fastest lap number,2025/hungarian-grand-prix,COL,38.0,37,38
+fastest lap number,2025/hungarian-grand-prix,TSU,47.0,46,47
+finishing order (time penalty after the race),2025/italian-grand-prix,BOR,,9,8
+finishing order (time penalty after the race),2025/italian-grand-prix,ANT,,8,9
+fastest lap number,2025/italian-grand-prix,STR,52.0,51,52
+fastest lap number,2025/italian-grand-prix,GAS,53.0,52,53
+fastest lap number,2025/japanese-grand-prix,STR,53.0,52,53
+finishing order (disqualification),2025/las-vegas-grand-prix,RUS,,3,2
+finishing order (disqualification),2025/las-vegas-grand-prix,ANT,,4,3
+finishing order (disqualification),2025/las-vegas-grand-prix,LEC,,6,4
+finishing order (disqualification),2025/las-vegas-grand-prix,SAI,,7,5
+finishing order (disqualification),2025/las-vegas-grand-prix,HAD,,8,6
+finishing order (disqualification),2025/las-vegas-grand-prix,HUL,,9,7
+finishing order (disqualification),2025/las-vegas-grand-prix,HAM,,10,8
+finishing order (disqualification),2025/las-vegas-grand-prix,OCO,,11,9
+finishing order (disqualification),2025/las-vegas-grand-prix,BEA,,12,10
+finishing order (disqualification),2025/las-vegas-grand-prix,ALO,,13,11
+finishing order (disqualification),2025/las-vegas-grand-prix,TSU,,14,12
+finishing order (disqualification),2025/las-vegas-grand-prix,GAS,,15,13
+finishing order (disqualification),2025/las-vegas-grand-prix,LAW,,16,14
+finishing order (disqualification),2025/las-vegas-grand-prix,COL,,17,15
+finishing order (disqualification),2025/las-vegas-grand-prix,ALB,,18,16
+finishing order (disqualification),2025/las-vegas-grand-prix,BOR,,19,17
+finishing order (disqualification),2025/las-vegas-grand-prix,NOR,,2,18
+finishing order (disqualification),2025/las-vegas-grand-prix,PIA,,5,19
+fastest lap number,2025/mexico-city-grand-prix,COL,51.0,50,51
+fastest lap number,2025/mexico-city-grand-prix,GAS,44.0,43,44
+fastest lap number,2025/monaco-grand-prix,RUS,76.0,74,76
+fastest lap number,2025/monaco-grand-prix,ANT,77.0,74,77
+fastest lap number,2025/monaco-grand-prix,SAI,70.0,68,70
+fastest lap number,2025/monaco-grand-prix,ALB,76.0,74,76
+fastest lap number,2025/monaco-grand-prix,STR,69.0,67,69
+fastest lap number,2025/monaco-grand-prix,BOR,38.0,37,38
+fastest lap number,2025/monaco-grand-prix,TSU,77.0,75,77
+fastest lap number,2025/monaco-grand-prix,HUL,49.0,47,49
+fastest lap number,2025/monaco-grand-prix,COL,31.0,30,31
+fastest lap number,2025/monaco-grand-prix,LAW,55.0,54,55
+pit stop lap,2025/monaco-grand-prix,RUS,53.0,stop of 19.4,no stop
+fastest lap number,2025/qatar-grand-prix,STR,52.0,51,52
+fastest lap number,2025/qatar-grand-prix,GAS,55.0,54,55
+fastest lap number,2025/sao-paulo-grand-prix,TSU,50.0,49,50
+fastest lap time,2025/sao-paulo-grand-prix,LEC,2.0,79.556,103.56
+pit stop lap,2025/sao-paulo-grand-prix,HUL,36.0,stop of 23.0,no stop
+finishing order (time penalty after the race),2025/saudi-arabian-grand-prix,ALO,,12,11
+finishing order (time penalty after the race),2025/saudi-arabian-grand-prix,LAW,,11,12
+fastest lap number,2025/saudi-arabian-grand-prix,DOO,49.0,48,49
+finishing order (time penalty after the race),2025/singapore-grand-prix,ALO,,8,7
+finishing order (time penalty after the race),2025/singapore-grand-prix,HAM,,7,8
+fastest lap number,2025/singapore-grand-prix,GAS,54.0,53,54
+fastest lap number,2025/singapore-grand-prix,SAI,62.0,61,62
+fastest lap number,2025/singapore-grand-prix,HUL,48.0,47,48
+fastest lap number,2025/singapore-grand-prix,LAW,62.0,61,62
+fastest lap number,2025/singapore-grand-prix,ALB,61.0,60,61
+fastest lap number,2025/singapore-grand-prix,STR,61.0,60,61
+fastest lap number,2025/singapore-grand-prix,HAD,55.0,54,55
+finishing order (time penalty after the race),2025/spanish-grand-prix,HUL,,6,5
+finishing order (time penalty after the race),2025/spanish-grand-prix,HAM,,7,6
+finishing order (time penalty after the race),2025/spanish-grand-prix,HAD,,8,7
+finishing order (time penalty after the race),2025/spanish-grand-prix,GAS,,9,8
+finishing order (time penalty after the race),2025/spanish-grand-prix,ALO,,10,9
+finishing order (time penalty after the race),2025/spanish-grand-prix,VER,,5,10
+finishing order (time penalty after the race),2025/spanish-grand-prix,TSU,,14,13
+finishing order (time penalty after the race),2025/spanish-grand-prix,SAI,,15,14
+finishing order (time penalty after the race),2025/spanish-grand-prix,COL,,16,15
+finishing order (time penalty after the race),2025/spanish-grand-prix,OCO,,17,16
+finishing order (time penalty after the race),2025/spanish-grand-prix,BEA,,13,17
+fastest lap number,2025/spanish-grand-prix,TSU,47.0,46,47
+fastest lap number,2025/spanish-grand-prix,BOR,52.0,51,52
+fastest lap number,2025/spanish-grand-prix,COL,42.0,41,42
+fastest lap number,2025/spanish-grand-prix,OCO,47.0,46,47
+pit lane time,2025/spanish-grand-prix,LEC,17.0,24.6,21.863

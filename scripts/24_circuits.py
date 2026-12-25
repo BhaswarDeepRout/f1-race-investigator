@@ -1,0 +1,86 @@
+"""Draw the circuit of every race on the calendar and every replay race, from that weekend's own position data, and save it for the website."""
+
+import json
+import re
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from f1ri import circuit as C
+from f1ri import gitstore as g
+from f1ri import telemetry as tel
+from f1ri import text as t
+
+OUT = g.ROOT / "web" / "public" / "data"
+KEEP = g.DATA / "circuits"
+LAPS, SAMPLES = 40, 300  # laps used for one outline; points of the speed trace
+laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
+fia = json.loads((g.DATA / "reference" / "fia.json").read_text(encoding="utf-8"))
+
+
+def name_of(y, key):
+    return f"{y}-{key.replace('-grand-prix', '')}"
+
+
+def speed_trace(line, d):
+    """Speed at evenly spaced places around the outline, for one lap."""
+    ok = np.isfinite(d["x"]) & np.isfinite(d["y"]) & np.isfinite(d["speed"])
+    share, _ = C.project(line, np.column_stack([d["x"][ok], d["y"][ok]]) / 10)
+    s = np.maximum.accumulate(np.unwrap(share, period=1) - np.round(share[0]))
+    keep = np.concatenate([[True], np.diff(s) > 0])
+    return np.interp(np.arange(SAMPLES) / (SAMPLES - 1), s[keep], d["speed"][ok][keep])
+
+
+def build(job):
+    y, event = job
+    key, tree = t.event_key(y, event), g.tree(str(y))
+    mine = laps[(laps.year == y) & (laps.event == key) & (laps.session == "Race") & laps.clean].nsmallest(LAPS, "time")
+    paths = {(r.drv, r.lap): f"{event}/Race/{r.drv}/{int(r.lap)}_tel.json" for r in mine.itertuples()}
+    paths = {k: p for k, p in paths.items() if p in tree}
+    cf = f"{event}/Race/corners.json"
+    g.fetch(str(y), [tree[p] for p in paths.values()] + [tree[cf]])
+    raw = tel.read_json(str(y), tree, [*paths.values(), cf])
+    lap = {k: {c: tel.num((raw[p].get("tel", raw[p]))[c]) for c in ("x", "y", "distance", "speed")} for k, p in paths.items()}
+    line = C.outline([q for q in (C.lap_path(d["x"], d["y"], d["distance"]) for d in lap.values()) if q is not None],
+                     np.vstack([C.real_readings(d["x"], d["y"]) for d in lap.values()]))
+    official = official_year = None
+    for back in range(y, 2017, -1):  # the latest year up to this one whose FIA page is consistent
+        tabs = {re.sub(r"^RACE ?- ?", "", k).replace("_", " "): v for k, v in fia.get(f"{back}/{key}", {}).get("race_classification", {}).items()}
+        official = C.lap_length(tabs.get("FASTEST LAPS", []))
+        if official:
+            official_year = back
+            break
+    good, bad = C.corners_on(line, raw[cf])
+    np.save(KEEP / f"{name_of(y, key)}.npy", line)
+    best = mine[[k in lap for k in zip(mine.drv, mine.lap)]].iloc[0]
+    a = np.deg2rad(raw[cf].get("Rotation") or 0)  # the usual way up on maps
+    xy = (line - line.mean(axis=0)) @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+    data = dict(id=name_of(y, key), event=event, year=y, length=round(official) if official else None, outline_length=round(C.closed_length(line)),
+                points=np.round(xy, 1).ravel().tolist(), corners=[dict(name=c["name"], at=round(c["at"], 4)) for c in good],
+                lap=dict(driver=best.drv, team=best.team, number=int(best.lap), time=round(float(best.time), 3), speed=np.round(speed_trace(line, lap[best.drv, best.lap])).astype(int).tolist()))
+    (OUT / "circuits" / f"{data['id']}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return dict(id=data["id"], laps=len(lap), outline_m=data["outline_length"], official_m=data["length"], official_from=official_year, corners=len(good), corners_left_out=[c["name"] for c in bad],
+                worst_corner_m=round(max((c["off"] for c in good), default=0), 1))
+
+
+if __name__ == "__main__":
+    calendar = json.loads((g.ROOT / "configs" / "calendar.json").read_text(encoding="utf-8"))
+    races = json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8"))
+    jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races])
+    assert max(y for y, _ in jobs) <= 2025, "2026 is locked"
+    (OUT / "circuits").mkdir(parents=True, exist_ok=True)
+    KEEP.mkdir(exist_ok=True)
+    g.check_disk(0.1)
+    with ThreadPoolExecutor(4) as ex:
+        rows = pd.DataFrame(ex.map(build, jobs))
+    rows["difference_%"] = (100 * (rows.outline_m / rows.official_m - 1)).round(2)
+    rows.to_json(g.ROOT / "results" / "circuits.json", orient="records", indent=1)
+    for r in calendar["races"]:
+        y, e = r.pop("outline_year"), r.pop("outline_event")
+        r["circuit"] = name_of(y, t.event_key(y, e)) if y else None
+    (OUT / "calendar.json").write_text(json.dumps(calendar, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(rows.to_string())
