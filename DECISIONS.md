@@ -139,3 +139,12 @@ above zero. Anything else is a fail. LightGBM cannot change this.
 **Once.** `scripts/14_telemetry_test.py` was rehearsed on random labels only. It scores once and then refuses to run again. No input or setting changes afterwards.
 
 Fingerprints of the local tables: found `97f96a89be73fdbd`, features `9cc11a572681a254`.
+
+### 2026-12-25, Milestone 2: result
+
+Scored once, at commit `c61e37d`. **Fail:** the gain is below 0.05 AUC and its interval includes zero. Numbers are in `results/telemetry_test.json`.
+
+- The steward agent uses the note and past cases only, and the app says that we could not show that telemetry helps.
+- No input or setting was changed afterwards.
+- One check was made after scoring: `no_usual_laps` might have fired because readings stop, which would have been a missing-file flag in disguise. It never did
+  (`results/no_usual_check.json`).

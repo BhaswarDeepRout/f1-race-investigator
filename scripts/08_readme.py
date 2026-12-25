@@ -41,6 +41,20 @@ out += ["", "### What the race control note alone can tell", "",
         "| 2024 and 2025 together | Cases | Usual rate for the offence | Text only |", "|---|---|---|---|"]
 for name, r in b["development"].items():
     out.append(f"| {name[0].upper() + name[1:]} | {r['text only']['cases']} | {auc(r['usual rate for the offence'])} | {auc(r['text only'])} |")
+m, fc, lo = (json.loads((R / f"{n}.json").read_text(encoding="utf-8")) for n in ("telemetry_test", "finder_check", "left_out"))
+diff, chance, scored = m["deciding_difference"], m["chance_of_passing_from_planning"], lo["scored_seasons_2024_2025"]
+out += ["", "### Does telemetry help? We could not show that it does", "",
+        f"{m['cases']} two-car incidents from races and sprints in 2024 and 2025, {m['penalties']} of them penalised. The plan was committed before the only scoring run.", "",
+        "| Logistic regression | AUC | Brier score, lower is better |", "|---|---|---|"]
+out += [f"| {n[0].upper() + n[1:]} | {auc(m['scores'][n])} | {m['scores'][n]['brier']:.3f} |" for n in ("usual rate for the offence", "text only", "telemetry only", "text plus telemetry")]
+out += ["", f"Telemetry added {diff['auc']:.3f} AUC (95% interval {diff['interval'][0]:.3f} to {diff['interval'][1]:.3f}). To pass it needed at least 0.050 with an interval above zero, "
+        f"so this is a **{'pass' if m['passed'] else 'fail'}**. LightGBM, which could not change the result, gave {m['lightgbm_difference']['auc']:.3f}.", "",
+        f"This is not proof that telemetry is useless. In a rough simulation made in planning, a test of about this size passes only {pct(chance['true AUC 0.65'])} of the time "
+        f"if the true AUC is 0.65, and {pct(chance['true AUC 0.70'])} if it is 0.70.", "",
+        f"The moment of each incident was found automatically: within 1 minute of the FIA time in {fc['finder']['within_1_min']} of {fc['finder']['checked']} cases "
+        f"({pct(fc['finder']['share_of_all'])}). Left out of every model because it could not be placed or measured: {scored['penalty']['left_out']} of {scored['penalty']['cases']} penalties and "
+        f"{scored['no penalty']['left_out']} of {scored['no penalty']['cases']} cases without one.", "",
+        "The [20 most confident mistakes](results/telemetry_mistakes.md) are explained in plain words."]
 p = ROOT / "README.md"
 text = p.read_text(encoding="utf-8")
 p.write_text(re.sub(r"(<!-- results -->\n).*(<!-- /results -->)", lambda m: m[1] + "\n".join(out) + "\n" + m[2], text, flags=re.S), encoding="utf-8")

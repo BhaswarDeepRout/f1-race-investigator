@@ -1,0 +1,10 @@
+{
+ "cases_with_flag": 65,
+ "on_laps_1_to_3": 63,
+ "later": 2,
+ "later_reasons": {
+  "fewer than 2 earlier passes": 2
+ },
+ "readings_stop": 0,
+ "scored_later": {}
+}

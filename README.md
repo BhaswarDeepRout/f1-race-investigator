@@ -3,7 +3,7 @@
 An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one
 milestone at a time. Small models only, all of them running in the visitor's browser.
 
-**Status:** the incident table is built and checked. There is no app yet.
+**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. There is no app yet.
 
 Unofficial and non-commercial. Not connected to Formula 1, the FIA or any team.
 
@@ -55,6 +55,25 @@ Each season is predicted from earlier seasons only. AUC is 0.50 for guessing and
 |---|---|---|---|
 | All incidents | 570 | 0.69 (0.63 to 0.73) | 0.64 (0.58 to 0.69) |
 | Two-car, races and sprints | 171 | 0.55 (0.47 to 0.64) | 0.57 (0.48 to 0.66) |
+
+### Does telemetry help? We could not show that it does
+
+162 two-car incidents from races and sprints in 2024 and 2025, 71 of them penalised. The plan was committed before the only scoring run.
+
+| Logistic regression | AUC | Brier score, lower is better |
+|---|---|---|
+| Usual rate for the offence | 0.58 (0.50 to 0.66) | 0.245 |
+| Text only | 0.57 (0.48 to 0.66) | 0.246 |
+| Telemetry only | 0.61 (0.50 to 0.70) | 0.246 |
+| Text plus telemetry | 0.61 (0.52 to 0.70) | 0.248 |
+
+Telemetry added 0.040 AUC (95% interval -0.054 to 0.131). To pass it needed at least 0.050 with an interval above zero, so this is a **fail**. LightGBM, which could not change the result, gave 0.038.
+
+This is not proof that telemetry is useless. In a rough simulation made in planning, a test of about this size passes only 40% of the time if the true AUC is 0.65, and 78% if it is 0.70.
+
+The moment of each incident was found automatically: within 1 minute of the FIA time in 126 of 157 cases (80%). Left out of every model because it could not be placed or measured: 5 of 76 penalties and 4 of 95 cases without one.
+
+The [20 most confident mistakes](results/telemetry_mistakes.md) are explained in plain words.
 <!-- /results -->
 
 `penalty` means that the stewards imposed anything on the official list, including a reprimand, warning or fine.
@@ -68,7 +87,7 @@ Rules and choices are in [DECISIONS.md](DECISIONS.md), sources and licences in [
 
 ## Run it
 
-Python 3.12 on Windows, about 200 MB of data.
+Python 3.12 on Windows, about 700 MB of data.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -78,7 +97,8 @@ $env:PYTHONUTF8 = "1"
 ```
 
 Then run `02_build_tables.py`, `03_build_incidents.py`, `05_check_seasons.py`, `06_baselines.py`, `07_report.py` and `08_readme.py` from
-`scripts` in that order. `04_link_sample.py` draws links to read by hand. Tests: `.venv\Scripts\python -m pytest`.
+`scripts` in that order. `04_link_sample.py` draws links to read by hand. For the telemetry test, run `09_fetch_pairs.py --go` and then `10` to `16`.
+`14_telemetry_test.py` scores once and refuses to run again while its result file exists. Tests: `.venv\Scripts\python -m pytest`.
 
 ## Licence
 
