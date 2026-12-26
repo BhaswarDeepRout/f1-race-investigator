@@ -93,6 +93,16 @@ Every race and sprint from 2018 to 2025. Each mismatch is listed in [table_misma
 | Position each lap | 13,026 | 0 | 0 of 11 |
 
 The replay has the official order at the end of every lap for 3,712 of 3,712 positions in 3 races. All 24 circuit outlines are within 1.9% of the official length.
+
+### Can a network learn to read telemetry without labels?
+
+A small network (338,213 parameters) filled in hidden parts of 54,652 race laps from 2018 to 2023, without seeing driver, team or season. Tested on 12 other races from those seasons:
+
+| Typical error in speed (km/h) | Network | Straight line | Middle of all laps at that place |
+|---|---|---|---|
+| 64 m hidden | 3.2 | 7.4 | 7.3 |
+| 128 m hidden | 4.4 | 17.3 | 7.3 |
+| 256 m hidden | 6.6 | 35.2 | 7.3 |
 <!-- /results -->
 
 `penalty` means that the stewards imposed anything on the official list, including a reprimand, warning or fine.
@@ -118,6 +128,9 @@ $env:PYTHONUTF8 = "1"
 Then run `02_build_tables.py`, `03_build_incidents.py`, `05_check_seasons.py`, `06_baselines.py`, `07_report.py` and `08_readme.py` from
 `scripts` in that order. `04_link_sample.py` draws links to read by hand. For the telemetry test, run `09_fetch_pairs.py --go` and then `10` to `16`.
 `14_telemetry_test.py` scores once and refuses to run again while its result file exists. Tests: `.venv\Scripts\python -m pytest`.
+
+For the telemetry network and the driver fingerprint, run `40_lap_points.py pretrain` and `40_lap_points.py label`, then `41_pretrain.py 1`, `42_corner_windows.py`,
+and `43_fingerprint.py` with `settings`, `score` and `pedals` in that order. Its score also runs only once.
 
 The website needs Node 22 or later. Scripts `20` to `31` make and check its data, which is already in `web/public/data`.
 

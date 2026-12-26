@@ -49,7 +49,7 @@ def load(check, learn, mode=""):
     left_out = {d: int(n) for d, n in q.driver[~kq].value_counts().items()}
     row, car, turn, q, qcar, qturn = row[k].reset_index(drop=True), car[k], turn[k], q[kq].reset_index(drop=True), qcar[kq], qturn[kq]
     number = {d: i for i, d in enumerate(drivers)}
-    y, yq = row.driver.map(number).to_numpy(), q.driver.map(number).to_numpy()
+    y, yq = row.driver.map(number).to_numpy(copy=True), q.driver.map(number).to_numpy(copy=True)
     last = row[row.year == max(row.year)] if row.year.nunique() else row
     learned_team = np.array([(last[last.driver == d] if (last.driver == d).any() else row[row.driver == d]).team.mode()[0] for d in drivers])
     pairs = q.drop_duplicates(["event", "team", "driver"]).groupby(["event", "team"]).driver.apply(list)

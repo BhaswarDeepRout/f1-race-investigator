@@ -208,3 +208,5 @@ and 100% of the race weekends as labels. Only the length of training is chosen, 
 - The longest training tried was best for every model, so longer ones were added. The shortest within one point of the best is used.
 - Chosen on 2023 by that rule: LightGBM 200 trees, network from scratch 16 passes, new last layer 100 passes, fully fine-tuned 8 passes. The best share of right drivers on 2023 was 30.7%, 51.7%, 38.8% and 51.5%. The network from
   scratch was still best at its longest length, by 1.2 points. No longer one is added.
+- With the drivers mixed up within each team and weekend, all four models preferred the driver to the teammate 49.8% to 49.9% of the time, and every interval included 50%. So the script gives nothing away. Only the teammate score of that run was
+  read. The real score started after this.

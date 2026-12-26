@@ -25,6 +25,43 @@ def auc(r):
     return f"{r['auc']:.2f} ({r['interval'][0]:.2f} to {r['interval'][1]:.2f})"
 
 
+def share(v):
+    return f"{100 * v['mean']:.1f}% ({100 * v['low']:.1f} to {100 * v['high']:.1f})"
+
+
+def fingerprint(f, pre):
+    """The comparison of the four models, and what the rules in DECISIONS.md make of it."""
+    names, scratch, gain = list(f["scores"]), "network from scratch", f["differences_in_driver_right"]
+    tuned = [n for n in names if n.startswith("pre-trained")]
+    helped = {s: [n for n in tuned if gain[f"{n} minus {scratch}"][s]["low"] > 0] for s in ("25%", "50%", "100%")}
+    parts = [s for s, n in helped.items() if n]
+    best = f["scores"][f["winner"]]["100%"]
+    verdict = f"Pre-training beat the same network from scratch at {' and '.join(parts)} of the labels." if parts else "Pre-training never beat the same network from scratch."
+    apart = "tells teammates apart better than chance" if f["tells_teammates_apart"] else (
+        "cannot tell teammates apart better than chance, so this is a **car fingerprint**, not a driver fingerprint")
+    out = ["", "### Can one corner tell who is driving?", "",
+           f"{f['windows']:,} corners from {f['weekends']} race weekends in 2024 and 2025, each season learned from the two before it. "
+           f"Guessing gives {pct(min(f['chance'].values()))} to {pct(max(f['chance'].values()))}. "
+           "The mean of three runs, with a 95% interval from resampling race weekends.", "",
+           "| Model | Right driver, 25% of the labels | 50% | 100% |", "|---|---|---|---|"]
+    out += [f"| {n[0].upper() + n[1:]} | " + " | ".join(share(f["scores"][n][s]["driver"]) for s in ("25%", "50%", "100%")) + " |" for n in names]
+    out += ["", f"**Winner by the rule fixed beforehand:** {f['winner']}. {verdict}", "",
+            "| Is it the driver or the car? | " + " | ".join(n[0].upper() + n[1:] for n in names) + " |", "|---|" + "---|" * len(names),
+            "| Right driver | " + " | ".join(share(f["scores"][n]["100%"]["driver"]) for n in names) + " |",
+            "| Guess the team, then toss a coin | " + " | ".join(share(f["scores"][n]["100%"]["team_then_coin"]) for n in names) + " |",
+            "| Prefers the driver to the teammate (50% is chance) | " + " | ".join(share(f["scores"][n]["100%"]["against_teammate"]) for n in names) + " |", ""]
+    out += [f"The winner {apart} ({share(best['against_teammate'])})." + (" Much of the score still comes from the car, through its gearing." if f["tells_teammates_apart"] else "")]
+    if "without_gear_and_engine_speed" in f:
+        w = f["without_gear_and_engine_speed"]
+        out += ["", f"Without gear and engine speed, which give the car away, the winner is right in {share(w['driver'])} of corners "
+                f"and prefers the driver to the teammate in {share(w['against_teammate'])}."]
+    rows = [(y, d, v) for y, m in f["changed_teams"].items() for d, v in m[f["winner"]].items()]
+    out += ["", "Drivers who changed teams, as seen by the winner:", "",
+            "| Season | Driver | From | To | Called themselves | Called their old teammate | Called a driver of the new team |", "|---|---|---|---|---|---|---|"]
+    out += [f"| {y} | {d} | {v['from']} | {v['to']} | {pct(v['called_themselves'])} | {pct(v['called_old_teammate'])} | {pct(v['called_a_driver_of_the_new_team'])} |" for y, d, v in rows]
+    return out
+
+
 out = ["### Incidents noted by race control", "", "| Season | Noted | No penalty | Penalty | No known outcome | Two-car, race or sprint: no penalty / penalty | Notes that state an offence |",
        "|---|---|---|---|---|---|---|"]
 for y, r in c.iterrows():
@@ -68,6 +105,14 @@ for name, v in a.items():
 out += ["", f"The replay has the official order at the end of every lap for {sum(v['positions_compared'] - v['positions_wrong'] for v in replay.values()):,} of "
         f"{sum(v['positions_compared'] for v in replay.values()):,} positions in {len(replay)} races. "
         f"All {len(circuits)} circuit outlines are within {circuits['difference_%'].abs().max():.1f}% of the official length."]
+pre = json.loads((R / "pretrain.json").read_text(encoding="utf-8"))
+out += ["", "### Can a network learn to read telemetry without labels?", "",
+        f"A small network ({pre['parameters']:,} parameters) filled in hidden parts of {pre['laps']:,} race laps from 2018 to 2023, without seeing driver, team or season. "
+        f"Tested on {len(pre['held_out_races'])} other races from those seasons:", "",
+        "| Typical error in speed (km/h) | Network | Straight line | Middle of all laps at that place |", "|---|---|---|---|"]
+out += [f"| {n[0].upper() + n[1:]} | " + " | ".join(f"{v['speed'][k]:.1f}" for k in ("network", "straight_line", "middle_of_all_laps")) + " |" for n, v in pre["typical_error"].items()]
+if (R / "fingerprint.json").exists():
+    out += fingerprint(json.loads((R / "fingerprint.json").read_text(encoding="utf-8")), pre)
 p = ROOT / "README.md"
 text = p.read_text(encoding="utf-8")
 p.write_text(re.sub(r"(<!-- results -->\n).*(<!-- /results -->)", lambda m: m[1] + "\n".join(out) + "\n" + m[2], text, flags=re.S), encoding="utf-8")
