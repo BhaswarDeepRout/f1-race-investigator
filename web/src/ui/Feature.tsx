@@ -60,6 +60,7 @@ export function Trust({ id, race, notes }: { id: Id; race: string; notes?: React
     <section className="block trust">
       <div className="in">
         <h2>How far to trust it</h2>
+        <p className={f.state === "passed" ? "verdict" : "verdict not"}>Its check: <b>{f.state}</b></p>
         <dl>
           <div><dt>How it was checked</dt><dd>{f.check}</dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>
           <div><dt>What it needs</dt><dd>{f.least}</dd></div>

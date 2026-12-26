@@ -52,11 +52,11 @@ def test_incident_files_hold_no_text_of_a_document_and_nothing_from_the_future(r
     d, year = read(WEB / "races" / f"{race}-stewards.json"), int(race[:4])
     assert d["before"] == year and d["cases"]
     allowed = {"id", "session", "lap", "turn", "at", "cars", "offence", "chance", "known", "known_penalties", "older", "older_penalties", "facts",
-               "penalty", "outcome", "t", "link", "official", "similar"}
+               "who", "penalty", "outcome", "t", "link", "official", "similar"}
     for c in d["cases"]:
         assert set(c) <= allowed and set(c["facts"] or {}) <= {"closest", "swapped", "gap", "faster"}
         for q in [c, *c["similar"]]:  # only short words from closed lists, and links to two known places
-            assert all(len(str(v)) < 60 for k, v in q.items() if k not in ("link", "cars", "similar", "facts"))
+            assert all(len(str(v)) < 60 for k, v in q.items() if k not in ("link", "cars", "who", "similar", "facts"))
             assert q.get("link", "https://www.fia.com/").startswith(("https://www.fia.com/", "https://github.com/TracingInsights/DDocs/blob/"))
         assert all(q["year"] <= year for q in c["similar"]) and len(c["similar"]) <= d["nearest"]
         assert c["older_penalties"] <= c["older"] and c["known_penalties"] <= c["known"]
@@ -67,6 +67,14 @@ def test_the_steward_agent_uses_the_usual_outcome_unless_it_was_beaten():
     r = read(RESULTS / "steward_check.json")
     assert r["model"] == ("regression" if r["regression_better_by"]["low"] > 0 else "usual")
     assert set(r["app_races"]) == set(APP)
+
+
+def test_the_punished_car_comes_only_from_a_clear_source():
+    say = "FIA STEWARDS: 10 SECOND TIME PENALTY FOR CAR 50 (BEA) - CAUSING A COLLISION"
+    assert W.penalised([43, 50], say, np.nan) == [50] and W.penalised([43, 50], "", 50.0) == [50]
+    assert W.penalised([43, 50], say, 43.0) == []  # the two sources disagree
+    assert W.penalised([43, 50], "", np.nan) == [] and W.penalised([43, 50], say.replace("50 (BEA)", "4 (NOR)"), np.nan) == []
+    assert W.penalised([1, 44], "FIA STEWARDS: REPRIMAND FOR CARS 1 (VER) AND 44 (HAM) - IMPEDING", np.nan) == [1, 44]
 
 
 # --- Track limits ---
@@ -140,6 +148,41 @@ def test_the_check_was_done_on_the_accepted_agent():
     middle = next(s for s in choice["seeds"] if s["seed"] == choice["middle_seed"])
     assert choice["picker"] == ("better" if middle["gain"]["low"] > 0 else "copy")
     assert set(check["real_events"]) == {*S.RACES["unseen"], *S.RACES["app"]}
+
+
+def lap(**more):
+    base = dict(in_lap=False, out_lap=False, flag="clear", ahead_s=9.0, ahead_end=9.0, life=5.0, field=0.0, time=91.0, loss=1.0)
+    info = dict(rain=False, wet=False, raining=False, wet_now=False, good_age=8.0, ahead=None)
+    return pd.Series(base | {k: v for k, v in more.items() if k in base}), info | {k: v for k, v in more.items() if k in info}
+
+
+def test_facts_come_from_the_timing_data_and_rule_the_other_causes_out():
+    assert F.facts_of(*lap()) == [] and set(F.ruled_out(*lap())) == {"pit stop", "flags", "weather", "traffic", "tyre wear"}
+    assert F.facts_of(*lap(in_lap=True, flag="safety car")) == ["pit stop", "flags"]
+    held = lap(ahead_s=0.6, ahead_end=0.8, ahead=90.9)
+    assert F.facts_of(*held) == ["traffic"] and "traffic" not in F.ruled_out(*held)
+    assert F.facts_of(*lap(ahead_s=0.6, ahead_end=0.8, ahead=90.1)) == []  # the car ahead was no slower than this car's own good laps
+    assert "tyre wear" not in F.ruled_out(*lap(life=20.0)) and "weather" not in F.ruled_out(*lap(raining=True))
+
+
+def test_a_ruled_out_cause_never_gets_a_chance_and_an_unsure_network_names_nothing():
+    torch.manual_seed(0)
+    c = A.Cases(np.random.default_rng(0).normal(size=(50, F.START + F.WIDTH)), np.ones((50, A.K)), np.zeros(50))
+    gone = np.zeros((50, len(F.CAUSES)), bool)
+    gone[:, [F.CAUSES.index(k) for k in ("pit stop", "flags")]] = True
+    opened, p = A.run(A.Small(A.K + 1), A.Small(len(F.CAUSES)), c, start=F.FIRST, out=gone)
+    assert float(p[torch.tensor(gone)].max()) == 0 and torch.allclose(p.sum(1), torch.ones(50))
+    assert bool(opened[:, [F.NAMES.index(k) for k in F.FIRST]].all())
+    assert set(A.answers(p, 1.01).tolist()) == {F.CAUSES.index("not enough evidence")}
+
+
+def test_the_certainty_limit_is_the_one_that_the_written_rule_gives():
+    r = read(RESULTS / "slow_limit.json")
+    assert r["chosen_on"] == S.RACES["develop"]
+    table = r["starts"][r["start"]]["by_limit"]
+    enough = [int(k) for k, v in table.items() if all(q["right"] is not None and q["right"] >= r["needed"] for q in v.values())]
+    assert r["limit"] == (min(enough) if enough else 95) / 100 and read(WEB / "slow-agent.json")["limit"] == r["limit"]
+    assert all(v["named_although_ruled_out"] == 0 for v in read(RESULTS / "slow_page_check.json")["app_races"].values())
 
 
 # --- Mistake finder ---

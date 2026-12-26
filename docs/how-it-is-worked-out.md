@@ -138,6 +138,8 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Similar cases:** same offence, older, from another weekend. The distance adds 1 for another kind of session, 1 for each car more or less, 1 if only one was on the first lap, 0.5 if only one names a turn, 0.25 for each year apart, and for two
   cars with telemetry the average difference of 8 values, each divided by its usual spread.
 - **Slow lap:** lap time minus the average of the driver's best 6 clean laps on the same kind of tyre within 12 laps, after taking out fuel and track. From 0.8 s it counts as slow.
+- **Facts first:** a pit stop, a flag, rain with a field at least 0.8 s slower, or a car ahead that was within a second at both ends of the lap and at least 0.5 s slower than this car's good laps. Then the network is not asked.
+- **Ruled out:** what the timing data excludes gets no chance. Below 95% certainty the answer is "not enough evidence".
 - **The agent:** two networks with two hidden layers of 64. One names the cause from the open checks, the other chooses the next check or stops. It first copies a searcher that knows the answer. Then it earns 1 for the right cause and pays 0.05 for each check.
   The recipes of the artificial faults are in `src/f1ri/faults.py`.
 - **Possible mistake:** one corner, from 200 m before it to 350 m after it, loses at least 0.45 s, 1.8 times as much as any corner that is not next to it, and 4 times the driver's usual spread there. The car is at least 8 km/h slower, and does not brake more than 20 m early.

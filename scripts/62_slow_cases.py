@@ -78,9 +78,9 @@ def real(race):
     for r, x, can, info in F.real_laps(f, f.table, f.rain):
         n += 1
         if cause := F.known_cause(r, info):
-            rows.append((x, can, F.CAUSES.index(cause), r.drv, int(r.lap)))
-    x, can, cause, driver, lap = zip(*rows)
-    np.savez_compressed(OUT / "real" / f"{race}.npz", x=np.array(x, np.float32), can=np.array(can, np.float32), cause=cause, driver=driver, lap=lap, slow_laps=n)
+            rows.append((x, can, F.CAUSES.index(cause), r.drv, int(r.lap), [c in F.ruled_out(r, info) for c in F.CAUSES]))
+    x, can, cause, driver, lap, out = zip(*rows)
+    np.savez_compressed(OUT / "real" / f"{race}.npz", x=np.array(x, np.float32), can=np.array(can, np.float32), cause=cause, driver=driver, lap=lap, slow_laps=n, out=np.array(out))
     return race, "", n, f"{len(rows)} with a known cause"
 
 

@@ -259,77 +259,77 @@
  },
  "loading": {
   "car strengths": {
-   "title_ms": 2729,
-   "circuit_visible_ms": 3622
+   "title_ms": 2747,
+   "circuit_visible_ms": 3837
   },
   "teammates": {
-   "title_ms": 2722,
-   "circuit_visible_ms": 3938
+   "title_ms": 3292,
+   "circuit_visible_ms": 3970
   },
   "home": {
-   "title_ms": 3535,
-   "circuit_visible_ms": 4261
+   "title_ms": 4609,
+   "circuit_visible_ms": 5010
   },
   "replay": {
-   "title_ms": 2759,
-   "circuit_visible_ms": 5289
-  },
-  "tyres": {
-   "title_ms": 2343,
-   "circuit_visible_ms": 2589
+   "title_ms": 2767,
+   "circuit_visible_ms": 5424
   },
   "race pace": {
-   "title_ms": 2451,
-   "circuit_visible_ms": 3303
+   "title_ms": 2228,
+   "circuit_visible_ms": 2801
   },
   "ghost lap": {
-   "title_ms": 2389,
-   "circuit_visible_ms": 3555
+   "title_ms": 2529,
+   "circuit_visible_ms": 3710
+  },
+  "tyres": {
+   "title_ms": 2566,
+   "circuit_visible_ms": 3530
   },
   "forecast": {
-   "title_ms": 2457,
-   "circuit_visible_ms": 3121
+   "title_ms": 3364,
+   "circuit_visible_ms": 3812
   },
   "pit lane": {
-   "title_ms": 2269,
-   "circuit_visible_ms": 3138
-  },
-  "strategist": {
-   "title_ms": 2380,
-   "circuit_visible_ms": 2818
+   "title_ms": 2564,
+   "circuit_visible_ms": 3047
   },
   "what if": {
-   "title_ms": 2326,
-   "circuit_visible_ms": 4176
+   "title_ms": 2585,
+   "circuit_visible_ms": 3932
+  },
+  "strategist": {
+   "title_ms": 2611,
+   "circuit_visible_ms": 3461
   },
   "steward agent": {
-   "title_ms": 4050,
-   "circuit_visible_ms": 4232
+   "title_ms": 2425,
+   "circuit_visible_ms": 4021
   },
   "consistency": {
-   "title_ms": 2482,
-   "circuit_visible_ms": 3372
+   "title_ms": 3893,
+   "circuit_visible_ms": 4008
   },
   "why slow": {
-   "title_ms": 2424,
-   "circuit_visible_ms": 3718
+   "title_ms": 2017,
+   "circuit_visible_ms": 3819
   },
   "mistakes": {
-   "title_ms": 2448,
-   "circuit_visible_ms": 4380
+   "title_ms": 2211,
+   "circuit_visible_ms": 4230
   },
   "track limits": {
-   "title_ms": 3738,
-   "circuit_visible_ms": 3987
+   "title_ms": 3999,
+   "circuit_visible_ms": 4302
   }
  },
  "behaviour": {
-  "what if: milliseconds until the answer changes, on a processor 4 times slower": 1530,
+  "what if: milliseconds until the answer changes, on a processor 4 times slower": 2371,
   "the chosen race and driver stay when moving between features": true,
-  "feature pages: every team, driver, step and ghost opens without an error or a half-filled number": true,
   "steward agent: no outcome before the visitor has decided, then every step and the real one": true,
   "why is this car slow: a visitor can open a check, and the agent opens as many as it says and stops": true,
   "a car that cannot be simulated gets no place, and the page leads to one that can": true,
+  "feature pages: every team, driver, step and ghost opens without an error or a half-filled number": true,
   "ghost lap: moves in steps with motion off, works with the keyboard, and ends on the gap in the sentence": true,
   "a tap skips the unrolling, and the marker follows the pointer": true,
   "keyboard: replay, telemetry chart and speed wall": true,
@@ -344,8 +344,8 @@
    "kb": 90.4
   },
   "assets/cases.js": {
-   "kb": 9.1,
-   "compressed_kb": 3.9
+   "kb": 9.6,
+   "compressed_kb": 4.1
   },
   "assets/Consistency.js": {
    "kb": 3.1,
@@ -359,13 +359,13 @@
    "kb": 8.6,
    "compressed_kb": 3.6
   },
-  "assets/index.css": {
-   "kb": 34.5,
-   "compressed_kb": 8.3
-  },
   "assets/index.js": {
-   "kb": 318.6,
-   "compressed_kb": 104.6
+   "kb": 319.7,
+   "compressed_kb": 104.8
+  },
+  "assets/index.css": {
+   "kb": 35,
+   "compressed_kb": 8.4
   },
   "assets/Mistakes.js": {
    "kb": 4.4,
@@ -392,7 +392,7 @@
    "compressed_kb": 0.4
   },
   "assets/Stewards.js": {
-   "kb": 5.9,
+   "kb": 6.1,
    "compressed_kb": 2.5
   },
   "assets/stints.js": {
@@ -409,7 +409,7 @@
   },
   "assets/Teammates.js": {
    "kb": 5.4,
-   "compressed_kb": 2.2
+   "compressed_kb": 2.3
   },
   "assets/TrackLimits.js": {
    "kb": 3.9,
@@ -428,8 +428,8 @@
    "compressed_kb": 3
   },
   "assets/WhySlow.js": {
-   "kb": 6.6,
-   "compressed_kb": 2.9
+   "kb": 8,
+   "compressed_kb": 3.4
   },
   "data/calendar.json": {
    "kb": 3.8,
@@ -572,8 +572,8 @@
    "compressed_kb": 0.7
   },
   "data/races/2024-sao-paulo-slow.json": {
-   "kb": 132.7,
-   "compressed_kb": 28.6
+   "kb": 137.4,
+   "compressed_kb": 29
   },
   "data/races/2024-sao-paulo-traces.json": {
    "kb": 468.3,
@@ -608,8 +608,8 @@
    "compressed_kb": 0.9
   },
   "data/races/2025-abu-dhabi-slow.json": {
-   "kb": 125.5,
-   "compressed_kb": 24.1
+   "kb": 129.7,
+   "compressed_kb": 24.3
   },
   "data/races/2025-abu-dhabi-traces.json": {
    "kb": 258.4,
@@ -644,8 +644,8 @@
    "compressed_kb": 1
   },
   "data/races/2025-monaco-slow.json": {
-   "kb": 322,
-   "compressed_kb": 64
+   "kb": 333.3,
+   "compressed_kb": 64.8
   },
   "data/races/2025-monaco-traces.json": {
    "kb": 390.3,
@@ -664,5 +664,5 @@
    "compressed_kb": 0.5
   }
  },
- "total_kb": 4632
+ "total_kb": 4657
 }

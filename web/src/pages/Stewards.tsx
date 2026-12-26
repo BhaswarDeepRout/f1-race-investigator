@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Stewards as Data } from "../lib/data";
-import { offence, outcome, stewardSay, steps, verdict, where, cap } from "../lib/cases";
+import { offence, outcome, stewardSay, steps, unclear, verdict, where, whoSay, cap } from "../lib/cases";
 import { personOf } from "../lib/grid";
 import { replayLink } from "../lib/route";
 import { useSettings } from "../lib/settings";
@@ -15,8 +15,8 @@ export default function Stewards({ race, query }: { race: string | null; query: 
 }
 
 /** The link to the decision, with a plain word about where it leads. */
-export const Source = ({ link, official }: { link?: string; official?: boolean }) =>
-  link ? <a href={link} target="_blank" rel="noreferrer">{official ? "The FIA document" : "A copy of the FIA document"}</a> : <span className="quiet">Closed by race control, so there is no document</span>;
+export const Source = ({ link, official, penalty }: { link?: string; official?: boolean; penalty: boolean }) =>
+  link ? <a href={link} target="_blank" rel="noreferrer">{official ? "The FIA document" : "A copy of the FIA document"}</a> : <span className="quiet">{penalty ? "Announced by race control, no document linked" : "Closed by race control, so there is no document"}</span>;
 
 function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begin: number }) {
   // The weekend opens with a two-car incident, because that is what fans argue about.
@@ -72,7 +72,7 @@ function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begi
                 <div className="ends">
                   <div><span>The agent</span><b>{v === "penalty" ? "Penalty likely" : v === "no penalty" ? "Penalty unlikely" : "Not enough evidence"}</b><small>{Math.round(c.chance * 100)}% chance of a penalty</small></div>
                   {said && <div><span>You</span><b>{cap(said)}</b><small>{(said === "penalty") === c.penalty ? "Same as the stewards" : "The stewards decided otherwise"}</small></div>}
-                  <div className="real"><span>The stewards</span><b>{cap(outcome(c))}</b><small><Source {...c} /></small></div>
+                  <div className="real"><span>The stewards</span><b>{cap(outcome(c))} {whoSay(c, last)}</b><small>{unclear(c) && "The source does not make clear which car got it. "}<Source {...c} /></small></div>
                 </div>
               )}
               {done && c.t !== null && <p className="cta"><a className="b dark" href={replayLink(race.id, { t: Math.max(0, c.t - 30), ...(c.cars[0].code ? { d: c.cars[0].code } : {}) })}>Watch it in the replay</a></p>}

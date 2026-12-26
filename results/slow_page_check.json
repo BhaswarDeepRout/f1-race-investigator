@@ -1,0 +1,124 @@
+{
+ "limit": 0.95,
+ "start": "timing checks open",
+ "app_races": {
+  "2024-sao-paulo": {
+   "slow_laps": 324,
+   "facts": 237,
+   "by_fact": {
+    "pit stop": 67,
+    "flags": 148,
+    "traffic": 22
+   },
+   "named": 2,
+   "named_causes": {
+    "weather": 2
+   },
+   "not_enough_evidence": 85,
+   "named_although_ruled_out": 0
+  },
+  "2025-abu-dhabi": {
+   "slow_laps": 305,
+   "facts": 113,
+   "by_fact": {
+    "pit stop": 54,
+    "traffic": 59
+   },
+   "named": 1,
+   "named_causes": {
+    "braking problem": 1
+   },
+   "not_enough_evidence": 191,
+   "named_although_ruled_out": 0
+  },
+  "2025-monaco": {
+   "slow_laps": 763,
+   "facts": 386,
+   "by_fact": {
+    "pit stop": 74,
+    "flags": 109,
+    "traffic": 203
+   },
+   "named": 2,
+   "named_causes": {
+    "braking problem": 2
+   },
+   "not_enough_evidence": 375,
+   "named_although_ruled_out": 0
+  }
+ },
+ "network_alone_on_real_laps": {
+  "2025-sao-paulo": {
+   "laps": 246,
+   "named": 164,
+   "right_when_named": 0.994,
+   "traffic": {
+    "laps": 54,
+    "named": 1,
+    "right": 0
+   }
+  },
+  "2024-abu-dhabi": {
+   "laps": 111,
+   "named": 71,
+   "right_when_named": 0.986,
+   "traffic": {
+    "laps": 7,
+    "named": 1,
+    "right": 1
+   }
+  },
+  "2024-monaco": {
+   "laps": 178,
+   "named": 41,
+   "right_when_named": 0.659,
+   "traffic": {
+    "laps": 138,
+    "named": 14,
+    "right": 1
+   }
+  },
+  "2024-sao-paulo": {
+   "laps": 237,
+   "named": 174,
+   "right_when_named": 1.0,
+   "traffic": {
+    "laps": 22,
+    "named": 0,
+    "right": 0
+   }
+  },
+  "2025-abu-dhabi": {
+   "laps": 113,
+   "named": 32,
+   "right_when_named": 0.969,
+   "traffic": {
+    "laps": 59,
+    "named": 4,
+    "right": 3
+   }
+  },
+  "2025-monaco": {
+   "laps": 386,
+   "named": 115,
+   "right_when_named": 0.939,
+   "traffic": {
+    "laps": 203,
+    "named": 4,
+    "right": 0
+   }
+  }
+ },
+ "network_on_artificial_faults": {
+  "unseen": {
+   "cases": 432,
+   "named": 0.051,
+   "right_when_named": 1.0
+  },
+  "app": {
+   "cases": 288,
+   "named": 0.035,
+   "right_when_named": 1.0
+  }
+ }
+}

@@ -9,6 +9,7 @@
    "consistency",
    "replay"
   ],
+  "state": "did not beat its baseline",
   "least": "A race control note that names the cars. If the note names the offence, the answer rests on earlier incidents for the same offence. Telemetry of both cars is shown when it exists.",
   "check": "In 2024 and 2025, 570 incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in 68% of pairs, where 50% is a coin toss. A learned model with more details reached 71%, but the gain could be chance (95% range −0.1 to +5.7 points), so the usual outcome is used. The agent answered 66% of the cases and was right in 74% of those; always saying \"no penalty\" would be right in 68% of them.",
   "weakness": "It knows how often an offence is punished, not what happened on track. Two very different crashes get the same chance, and it never sees the videos, radio or hearings that the stewards have.",
@@ -28,6 +29,7 @@
    "stewards",
    "limits"
   ],
+  "state": "did not beat its baseline",
   "least": "At least 6 older incidents for the same offence, from 2022 on. With fewer, only the cases that exist are listed.",
   "check": "In 2024 and 2025, the 5 most similar older cases of 519 incidents ended the same way in 63% of comparisons, against 62% for any older case with the same offence. The difference could be chance (95% range −0.7 to +3.3 points). So being similar in this data says little more than having the same offence.",
   "weakness": "Similar here means similar in the note and, for some pairs of cars, in the telemetry. What decides a case, such as who was ahead at the apex, is mostly not in this data. So a different ending does not show that decisions are inconsistent.",
@@ -47,13 +49,14 @@
    "mistakes",
    "tyres"
   ],
-  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "On artificial faults in 3 unseen races, the agent names the right cause in 87% after 2.9 checks on average. After as many checks, the same network is right in 34% when it opens them in a fixed order, and a decision tree in 37%. All ten checks give 91%. On 535 real laps of those races where the timing data shows the cause, it is right in 63%: 98% of 161 for pit stop, 87% of 175 for flags, 14% of 199 for traffic.",
-  "weakness": "It misses most real traffic: a car held up behind another one usually gets another name, above all at Monaco. It learned from faults that we made ourselves. A loss of power, a damaged car or an order to save fuel cannot be checked with public data, so for those the answer is only a suggestion.",
+  "state": "passed",
+  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
+  "check": "The timing data comes first. Its facts are true by the rule that defines them, so they are not counted as a success. The network was tested on its own: on artificial faults in 3 unseen races it finds the cause in 87% after 2.9 checks on average, against 34% for a fixed order and 37% for a decision tree after as many. Real laps are harder. So it names a cause only when it is at least 95% sure, a limit chosen on three other races. On 535 real laps with a known cause that it was not told, it named one on 276 and was right in 94% of these, but on only 2 of the 16 laps in traffic that it named.",
+  "weakness": "When the timing data does not explain a lap, the network is almost never sure enough: in the three races of the app it names a cause on 5 of 656 such laps. A loss of power, a damaged car or an order to save fuel cannot be checked with public data. The network learned from faults that we made ourselves, and it does not recognise most traffic.",
   "here": {
-   "2024-sao-paulo": "The track was wet, so no artificial faults could be made here. On 237 real laps with a known cause it is right in 82%: 86% of 148 for flags, 100% of 67 for pit stop, 0% of 22 for traffic.",
-   "2025-abu-dhabi": "On artificial faults it is right in 89%. On 113 real laps with a known cause it is right in 75%: 100% of 54 for pit stop, 52% of 59 for traffic.",
-   "2025-monaco": "On artificial faults it is right in 80%. On 386 real laps with a known cause it is right in 42%: 67% of 109 for flags, 86% of 74 for pit stop, 13% of 203 for traffic. Do not rely on it in this race."
+   "2024-sao-paulo": "The timing data explains 237 of 324 slow laps. On the other 87, the network names a cause on 2 and says \"not enough evidence\" on 85. On its own, without being told the facts, it named a cause on 174 of the 237 explained laps and was right in 100% of these. It named none of 22 laps in traffic.",
+   "2025-abu-dhabi": "The timing data explains 113 of 305 slow laps. On the other 192, the network names a cause on 1 and says \"not enough evidence\" on 191. On its own, without being told the facts, it named a cause on 32 of the 113 explained laps and was right in 97% of these. It named 4 of 59 laps in traffic, 3 of them rightly.",
+   "2025-monaco": "The timing data explains 386 of 763 slow laps. On the other 377, the network names a cause on 2 and says \"not enough evidence\" on 375. On its own, without being told the facts, it named a cause on 115 of the 386 explained laps and was right in 94% of these. It named 4 of 203 laps in traffic, none of them rightly."
   }
  },
  "teammates": {
@@ -66,6 +69,7 @@
    "pace",
    "ghost"
   ],
+  "state": "passed",
   "least": "At least 5 laps that both drove on the same lap number, both clean, on the same kind of tyre.",
   "check": "On three unseen races, the gap at the end of a sector is typically 0.04 s off the official one. Spreading the lap gap evenly over the lap is 0.19 s off. In 22 of 22 sectors with a clear gap, the right teammate is ahead.",
   "weakness": "Tyre age, traffic and team orders are not taken out of the shared laps, so that gap is not proof of who drives better. The true race pace beside it takes out tyres, fuel and traffic, and the page says when the two disagree.",
@@ -85,6 +89,7 @@
    "teammates",
    "strengths"
   ],
+  "state": "passed",
   "least": "At least 10 clean laps for a driver.",
   "check": "In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost.",
   "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow.",
@@ -104,6 +109,7 @@
    "forecast",
    "pace"
   ],
+  "state": "did not beat its baseline",
   "least": "A dry race, and stints of at least 6 clean laps over 5 laps of tyre age. In rain the track changes faster than the tyres, so no wear is shown.",
   "check": "It did not work. In 38 unseen races, a driver's wear so far that season predicted the next race to 0.17 s for 10 laps, no better than the 0.17 s of one line for every driver. So the page shows the field's line, and a driver's own laps beside it.",
   "weakness": "We could not show that drivers differ in tyre wear. A steeper or flatter stint is what happened that day, not proof of looking after tyres better. Traffic, saving tyres on purpose and set-up all look the same here.",
@@ -122,6 +128,7 @@
    "pace",
    "teammates"
   ],
+  "state": "passed",
   "least": "At least 10 clean laps from the two cars of a team together, each more than 2 seconds behind the car ahead when it began.",
   "check": "In 42 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.69 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.152 s, against 0.223 s when every car is called average.",
   "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app together, the first half of a race predicts the second hardly better than calling every car average (0.186 against 0.201 s), and worse in slow corners. In rain the order can be wrong, as in Australia in 2025.",
@@ -141,6 +148,7 @@
    "what-if",
    "strengths"
   ],
+  "state": "passed",
   "least": "5 normal stops of a team that season. Left out: the first stop after a time penalty, one within 10 seconds of a teammate's, and one more than 10 seconds over the middle stop.",
   "check": "In 43 unseen races, a team's stops so far that season predict its next race to 0.43 s, against 0.47 s for calling every team average. The gain is small, but it holds over the races.",
   "weakness": "The source has the time in the pit lane, from entry to exit, not how long the car stood still. So driving in and out counts too, and most teams are closer together than one stop differs from the next.",
@@ -160,6 +168,7 @@
    "ghost",
    "pace"
   ],
+  "state": "passed",
   "least": "Every car needs positions and official lap times. A car without data for a lap is shown as \"no data\", never guessed.",
   "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions.",
   "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late.",
@@ -179,6 +188,7 @@
    "tyres",
    "what-if"
   ],
+  "state": "passed",
   "least": "A dry race, and 4 clean laps on the same set of tyres.",
   "check": "On 230,938 forecasts in 40 unseen races, it is typically 0.44 s off. The straight line through the stint is 0.81 s off, and no change at all 0.48 s. The range held 80% of the real laps, and should hold 80%.",
   "weakness": "It is only a little better than saying that nothing changes. It cannot foresee a sudden drop in grip, a driver starting to push, or traffic. How it splits the change into tyres and fuel is an estimate, because fuel is not published.",
@@ -197,6 +207,7 @@
    "strategist",
    "pits"
   ],
+  "state": "passed",
   "least": "A car that reached the flag, in a race on dry-weather tyres only or on wet-weather tyres only. The simulation must give the real result for the real plan, with a range of at most 6 places. Otherwise no place is shown for a changed plan.",
   "check": "In 40 unseen races, 721 cars drove their real plan again, just as this page does it. The finishing place is 0.9 places off, against 2.3 for \"nothing changes from the order before the stop\". The real place was within the range 87% of the time; the aim was 80%. When pace is judged only from the laps before a stop, it is 1.4 places off. The race time is typically 7 s off.",
   "weakness": "All other cars keep the times they really drove. In a real race they would have reacted, for example by stopping earlier themselves. About one car in 6 cannot be simulated at all. New tyres are assumed to be there, and in rain the simulation knows nothing about tyre wear.",
@@ -216,8 +227,9 @@
    "slow",
    "ghost"
   ],
+  "state": "too few cases to tell",
   "least": "Telemetry on at least 90% of a lap without a flag or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
-  "check": "Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. The finder picked 2 of them, and 2 of the 2 laps labelled as a mistake were among these. The simplest rule, a lap at least 0.7 s slow, picks 39 laps to find the same. With so few labelled mistakes, this shows that it rarely raises a false alarm, not how many it misses.",
+  "check": "Too few cases to tell. Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. Only 2 of them looked like a mistake, and at least 10 are needed to judge. The finder picked 2 laps, and 2 of the 2 were among these. The simplest rule, a lap at least 0.7 s slow, picks 39 laps to find the same.",
   "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner looks the same.",
   "here": {
    "2024-sao-paulo": "Of 10 laps labelled here, 4 looked like a mistake. The finder picked 3, 2 of them labelled as one.",
@@ -235,6 +247,7 @@
    "mistakes",
    "stewards"
   ],
+  "state": "passed",
   "least": "Race control's messages about deleted lap times, which name the car, the turn and the lap time. They exist for every race weekend from 2020.",
   "check": "The FIA publishes its own lists of deleted lap times. For 100 sessions in 2024 and 2025, 798 of 804 lap times on these lists are on this map (99%). Another 50 were deleted in race control's messages but are not on the lists.",
   "weakness": "It shows laps that were deleted, not every car that left the track. The rules, the way they are enforced, the kerbs and the gravel changed from year to year, so seasons cannot be compared.",
@@ -254,6 +267,7 @@
    "teammates",
    "replay"
   ],
+  "state": "passed",
   "least": "A lap with at most 10% of its speed readings missing. Lap 1 is never used, because it starts from a standstill.",
   "check": "On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off.",
   "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons.",
@@ -273,6 +287,7 @@
    "what-if",
    "forecast"
   ],
+  "state": "passed",
   "least": "A race on dry-weather tyres only or on wet-weather tyres only, a car that reached the flag, and enough clean laps to judge the pace: the game starts then. The game must give the real result for the real plan, with a range of at most 6 places.",
   "check": "In 40 unseen races, 721 cars drove their real plan in this game. The real finishing place was within the range 89% of the time; the aim was 80%. The middle of the range is 1.0 places off, against 2.2 when the places at the start of the game are kept.",
   "weakness": "Nobody reacts to you: the other cars keep the times they really drove. A real team also knows its fuel, its tyre sets and its driver's radio, which are not published. At Monaco the game is not better than keeping the places at its start.",

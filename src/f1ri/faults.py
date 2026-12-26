@@ -291,6 +291,7 @@ def real_laps(full, table, weather):
     from . import slow as S
 
     wet_tyre = {(r.drv, r.lap): r.compound in ("INTERMEDIATE", "WET") for r in table.itertuples()}
+    life = {(r.drv, r.lap): r.life for r in table.itertuples()}
     d = table[table.finished & (table.lap > 1) & (table.loss >= SLOW) & table.good.notna() & table.time.notna()]
     for r in d.itertuples():
         now, usual = full.lap(r.drv, r.lap), full.usual(r.drv, r.good)
@@ -302,18 +303,52 @@ def real_laps(full, table, weather):
             tele = telemetry(now, usual, shape(usual, [c["at"] for c in full.corners], full.step), lost, full.step)
         side = timing(float(r.life) if np.isfinite(r.life) else 1.0, r.wear_s, r.ahead_s, r.ahead_end, FLAG[r.flag], rain, wet, r.field, r.mate, r.in_lap, r.out_lap)
         x, can = row(tele, side)
-        yield r, np.r_[opening(r.loss, before), x], can, dict(rain=rain, wet=wet, ahead=full.ahead.get((r.drv, r.lap)), lost=lost)
+        yield r, np.r_[opening(r.loss, before), x], can, dict(rain=rain, wet=wet, ahead=full.ahead.get((r.drv, r.lap)), lost=lost,
+                                                            raining=bool(weather.get((r.drv, r.lap), False)), wet_now=bool(wet_tyre.get((r.drv, r.lap), False)),
+                                                            good_age=age_of(r, life))
+
+
+CLEAR = 2.0  # seconds to the car ahead: the limit for a clear road everywhere in the app
+FACTS = ("pit stop", "flags", "weather", "traffic")  # what the timing data can show by itself
+FIRST = ("pits", "flags", "weather", "ahead")  # the checks that read these facts
+
+
+def age_of(r, life: dict) -> float:
+    """Middle age of the tyres on the good laps that a lap is compared with."""
+    v = [life[r.drv, n] for n in r.good if np.isfinite(life.get((r.drv, n), np.nan))]
+    return float(np.median(v)) if v else np.nan
+
+
+def ruled_out(r, info) -> list[str]:
+    """Causes that the timing data excludes on this lap, by the written rule."""
+    out = []
+    if not (r.in_lap or r.out_lap):
+        out.append("pit stop")
+    if not FLAG[r.flag]:
+        out.append("flags")
+    if not (info["raining"] or info["wet_now"]):
+        out.append("weather")
+    if not r.ahead_s <= CLEAR and not r.ahead_end <= CLEAR:
+        out.append("traffic")
+    if np.isfinite(r.life) and np.isfinite(info["good_age"]) and r.life <= info["good_age"]:
+        out.append("tyre wear")
+    return out
+
+
+def facts_of(r, info) -> list[str]:
+    """What the timing data alone shows about a slow lap, by the written rule, most telling first. Empty when it explains nothing."""
+    out = []
+    if r.in_lap or r.out_lap:
+        out.append("pit stop")
+    if FLAG[r.flag]:
+        out.append("flags")
+    if (info["rain"] or info["wet"]) and r.field >= SLOW:
+        out.append("weather")
+    held = info["ahead"]  # lap time of the car ahead, when both cars began and ended the lap within a second of each other
+    if not out and not (info["rain"] or info["wet"]) and held is not None and r.ahead_s < 1 and r.ahead_end < 1 and held - (r.time - r.loss) >= 0.5:
+        out.append("traffic")
+    return out
 
 
 def known_cause(r, info) -> str | None:
-    """The cause that the timing data alone shows, by the written rule. None when it shows none, or more than one."""
-    if r.in_lap or r.out_lap:
-        return "pit stop"
-    if FLAG[r.flag]:
-        return "flags"
-    if (info["rain"] or info["wet"]) and r.field >= SLOW:
-        return "weather"
-    held = info["ahead"]  # lap time of the car ahead, when both cars began and ended the lap within a second of each other
-    if not (info["rain"] or info["wet"]) and held is not None and r.ahead_s < 1 and r.ahead_end < 1 and held - (r.time - r.loss) >= 0.5:
-        return "traffic"
-    return None
+    return next(iter(facts_of(r, info)), None)

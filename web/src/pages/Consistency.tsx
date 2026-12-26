@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { Stewards as Data } from "../lib/data";
-import { cap, consistencySay, offence, outcome, pastSay, where } from "../lib/cases";
+import { cap, consistencySay, offence, outcome, pastSay, unclear, where, whoSay } from "../lib/cases";
 import { personOf } from "../lib/grid";
 import { Helmet, useData } from "../ui/bits";
 import { CaseList, CaseMap } from "../ui/Case";
@@ -33,7 +33,7 @@ function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begi
         <CaseList data={data} people={people} at={at} pick={pick} />
         <div className="stage">
           <div className="who">
-            <p className="cap"><b className="end">{cap(outcome(c))}</b>{where(c)}. {cap(offence(c.offence))}. <Source {...c} /></p>
+            <p className="cap"><b className="end">{cap(outcome(c))} {whoSay(c, last)}</b>{where(c)}. {cap(offence(c.offence))}. <Source {...c} /></p>
             <span className="heads big-heads">{c.cars.slice(0, 2).map((x) => x.code && people.get(x.code) && <Helmet key={x.n} who={people.get(x.code)!} number />)}</span>
           </div>
           <CaseMap c={c} circuit={circuit} people={people} year={race.year} />
@@ -44,7 +44,7 @@ function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begi
                 <li key={i} className={s.penalty === c.penalty ? "same" : "other"}>
                   <span className="n">{i + 1}</span>
                   <div><b>{pastSay(s)}</b><small>{where(s)}{s.seen ? ". Compared with telemetry" : ""}</small></div>
-                  <div><b>{cap(outcome(s))}</b><small>{s.penalty === c.penalty ? "Ended the same way" : "Ended differently"}. <Source {...s} /></small></div>
+                  <div><b>{cap(outcome(s))} {whoSay(s)}</b><small>{s.penalty === c.penalty ? "Ended the same way" : "Ended differently"}. {unclear(s) && "It is not clear which car got it. "}<Source {...s} /></small></div>
                 </li>
               ))}
             </ol>

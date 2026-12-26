@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { chances, investigate, next, state, type Brain, type Reading } from "./agent";
-import { consistencySay, count, factsSay, limitsSay, mistakeSay, mistakesSay, OFFENCE, offence, outcome, pastSay, readingSay, slowSay, stewardSay, steps, verdict } from "./cases";
+import { answer, chances, investigate, next, state, UNSURE, type Brain, type Reading } from "./agent";
+import { consistencySay, count, factsSay, limitsSay, mistakeSay, mistakesSay, OFFENCE, offence, outcome, pastSay, readingSay, slowSay, stewardSay, steps, unclear, verdict, whoSay } from "./cases";
 import type { Circuit, HomeRace, Limits, Mistakes, RaceFile, Slow, Stewards } from "./data";
 import { personOf } from "./grid";
 import { featureLink, parse } from "./links";
@@ -22,6 +22,7 @@ describe.each(ids)("incident pages of %s", (id) => {
       expect(s).not.toMatch(/reprimand|fine\b|warning|drive-through|-second|no further|%/);
       whole(stewardSay(c, cases, last, true));
       expect(stewardSay(c, cases, last, true)).toContain(outcome(c));
+      if (id === "2025-monaco" && c.cars.some((x) => x.code === "LEC") && c.outcome === "grid") expect(stewardSay(c, cases, last, true)).toContain("a grid penalty for Stroll");
     }
   });
   it("steward agent: only the record of the offence moves the answer, and telemetry is a fact", () => {
@@ -67,21 +68,49 @@ describe.each(ids)("incident pages of %s", (id) => {
       const times = file.drivers.find((d) => d.code === l.code)!.laps.time;
       expect(times[l.lap - 1]).toBeGreaterThan(Math.min(...times.filter((t): t is number => !!t)));
       Object.keys(slow.checks).forEach((n, k) => whole(readingSay(n, l.x.slice(at[k], at[k] + slow.checks[n]), !!l.can[k])));
-      const r = investigate(brain, l);
-      const say = slowSay(l, last, r.order.length, [slow.causes[r.cause], r.chances[r.cause]], true);
+      const r = investigate(brain, l), more = r.order.length, say = slowSay(l, last, more, [slow.causes[r.answer], r.chances[r.cause]], brain.limit, true);
       whole(say);
-      if (r.chances[r.cause] < 0.5) expect(say).toMatch(/leans towards|not enough evidence/);
+      if (l.facts.length) { expect(say).toContain("The timing data shows why"); expect(say).not.toContain("agent"); }
+      else expect(say).toMatch(r.chances[r.cause] >= brain.limit && slow.causes[r.cause] !== UNSURE ? /the agent names/ : /not enough evidence/);
     }
+  });
+  it("slow laps: whatever is opened, no cause that the timing data rules out is ever named, and none below the limit", () => {
+    let seed = 7;
+    const coin = () => (seed = (seed * 16807) % 2147483647) % 2 === 0;
+    for (const l of slow.laps) {
+      for (const f of l.facts) expect(l.out).not.toContain(slow.causes.indexOf(f));
+      const all = [...l.can.keys()], sets = [[], all, brain.start, ...all.map((k) => [k]), ...Array.from({ length: 6 }, () => all.filter(coin))];
+      for (const open of sets) {
+        const p = chances(brain, l, new Set(open)), a = answer(brain, p);
+        for (const k of l.out) expect(p[k]).toBe(0);
+        expect(l.out).not.toContain(a);
+        if (slow.causes[a] !== UNSURE) expect(p[a]).toBeGreaterThanOrEqual(brain.limit);
+      }
+    }
+  });
+  it("slow laps: the counts on file are what this page gives", () => {
+    const saved = read<{ app_races: Record<string, { slow_laps: number; facts: number; named: number; not_enough_evidence: number }> }>("../results/slow_page_check.json").app_races[id];
+    const rest = slow.laps.filter((l) => !l.facts.length), named = rest.filter((l) => slow.causes[investigate(brain, l).answer] !== UNSURE).length;
+    expect([slow.laps.length, slow.laps.length - rest.length, named, rest.length - named]).toEqual([saved.slow_laps, saved.facts, saved.named, saved.not_enough_evidence]);
+  });
+  it("penalties: the car is named when the source shows it, and otherwise the page says that it is not clear", () => {
+    for (const c of cases.cases) for (const q of [c, ...c.similar]) {
+      if (!q.penalty || q.cars.length < 2) { expect(whoSay(q)).toBe(""); continue; }
+      if (q.who!.length) { expect(q.cars.map((x) => x.n)).toEqual(expect.arrayContaining(q.who!.map((x) => x.n))); expect(whoSay(q)).toMatch(/^for /); }
+      else expect(unclear(q)).toBe(true);
+    }
+    for (const c of cases.cases) if (unclear(c)) expect(stewardSay(c, cases, last, true) + consistencySay(c, last)).toContain("does not make clear");
   });
 });
 
 describe("the agent in the browser", () => {
-  const cases = read<(Reading & { opened: number[]; cause: number; chance: number })[]>("../results/slow_browser_cases.json");
+  const cases = read<(Reading & { opened: number[]; cause: number; answer: number; chance: number })[]>("../results/slow_browser_cases.json");
   it("opens the same checks and gives the same answer as Python on 200 cases", () => {
     expect(cases.length).toBe(200);
     for (const c of cases) {
       const r = investigate(brain, c);
-      expect([...r.order].sort((a, b) => a - b)).toEqual(c.opened);
+      expect([...r.order, ...brain.start].sort((a, b) => a - b)).toEqual(c.opened);
+      expect(r.answer).toBe(c.answer);
       expect(r.cause).toBe(c.cause);
       expect(r.chances[r.cause]).toBeCloseTo(c.chance, 3);
     }

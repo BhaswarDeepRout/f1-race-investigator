@@ -1,7 +1,10 @@
 /** The agent behind "why is this car slow?". Two small networks, learned in Python: one names the cause from the checks opened so far, the other picks the next check. */
 export type Layer = { w: number[]; b: number[] };
-export type Brain = { checks: Record<string, number>; causes: string[]; opening: number; hidden: number; namer: Layer[]; picker: Layer[] };
-export type Reading = { x: number[]; can: number[] };
+/** `limit`: how sure the network must be to name a cause. `start`: the checks that read the timing facts, open from the beginning. */
+export type Brain = { limit: number; start: number[]; checks: Record<string, number>; causes: string[]; opening: number; hidden: number; namer: Layer[]; picker: Layer[] };
+/** `out`: causes that the timing data rules out on this lap. They never get a chance. */
+export type Reading = { x: number[]; can: number[]; out: number[] };
+export const UNSURE = "not enough evidence";
 
 function through(layers: Layer[], x: Float64Array): Float64Array {
   let v = x;
@@ -32,8 +35,13 @@ export function state(m: Brain, r: Reading, open: ReadonlySet<number>): Float64A
 }
 /** The chance of each cause, adding up to one. */
 export function chances(m: Brain, r: Reading, open: ReadonlySet<number>): number[] {
-  const v = through(m.namer, state(m, r, open)), top = Math.max(...v), e = [...v].map((a) => Math.exp(a - top)), sum = e.reduce((a, b) => a + b, 0);
+  const v = through(m.namer, state(m, r, open)), top = Math.max(...v), e = [...v].map((a, i) => (r.out.includes(i) ? 0 : Math.exp(a - top))), sum = e.reduce((a, b) => a + b, 0);
   return e.map((a) => a / sum);
+}
+/** The cause that is named: the likeliest one, or "not enough evidence" below the certainty limit. */
+export function answer(m: Brain, p: number[]): number {
+  const top = p.indexOf(Math.max(...p));
+  return p[top] >= m.limit ? top : m.causes.indexOf(UNSURE);
 }
 /** The check to open next, or null when the agent stops. */
 export function next(m: Brain, r: Reading, open: ReadonlySet<number>): number | null {
@@ -43,9 +51,9 @@ export function next(m: Brain, r: Reading, open: ReadonlySet<number>): number | 
   return best === stop ? null : best;
 }
 /** The agent on its own, from any set of open checks. */
-export function investigate(m: Brain, r: Reading, from: Iterable<number> = []): { order: number[]; chances: number[]; cause: number } {
+export function investigate(m: Brain, r: Reading, from: Iterable<number> = m.start): { order: number[]; chances: number[]; cause: number; answer: number } {
   const open = new Set(from), order: number[] = [];
   for (let k = next(m, r, open); k !== null; k = next(m, r, open)) { open.add(k); order.push(k); }
   const p = chances(m, r, open);
-  return { order, chances: p, cause: p.indexOf(Math.max(...p)) };
+  return { order, chances: p, cause: p.indexOf(Math.max(...p)), answer: answer(m, p) };
 }

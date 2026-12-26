@@ -50,7 +50,16 @@ def write(race, what, data, d=3):
 
 
 def cases():
-    return W.table(pd.read_parquet(T / "incidents.parquet"), pd.read_parquet(T / "features.parquet"))
+    """Every case, with the document about the punished car. One note can lead to two documents: one clears a car, the other punishes the other one."""
+    x, docs = W.table(pd.read_parquet(T / "incidents.parquet"), pd.read_parquet(T / "features.parquet")), pd.read_parquet(T / "docs.parquet")
+    by = docs.set_index("path")
+    for r in x[(x.penalty == 1) & x.doc_path.notna()].itertuples():
+        d, who = by.loc[r.doc_path], W.penalised(r.cars, r.rcm_text, None)
+        if d.outcome == "none" and len(who) == 1:
+            better = docs[(docs.year == d.year) & (docs.event_slug == d.event_slug) & (docs.session == d.session) & (docs.car == who[0]) & (docs.outcome == r.outcome)
+                          & (docs.incident_min == d.incident_min)]
+            x.at[r.Index, "doc_path"] = better.path.iloc[0] if len(better) == 1 else None
+    return x
 
 
 def app():
@@ -85,6 +94,8 @@ def find_links():
     for _, year, key in app():
         near = similar_of(x, year, key)
         need |= set(x[x.weekend == f"{year} {key}"].doc_path.dropna()) | {p for q in near.values() for p in q.doc_path.dropna()}
+    known = json.loads(LINKS.read_text(encoding="utf-8")) if LINKS.exists() else {}
+    need -= set(known)
     tree = g.tree("DDocs")
     lists = {p: tree[p] for p in {f"documents/{'/'.join(q.split('/')[1:3])}/index.json" for q in need} if p in tree}
     g.fetch("DDocs", list(lists.values()))
@@ -101,19 +112,23 @@ def find_links():
 
     with ThreadPoolExecutor(4) as ex:
         done = list(ex.map(one, sorted(need)))
-    LINKS.write_text(json.dumps({p: dict(url=u, official=ok) for p, u, ok in done}, indent=1, ensure_ascii=False), encoding="utf-8")
+    LINKS.write_text(json.dumps(known | {p: dict(url=u, official=ok) for p, u, ok in done}, indent=1, ensure_ascii=False), encoding="utf-8")
     print(len(done), "documents,", sum(ok for *_, ok in done), "found on fia.com")
     print([p for p, _, ok in done if not ok][:12])
 
 
-def stewards(x, links, numbers, race, year, key):
+def stewards(x, links, numbers, about, race, year, key):
     file = json.loads((OUT / f"{race}.json").read_text(encoding="utf-8"))
     corners = {c["name"]: c["at"] for c in json.loads((OUT.parent / "circuits" / f"{race}.json").read_text(encoding="utf-8"))["corners"]}
     past, near = x[x.year < year], similar_of(x, year, key)
 
-    def codes(r):
+    def codes(r, cars=None):
         who = numbers.get((r.year, r.key), {})
-        return [dict(n=int(c), code=who.get(int(c))) for c in r.cars]
+        return [dict(n=int(c), code=who.get(int(c))) for c in (r.cars if cars is None else cars)]
+
+    def who(r):
+        """The punished cars, for a penalty in an incident with more than one car."""
+        return dict(who=codes(r, W.penalised(r.cars, r.rcm_text, about.get(r.doc_path)))) if r.penalty and len(r.cars) > 1 else {}
 
     def doc(r):
         q = links.get(r.doc_path) if isinstance(r.doc_path, str) else None
@@ -130,10 +145,10 @@ def stewards(x, links, numbers, race, year, key):
                         chance=float(p[0]), known=int(n[0]),
                         known_penalties=int(past[past.offence == r.offence].penalty.sum()), older=len(older), older_penalties=int(older.penalty.sum()),
                         facts=facts, penalty=bool(r.penalty), outcome=r.outcome,
-                        t=round(said[0]) if said else None, **doc(r),
+                        t=round(said[0]) if said else None, **who(r), **doc(r),
                         similar=[dict(year=int(q.year), event=q.event, session=q.session, lap=int(q.lap) if np.isfinite(q.lap) else None, turn=str(q.turns[0]) if len(q.turns) else None,
                                       cars=codes(q),
-                                      penalty=bool(q.penalty), outcome=q.outcome, seen=bool(np.isfinite(q.closest_m)), **doc(q)) for q in near[r.id].itertuples()]))
+                                      penalty=bool(q.penalty), outcome=q.outcome, seen=bool(np.isfinite(q.closest_m)), **who(q), **doc(q)) for q in near[r.id].itertuples()]))
     write(race, "stewards", dict(first=W.FIRST, before=year, average=float(past.penalty.mean()), past=len(past), hold=W.HOLD, unsure=[0.4, 0.6], nearest=W.NEAREST, cases=out))
     return len(out)
 
@@ -167,7 +182,7 @@ def slow_and_mistakes(race):
     slow = []
     for r, x, can, info in F.real_laps(f, f.table, f.rain):
         where = [float(v.sum()) for v in np.array_split(info["lost"], BINS)] if info["lost"] is not None else None
-        slow.append(dict(code=r.drv, lap=int(r.lap), loss=float(r.loss), x=x, can=[int(v) for v in can], known=F.known_cause(r, info), where=where))
+        slow.append(dict(code=r.drv, lap=int(r.lap), loss=float(r.loss), x=x, can=[int(v) for v in can], facts=F.facts_of(r, info), out=[F.CAUSES.index(c) for c in F.ruled_out(r, info)], where=where))
     write(race, "slow", dict(slow=F.SLOW, checks=F.CHECKS, causes=F.CAUSES, opening=F.START, laps=slow), 2)
     return race, len(found), len(slow)
 
@@ -179,8 +194,9 @@ if __name__ == "__main__":
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet", columns=["year", "event", "drv", "dNum"]).drop_duplicates()
     numbers = {k: {int(a): b for a, b in zip(q.dNum, q.drv)} for k, q in laps.groupby(["year", "event"])}
     x, links = cases(), json.loads(LINKS.read_text(encoding="utf-8"))
+    about = pd.read_parquet(T / "docs.parquet", columns=["path", "car"]).set_index("path").car.to_dict()
     for race, year, key in app():
-        print(race, stewards(x, links, numbers, race, year, key), "incidents,", limits(race, year, key), "deleted laps")
+        print(race, stewards(x, links, numbers, about, race, year, key), "incidents,", limits(race, year, key), "deleted laps")
     with ProcessPoolExecutor(3) as ex:
         for r in ex.map(slow_and_mistakes, [a[0] for a in app()]):
             print(*r)

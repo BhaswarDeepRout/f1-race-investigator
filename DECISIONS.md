@@ -424,3 +424,21 @@ laps, where the difference is far bigger. This was decided before the third vers
 - São Paulo 2024 had no ordinary dry laps, so no artificial faults could be made there.
 - **The telemetry network of Milestone 4 is not used here, although the rule above spoke for it.** On the artificial faults of 2023 it reads the telemetry checks better than our own numbers, 93.9% against 92.7% with all ten checks (range of the gain 0.4 to 2.3 points). After seeing this, one more comparison was added, because this batch had shown how little artificial
   faults can say about real laps: on 666 real laps of the development races it is no better, 76.3% against 77.3%. So the simpler numbers stay. They are also the ones that a visitor can read on the page. The network was not tried on any unseen race (`results/slow_network_check.json`).
+
+### 2026-12-27, facts before guesses: changes to batch 3 after its unseen check had been seen
+
+The owner found that the slow-car page named a cause that the timing data rules out on 157 of 1,392 slow laps, mostly a pit stop that never happened, and that answers below 50% certainty were right only 14% of the time. **Everything in this section came after the check on the unseen races and after these figures from the app's races.** The rules below were written before
+the development races were looked at for them.
+
+- **Facts first.** If the timing data shows a pit stop, a flag, rain or a car ahead that held this one up (the rule for real events from before), the page says that and the network is not asked.
+- **Ruled out by the timing data:** a pit stop without a lap into or out of the pits; a flag when the track was clear for the whole lap; weather when it did not rain on this lap and the car was not on tyres for the wet; traffic when the car ahead was more than 2 seconds away both at the start and at the end of the lap (the app's limit for a clear road);
+  tyre wear when the tyres are no older than on the good laps that this lap is compared with. The network can never give these an answer.
+- **Certainty limit.** The lowest of 50%, 55% and so on up to 95% at which the network alone, on real laps with a known cause, is right in at least 3 of 4 answers in each of the three development races, with every cause counted equally. If none is enough, 95%. Below it, the answer is "not enough evidence".
+- **Where the agent starts.** The four checks that read those facts (pit lane, flags, weather, car ahead) are either opened by the agent like any other, or are open from the start at no cost. The one with the higher share of right answers on those laps is used; if equal, open from the start, because the page has already told the visitor.
+
+**Result.** With the timing checks open from the start, the network alone is right on 80%, 90% and 95% of the known laps of the three development races, causes counted equally, against 69%, 65% and 64% with nothing open. So it starts there. No limit met the rule, because in Germany 2019 it misnames most laps in traffic at every limit. The limit is therefore 95%
+(`results/slow_limit.json`). In the app's races the timing data explains 736 of 1,392 slow laps. On the other 656 the network names a cause on 5, never a ruled-out one, and says "not enough evidence" on 651. This is a hard limit that leaves the network almost nothing to say, and it was not loosened after seeing that.
+
+- **Reported apart:** the facts are true by the rule that defines them, so they are never counted as a success. The network's own score is on artificial faults, and on real laps with a known cause that it was not told (`results/slow_page_check.json`).
+- **Too few cases to tell:** a check with fewer than 10 real positive cases neither passes nor fails. The mistake finder has 2 among its unseen laps, so its state changes from passed to this.
+- **Who got the penalty:** taken from race control's message, or from the car that the decision document is about. If the two disagree or neither names a car, the page says that the source does not make it clear. One link was corrected: for Norris and Tsunoda at Abu Dhabi 2025 it led to the document that cleared Norris.

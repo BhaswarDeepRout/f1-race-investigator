@@ -71,13 +71,13 @@
    "tests": "done"
   },
   "question": "What most likely made this lap slow?",
-  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "On artificial faults in 3 unseen races, the agent names the right cause in 87% after 2.9 checks on average. After as many checks, the same network is right in 34% when it opens them in a fixed order, and a decision tree in 37%. All ten checks give 91%. On 535 real laps of those races where the timing data shows the cause, it is right in 63%: 98% of 161 for pit stop, 87% of 175 for flags, 14% of 199 for traffic.",
-  "weakness": "It misses most real traffic: a car held up behind another one usually gets another name, above all at Monaco. It learned from faults that we made ourselves. A loss of power, a damaged car or an order to save fuel cannot be checked with public data, so for those the answer is only a suggestion.",
+  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
+  "check": "The timing data comes first. Its facts are true by the rule that defines them, so they are not counted as a success. The network was tested on its own: on artificial faults in 3 unseen races it finds the cause in 87% after 2.9 checks on average, against 34% for a fixed order and 37% for a decision tree after as many. Real laps are harder. So it names a cause only when it is at least 95% sure, a limit chosen on three other races. On 535 real laps with a known cause that it was not told, it named one on 276 and was right in 94% of these, but on only 2 of the 16 laps in traffic that it named.",
+  "weakness": "When the timing data does not explain a lap, the network is almost never sure enough: in the three races of the app it names a cause on 5 of 656 such laps. A loss of power, a damaged car or an order to save fuel cannot be checked with public data. The network learned from faults that we made ourselves, and it does not recognise most traffic.",
   "in_the_app": {
-   "2024-sao-paulo": "The track was wet, so no artificial faults could be made here. On 237 real laps with a known cause it is right in 82%: 86% of 148 for flags, 100% of 67 for pit stop, 0% of 22 for traffic.",
-   "2025-abu-dhabi": "On artificial faults it is right in 89%. On 113 real laps with a known cause it is right in 75%: 100% of 54 for pit stop, 52% of 59 for traffic.",
-   "2025-monaco": "On artificial faults it is right in 80%. On 386 real laps with a known cause it is right in 42%: 67% of 109 for flags, 86% of 74 for pit stop, 13% of 203 for traffic. Do not rely on it in this race."
+   "2024-sao-paulo": "The timing data explains 237 of 324 slow laps. On the other 87, the network names a cause on 2 and says \"not enough evidence\" on 85. On its own, without being told the facts, it named a cause on 174 of the 237 explained laps and was right in 100% of these. It named none of 22 laps in traffic.",
+   "2025-abu-dhabi": "The timing data explains 113 of 305 slow laps. On the other 192, the network names a cause on 1 and says \"not enough evidence\" on 191. On its own, without being told the facts, it named a cause on 32 of the 113 explained laps and was right in 97% of these. It named 4 of 59 laps in traffic, 3 of them rightly.",
+   "2025-monaco": "The timing data explains 386 of 763 slow laps. On the other 377, the network names a cause on 2 and says \"not enough evidence\" on 375. On its own, without being told the facts, it named a cause on 115 of the 386 explained laps and was right in 94% of these. It named 4 of 203 laps in traffic, none of them rightly."
   }
  },
  {
@@ -456,8 +456,8 @@
   "group": "Incidents",
   "starts_with": "Rules on telemetry",
   "checked_against": "90 laps labelled by the AI assistant before it was written",
-  "state": "round 1 done",
-  "passed_its_check": true,
+  "state": "round 1 done, too few cases to tell",
+  "passed_its_check": null,
   "points": {
    "question": "done",
    "data": "done",
@@ -469,7 +469,7 @@
   },
   "question": "Where did a driver possibly make a mistake?",
   "least": "Telemetry on at least 90% of a lap without a flag or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
-  "check": "Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. The finder picked 2 of them, and 2 of the 2 laps labelled as a mistake were among these. The simplest rule, a lap at least 0.7 s slow, picks 39 laps to find the same. With so few labelled mistakes, this shows that it rarely raises a false alarm, not how many it misses.",
+  "check": "Too few cases to tell. Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. Only 2 of them looked like a mistake, and at least 10 are needed to judge. The finder picked 2 laps, and 2 of the 2 were among these. The simplest rule, a lap at least 0.7 s slow, picks 39 laps to find the same.",
   "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner looks the same.",
   "in_the_app": {
    "2024-sao-paulo": "Of 10 laps labelled here, 4 looked like a mistake. The finder picked 3, 2 of them labelled as one.",

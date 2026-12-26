@@ -127,9 +127,14 @@ def scores(picker: Small, c: Cases, opened: torch.Tensor, may_stop: bool = True)
     return picker(state(c, opened)).masked_fill(closed, -1e9)
 
 
-def run(picker: Small, namer: Small, c: Cases, most: int = K, may_stop: bool = True) -> tuple[torch.Tensor, torch.Tensor]:
-    """The agent on its own: opens checks until it stops, or exactly `most` of them. Returns what is open and the chances of each cause."""
+def run(picker: Small, namer: Small, c: Cases, most: int = K, may_stop: bool = True, start=None, out=None) -> tuple[torch.Tensor, torch.Tensor]:
+    """The agent on its own: opens checks until it stops, or exactly `most` of them. Returns what is open and the chances of each cause.
+
+    `start` names checks that are open from the beginning, and `out` marks causes that the timing data rules out: they get no chance at all.
+    """
     opened, going = torch.zeros(len(c), K), torch.ones(len(c), dtype=torch.bool)
+    if start:
+        opened[:, [F.NAMES.index(k) for k in start]] = 1
     with torch.no_grad():
         for _ in range(most):
             k = scores(picker, c, opened, may_stop).argmax(1)
@@ -137,7 +142,17 @@ def run(picker: Small, namer: Small, c: Cases, most: int = K, may_stop: bool = T
             if not going.any():
                 break
             opened[going, k[going]] = 1
-    return opened, names(namer, c, opened)
+    p = names(namer, c, opened)
+    if out is not None:
+        p = p.masked_fill(torch.as_tensor(np.asarray(out, bool)), 0)
+        p = p / p.sum(1, keepdim=True)
+    return opened, p
+
+
+def answers(p: torch.Tensor, limit: float) -> torch.Tensor:
+    """The cause that is named. Below the certainty limit it is "not enough evidence"."""
+    top, cause = p.max(1)
+    return torch.where(top >= limit, cause, torch.full_like(cause, F.CAUSES.index("not enough evidence")))
 
 
 def reward(picker: Small, namer: Small, c: Cases) -> torch.Tensor:

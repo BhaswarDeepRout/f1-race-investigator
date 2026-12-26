@@ -42,9 +42,9 @@
   "id": "slow",
   "path": "incidents/slow",
   "question": "What most likely made this lap slow?",
-  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "On artificial faults in {slraces} unseen races, the agent names the right cause in {slright}% after {slchecks} checks on average. After as many checks, the same network is right in {slplan}% when it opens them in a fixed order, and a decision tree in {sltree}%. All ten checks give {slall}%. On {slevents} real laps of those races where the timing data shows the cause, it is right in {slreal}%: {slkinds}.",
-  "weakness": "It misses most real traffic: a car held up behind another one usually gets another name, above all at Monaco. It learned from faults that we made ourselves. A loss of power, a damaged car or an order to save fuel cannot be checked with public data, so for those the answer is only a suggestion.",
+  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
+  "check": "The timing data comes first. Its facts are true by the rule that defines them, so they are not counted as a success. The network was tested on its own: on artificial faults in {slraces} unseen races it finds the cause in {slright}% after {slchecks} checks on average, against {slplan}% for a fixed order and {sltree}% for a decision tree after as many. Real laps are harder. So it names a cause only when it is at least {sllimit}% sure, a limit chosen on three other races. On {slevents} real laps with a known cause that it was not told, it named one on {slnamed} and was right in {slreal}% of these, but on only {sltright} of the {sltnamed} laps in traffic that it named.",
+  "weakness": "When the timing data does not explain a lap, the network is almost never sure enough: in the three races of the app it names a cause on {slapp} of {slrest} such laps. A loss of power, a damaged car or an order to save fuel cannot be checked with public data. The network learned from faults that we made ourselves, and it does not recognise most traffic.",
   "related": [
    "mistakes",
    "tyres"
@@ -259,7 +259,7 @@
   "path": "incidents/mistakes",
   "question": "Where did a driver possibly make a mistake?",
   "least": "Telemetry on at least 90% of a lap without a flag or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
-  "check": "Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. The finder picked {mifound} of them, and {miboth} of the {milab} laps labelled as a mistake {miwere} among these. The simplest rule, a lap at least 0.7 s slow, picks {milap} laps to find the same. With so few labelled mistakes, this shows that it rarely raises a false alarm, not how many it misses.",
+  "check": "Too few cases to tell. Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. Only {milab} of them looked like a mistake, and at least 10 are needed to judge. The finder picked {mifound} laps, and {miboth} of the {milab} {miwere} among these. The simplest rule, a lap at least 0.7 s slow, picks {milap} laps to find the same.",
   "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner looks the same.",
   "related": [
    "slow",

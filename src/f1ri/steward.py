@@ -3,6 +3,8 @@
 Inputs come from the race control note only. Telemetry may be shown as a fact, but never moves the answer.
 """
 
+import re
+
 import numpy as np
 import pandas as pd
 
@@ -22,7 +24,7 @@ SEEN = ["closest_m", "order_changed", "gap_before_s", "speed_difference", "min_s
 def table(incidents: pd.DataFrame, features: pd.DataFrame | None = None) -> pd.DataFrame:
     """One row an incident with a known outcome, 2022 to 2025, oldest first. Only the note is used, apart from `penalty` and `outcome`."""
     x = steward_inputs(incidents)
-    x = x[(x.year >= FIRST) & (x.year <= 2025)].merge(incidents[["id", "group", "outcome", "turns", "cars", "source", "doc_path"]], on="id")
+    x = x[(x.year >= FIRST) & (x.year <= 2025)].merge(incidents[["id", "group", "outcome", "turns", "cars", "source", "doc_path", "rcm_text"]], on="id")
     x = x[x.group.isin(["penalty", "no penalty"])].copy()
     x["penalty"] = (x.group == "penalty").astype(int)
     x["offence"] = x.offence.fillna("not named")
@@ -35,6 +37,19 @@ def table(incidents: pd.DataFrame, features: pd.DataFrame | None = None) -> pd.D
     if features is not None:
         x = x.merge(features[["id", *SEEN]], on="id", how="left")
     return x.sort_values("note_time", kind="stable").reset_index(drop=True)
+
+
+PUNISHED = re.compile(r"(?:PENALTY|REPRIMAND|WARNING|DRIVE[ -]THROUGH|STOP[ /-]*(?:AND[ -])?GO)[^|]*?\bFOR CARS? ((?:\d+ \([A-Z]{3}\)(?:,? AND |, ?| & )?)+)")
+
+
+def penalised(cars, message: str, document_car) -> list[int]:
+    """Which of the cars got the penalty: from race control's message, or the car that the decision document is about. Empty when neither says so, or when they disagree."""
+    said = {int(n) for m in PUNISHED.finditer(str(message or "").upper()) for n in re.findall(r"(\d+) \(", m[1])}
+    doc = {int(document_car)} if document_car is not None and np.isfinite(document_car) else set()
+    if said and doc and not doc <= said:
+        return []
+    who = said or doc
+    return sorted(who) if who and who <= {int(c) for c in cars} else []
 
 
 def usual(past: pd.DataFrame, offence) -> tuple[np.ndarray, np.ndarray]:

@@ -194,13 +194,13 @@ await Promise.all([
     const w = await (await hidden.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
     await w.goto(`${URL}#/incidents/slow/2025-abu-dhabi?d=LEC`);
     await w.waitForSelector(".checks");
-    await w.locator(".checks button").nth(2).click();
+    await w.locator(".checks button").nth(4).click();
     const own = await w.locator('.checks [aria-pressed="true"]').count();
     await press(w, "Start again");
     await press(w, "Let the agent choose");
     await w.waitForFunction(() => /stopped by itself|does not name a cause/.test(document.querySelector(".causes").innerText));
     const opened = await w.locator('.checks [aria-pressed="true"]').count(), told = Number((await w.locator(".strip .in > div").nth(2).locator("b").innerText()));
-    behaviour["why is this car slow: a visitor can open a check, and the agent opens as many as it says and stops"] = own === 1 && opened === told ? true : `${own} ${opened} ${told}`;
+    behaviour["why is this car slow: a visitor can open a check, and the agent opens as many as it says and stops"] = own === 5 && opened - 4 === told ? true : `${own} ${opened} ${told}`;
     await w.context().close();
     behaviour["a car that cannot be simulated gets no place, and the page leads to one that can"] = shut.length ? shut.join("; ") : true;
     const p = await start(hidden, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, "#/drivers/ghost/2025-monaco?d=NOR"), at = () => p.locator(".line input").inputValue();

@@ -17,6 +17,13 @@ export const OUTCOME: Record<string, string> = {
 };
 export const offence = (key: string) => OFFENCE[key] ?? OFFENCE["not named"];
 export const outcome = (o: Outcome) => OUTCOME[o.outcome] ?? (o.penalty ? "a penalty" : OUTCOME.none);
+/** Which car got the penalty, only when the source shows it. Nothing for a single car or without a penalty. */
+export function whoSay(o: Outcome & { cars: Car[] }, last?: Name): string {
+  if (!o.penalty || o.cars.length < 2) return "";
+  return o.who?.length ? `for ${list(o.who.map((c) => carName(c, last)))}` : "";
+}
+export const unclear = (o: Outcome & { cars: Car[] }) => o.penalty && o.cars.length > 1 && !o.who?.length;
+const UNCLEAR = " The source does not make clear which car got it.";
 export const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 export const carName = (c: Car, last?: Name) => (c.code ? (last ? last(c.code) : c.code) : `car ${c.n}`);
 export const where = (c: { session: string; lap: number | null; turn: string | null }) => [c.session, c.lap && `lap ${c.lap}`, c.turn && `turn ${c.turn}`].filter(Boolean).join(", ");
@@ -53,11 +60,11 @@ export function stewardSay(c: StewardCase, d: Stewards, last: Name, shown: boole
   const who = list(c.cars.map((x) => carName(x, last)));
   if (!shown) return `Race control noted ${who} for ${offence(c.offence)}. What do you say: penalty or no penalty? Then see what usually happens, and what the stewards decided.`;
   const v = verdict(c.chance, d.unsure);
-  return `${VERDICT[v]}: the chance is ${pct(c.chance)}, from how earlier incidents for ${offence(c.offence)} ended. The stewards' decision was ${outcome(c)}.`;
+  return `${VERDICT[v]}: the chance is ${pct(c.chance)}, from how earlier incidents for ${offence(c.offence)} ended. The stewards' decision was ${[outcome(c), whoSay(c, last)].filter(Boolean).join(" ")}.${unclear(c) ? UNCLEAR : ""}`;
 }
 export function consistencySay(c: StewardCase, last: Name): string {
   const who = list(c.cars.map((x) => carName(x, last))), same = c.similar.filter((s) => s.penalty === c.penalty).length;
-  const start = `The case of ${who} ended with ${outcome(c)}.`;
+  const start = `The case of ${who} ended with ${[outcome(c), whoSay(c, last)].filter(Boolean).join(" ")}.${unclear(c) ? UNCLEAR : ""}`;
   if (c.older < 6) return `${start} There ${c.older === 1 ? "is only 1 older case" : `are only ${c.older || "no"} older cases`} for ${offence(c.offence)}, too few to compare.`;
   const all = (c.penalty ? c.older_penalties : c.older - c.older_penalties) / c.older;
   return `${start} Of the ${c.similar.length} most similar older cases, ${same} ended the same way ${c.penalty ? "with a penalty" : "without a penalty"}. Among all ${c.older} older cases for ${offence(c.offence)} it was ${pct(all)}.`;
@@ -111,12 +118,15 @@ export function readingSay(name: string, v: number[], can: boolean): string {
     default: return v[0] ? "The car drove into the pit lane." : v[1] ? "The car came out of the pit lane." : "No pit stop on this lap.";
   }
 }
-export function slowSay(l: SlowLap, last: Name, opened: number, best: [string, number], done: boolean): string {
+const FACT: Record<string, string> = { "pit stop": "a pit stop", flags: "a flag or safety car", weather: "rain or tyres for the wet, and a slower field", traffic: "a slower car ahead that held this one up" };
+export const fact = (f: string) => FACT[f];
+/** What the timing data shows comes first, and then the network is not asked. */
+export function slowSay(l: SlowLap, last: Name, opened: number, named: [string, number], limit: number, done: boolean): string {
   const start = `Lap ${l.lap} took ${last(l.code)} ${secs(l.loss, 1)} longer than the good laps around it, with fuel and track taken out.`;
-  if (!opened && !done) return `${start} Open checks yourself, or let the agent choose. Each check costs one step.`;
-  const checks = `${opened || "no"} ${opened === 1 ? "check" : "checks"}`;
-  const say = best[0] === "not enough evidence" ? `After ${checks} there is not enough evidence for one cause` : best[1] < 0.5 ? `After ${checks} the agent leans towards ${best[0]}, but gives it only ${pct(best[1])}` : `After ${checks} the agent names ${best[0]}, and gives it ${pct(best[1])}`;
-  const known = !done || !l.known ? "" : l.known === best[0] ? ` The timing data of the race shows the same: ${l.known}.` : ` The timing data of the race points to something else: ${l.known}.`;
-  return `${start} ${say}.${known}`;
+  if (l.facts.length) return `${start} The timing data shows why: ${list(l.facts.map((f) => FACT[f]))}.`;
+  const none = `${start} The timing data does not explain it: no pit stop, no flag, no rain that slowed the field, and no car ahead that clearly held this one up.`;
+  if (!opened && !done) return `${none} Open more checks yourself, or let the agent choose.`;
+  const checks = `${opened || "no"} more ${opened === 1 ? "check" : "checks"}`;
+  return named[0] === "not enough evidence" ? `${none} After ${checks} there is not enough evidence to name a cause. The agent must be at least ${pct(limit)} sure.` : `${none} After ${checks} the agent names ${named[0]}, and is ${pct(named[1])} sure.`;
 }
 export const slowest = (d: Slow, code: string) => d.laps.filter((l) => l.code === code).sort((a, b) => a.lap - b.lap);

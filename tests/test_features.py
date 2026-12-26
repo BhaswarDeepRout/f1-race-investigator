@@ -154,7 +154,8 @@ def test_every_feature_has_a_state():
     rows = json.loads((g.ROOT / "results" / "features.json").read_text(encoding="utf-8"))
     assert sorted(r["n"] for r in rows) == list(range(1, 36))
     done = [r for r in rows if r["state"] != "not started"]
-    assert all(r["weakness"] and r["check"] and "{" not in r["check"] and r["passed_its_check"] in (True, False) for r in done)
+    assert all(r["weakness"] and r["check"] and "{" not in r["check"] and r["passed_its_check"] in (True, False, None) for r in done)
+    assert all((r["passed_its_check"] is None) == ("too few cases to tell" in r["state"]) for r in done)
     assert all(set(r["points"]) == {"question", "data", "baseline", "unseen", "explanation", "page", "tests"} for r in rows)
 
 

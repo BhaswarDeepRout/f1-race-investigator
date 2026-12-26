@@ -9,14 +9,15 @@ from f1ri.gitstore import ROOT
 
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
 FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
-         "slow_check")
+         "slow_check", "slow_page_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_check"))
 unseen = [r["published_positions"] for r in R["replay_checks"]["unseen_races"].values()]
 total = sum(r["positions"] for r in unseen)
-REAL = {k: [v["by_cause"][k] for i, v in SL["real_events"].items() if i in SL["unseen"]["races"] and k in v["by_cause"]] for k in ("pit stop", "flags", "weather", "traffic")}
-REAL = {k: (sum(x["events"] for x in v), sum(x["events"] * x["right"] for x in v)) for k, v in REAL.items() if v}
+PG = R["slow_page_check"]
+ALONE = [v for r, v in PG["network_alone_on_real_laps"].items() if r in SL["unseen"]["races"]]  # the network without being told the facts
+NAMED = sum(v["named"] for v in ALONE)
 FAULTS = SL["unseen"]["fault_sizes_never_seen"]
 OPEN = str(FAULTS["on_its_own"]["compared_after"])
 
@@ -54,8 +55,9 @@ NUMBERS = {
                         colow=points(CO["better_by"]["low"]), cohigh=points(CO["better_by"]["high"])),
     "slow": dict(slraces=len(SL["unseen"]["races"]), slright=round(100 * FAULTS["on_its_own"]["right"]["value"]), slchecks=f"{FAULTS['on_its_own']['checks']:.1f}",
                  slplan=round(100 * FAULTS["after"][OPEN]["plan_order"]), sltree=round(100 * FAULTS["after"][OPEN]["decision_tree"]), slall=round(100 * FAULTS["all_checks"]),
-                 slevents=sum(n for n, _ in REAL.values()), slreal=round(100 * sum(k for _, k in REAL.values()) / sum(n for n, _ in REAL.values())),
-                 slkinds=", ".join(f"{100 * k / n:.0f}% of {n} for {name}" for name, (n, k) in REAL.items())),
+                 sllimit=round(100 * PG["limit"]), slevents=sum(v["laps"] for v in ALONE), slnamed=NAMED, slreal=round(100 * sum(v["named"] * v["right_when_named"] for v in ALONE) / NAMED),
+                 sltright=sum(v["traffic"]["right"] for v in ALONE), sltnamed=sum(v["traffic"]["named"] for v in ALONE), slapp=sum(v["named"] for v in PG["app_races"].values()),
+                 slrest=sum(v["slow_laps"] - v["facts"] for v in PG["app_races"].values())),
     "mistakes": dict(mifound=MI["unseen"]["finder"]["flagged"], miboth=MI["unseen"]["finder"]["both"], milab=MI["unseen"]["finder"]["labelled"],
                      miwere="was" if MI["unseen"]["finder"]["both"] == 1 else "were",
                      milap=MI["unseen"]["lap_at_least_0_7_slow"]["flagged"]),
@@ -67,7 +69,7 @@ BEATS = {"tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_l
          "strategist": GAME["within_range"] >= 0.75 and GAME["better_than_nothing_changes"]["low"] > 0,
          "stewards": ST["regression_better_by"]["low"] > 0, "consistency": CO["better_by"]["low"] > 0, "limits": LI["unseen"]["share"] >= 0.95,
          "mistakes": MI["unseen"]["finder"]["both"] >= MI["unseen"]["finder"]["labelled"] / 2 and MI["unseen"]["finder"]["flagged"] < MI["unseen"]["lap_at_least_0_7_slow"]["flagged"],
-         "slow": min(FAULTS["on_its_own"][k]["low"] for k in ("better_than_tree", "better_than_plan_order")) > 0 and sum(k for _, k in REAL.values()) / sum(n for n, _ in REAL.values()) >= 0.5,
+         "slow": min(FAULTS["on_its_own"][k]["low"] for k in ("better_than_tree", "better_than_plan_order")) > 0 and sum(v["named"] * v["right_when_named"] for v in ALONE) / NAMED >= 0.75,
          "replay": total > 0 and sum(r["wrong"] for r in unseen) / total < 0.01, "teammates": C["teammates"]["better_by_s"]["low"] > 0, "ghost": C["ghost"]["better_by_s"]["low"] > 0,
          "strengths": C["strengths"]["halves"]["better_by_s"]["low"] > 0 and C["strengths"]["trap_agreement"]["low"] > 0,
          "pace": P["better_than_plain_s"]["low"] > 0 and P["better_than_moved_s"]["low"] > 0}
@@ -124,24 +126,30 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     v = MI["app_races"][i]
     HERE[i]["mistakes"] = f"Of {v['laps']} laps labelled here, {v['finder']['labelled'] or 'none'} looked like a mistake. The finder picked {v['finder']['flagged'] or 'none'}"\
                           + (f", {v['finder']['both'] or 'none'} of them labelled as one." if v["finder"]["flagged"] else ".")
-    v, faults = SL["real_events"][i], SL["app"]["by_race"].get(i)
-    HERE[i]["slow"] = (f"On artificial faults it is right in {100 * faults['right']['value']:.0f}%. " if faults
-                        else "The track was wet, so no artificial faults could be made here. ")\
-        + f"On {v['events']} real laps with a known cause it is right in {100 * v['right']:.0f}%: "\
-        + ", ".join(f"{100 * k['right']:.0f}% of {k['events']} for {n}" for n, k in v["by_cause"].items()) + "."
-    HERE[i]["slow"] += " Do not rely on it in this race." if v["right"] < 0.5 else ""
+    v, own = PG["app_races"][i], PG["network_alone_on_real_laps"][i]
+    HERE[i]["slow"] = f"The timing data explains {v['facts']} of {v['slow_laps']} slow laps. On the other {v['slow_laps'] - v['facts']}, "\
+                      f"the network names a cause on {v['named'] or 'none'} "\
+                      f"and says \"not enough evidence\" on {v['not_enough_evidence']}. On its own, without being told the facts, it named a cause on {own['named']} of the "\
+                      f"{own['laps']} explained laps "\
+                      f"and was right in "\
+                      f"{100 * own['right_when_named']:.0f}% of these. It named {own['traffic']['named'] or 'none'} of {own['traffic']['laps']} laps in traffic"
+    HERE[i]["slow"] += (f", {own['traffic']['right'] or 'none'} of them rightly." if own["traffic"]["named"] else ".")
 
+ENOUGH = 10  # real positive cases that a check needs before it can pass or fail
+POSITIVES = {"mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"], "slow": sum(v["laps"] for v in ALONE)}
 out, app = [], {}
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):
     row = {k: f[k] for k in ("n", "name", "group", "starts_with", "checked_against")}
     if "id" in f:
         check, weakness, least = (f[k].format(**NUMBERS[f["id"]]) for k in ("check", "weakness", "least"))
         here = {i: v[f["id"]] for i, v in HERE.items() if f["id"] in v}
-        ok = bool(BEATS[f["id"]])
-        row |= dict(state="round 1 done" if ok else "round 1 done, its check failed", passed_its_check=ok,
+        few, ok = POSITIVES.get(f["id"], ENOUGH) < ENOUGH, bool(BEATS[f["id"]])
+        state = "round 1 done, too few cases to tell" if few else "round 1 done" if ok else "round 1 done, its check failed"
+        row |= dict(state=state, passed_its_check=None if few else ok,
                     points={p: "done" for p in POINTS} | dict(page="works on a phone; its full animation comes in round 3"),
                     question=f["question"], least=least, check=check, weakness=weakness, in_the_app=here)
-        app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "related")} | dict(least=least, check=check, weakness=weakness, here=here)
+        app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "related")} | dict(
+            state="too few cases to tell" if few else "passed" if ok else "did not beat its baseline", least=least, check=check, weakness=weakness, here=here)
     elif f["n"] == 4:
         row |= dict(state="round 1 done", passed_its_check=True, points={p: "done" for p in POINTS} | dict(explanation="comes with its page", page="comes with batch 4"),
                     check="See \"Can one corner tell who is driving?\"", weakness="It knows a driver in a familiar car, not a driving style.")
