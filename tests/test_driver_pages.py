@@ -84,6 +84,19 @@ def test_similar_laps_on_file_are_from_other_teams_and_closest_first(race):
             assert far == sorted(far) and far[-1] <= q["usual"] and len(far) == Q.NEAREST and q["of"] >= Q.LEAST
 
 
+@pytest.mark.parametrize("race", APP)
+def test_only_clean_laps_without_a_flag_or_a_stop_are_offered_or_matched(race):
+    table = g.DATA / "shared" / "laps.parquet"
+    if not table.exists():
+        pytest.skip("no data here")
+    d, (y, e) = pd.read_parquet(table), APP[race]
+    d = d[(d.year == y) & (d.event == e) & (d.session == "Race")].set_index(["drv", "lap"])
+    shown = read(WEB / f"{race}-similar.json")["laps"]
+    laps = {(c, int(n)) for c, v in shown.items() for n in v} | {(o, n) for v in shown.values() for q in v.values() for o, n, _ in q["near"]}
+    q = d.loc[list(laps)]
+    assert q.clean.all() and (q.flag == "clear").all() and not (q.in_lap | q.out_lap).any()
+
+
 # --- Perfect lap ---
 
 LIST = """Sector 1 TIME

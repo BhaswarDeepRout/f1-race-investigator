@@ -1,0 +1,655 @@
+{
+ "chosen_on": "artificial faults of 2023",
+ "right_on_2023": {
+  "rule": 0.578,
+  "tree": 0.761,
+  "network": 0.7
+ },
+ "gains": {
+  "tree minus rule": {
+   "value": 0.183,
+   "low": 0.151,
+   "high": 0.215
+  },
+  "network minus tree": {
+   "value": -0.061,
+   "low": -0.086,
+   "high": -0.034
+  },
+  "network minus rule": {
+   "value": 0.122,
+   "low": 0.093,
+   "high": 0.15
+  }
+ },
+ "reader": "tree",
+ "by_limit": {
+  "50": {
+   "says_something": 0.705,
+   "right_when_it_does": 0.879
+  },
+  "55": {
+   "says_something": 0.702,
+   "right_when_it_does": 0.882
+  },
+  "60": {
+   "says_something": 0.702,
+   "right_when_it_does": 0.882
+  },
+  "65": {
+   "says_something": 0.7,
+   "right_when_it_does": 0.884
+  },
+  "70": {
+   "says_something": 0.696,
+   "right_when_it_does": 0.883
+  },
+  "75": {
+   "says_something": 0.692,
+   "right_when_it_does": 0.884
+  },
+  "80": {
+   "says_something": 0.585,
+   "right_when_it_does": 0.914
+  },
+  "85": {
+   "says_something": 0.518,
+   "right_when_it_does": 0.93
+  },
+  "90": {
+   "says_something": 0.46,
+   "right_when_it_does": 0.954
+  },
+  "95": {
+   "says_something": 0.46,
+   "right_when_it_does": 0.954
+  }
+ },
+ "limit": 0.5,
+ "unseen": {
+  "rule": {
+   "cases": 1008,
+   "right": 0.659,
+   "says_something": 0.85,
+   "right_when_it_does": 0.714,
+   "kinds": {
+    "tyre wear": {
+     "cases": 144,
+     "said": 239,
+     "right": 104
+    },
+    "lifting to save fuel or energy": {
+     "cases": 144,
+     "said": 165,
+     "right": 117
+    },
+    "loss of power": {
+     "cases": 144,
+     "said": 155,
+     "right": 131
+    },
+    "loss of grip or damage": {
+     "cases": 144,
+     "said": 91,
+     "right": 78
+    },
+    "braking problem": {
+     "cases": 144,
+     "said": 143,
+     "right": 124
+    },
+    "driver mistake": {
+     "cases": 144,
+     "said": 64,
+     "right": 58
+    }
+   }
+  },
+  "tree": {
+   "cases": 1008,
+   "right": 0.797,
+   "says_something": 0.767,
+   "right_when_it_does": 0.865,
+   "checks_after_the_four": 3.76,
+   "kinds": {
+    "tyre wear": {
+     "cases": 144,
+     "said": 97,
+     "right": 61
+    },
+    "lifting to save fuel or energy": {
+     "cases": 144,
+     "said": 139,
+     "right": 128
+    },
+    "loss of power": {
+     "cases": 144,
+     "said": 151,
+     "right": 133
+    },
+    "loss of grip or damage": {
+     "cases": 144,
+     "said": 81,
+     "right": 73
+    },
+    "braking problem": {
+     "cases": 144,
+     "said": 144,
+     "right": 138
+    },
+    "driver mistake": {
+     "cases": 144,
+     "said": 161,
+     "right": 136
+    }
+   }
+  },
+  "network": {
+   "cases": 1008,
+   "right": 0.704,
+   "says_something": 0.585,
+   "right_when_it_does": 0.829,
+   "checks_after_the_four": 1.17,
+   "kinds": {
+    "tyre wear": {
+     "cases": 144,
+     "said": 71,
+     "right": 64
+    },
+    "lifting to save fuel or energy": {
+     "cases": 144,
+     "said": 41,
+     "right": 38
+    },
+    "loss of power": {
+     "cases": 144,
+     "said": 121,
+     "right": 99
+    },
+    "loss of grip or damage": {
+     "cases": 144,
+     "said": 109,
+     "right": 93
+    },
+    "braking problem": {
+     "cases": 144,
+     "said": 107,
+     "right": 73
+    },
+    "driver mistake": {
+     "cases": 144,
+     "said": 141,
+     "right": 122
+    }
+   }
+  },
+  "by_size": {
+   "train": {
+    "cases": 504,
+    "right": 0.794,
+    "says_something": 0.746,
+    "right_when_it_does": 0.886,
+    "kinds": {
+     "tyre wear": {
+      "cases": 72,
+      "said": 46,
+      "right": 30
+     },
+     "lifting to save fuel or energy": {
+      "cases": 72,
+      "said": 65,
+      "right": 61
+     },
+     "loss of power": {
+      "cases": 72,
+      "said": 80,
+      "right": 71
+     },
+     "loss of grip or damage": {
+      "cases": 72,
+      "said": 42,
+      "right": 37
+     },
+     "braking problem": {
+      "cases": 72,
+      "said": 70,
+      "right": 68
+     },
+     "driver mistake": {
+      "cases": 72,
+      "said": 73,
+      "right": 66
+     }
+    }
+   },
+   "held out": {
+    "cases": 504,
+    "right": 0.8,
+    "says_something": 0.788,
+    "right_when_it_does": 0.846,
+    "kinds": {
+     "tyre wear": {
+      "cases": 72,
+      "said": 51,
+      "right": 31
+     },
+     "lifting to save fuel or energy": {
+      "cases": 72,
+      "said": 74,
+      "right": 67
+     },
+     "loss of power": {
+      "cases": 72,
+      "said": 71,
+      "right": 62
+     },
+     "loss of grip or damage": {
+      "cases": 72,
+      "said": 39,
+      "right": 36
+     },
+     "braking problem": {
+      "cases": 72,
+      "said": 74,
+      "right": 70
+     },
+     "driver mistake": {
+      "cases": 72,
+      "said": 88,
+      "right": 70
+     }
+    }
+   }
+  },
+  "by_race": {
+   "2024-abu-dhabi": {
+    "cases": 336,
+    "right": 0.842,
+    "says_something": 0.747,
+    "right_when_it_does": 0.916,
+    "kinds": {
+     "tyre wear": {
+      "cases": 48,
+      "said": 30,
+      "right": 20
+     },
+     "lifting to save fuel or energy": {
+      "cases": 48,
+      "said": 48,
+      "right": 45
+     },
+     "loss of power": {
+      "cases": 48,
+      "said": 50,
+      "right": 47
+     },
+     "loss of grip or damage": {
+      "cases": 48,
+      "said": 29,
+      "right": 28
+     },
+     "braking problem": {
+      "cases": 48,
+      "said": 47,
+      "right": 45
+     },
+     "driver mistake": {
+      "cases": 48,
+      "said": 47,
+      "right": 45
+     }
+    }
+   },
+   "2024-monaco": {
+    "cases": 336,
+    "right": 0.679,
+    "says_something": 0.762,
+    "right_when_it_does": 0.758,
+    "kinds": {
+     "tyre wear": {
+      "cases": 48,
+      "said": 24,
+      "right": 10
+     },
+     "lifting to save fuel or energy": {
+      "cases": 48,
+      "said": 43,
+      "right": 38
+     },
+     "loss of power": {
+      "cases": 48,
+      "said": 53,
+      "right": 39
+     },
+     "loss of grip or damage": {
+      "cases": 48,
+      "said": 18,
+      "right": 14
+     },
+     "braking problem": {
+      "cases": 48,
+      "said": 48,
+      "right": 45
+     },
+     "driver mistake": {
+      "cases": 48,
+      "said": 70,
+      "right": 48
+     }
+    }
+   },
+   "2025-sao-paulo": {
+    "cases": 336,
+    "right": 0.869,
+    "says_something": 0.792,
+    "right_when_it_does": 0.921,
+    "kinds": {
+     "tyre wear": {
+      "cases": 48,
+      "said": 43,
+      "right": 31
+     },
+     "lifting to save fuel or energy": {
+      "cases": 48,
+      "said": 48,
+      "right": 45
+     },
+     "loss of power": {
+      "cases": 48,
+      "said": 48,
+      "right": 47
+     },
+     "loss of grip or damage": {
+      "cases": 48,
+      "said": 34,
+      "right": 31
+     },
+     "braking problem": {
+      "cases": 48,
+      "said": 49,
+      "right": 48
+     },
+     "driver mistake": {
+      "cases": 48,
+      "said": 44,
+      "right": 43
+     }
+    }
+   }
+  }
+ },
+ "app": {
+  "rule": {
+   "cases": 672,
+   "right": 0.631,
+   "says_something": 0.738,
+   "right_when_it_does": 0.748,
+   "kinds": {
+    "tyre wear": {
+     "cases": 96,
+     "said": 96,
+     "right": 56
+    },
+    "lifting to save fuel or energy": {
+     "cases": 96,
+     "said": 109,
+     "right": 83
+    },
+    "loss of power": {
+     "cases": 96,
+     "said": 96,
+     "right": 82
+    },
+    "loss of grip or damage": {
+     "cases": 96,
+     "said": 51,
+     "right": 39
+    },
+    "braking problem": {
+     "cases": 96,
+     "said": 114,
+     "right": 87
+    },
+    "driver mistake": {
+     "cases": 96,
+     "said": 30,
+     "right": 24
+    }
+   }
+  },
+  "tree": {
+   "cases": 672,
+   "right": 0.737,
+   "says_something": 0.732,
+   "right_when_it_does": 0.835,
+   "checks_after_the_four": 3.71,
+   "kinds": {
+    "tyre wear": {
+     "cases": 96,
+     "said": 43,
+     "right": 32
+    },
+    "lifting to save fuel or energy": {
+     "cases": 96,
+     "said": 92,
+     "right": 83
+    },
+    "loss of power": {
+     "cases": 96,
+     "said": 92,
+     "right": 81
+    },
+    "loss of grip or damage": {
+     "cases": 96,
+     "said": 59,
+     "right": 46
+    },
+    "braking problem": {
+     "cases": 96,
+     "said": 105,
+     "right": 90
+    },
+    "driver mistake": {
+     "cases": 96,
+     "said": 101,
+     "right": 79
+    }
+   }
+  },
+  "network": {
+   "cases": 672,
+   "right": 0.668,
+   "says_something": 0.527,
+   "right_when_it_does": 0.805,
+   "checks_after_the_four": 1.15,
+   "kinds": {
+    "tyre wear": {
+     "cases": 96,
+     "said": 36,
+     "right": 32
+    },
+    "lifting to save fuel or energy": {
+     "cases": 96,
+     "said": 26,
+     "right": 24
+    },
+    "loss of power": {
+     "cases": 96,
+     "said": 71,
+     "right": 60
+    },
+    "loss of grip or damage": {
+     "cases": 96,
+     "said": 57,
+     "right": 46
+    },
+    "braking problem": {
+     "cases": 96,
+     "said": 65,
+     "right": 44
+    },
+    "driver mistake": {
+     "cases": 96,
+     "said": 99,
+     "right": 79
+    }
+   }
+  },
+  "by_size": {
+   "train": {
+    "cases": 336,
+    "right": 0.726,
+    "says_something": 0.699,
+    "right_when_it_does": 0.868,
+    "kinds": {
+     "tyre wear": {
+      "cases": 48,
+      "said": 18,
+      "right": 15
+     },
+     "lifting to save fuel or energy": {
+      "cases": 48,
+      "said": 41,
+      "right": 38
+     },
+     "loss of power": {
+      "cases": 48,
+      "said": 50,
+      "right": 43
+     },
+     "loss of grip or damage": {
+      "cases": 48,
+      "said": 36,
+      "right": 28
+     },
+     "braking problem": {
+      "cases": 48,
+      "said": 48,
+      "right": 43
+     },
+     "driver mistake": {
+      "cases": 48,
+      "said": 42,
+      "right": 37
+     }
+    }
+   },
+   "held out": {
+    "cases": 336,
+    "right": 0.747,
+    "says_something": 0.765,
+    "right_when_it_does": 0.805,
+    "kinds": {
+     "tyre wear": {
+      "cases": 48,
+      "said": 25,
+      "right": 17
+     },
+     "lifting to save fuel or energy": {
+      "cases": 48,
+      "said": 51,
+      "right": 45
+     },
+     "loss of power": {
+      "cases": 48,
+      "said": 42,
+      "right": 38
+     },
+     "loss of grip or damage": {
+      "cases": 48,
+      "said": 23,
+      "right": 18
+     },
+     "braking problem": {
+      "cases": 48,
+      "said": 57,
+      "right": 47
+     },
+     "driver mistake": {
+      "cases": 48,
+      "said": 59,
+      "right": 42
+     }
+    }
+   }
+  },
+  "by_race": {
+   "2025-abu-dhabi": {
+    "cases": 336,
+    "right": 0.795,
+    "says_something": 0.72,
+    "right_when_it_does": 0.884,
+    "kinds": {
+     "tyre wear": {
+      "cases": 48,
+      "said": 27,
+      "right": 20
+     },
+     "lifting to save fuel or energy": {
+      "cases": 48,
+      "said": 49,
+      "right": 42
+     },
+     "loss of power": {
+      "cases": 48,
+      "said": 45,
+      "right": 42
+     },
+     "loss of grip or damage": {
+      "cases": 48,
+      "said": 28,
+      "right": 24
+     },
+     "braking problem": {
+      "cases": 48,
+      "said": 48,
+      "right": 44
+     },
+     "driver mistake": {
+      "cases": 48,
+      "said": 45,
+      "right": 42
+     }
+    }
+   },
+   "2025-monaco": {
+    "cases": 336,
+    "right": 0.679,
+    "says_something": 0.744,
+    "right_when_it_does": 0.788,
+    "kinds": {
+     "tyre wear": {
+      "cases": 48,
+      "said": 16,
+      "right": 12
+     },
+     "lifting to save fuel or energy": {
+      "cases": 48,
+      "said": 43,
+      "right": 41
+     },
+     "loss of power": {
+      "cases": 48,
+      "said": 47,
+      "right": 39
+     },
+     "loss of grip or damage": {
+      "cases": 48,
+      "said": 31,
+      "right": 22
+     },
+     "braking problem": {
+      "cases": 48,
+      "said": 57,
+      "right": 46
+     },
+     "driver mistake": {
+      "cases": 48,
+      "said": 56,
+      "right": 37
+     }
+    }
+   }
+  }
+ }
+}

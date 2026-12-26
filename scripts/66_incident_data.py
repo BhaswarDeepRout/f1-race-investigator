@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import faults as F
 from f1ri import gitstore as g
 from f1ri import laps as L
+from f1ri import looks as K
 from f1ri import mistakes as M
 from f1ri import slow as S
 from f1ri import steward as W
@@ -182,7 +183,9 @@ def slow_and_mistakes(race):
     slow = []
     for r, x, can, info in F.real_laps(f, f.table, f.rain):
         where = [float(v.sum()) for v in np.array_split(info["lost"], BINS)] if info["lost"] is not None else None
-        slow.append(dict(code=r.drv, lap=int(r.lap), loss=float(r.loss), x=x, can=[int(v) for v in can], facts=F.facts_of(r, info), out=[F.CAUSES.index(c) for c in F.ruled_out(r, info)], where=where))
+        slow.append(dict(code=r.drv, lap=int(r.lap), loss=float(r.loss), x=x, can=[int(v) for v in can], facts=F.facts_of(r, info),
+                         out=np.flatnonzero(K.left_out(np.array([r.life], float), np.array([info["good_age"]], float))[0]),
+                         where=where))
     write(race, "slow", dict(slow=F.SLOW, checks=F.CHECKS, causes=F.CAUSES, opening=F.START, laps=slow), 2)
     return race, len(found), len(slow)
 

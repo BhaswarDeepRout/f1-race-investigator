@@ -88,19 +88,21 @@ def similar_race(f):
     y = int(f.parent.name)
     z = np.load(f)
     lap = race_table()
-    lap = lap[(lap.year == y) & (lap.event == f.stem)][["drv", "lap", "s1", "s2", "s3", "compound"]]
+    lap = lap[(lap.year == y) & (lap.event == f.stem)][["drv", "lap", "s1", "s2", "s3", "compound", "clean", "flag", "in_lap", "out_lap"]]
     info = pd.DataFrame(dict(drv=z["driver"], team=z["team"], lap=z["lap"].astype(int))).merge(lap, on=["drv", "lap"], how="left")
     info["wet"] = info.compound.isin(Q.WET)
-    r = Q.judge(*Q.race_laps(z["points"], info))
+    keep = (info.clean & (info.flag == "clear") & ~info.in_lap & ~info.out_lap).to_numpy(bool)
+    r = Q.judge(*Q.race_laps(z["points"][keep], info[keep].reset_index(drop=True)))
     return None if r is None else r | dict(race=f"{y} {f.stem}")
 
 
 def shown_laps(race):
-    """The laps that the page offers: those with a speed trace in the race's file."""
+    """The laps that the page offers: clean ones, without a flag or a pit stop, that have a speed trace in the race's file."""
     f = S.Full(race)
     shown = {(c, q["lap"]) for c, v in json.loads((g.ROOT / "web" / "public" / "data" / "races" / f"{race}-traces.json").read_text(encoding="utf-8"))["laps"].items() for q in v}
     rows = f.table.set_index(["drv", "lap"])
-    keep = [k for k in f.row if k in shown and k in rows.index]
+    clean = rows.clean & (rows.flag == "clear") & ~rows.in_lap & ~rows.out_lap
+    keep = [k for k in f.row if k in shown and k in rows.index and clean[k]]
     info = rows.loc[keep].reset_index()[["drv", "team", "lap", "s1", "s2", "s3", "compound"]]
     info["wet"] = info.compound.isin(Q.WET)
     return Q.race_laps(f.points[[f.row[k] for k in keep]], info)

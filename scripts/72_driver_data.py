@@ -57,7 +57,8 @@ def similar(race, y, e):
         if ok[i].sum() >= Q.LEAST:
             out.setdefault(r.drv, {})[int(r.lap)] = dict(usual=float(np.median(d[i][ok[i]])), of=int(ok[i].sum()), near=[[info.drv[k], int(info.lap[k]), round(float(d[i, k]), 2)] for k in m[i]])
     write(race, "similar", dict(around=Q.AROUND, laps=out), 2)
-    return len(info)
+    same = sum(q["near"][0][1] == n for v in out.values() for n, q in v.items())
+    return dict(laps=len(info), closest_on_the_same_lap=same)
 
 
 def perfect(race, y, e):

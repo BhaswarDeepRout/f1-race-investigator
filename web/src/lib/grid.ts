@@ -1,4 +1,5 @@
 import grid from "./grid.json";
+import names from "./last-names.json";
 
 export type Team = { code: string; main: string; dark: string; accent: string };
 export type Person = { name: string; last: string; number: number };
@@ -7,6 +8,6 @@ const seasons = grid as Record<string, Season>;
 
 /** Every driver and team comes from one checked file, by season. */
 export const teamOf = (year: number, team: string): Team => seasons[year].teams[team];
-/** The last name, or the code of someone who did not race at the events of the app. */
-export const lastOf = (year: number, code: string): string => (seasons[year].drivers[code] as Person | undefined)?.last ?? code;
+/** The last name of anyone who raced from 2018 to 2025, also in seasons that the app shows no race of. */
+export const lastOf = (year: number, code: string): string => (seasons[year].drivers[code] as Person | undefined)?.last ?? (names as Record<string, string>)[code] ?? code;
 export const personOf = (year: number, code: string): Person => seasons[year].drivers[code];

@@ -1,9 +1,6 @@
 """Trains the agent behind "why is this car slow?" on this laptop and compares it. No GPU.
 
     python scripts/64_slow_agent.py choose   three seeds on 2018 to 2022, compared on 2023: copying against reinforcement learning. Saves the networks to f1data and results/slow_choice.json
-    python scripts/64_slow_agent.py limit    how sure the network must be to name a cause, and where the agent starts, on real laps of the development races. Writes results/slow_limit.json
-    python scripts/64_slow_agent.py page     what the page says in each race: facts of the timing data, causes named by the network, and "not enough evidence". Writes results/slow_page_check.json
-    python scripts/64_slow_agent.py export   the two networks for the website, and 200 cases with Python's answers to test the browser with
     python scripts/64_slow_agent.py check    the unseen races, the three of the app and real events. Writes results/slow_check.json
 """
 
@@ -125,107 +122,7 @@ def compared(c, race, namer, picker, copy, forest):
                                          true_and_said=share(said[is_none]) if is_none.any() else None))
 
 
-def alone(race, namer, picker, start):
-    """The network alone on real laps with a known cause, with ruled-out causes taken away. Every cause counts equally."""
-    z = np.load(CASES / "real" / f"{race}.npz")
-    q = A.Cases(z["x"], z["can"], z["cause"])
-    _, p = A.run(picker, namer, q, start=start, out=z["out"])
-    return p, z["cause"]
-
-
-def equally(ok, cause):
-    v = [ok[cause == k].mean() for k in sorted(set(cause))]
-    return round(float(np.mean(v)), 3) if v else None
-
-
-def limit():
-    choice = json.loads((g.ROOT / "results" / "slow_choice.json").read_text(encoding="utf-8"))
-    namer, picker = nets(choice["middle_seed"], choice["picker"])
-    out = dict(needed=0.75, chosen_on=S.RACES["develop"], starts={})
-    for name, start in (("nothing open", ()), ("timing checks open", F.FIRST)):
-        runs = {r: alone(r, namer, picker, start) for r in S.RACES["develop"]}
-        table = {}
-        for k in range(50, 100, 5):
-            said = {r: (A.answers(p, k / 100).numpy(), c) for r, (p, c) in runs.items()}
-            table[str(k)] = {r: dict(named=int((a != NONE).sum()), right=equally((a == c)[a != NONE], c[a != NONE])) for r, (a, c) in said.items()}
-        enough = [int(k) for k, v in table.items() if all(q["right"] is not None and q["right"] >= 0.75 for q in v.values())]
-        right = {r: equally(p.argmax(1).numpy() == c, c) for r, (p, c) in runs.items()}
-        out["starts"][name] = dict(right_without_a_limit=right, average=round(float(np.mean(list(right.values()))), 3), by_limit=table, lowest_enough=min(enough) if enough else None)
-    a, b = (out["starts"][k]["average"] for k in ("nothing open", "timing checks open"))
-    used = "timing checks open" if b >= a else "nothing open"
-    found = out["starts"][used]["lowest_enough"]
-    write("slow_limit.json", out | dict(start=used, rule_met=found is not None, limit=(found or 95) / 100))
-
-
-def page():
-    """Counts for every slow lap of the app, and the network's own score where the truth is known without it."""
-    choice, rule = (json.loads((g.ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in ("slow_choice", "slow_limit"))
-    namer, picker = nets(choice["middle_seed"], choice["picker"])
-    start = F.FIRST if rule["start"] == "timing checks open" else ()
-    out = dict(limit=rule["limit"], start=rule["start"], app_races={}, network_alone_on_real_laps={}, network_on_artificial_faults={})
-    for r in S.RACES["app"]:
-        laps = json.loads((g.ROOT / "web" / "public" / "data" / "races" / f"{r}-slow.json").read_text(encoding="utf-8"))["laps"]
-        rest = [q for q in laps if not q["facts"]]
-        gone = np.array([[k in q["out"] for k in range(len(F.CAUSES))] for q in rest])
-        opened, p = A.run(picker, namer, A.Cases([q["x"] for q in rest], [q["can"] for q in rest], [0] * len(rest)), start=start, out=gone)
-        a = A.answers(p, rule["limit"]).numpy()
-        first = [q["facts"][0] for q in laps if q["facts"]]
-        out["app_races"][r] = dict(slow_laps=len(laps), facts=len(first), by_fact={k: first.count(k) for k in F.FACTS if k in first}, named=int((a != NONE).sum()),
-                                   named_causes={F.CAUSES[k]: int((a == k).sum()) for k in sorted(set(a)) if k != NONE}, not_enough_evidence=int((a == NONE).sum()),
-                                   named_although_ruled_out=int(gone[np.arange(len(a)), a].sum()))
-    # Without being told the facts, so that the score says something about the network. The facts themselves are true by the rule that defines them.
-    for r in S.RACES["unseen"] + S.RACES["app"]:
-        p, c = alone(r, namer, picker, ())
-        a = A.answers(p, rule["limit"]).numpy()
-        out["network_alone_on_real_laps"][r] = dict(laps=len(c), named=int((a != NONE).sum()), right_when_named=round(float((a == c)[a != NONE].mean()), 3) if (a != NONE).any() else None,
-                                                    traffic=dict(laps=int((c == 1).sum()), named=int(((a != NONE) & (c == 1)).sum()), right=int(((a == c) & (c == 1)).sum())))
-    hidden = [k for k, v in enumerate(F.CAUSES) if v not in F.FACTS and k != NONE]  # causes that the timing data cannot show
-    for group in ("unseen", "app"):
-        c, _, size = load([CASES / f"{r}.npz" for r in S.RACES[group] if (CASES / f"{r}.npz").exists()])
-        c = c[torch.tensor((size == "held out") & np.isin(c.cause.numpy(), hidden))]
-        _, p = A.run(picker, namer, c, start=start)
-        a = A.answers(p, rule["limit"])
-        said = a != NONE
-        out["network_on_artificial_faults"][group] = dict(cases=len(c), named=round(float(said.float().mean()), 3), right_when_named=round(float((a == c.cause)[said].float().mean()), 3))
-    write("slow_page_check.json", out)
-
-
-def export():
-    """The networks with 4 decimals, and what they answer on 100 artificial faults of unseen races and 100 real laps of the app."""
-    choice = json.loads((g.ROOT / "results" / "slow_choice.json").read_text(encoding="utf-8"))
-    two = nets(choice["middle_seed"], choice["picker"])
-    for n in two:
-        for p in n.parameters():
-            p.data = torch.tensor(np.round(p.detach().double().numpy(), 4), dtype=torch.float64)
-    layers = [[dict(w=v.weight.detach().numpy().ravel().round(4).tolist(), b=v.bias.detach().numpy().round(4).tolist()) for v in (n.a, n.b, n.c)] for n in two]
-    rule = json.loads((g.ROOT / "results" / "slow_limit.json").read_text(encoding="utf-8"))
-    start = list(F.FIRST) if rule["start"] == "timing checks open" else []
-    brain = dict(limit=rule["limit"], start=[F.NAMES.index(k) for k in start], checks=F.CHECKS, causes=F.CAUSES, opening=F.START, hidden=A.HIDDEN, namer=layers[0], picker=layers[1])
-    (g.ROOT / "web" / "public" / "data" / "slow-agent.json").write_text(json.dumps(brain, separators=(",", ":")), encoding="utf-8", newline="\n")
-    made, _, _ = load([CASES / f"{r}.npz" for r in S.RACES["unseen"]])
-    x, can = [made.x.numpy()], [made.can.numpy()]
-    for r in S.RACES["app"]:
-        z = np.load(CASES / "real" / f"{r}.npz")
-        x, can = [*x, z["x"]], [*can, z["can"]]
-    rng, out, cut = np.random.default_rng(4), [], len(made)
-    x, can = np.concatenate(x).astype(float).round(2), np.concatenate(can)
-    at = np.r_[rng.choice(cut, 100, False), cut + rng.choice(len(x) - cut, 100, False)]
-    c = A.Cases(x[at], can[at], np.zeros(200))
-    c.x, c.can = torch.tensor(x[at]), torch.tensor(can[at], dtype=torch.float64)
-    gone = np.random.default_rng(6).random((200, len(F.CAUSES))) < 0.25  # any causes may be ruled out, except "not enough evidence"
-    gone[:, NONE] = False
-    opened, p = A.run(two[1], two[0], c, start=start, out=gone)
-    a = A.answers(p, rule["limit"])
-    for i in range(200):
-        out.append(dict(x=x[at[i]].tolist(), can=[int(v) for v in can[at[i]]], opened=[int(k) for k in torch.nonzero(opened[i])[:, 0]],
-                        out=np.flatnonzero(gone[i]).tolist(), cause=int(p[i].argmax()), answer=int(a[i]), chance=round(float(p[i].max()), 5)))
-    (g.ROOT / "results" / "slow_browser_cases.json").write_text(json.dumps(out, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
-    print("networks and 200 cases written")
-
-
 if __name__ == "__main__":
-    if sys.argv[1] in ("export", "limit", "page"):
-        dict(export=export, limit=limit, page=page)[sys.argv[1]]()
     if sys.argv[1] == "choose":
         with ProcessPoolExecutor(3) as ex:
             seeds = list(ex.map(one_seed, SEEDS))

@@ -1,13 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { answer, chances, investigate, next, state, UNSURE, type Brain, type Reading } from "./agent";
-import { consistencySay, count, factsSay, limitsSay, mistakeSay, mistakesSay, OFFENCE, offence, outcome, pastSay, readingSay, slowSay, stewardSay, steps, unclear, verdict, whoSay } from "./cases";
+import { answer, chances, investigate, next, UNSURE, type Brain, type Reading } from "./agent";
+import { consistencySay, count, differences, factsSay, limitsSay, mistakeSay, mistakesSay, OFFENCE, offence, outcome, pastSay, readingSay, slowSay, stewardSay, steps, unclear, verdict, whoSay } from "./cases";
 import type { Circuit, HomeRace, Limits, Mistakes, RaceFile, Slow, Stewards } from "./data";
 import { personOf } from "./grid";
 import { featureLink, parse } from "./links";
 
 const read = <T,>(p: string) => JSON.parse(readFileSync(p, "utf8")) as T, web = <T,>(p: string) => read<T>(`public/data/${p}`);
-const ids = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], home = web<HomeRace[]>("home.json"), brain = web<Brain>("slow-agent.json");
+const ids = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], home = web<HomeRace[]>("home.json"), brain = web<Brain>("slow-reader.json");
 /** Nothing half-filled, no blame, and no word about anyone being wrong. */
 const whole = (s: string) => { expect(s).not.toMatch(/undefined|NaN|null|Infinity|\{|\}|\b(his|her|he|she|unfair|biased|dishonest|to blame|at fault|should have)\b/); expect(s).toMatch(/[.?]$/); };
 
@@ -68,17 +68,19 @@ describe.each(ids)("incident pages of %s", (id) => {
       const times = file.drivers.find((d) => d.code === l.code)!.laps.time;
       expect(times[l.lap - 1]).toBeGreaterThan(Math.min(...times.filter((t): t is number => !!t)));
       Object.keys(slow.checks).forEach((n, k) => whole(readingSay(n, l.x.slice(at[k], at[k] + slow.checks[n]), !!l.can[k])));
-      const r = investigate(brain, l), more = r.order.length, say = slowSay(l, last, more, [slow.causes[r.answer], r.chances[r.cause]], brain.limit, true);
+      const looks = slow.causes[investigate(brain, l).answer], say = slowSay(l, last, looks, true);
       whole(say);
-      if (l.facts.length) { expect(say).toContain("The timing data shows why"); expect(say).not.toContain("agent"); }
-      else expect(say).toMatch(r.chances[r.cause] >= brain.limit && slow.causes[r.cause] !== UNSURE ? /the agent names/ : /not enough evidence/);
+      if (l.facts.length) { expect(say).toContain("The timing data shows why"); expect(say).not.toContain("artificial"); }
+      else expect(say).toContain(looks === UNSURE ? "does not look clearly like any" : "It looks most like our artificial");
+      expect(say).not.toMatch(/the cause is|names|caused by/);
+      for (const d of differences(l)) whole(`${d}.`);
     }
   });
-  it("slow laps: whatever is opened, no cause that the timing data rules out is ever named, and none below the limit", () => {
+  it("slow laps: whatever is opened, no cause that the timing data rules out is ever said, and none below the limit", () => {
     let seed = 7;
     const coin = () => (seed = (seed * 16807) % 2147483647) % 2 === 0;
     for (const l of slow.laps) {
-      for (const f of l.facts) expect(l.out).not.toContain(slow.causes.indexOf(f));
+      for (const f of ["pit stop", "flags", "weather", "traffic"]) expect(l.out).toContain(slow.causes.indexOf(f));
       const all = [...l.can.keys()], sets = [[], all, brain.start, ...all.map((k) => [k]), ...Array.from({ length: 6 }, () => all.filter(coin))];
       for (const open of sets) {
         const p = chances(brain, l, new Set(open)), a = answer(brain, p);
@@ -89,9 +91,9 @@ describe.each(ids)("incident pages of %s", (id) => {
     }
   });
   it("slow laps: the counts on file are what this page gives", () => {
-    const saved = read<{ app_races: Record<string, { slow_laps: number; facts: number; named: number; not_enough_evidence: number }> }>("../results/slow_page_check.json").app_races[id];
-    const rest = slow.laps.filter((l) => !l.facts.length), named = rest.filter((l) => slow.causes[investigate(brain, l).answer] !== UNSURE).length;
-    expect([slow.laps.length, slow.laps.length - rest.length, named, rest.length - named]).toEqual([saved.slow_laps, saved.facts, saved.named, saved.not_enough_evidence]);
+    const saved = read<{ app_races: Record<string, Record<string, number>> }>("../results/slow_page_check.json").app_races[id];
+    const rest = slow.laps.filter((l) => !l.facts.length), said = rest.filter((l) => slow.causes[investigate(brain, l).answer] !== UNSURE).length;
+    expect([slow.laps.length, slow.laps.length - rest.length, said, rest.length - said]).toEqual([saved.slow_laps, saved.facts, saved.says_something, saved.only_differences]);
   });
   it("penalties: the car is named when the source shows it, and otherwise the page says that it is not clear", () => {
     for (const c of cases.cases) for (const q of [c, ...c.similar]) {
@@ -103,24 +105,26 @@ describe.each(ids)("incident pages of %s", (id) => {
   });
 });
 
-describe("the agent in the browser", () => {
-  const cases = read<(Reading & { opened: number[]; cause: number; answer: number; chance: number })[]>("../results/slow_browser_cases.json");
-  it("opens the same checks and gives the same answer as Python on 200 cases", () => {
+describe("the reader in the browser", () => {
+  const cases = read<(Reading & { answer: number; chance: number; asked: number })[]>("../results/slow_browser_cases.json");
+  it("asks as many questions and gives the same answer as Python on 200 cases", () => {
     expect(cases.length).toBe(200);
     for (const c of cases) {
       const r = investigate(brain, c);
-      expect([...r.order, ...brain.start].sort((a, b) => a - b)).toEqual(c.opened);
-      expect(r.answer).toBe(c.answer);
-      expect(r.cause).toBe(c.cause);
-      expect(r.chances[r.cause]).toBeCloseTo(c.chance, 3);
+      expect([r.answer, r.order.length]).toEqual([c.answer, c.asked]);
+      expect(Math.max(...r.chances)).toBeCloseTo(c.chance, 3);
     }
   });
   it("never opens a check twice, and sees nothing of a closed one", () => {
-    const c = cases[0], all = new Set(Object.keys(brain.checks).map((_, k) => k));
-    expect(next(brain, c, all)).toBeNull();
-    const blank = { ...c, x: c.x.map((v, i) => (i < brain.opening ? v : 9)) };
-    expect([...state(brain, c, new Set())]).toEqual([...state(brain, blank, new Set())]);
-    expect(chances(brain, c, new Set([1, 2])).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
+    const start = new Set(brain.start);
+    for (const c of cases) {
+      const r = investigate(brain, c);
+      expect(new Set([...r.order, ...brain.start]).size).toBe(r.order.length + brain.start.length);
+      const sizes = Object.values(brain.checks), at = sizes.map((_, k) => brain.opening + sizes.slice(0, k).reduce((a, b) => a + b, 0));
+      const other = { ...c, x: c.x.map((v, i) => (i < brain.opening || brain.start.some((k) => i >= at[k] && i < at[k] + sizes[k]) ? v : 9)) };
+      expect(chances(brain, other, start)).toEqual(chances(brain, c, start));
+      expect(next(brain, other, start)).toBe(next(brain, c, start));
+    }
   });
 });
 

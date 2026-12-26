@@ -1,59 +1,50 @@
-/** The agent behind "why is this car slow?". Two small networks, learned in Python: one names the cause from the checks opened so far, the other picks the next check. */
-export type Layer = { w: number[]; b: number[] };
-/** `limit`: how sure the network must be to name a cause. `start`: the checks that read the timing facts, open from the beginning. */
-export type Brain = { limit: number; start: number[]; checks: Record<string, number>; causes: string[]; opening: number; hidden: number; namer: Layer[]; picker: Layer[] };
-/** `out`: causes that the timing data rules out on this lap. They never get a chance. */
+/** What a slow lap looks like, read by a small decision tree that was learned in Python from artificial faults. It asks one question at a time, and every question opens a check. */
+export type Node = { f: number; t: number; l: number; r: number; v: number[] };
+/** `limit`: how sure it must be to say anything. `start`: the checks that read the timing facts, open from the beginning. `kinds`: which cause each value of a node belongs to. */
+export type Brain = { limit: number; start: number[]; checks: Record<string, number>; causes: string[]; opening: number; kinds: number[]; nodes: Node[] };
+/** `out`: what is never said about this lap, because the timing data can show it or rules it out. */
 export type Reading = { x: number[]; can: number[]; out: number[] };
 export const UNSURE = "not enough evidence";
 
-function through(layers: Layer[], x: Float64Array): Float64Array {
-  let v = x;
-  layers.forEach(({ w, b }, k) => {
-    const n = v.length, out = new Float64Array(b.length);
-    for (let i = 0; i < out.length; i++) {
-      let s = b[i];
-      for (let j = 0; j < n; j++) s += w[i * n + j] * v[j];
-      out[i] = k < layers.length - 1 && s < 0 ? 0 : s;
-    }
-    v = out;
-  });
-  return v;
+/** Which check a column belongs to. Null for what is known before any check. */
+function checkOf(m: Brain, column: number): number | null {
+  const sizes = Object.values(m.checks);
+  let k = column - m.opening;
+  if (k < 0) return null;
+  for (let i = 0; i < sizes.length; i++) { if (k < sizes[i]) return i; k -= sizes[i]; }
+  return k;
 }
-/** What the agent has seen. A check that is not open, or that cannot be read, is zero everywhere. */
-export function state(m: Brain, r: Reading, open: ReadonlySet<number>): Float64Array {
-  const sizes = Object.values(m.checks), n = sizes.length, out = new Float64Array(m.opening + 2 * n + sizes.reduce((a, b) => a + b, 0));
-  for (let i = 0; i < m.opening; i++) out[i] = r.x[i];
-  let at = m.opening;
-  sizes.forEach((size, k) => {
-    const seen = open.has(k) && r.can[k] ? 1 : 0;
-    out[m.opening + k] = open.has(k) ? 1 : 0;
-    out[m.opening + n + k] = seen;
-    if (seen) for (let i = 0; i < size; i++) out[2 * n + at + i] = r.x[at + i];
-    at += size;
-  });
-  return out;
+/** Follows the questions as far as the open checks allow. `ask` is the check that the next question needs, or null at the end. */
+function walk(m: Brain, r: Reading, open: ReadonlySet<number>): { node: Node; ask: number | null } {
+  const width = r.x.length;
+  let node = m.nodes[0];
+  while (node.f >= 0) {
+    const check = checkOf(m, node.f);
+    if (check !== null && !open.has(check)) return { node, ask: check };
+    const v = node.f >= width ? r.can[node.f - width] : check === null || r.can[check] ? r.x[node.f] : 0;
+    node = m.nodes[Math.fround(v) <= node.t ? node.l : node.r];
+  }
+  return { node, ask: null };
 }
-/** The chance of each cause, adding up to one. */
+/** How often each kind of artificial fault was in the same place of the tree, without what is never said. Adds up to one. */
 export function chances(m: Brain, r: Reading, open: ReadonlySet<number>): number[] {
-  const v = through(m.namer, state(m, r, open)), top = Math.max(...v), e = [...v].map((a, i) => (r.out.includes(i) ? 0 : Math.exp(a - top))), sum = e.reduce((a, b) => a + b, 0);
-  return e.map((a) => a / sum);
+  const out = m.causes.map(() => 0), { v } = walk(m, r, open).node;
+  m.kinds.forEach((k, i) => { if (!r.out.includes(k)) out[k] = v[i]; });
+  const sum = out.reduce((a, b) => a + b, 0);
+  if (!sum) out[m.causes.indexOf(UNSURE)] = 1;
+  return out.map((a) => (sum ? a / sum : a));
 }
-/** The cause that is named: the likeliest one, or "not enough evidence" below the certainty limit. */
+/** The kind of fault that the lap looks most like, or "not enough evidence" below the certainty limit. */
 export function answer(m: Brain, p: number[]): number {
   const top = p.indexOf(Math.max(...p));
   return p[top] >= m.limit ? top : m.causes.indexOf(UNSURE);
 }
-/** The check to open next, or null when the agent stops. */
-export function next(m: Brain, r: Reading, open: ReadonlySet<number>): number | null {
-  const v = through(m.picker, state(m, r, open)), stop = v.length - 1;
-  let best = stop;
-  for (let k = 0; k < stop; k++) if (!open.has(k) && v[k] > v[best]) best = k;
-  return best === stop ? null : best;
-}
-/** The agent on its own, from any set of open checks. */
-export function investigate(m: Brain, r: Reading, from: Iterable<number> = m.start): { order: number[]; chances: number[]; cause: number; answer: number } {
+/** The check that the next question needs, or null when there is none. */
+export const next = (m: Brain, r: Reading, open: ReadonlySet<number>): number | null => walk(m, r, open).ask;
+/** All questions, from any set of open checks. */
+export function investigate(m: Brain, r: Reading, from: Iterable<number> = m.start): { order: number[]; chances: number[]; answer: number } {
   const open = new Set(from), order: number[] = [];
   for (let k = next(m, r, open); k !== null; k = next(m, r, open)) { open.add(k); order.push(k); }
   const p = chances(m, r, open);
-  return { order, chances: p, cause: p.indexOf(Math.max(...p)), answer: answer(m, p) };
+  return { order, chances: p, answer: answer(m, p) };
 }

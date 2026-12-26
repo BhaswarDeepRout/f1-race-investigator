@@ -24,13 +24,13 @@
  "races_where_better_than_random": 45,
  "app_races": {
   "2024-sao-paulo": {
-   "laps": 324,
-   "similar": 0.1284,
-   "similar_pedals": 0.1003,
-   "same_lap_time": 0.1513,
-   "same_lap_time_pedals": 0.1105,
-   "random": 0.1824,
-   "random_pedals": 0.1098
+   "laps": 304,
+   "similar": 0.1294,
+   "similar_pedals": 0.0993,
+   "same_lap_time": 0.1519,
+   "same_lap_time_pedals": 0.1103,
+   "random": 0.1815,
+   "random_pedals": 0.1085
   },
   "2025-abu-dhabi": {
    "laps": 173,
@@ -42,13 +42,13 @@
    "random_pedals": 0.1558
   },
   "2025-monaco": {
-   "laps": 265,
-   "similar": 0.3139,
-   "similar_pedals": 0.1999,
-   "same_lap_time": 0.4057,
-   "same_lap_time_pedals": 0.2291,
-   "random": 1.147,
-   "random_pedals": 0.2684
+   "laps": 181,
+   "similar": 0.1418,
+   "similar_pedals": 0.17,
+   "same_lap_time": 0.156,
+   "same_lap_time_pedals": 0.1858,
+   "random": 0.1884,
+   "random_pedals": 0.1922
   }
  }
 }

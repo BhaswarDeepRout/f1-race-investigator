@@ -36,7 +36,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
         <div>
           <table>
             <thead><tr><th scope="col">Season</th><th scope="col">Against</th><th scope="col">Middle race</th><th scope="col">95% range</th><th scope="col">Races</th></tr></thead>
-            <tbody>{d.seasons.map((s) => <tr key={s.year}><th scope="row">{s.year}</th><td>{s.mates.join(", ")}</td><td>{side(s.gap)}</td><td>{s.low.toFixed(2)} to {s.high.toFixed(2)}</td><td>{s.races}</td></tr>)}</tbody>
+            <tbody>{d.seasons.map((s) => <tr key={s.year}><th scope="row">{s.year}</th><td>{s.mates.map(last).join(", ")}</td><td>{side(s.gap)}</td><td>{s.low.toFixed(2)} to {s.high.toFixed(2)}</td><td>{s.races}</td></tr>)}</tbody>
           </table>
           <p>Each race gives one figure: the difference in true race pace to the teammate, with tyres, fuel, track and traffic taken out, in percent of the lap time. Both need at least {data.used} usable laps. The range comes from drawing whole races again.</p>
           <p>The teammate is the best way to take the car out, but the teammate changes too. A smaller gap can mean that one driver got quicker, that the other got slower, or that the teammate is a new one.</p>
@@ -56,7 +56,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
               </svg>
               {d.seasons.map((s, i) => <i key={s.year} className={s.year === year ? "this-year" : undefined} style={{ left: `${(X(i) / W) * 100}%`, top: `${(Y(s.gap) / H) * 100}%` }} />)}
             </div>
-            <ol>{d.seasons.map((s) => <li key={s.year} className={s.year === year ? "this-year" : undefined}><b>{s.year}</b><span>{s.mates.join(", ")}</span><small>{s.gap < 0 ? "−" : "+"}{Math.abs(s.gap).toFixed(2)}%</small></li>)}</ol>
+            <ol>{d.seasons.map((s) => <li key={s.year} className={s.year === year ? "this-year" : undefined}><b>{s.year}</b><span>{s.mates.map(last).join(", ")}</span><small>{s.gap < 0 ? "−" : "+"}{Math.abs(s.gap).toFixed(2)}%</small></li>)}</ol>
           </> : <p className="none">Not enough races with a teammate in any season up to {year}.</p>}
           <p className="cap">Each dot is the middle race of a season, and the grey line its 95% range. The names below are the teammates.</p>
         </div>

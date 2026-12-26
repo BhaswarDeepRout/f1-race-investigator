@@ -9,19 +9,15 @@ from f1ri.gitstore import ROOT
 
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
 FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
-         "slow_check", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check")
+         "slow_looks", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
-ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_check"))
+ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_looks"))
 FI, SI, PE, PR, PU = (R[n] for n in ("fingerprint", "similar_check", "perfect_check", "progress_check", "pressure_check"))
 WIN = {n: FI["scores"][n]["100%"] for n in (FI["winner"], "LightGBM on hand-made features")}
 unseen = [r["published_positions"] for r in R["replay_checks"]["unseen_races"].values()]
 total = sum(r["positions"] for r in unseen)
-PG = R["slow_page_check"]
-ALONE = [v for r, v in PG["network_alone_on_real_laps"].items() if r in SL["unseen"]["races"]]  # the network without being told the facts
-NAMED = sum(v["named"] for v in ALONE)
-FAULTS = SL["unseen"]["fault_sizes_never_seen"]
-OPEN = str(FAULTS["on_its_own"]["compared_after"])
+PG, LOOKS = R["slow_page_check"]["app_races"], SL["unseen"][SL["reader"]]
 
 
 def points(x):
@@ -55,11 +51,10 @@ NUMBERS = {
                      stalways=round(100 * ST["all"]["always_no_penalty_on_the_answered"])),
     "consistency": dict(conear=CO["nearest"], cocases=CO["all"]["cases"], cosim=round(100 * CO["all"]["similar_agree"]), corand=round(100 * CO["all"]["random_agree"]),
                         colow=points(CO["better_by"]["low"]), cohigh=points(CO["better_by"]["high"])),
-    "slow": dict(slraces=len(SL["unseen"]["races"]), slright=round(100 * FAULTS["on_its_own"]["right"]["value"]), slchecks=f"{FAULTS['on_its_own']['checks']:.1f}",
-                 slplan=round(100 * FAULTS["after"][OPEN]["plan_order"]), sltree=round(100 * FAULTS["after"][OPEN]["decision_tree"]), slall=round(100 * FAULTS["all_checks"]),
-                 sllimit=round(100 * PG["limit"]), slevents=sum(v["laps"] for v in ALONE), slnamed=NAMED, slreal=round(100 * sum(v["named"] * v["right_when_named"] for v in ALONE) / NAMED),
-                 sltright=sum(v["traffic"]["right"] for v in ALONE), sltnamed=sum(v["traffic"]["named"] for v in ALONE), slapp=sum(v["named"] for v in PG["app_races"].values()),
-                 slrest=sum(v["slow_laps"] - v["facts"] for v in PG["app_races"].values())),
+    "slow": dict(slcases=f"{LOOKS['cases']:,}", slraces=len(SL["unseen"]["by_race"]), sllimit=round(100 * SL["limit"]), slsays=round(100 * LOOKS["says_something"]),
+                 slright=round(100 * LOOKS["right_when_it_does"]), slall=round(100 * LOOKS["right"]),
+                 slrule=round(100 * SL["unseen"]["rule"]["right"]), slnet=round(100 * SL["unseen"]["network"]["right"]),
+                 sllike=sum(v["says_something"] for v in PG.values()), slrest=sum(v["slow_laps"] - v["facts"] for v in PG.values())),
     "mistakes": dict(mifound=MI["unseen"]["finder"]["flagged"], miboth=MI["unseen"]["finder"]["both"], milab=MI["unseen"]["finder"]["labelled"],
                      miwere="was" if MI["unseen"]["finder"]["both"] == 1 else "were",
                      milap=MI["unseen"]["lap_at_least_0_7_slow"]["flagged"]),
@@ -82,7 +77,7 @@ BEATS = {"tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_l
          "strategist": GAME["within_range"] >= 0.75 and GAME["better_than_nothing_changes"]["low"] > 0,
          "stewards": ST["regression_better_by"]["low"] > 0, "consistency": CO["better_by"]["low"] > 0, "limits": LI["unseen"]["share"] >= 0.95,
          "mistakes": MI["unseen"]["finder"]["both"] >= MI["unseen"]["finder"]["labelled"] / 2 and MI["unseen"]["finder"]["flagged"] < MI["unseen"]["lap_at_least_0_7_slow"]["flagged"],
-         "slow": min(FAULTS["on_its_own"][k]["low"] for k in ("better_than_tree", "better_than_plan_order")) > 0 and sum(v["named"] * v["right_when_named"] for v in ALONE) / NAMED >= 0.75,
+         "slow": SL["gains"]["tree minus rule"]["low"] > 0,
          "fingerprint": FI["differences_in_driver_right"][f"{FI['winner']} minus LightGBM on hand-made features"]["100%"]["low"] > 0 and FI["more_than_the_team"][FI["winner"]]["low"] > 0,
          "similar": SI["better_than_random_s"]["low"] > 0, "perfect": PE["share"] >= 0.99, "progress": PR["better_than_shuffled"]["low"] > 0,
          "pressure": any(v["drivers_differ"] for v in PU["kinds"].values()),
@@ -142,14 +137,12 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     v = MI["app_races"][i]
     HERE[i]["mistakes"] = f"Of {v['laps']} laps labelled here, {v['finder']['labelled'] or 'none'} looked like a mistake. The finder picked {v['finder']['flagged'] or 'none'}"\
                           + (f", {v['finder']['both'] or 'none'} of them labelled as one." if v["finder"]["flagged"] else ".")
-    v, own = PG["app_races"][i], PG["network_alone_on_real_laps"][i]
-    HERE[i]["slow"] = f"The timing data explains {v['facts']} of {v['slow_laps']} slow laps. On the other {v['slow_laps'] - v['facts']}, "\
-                      f"the network names a cause on {v['named'] or 'none'} "\
-                      f"and says \"not enough evidence\" on {v['not_enough_evidence']}. On its own, without being told the facts, it named a cause on {own['named']} of the "\
-                      f"{own['laps']} explained laps "\
-                      f"and was right in "\
-                      f"{100 * own['right_when_named']:.0f}% of these. It named {own['traffic']['named'] or 'none'} of {own['traffic']['laps']} laps in traffic"
-    HERE[i]["slow"] += (f", {own['traffic']['right'] or 'none'} of them rightly." if own["traffic"]["named"] else ".")
+    v, own = PG[i], SL["app"]["by_race"].get(i)
+    HERE[i]["slow"] = f"The timing data explains {v['facts']} of {v['slow_laps']} slow laps. Of the other {v['slow_laps'] - v['facts']}, "\
+                      f"{v['says_something']} look most like one of our artificial faults, "\
+                      f"and for {v['only_differences']} the page only lists what was measured differently. "
+    HERE[i]["slow"] += (f"On {own['cases']} artificial faults at this circuit, it is right in {100 * own['right_when_it_does']:.0f}% of those for which it says something." if own
+                        else "The track was wet, so no artificial faults could be made here to test it.")
     v = R["fingerprint_races"]["app_races"][i]
     HERE[i]["fingerprint"] = f"It names the right driver in {100 * v['right']:.0f}% of {v['corners']:,} corners, "\
                              f"against {100 * v['lightgbm']:.0f}% for LightGBM and {100 * v['chance']:.0f}% by guessing. "\
@@ -171,7 +164,8 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     HERE[i]["pressure"] += f", and in the rain {v['rain']['miss_s']['driver']:.2f} s and {v['rain']['miss_s']['own_laps']:.2f} s." if v["rain"] else ". It did not rain."
 
 ENOUGH = 10  # real positive cases that a check needs before it can pass or fail
-POSITIVES = {"mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"], "slow": sum(v["laps"] for v in ALONE)}
+POSITIVES = {"mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"]}
+ARTIFICIAL = {"slow"}  # no real case can be checked, so the check neither passes nor fails
 out, app = [], {}
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):
     row = {k: f[k] for k in ("n", "name", "group", "starts_with", "checked_against")}
@@ -179,18 +173,21 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
         check, weakness, least = (f[k].format(**NUMBERS[f["id"]]) for k in ("check", "weakness", "least"))
         here = {i: v[f["id"]] for i, v in HERE.items() if f["id"] in v}
         few, ok = POSITIVES.get(f["id"], ENOUGH) < ENOUGH, bool(BEATS[f["id"]])
-        state = "round 1 done, too few cases to tell" if few else "round 1 done" if ok else "round 1 done, its check failed"
-        row |= dict(state=state, passed_its_check=None if few else ok,
+        made = f["id"] in ARTIFICIAL
+        state = "round 1 done, too few cases to tell" if few else "round 1 done, checked on artificial faults only" if made else "round 1 done" if ok else "round 1 done, its check failed"
+        row |= dict(state=state, passed_its_check=None if few or made else ok,
                     points={p: "done" for p in POINTS} | dict(page="works on a phone; its full animation comes in round 3"),
                     question=f["question"], least=least, check=check, weakness=weakness, in_the_app=here)
         app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "related")} | dict(
-            state="too few cases to tell" if few else "passed" if ok else "did not beat its baseline", least=least, check=check, weakness=weakness, here=here)
+            state="too few cases to tell" if few else "checked on artificial faults only" if made else "passed" if ok else "did not beat its baseline",
+            least=least, check=check, weakness=weakness, here=here)
     else:
         row |= dict(state="not started", points={p: "to do" for p in POINTS})
     out.append(row)
 (ROOT / "results" / "features.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "features.json").write_text(json.dumps(app, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 shown = dict(what_if={i: v["what_if"] for i, v in S["app_races"].items()}, game={i: v["game"] for i, v in S["app_races"].items()}, forecast=F["app_races"])
+(ROOT / "web" / "src" / "lib" / "looks.json").write_text(json.dumps(LOOKS, indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "simulated.json").write_text(json.dumps(shown, indent=1) + "\n", encoding="utf-8", newline="\n")
 for f in app.values():
     print(f["name"], "|", f["check"], *(f"\n    {i}: {v}" for i, v in f["here"].items()))

@@ -38,13 +38,13 @@
   "name": "Why is this car slow? agent",
   "group": "Incidents",
   "starts_with": "Small neural network",
-  "checked_against": "Fixed checklist, decision tree",
+  "checked_against": "Hand-written rule, neural network",
   "id": "slow",
   "path": "incidents/slow",
-  "question": "What most likely made this lap slow?",
+  "question": "What does the timing data show about a slow lap, and if nothing, which artificial fault does it look like?",
   "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "The timing data comes first. Its facts are true by the rule that defines them, so they are not counted as a success. The network was tested on its own: on artificial faults in {slraces} unseen races it finds the cause in {slright}% after {slchecks} checks on average, against {slplan}% for a fixed order and {sltree}% for a decision tree after as many. Real laps are harder. So it names a cause only when it is at least {sllimit}% sure, a limit chosen on three other races. On {slevents} real laps with a known cause that it was not told, it named one on {slnamed} and was right in {slreal}% of these, but on only {sltright} of the {sltnamed} laps in traffic that it named.",
-  "weakness": "When the timing data does not explain a lap, the network is almost never sure enough: in the three races of the app it names a cause on {slapp} of {slrest} such laps. A loss of power, a damaged car or an order to save fuel cannot be checked with public data. The network learned from faults that we made ourselves, and it does not recognise most traffic.",
+  "check": "Checked on artificial faults only. The page was tested exactly as it runs, on {slcases} artificial faults in {slraces} unseen races: the four timing checks are open, and nothing is said that the timing data can show or rules out. Above {sllimit}% certainty it says what a lap looks most like. It does so for {slsays}% of these faults and is right in {slright}% of those. Over all of them, the small decision tree is right in {slall}%, against {slrule}% for a hand-written rule and {slnet}% for the neural network with its agent. So the simpler tree is used. The facts of the timing data are true by the rule that defines them and are not counted as a success.",
+  "weakness": "No real lap has a known cause of this kind, so nothing here can be checked on real laps. The tree only knows faults that we made ourselves. In the three races of the app, it finds {sllike} of {slrest} unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
   "related": [
    "mistakes",
    "tyres"
@@ -346,7 +346,7 @@
   "id": "similar",
   "path": "drivers/similar",
   "question": "Which laps by other drivers look most like this one?",
-  "least": "Two laps with at most 10% missing readings and all three sector times, and at least 20 laps by other teams on the same kind of tyre to choose from.",
+  "least": "Two clean laps, without a flag or a pit stop, with at most 10% missing readings and all three sector times, and at least 20 such laps by other teams on the same kind of tyre to choose from.",
   "check": "In {siraces} unseen races, the five closest laps lose their time in the same sectors: they are {sinear} s apart in how the time splits over the sectors, against {sirandom} s for random laps of the same race and {sitime} s for laps with the same lap time. The closest laps were nearer than random ones in {siwins} of {siraces} races. Sector times are not read by the distance.",
   "weakness": "Alike in speed does not mean driven alike. The pedals agree only a little better than on random laps: they differ on {sipedal}% of the lap, against {sirandpedal}%.",
   "related": [

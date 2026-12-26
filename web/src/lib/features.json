@@ -44,19 +44,19 @@
   "name": "Why is this car slow? agent",
   "group": "Incidents",
   "path": "incidents/slow",
-  "question": "What most likely made this lap slow?",
+  "question": "What does the timing data show about a slow lap, and if nothing, which artificial fault does it look like?",
   "related": [
    "mistakes",
    "tyres"
   ],
-  "state": "passed",
+  "state": "checked on artificial faults only",
   "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "The timing data comes first. Its facts are true by the rule that defines them, so they are not counted as a success. The network was tested on its own: on artificial faults in 3 unseen races it finds the cause in 87% after 2.9 checks on average, against 34% for a fixed order and 37% for a decision tree after as many. Real laps are harder. So it names a cause only when it is at least 95% sure, a limit chosen on three other races. On 535 real laps with a known cause that it was not told, it named one on 276 and was right in 94% of these, but on only 2 of the 16 laps in traffic that it named.",
-  "weakness": "When the timing data does not explain a lap, the network is almost never sure enough: in the three races of the app it names a cause on 5 of 656 such laps. A loss of power, a damaged car or an order to save fuel cannot be checked with public data. The network learned from faults that we made ourselves, and it does not recognise most traffic.",
+  "check": "Checked on artificial faults only. The page was tested exactly as it runs, on 1,008 artificial faults in 3 unseen races: the four timing checks are open, and nothing is said that the timing data can show or rules out. Above 50% certainty it says what a lap looks most like. It does so for 77% of these faults and is right in 86% of those. Over all of them, the small decision tree is right in 80%, against 66% for a hand-written rule and 70% for the neural network with its agent. So the simpler tree is used. The facts of the timing data are true by the rule that defines them and are not counted as a success.",
+  "weakness": "No real lap has a known cause of this kind, so nothing here can be checked on real laps. The tree only knows faults that we made ourselves. In the three races of the app, it finds 202 of 656 unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
   "here": {
-   "2024-sao-paulo": "The timing data explains 237 of 324 slow laps. On the other 87, the network names a cause on 2 and says \"not enough evidence\" on 85. On its own, without being told the facts, it named a cause on 174 of the 237 explained laps and was right in 100% of these. It named none of 22 laps in traffic.",
-   "2025-abu-dhabi": "The timing data explains 113 of 305 slow laps. On the other 192, the network names a cause on 1 and says \"not enough evidence\" on 191. On its own, without being told the facts, it named a cause on 32 of the 113 explained laps and was right in 97% of these. It named 4 of 59 laps in traffic, 3 of them rightly.",
-   "2025-monaco": "The timing data explains 386 of 763 slow laps. On the other 377, the network names a cause on 2 and says \"not enough evidence\" on 375. On its own, without being told the facts, it named a cause on 115 of the 386 explained laps and was right in 94% of these. It named 4 of 203 laps in traffic, none of them rightly."
+   "2024-sao-paulo": "The timing data explains 237 of 324 slow laps. Of the other 87, 29 look most like one of our artificial faults, and for 58 the page only lists what was measured differently. The track was wet, so no artificial faults could be made here to test it.",
+   "2025-abu-dhabi": "The timing data explains 113 of 305 slow laps. Of the other 192, 28 look most like one of our artificial faults, and for 164 the page only lists what was measured differently. On 336 artificial faults at this circuit, it is right in 88% of those for which it says something.",
+   "2025-monaco": "The timing data explains 386 of 763 slow laps. Of the other 377, 145 look most like one of our artificial faults, and for 232 the page only lists what was measured differently. On 336 artificial faults at this circuit, it is right in 79% of those for which it says something."
   }
  },
  "fingerprint": {
@@ -348,13 +348,13 @@
    "fingerprint"
   ],
   "state": "passed",
-  "least": "Two laps with at most 10% missing readings and all three sector times, and at least 20 laps by other teams on the same kind of tyre to choose from.",
+  "least": "Two clean laps, without a flag or a pit stop, with at most 10% missing readings and all three sector times, and at least 20 such laps by other teams on the same kind of tyre to choose from.",
   "check": "In 45 unseen races, the five closest laps lose their time in the same sectors: they are 0.15 s apart in how the time splits over the sectors, against 0.24 s for random laps of the same race and 0.19 s for laps with the same lap time. The closest laps were nearer than random ones in 45 of 45 races. Sector times are not read by the distance.",
   "weakness": "Alike in speed does not mean driven alike. The pedals agree only a little better than on random laps: they differ on 12.9% of the lap, against 14.1%.",
   "here": {
-   "2024-sao-paulo": "For the 324 laps offered here, the closest ones are 0.13 s apart in how the time splits over the sectors, against 0.18 s for random laps and 0.15 s for laps with the same lap time.",
+   "2024-sao-paulo": "For the 304 laps offered here, the closest ones are 0.13 s apart in how the time splits over the sectors, against 0.18 s for random laps and 0.15 s for laps with the same lap time.",
    "2025-abu-dhabi": "For the 173 laps offered here, the closest ones are 0.16 s apart in how the time splits over the sectors, against 0.27 s for random laps and 0.21 s for laps with the same lap time.",
-   "2025-monaco": "For the 265 laps offered here, the closest ones are 0.31 s apart in how the time splits over the sectors, against 1.15 s for random laps and 0.41 s for laps with the same lap time."
+   "2025-monaco": "For the 181 laps offered here, the closest ones are 0.14 s apart in how the time splits over the sectors, against 0.19 s for random laps and 0.16 s for laps with the same lap time."
   }
  },
  "progress": {

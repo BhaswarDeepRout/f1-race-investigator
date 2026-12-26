@@ -50,7 +50,7 @@ export function progressSay(d: Progress, code: string, year: number, last: Name)
   const known = now ? `In the middle race of ${year}, ${who} was ${side(now.gap)} than ${list(now.mates.map(last))}${now.low < 0 && now.high > 0 ? ", but the range includes level" : ""}.` : `In ${year}, ${who} has too few races with a teammate to compare.`;
   if (!then.length) return `${known} There is no earlier season to compare with.`;
   const old = then[then.length - 1];
-  return `${known} In ${old.year}, against ${list(old.mates)}, it was ${side(old.gap)}. No progress can be shown from this: over all drivers, the real order of the seasons did not predict the next one reliably better than a shuffled order.`;
+  return `${known} In ${old.year}, against ${list(old.mates.map(last))}, it was ${side(old.gap)}. No progress can be shown from this: over all drivers, the real order of the seasons did not predict the next one reliably better than a shuffled order.`;
 }
 
 // --- Pressure and rain ---
@@ -58,7 +58,12 @@ export const PRESSURE: Record<PressureKind, { name: string; when: string }> = {
   behind: { name: "A car close behind", when: "with a car less than a second behind" }, last: { name: "The last 10 laps", when: "in the last 10 laps" }, rain: { name: "Rain", when: "in the rain" },
 };
 const moved = (v: number) => (Math.abs(v) < 0.005 ? "neither gained nor lost time" : `${v > 0 ? "lost" : "gained"} ${secs(v)} a lap`);
-export function pressureSay(d: Pressure, code: string, kind: PressureKind, year: number, last: Name): string {
+/** At Monaco nobody can get past, so cars drove slowly on purpose to make room for a teammate's stop, and slow cars had queues behind them. */
+const SLOW_ON_PURPOSE = " This is not pressure: at Monaco some cars drove slowly on purpose, and others had a queue behind them because they were already slow.";
+export function pressureSay(d: Pressure, code: string, kind: PressureKind, year: number, last: Name, monaco = false): string {
+  return `No difference between drivers could be shown. ${pressureNumbers(d, code, kind, year, last)}${monaco && kind !== "rain" ? SLOW_ON_PURPOSE : ""}`;
+}
+function pressureNumbers(d: Pressure, code: string, kind: PressureKind, year: number, last: Name): string {
   const q = d.drivers[code], k: Change = q.kinds[kind], who = last(code), w = PRESSURE[kind].when;
   if (kind === "rain") {
     const here = k.here === null ? `In this race there are too few laps on which both ${who} and the teammate were on tyres for the wet.` : `In this race, ${who} ${moved(k.here)} in the rain, set against the usual gap to the teammate in dry races.`;

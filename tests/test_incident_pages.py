@@ -12,6 +12,7 @@ from f1ri import faults as F
 from f1ri import gitstore as g
 from f1ri import laps as L
 from f1ri import limits as K
+from f1ri import looks as K2
 from f1ri import mistakes as M
 from f1ri import slow as S
 from f1ri import steward as W
@@ -176,13 +177,33 @@ def test_a_ruled_out_cause_never_gets_a_chance_and_an_unsure_network_names_nothi
     assert set(A.answers(p, 1.01).tolist()) == {F.CAUSES.index("not enough evidence")}
 
 
-def test_the_certainty_limit_is_the_one_that_the_written_rule_gives():
-    r = read(RESULTS / "slow_limit.json")
-    assert r["chosen_on"] == S.RACES["develop"]
-    table = r["starts"][r["start"]]["by_limit"]
-    enough = [int(k) for k, v in table.items() if all(q["right"] is not None and q["right"] >= r["needed"] for q in v.values())]
-    assert r["limit"] == (min(enough) if enough else 95) / 100 and read(WEB / "slow-agent.json")["limit"] == r["limit"]
-    assert all(v["named_although_ruled_out"] == 0 for v in read(RESULTS / "slow_page_check.json")["app_races"].values())
+def test_the_simplest_reader_that_is_good_enough_is_used_and_only_its_score_is_quoted():
+    r, page, web = read(RESULTS / "slow_looks.json"), read(RESULTS / "slow_page_check.json"), read(WEB / "slow-reader.json")
+    best = "tree" if r["gains"]["tree minus rule"]["low"] > 0 else "rule"
+    assert r["reader"] == ("network" if r["gains"][f"network minus {best}"]["low"] > 0 else best)
+    enough = [int(k) for k, v in r["by_limit"].items() if v["right_when_it_does"] is not None and v["right_when_it_does"] >= 0.8]
+    assert r["limit"] == page["limit"] == web["limit"] == (min(enough) if enough else 95) / 100
+    assert all(v["left_out_but_said"] == 0 for v in page["app_races"].values())
+    f = next(x for x in read(RESULTS / "features.json") if x["n"] == 3)
+    assert "artificial faults only" in f["state"] and f["passed_its_check"] is None and "87% after" not in f["check"]
+    assert f"right in {100 * r['unseen'][r['reader']]['right_when_it_does']:.0f}% of those" in f["check"]
+
+
+def test_what_the_timing_data_can_show_is_never_what_a_lap_looks_like():
+    age = np.array([5.0, 20.0, 5.0])
+    out = K2.left_out(age, np.array([8.0, 8.0, np.nan]))
+    for c in F.FACTS:
+        assert out[:, F.CAUSES.index(c)].all()
+    assert out[:, F.CAUSES.index("tyre wear")].tolist() == [True, False, False]
+    p = K2.without(np.eye(len(F.CAUSES))[[F.CAUSES.index("pit stop")] * 3], out)
+    assert (p.argmax(1) == K2.NONE).all() and np.allclose(p.sum(1), 1)
+
+
+def test_the_hand_written_rule_reads_the_recipes_it_was_written_for():
+    x, can = np.zeros((2, F.START + F.WIDTH)), np.ones((2, len(F.NAMES)))
+    x[0, F.START + F.AT["straights"].start] = -1.5  # 15 km/h slower at the end of the straights
+    p = K2.by_rule(x, can, K2.left_out(np.zeros(2), np.zeros(2)))
+    assert p.argmax(1).tolist() == [F.CAUSES.index("loss of power"), K2.NONE]
 
 
 # --- Mistake finder ---

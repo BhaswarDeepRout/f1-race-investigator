@@ -199,10 +199,10 @@ await Promise.all([
     await w.locator(".checks button").nth(4).click();
     const own = await w.locator('.checks [aria-pressed="true"]').count();
     await press(w, "Start again");
-    await press(w, "Let the agent choose");
-    await w.waitForFunction(() => /stopped by itself|does not name a cause/.test(document.querySelector(".causes").innerText));
+    await press(w, "Find out step by step");
+    await w.waitForFunction(() => /Looks most like our artificial|Like none of our artificial/.test(document.querySelector(".causes").innerText));
     const opened = await w.locator('.checks [aria-pressed="true"]').count(), told = Number((await w.locator(".strip .in > div").nth(2).locator("b").innerText()));
-    behaviour["why is this car slow: a visitor can open a check, and the agent opens as many as it says and stops"] = own === 5 && opened - 4 === told ? true : `${own} ${opened} ${told}`;
+    behaviour["why is this car slow: a visitor can open a check, and the questions open as many as it says and stop"] = own === 5 && opened - 4 === told ? true : `${own} ${opened} ${told}`;
     await w.context().close();
     // The driver pages keep the driver, and a newcomer gets no answer from the fingerprint.
     const f = await (await hidden.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage(), wrong = [];

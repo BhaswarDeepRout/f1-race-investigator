@@ -10,7 +10,7 @@ import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { Pick, useDriver } from "../ui/Pick";
 import { useTrack } from "../ui/useTrack";
 
-const TITLE = "Who loses time under pressure?", KINDS: PressureKind[] = ["behind", "last", "rain"];
+const TITLE = "Lap times under pressure and in rain", KINDS: PressureKind[] = ["behind", "last", "rain"];
 export default function PressureRain({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<Pressure>(shown && `races/${shown.race.id}-pressure.json`);
   return shown && data ? <Page key={shown.race.id} {...shown} data={data} query={query} /> : <Loading race={race} title={TITLE} />;
@@ -31,7 +31,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Pressure; 
     <span className="axis">{v !== null && <i style={{ left: `${Math.min(50, X(v))}%`, width: `${Math.abs(X(v) - 50)}%`, background: red ? "#ff3b2e" : "#6a6972" }} />}{range && <em style={{ left: `${X(range[0])}%`, width: `${X(range[1]) - X(range[0])}%` }} />}</span>
   );
   return (
-    <Feature id="pressure" race={race.id} title={TITLE} say={pressureSay(data, code, kind, year, last)}
+    <Feature id="pressure" race={race.id} title={TITLE} say={pressureSay(data, code, kind, year, last, race.id === "2025-monaco")}
       facts={[{ value: k.here === null ? "–" : `${signed(k.here)} s`, label: `${last(code)} in this race. Plus is time lost` }, { value: k.season ? `${signed(k.season.change)} s` : "–", label: k.season ? `Average of ${k.races} races in ${year}` : `Fewer than ${kind === "rain" ? data.rainy : data.races} races in ${year}` },
         { value: d.close.length, label: `Laps begun with a car less than ${data.close} second behind` }]}
       notes={<details>

@@ -503,3 +503,11 @@ drawing whole races again, so each race counts once.
 - **Certainty.** The lowest of 50%, 55% and so on up to 95% at which "looks most like" is right in at least 4 of 5 of the 2023 faults for which it is said.
 - **Score.** Only the score of the chosen reader in this set-up is quoted: on the artificial faults of the three unseen races, all six kinds and "not enough evidence", sizes seen and not seen in training. The app's races are reported alone. Tyre wear and traffic together are left out, because the page would show the traffic first.
 - **State.** No real lap has a known cause of these six kinds, so the check says nothing about real laps. The state is "checked on artificial faults only".
+
+**Results of these changes** (`results/slow_looks.json`, `slow_page_check.json`, `similar_check.json`).
+
+- **Slow laps.** On the artificial faults of 2023 the hand-written rule is right in 57.8%, the decision tree in 76.1% and the network with its agent in 70.0%. The tree beats the rule (0.151 to 0.215), and the network is worse than the tree (−0.086 to −0.034). So the tree is used, and the network, its agent and its reinforcement learning no longer run on the page.
+  The lowest certainty with at least 4 of 5 right is 50%. On 1,008 artificial faults of the three unseen races the tree is right in 79.7%; it says something for 76.7% and is right in 86.5% of those. The network is right in 70.4% there. At Abu Dhabi 2025 it is right in 88.4% of what it says, and at Monaco 2025 in 78.8%. São Paulo 2024 was wet, so no faults could be made.
+  In the app, 202 of 656 unexplained laps look most like a fault, and the other 454 only get a list. The older scores in `slow_check.json` belong to another set-up and are quoted nowhere.
+- **Find similar laps.** Only clean laps are offered and searched. The check on unseen races used clean laps already and gives the same figures. For the app's races, Monaco changes most: 181 laps instead of 265, and 0.14 s against 0.19 s for random laps, where it was 0.31 s against 1.15 s with slow laps in between. The closest match has the same lap number for 9 laps there, not 83.
+- **Pressure and rain** begins with "No difference between drivers could be shown", its title promises nothing, and Monaco gets its own warning. **Driver progress** writes every teammate's name.

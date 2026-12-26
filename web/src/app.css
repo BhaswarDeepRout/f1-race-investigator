@@ -450,8 +450,9 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .causes { padding-top: 24px; }
 .causes li { display: grid; grid-template-columns: minmax(0, 1fr) 120px 48px; gap: 14px; align-items: center; min-height: 40px; font-weight: 650; }
 .causes li i { margin: 0; position: relative; }
-.causes li i::after { content: ""; position: absolute; left: var(--limit); top: -3px; bottom: -3px; width: 2px; background: #fff; }
 .causes ol { margin: 6px 0 10px; }
+.causes .differs li { display: block; min-height: 0; padding: 9px 0; border-top: 1px solid var(--line); font-weight: 600; }
+.causes .differs { margin: 12px 0 4px; }
 .shown li { min-height: 0; display: block; padding: 14px 18px; margin: 10px 0; background: var(--red); font-size: 20px; font-weight: 750; line-height: 1.25; }
 .causes li em { background: #6a6972; }
 .causes li.top { font-weight: 850; font-size: 20px; line-height: 1.15; }
@@ -473,7 +474,6 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .shape { position: relative; margin-bottom: 2px; }
 .shape > span { position: absolute; left: 12px; top: 8px; font-size: 14px; font-weight: 700; color: #cfccce; }
 .corner .shape svg { height: 150px; }
-.named li i::after { display: none; }
 .turn-at { position: relative; }
 .turn-at span:nth-child(2) { position: absolute; transform: translateX(-50%); }
 .named .nm { display: flex; align-items: center; gap: 10px; }

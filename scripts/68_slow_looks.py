@@ -13,7 +13,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 from sklearn.tree import DecisionTreeClassifier
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -77,14 +76,59 @@ def readers(tree, nets, d):
 def score(p, d, limit, more=None):
     cause, race = d[2], d[4]
     top, said = p.argmax(1), (p.max(1) >= limit) & (p.argmax(1) != K.NONE)
-    r = dict(cases=len(cause), right=round(float((top == cause).mean()), 3), says_something=round(float(said.mean()), 3), right_when_it_does=round(float((top == cause)[said].mean()), 3) if said.any() else None)
+    r = dict(cases=len(cause), right=round(float((top == cause).mean()), 3), says_something=round(float(said.mean()), 3),
+             right_when_it_does=round(float((top == cause)[said].mean()), 3) if said.any() else None)
     if more is not None:
         r["checks_after_the_four"] = round(float(np.mean(more)), 2)
     r["kinds"] = {F.CAUSES[k]: dict(cases=int((cause == k).sum()), said=int(((top == k) & said).sum()), right=int(((top == k) & said & (cause == k)).sum())) for k in K.KINDS if k != K.NONE}
     return r, race
 
 
+def tables(tree):
+    """The tree for the website: for every question its column and limit and where to go on, and at every place how often each kind was there in training."""
+    t = tree.tree_
+    v = t.value[:, 0] / t.value[:, 0].sum(1, keepdims=True)
+    return [dict(f=int(t.feature[i]), t=round(float(t.threshold[i]), 6), l=int(t.children_left[i]), r=int(t.children_right[i]), v=[round(float(a), 5) for a in v[i]]) for i in range(t.node_count)]
+
+
+def export():
+    rule, tree = json.loads((g.ROOT / "results" / "slow_looks.json").read_text(encoding="utf-8")), grown()
+    assert rule["reader"] == "tree"
+    brain = dict(limit=rule["limit"], start=[F.NAMES.index(k) for k in F.FIRST], checks=F.CHECKS, causes=F.CAUSES, opening=F.START, kinds=tree.classes_.tolist(), nodes=tables(tree))
+    (g.ROOT / "web" / "public" / "data" / "slow-reader.json").write_text(json.dumps(brain, separators=(",", ":")), encoding="utf-8", newline="\n")
+
+    def read(x, can, out):
+        c, p = K.columns(x, can), np.zeros((len(x), len(F.CAUSES)))
+        p[:, tree.classes_] = tree.predict_proba(c)
+        p = K.without(p, out)
+        return p, np.where(p.max(1) >= rule["limit"], p.argmax(1), K.NONE), K.asked(tree, c)
+
+    page, real = {}, []
+    for r in S.RACES["app"]:
+        laps = json.loads((g.ROOT / "web" / "public" / "data" / "races" / f"{r}-slow.json").read_text(encoding="utf-8"))["laps"]
+        rest = [q for q in laps if not q["facts"]]
+        x, can, out = np.array([q["x"] for q in rest]), np.array([q["can"] for q in rest]), np.array([[k in q["out"] for k in range(len(F.CAUSES))] for q in rest])
+        _, a, _ = read(x, can, out)
+        first = [q["facts"][0] for q in laps if q["facts"]]
+        page[r] = dict(slow_laps=len(laps), facts=len(first), by_fact={k: first.count(k) for k in F.FACTS if k in first},
+                       looks_like={F.CAUSES[k]: int((a == k).sum()) for k in sorted(set(a)) if k != K.NONE},
+                       says_something=int((a != K.NONE).sum()), only_differences=int((a == K.NONE).sum()), left_out_but_said=int(out[np.arange(len(a)), a].sum()))
+        real += list(zip(x, can, out))
+    M.write("slow_page_check.json", dict(limit=rule["limit"], app_races=page))
+    x, can, _, out, _, _ = load([CASES / f"{r}.npz" for r in S.RACES["unseen"]])
+    rng = np.random.default_rng(4)
+    some = [(x[i], can[i], out[i]) for i in rng.choice(len(x), 100, False)] + [real[i] for i in rng.choice(len(real), 100, False)]
+    x, can, out = (np.array([q[k] for q in some]) for k in range(3))
+    x = x.astype(float).round(2)
+    p, a, n = read(x, can, out)
+    rows = [dict(x=x[i].tolist(), can=[int(v) for v in can[i]], out=np.flatnonzero(out[i]).tolist(), answer=int(a[i]), chance=round(float(p[i].max()), 4),
+                 asked=int(n[i])) for i in range(200)]
+    (g.ROOT / "results" / "slow_browser_cases.json").write_text(json.dumps(rows, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "export":
+        export()
     if sys.argv[1] == "cases":
         OUT.mkdir(exist_ok=True)
         with ProcessPoolExecutor(5) as ex:
@@ -94,7 +138,7 @@ if __name__ == "__main__":
         d = load(M.years(2023))
         p = {k: v[0] for k, v in readers(tree, nets, d).items()}
         ok = {k: (v.argmax(1) == d[2]).astype(float) for k, v in p.items()}
-        gains = {"tree minus rule": M.ranged(ok["tree"] - ok["rule"], d[4]), "network minus tree": M.ranged(ok["network"] - ok["tree"], d[4]), "network minus rule": M.ranged(ok["network"] - ok["rule"], d[4])}
+        gains = {f"{a} minus {b}": M.ranged(ok[a] - ok[b], d[4]) for a, b in (("tree", "rule"), ("network", "tree"), ("network", "rule"))}
         best = "tree" if gains["tree minus rule"]["low"] > 0 else "rule"
         best = "network" if gains[f"network minus {best}"]["low"] > 0 else best
         q, table = p[best], {}

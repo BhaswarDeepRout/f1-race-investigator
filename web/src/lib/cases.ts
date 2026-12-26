@@ -120,13 +120,32 @@ export function readingSay(name: string, v: number[], can: boolean): string {
 }
 const FACT: Record<string, string> = { "pit stop": "a pit stop", flags: "a flag or safety car", weather: "rain or tyres for the wet, and a slower field", traffic: "a slower car ahead that held this one up" };
 export const fact = (f: string) => FACT[f];
-/** What the timing data shows comes first, and then the network is not asked. */
-export function slowSay(l: SlowLap, last: Name, opened: number, named: [string, number], limit: number, done: boolean): string {
+/** What each kind of artificial fault is called. Never the cause of a real lap. */
+export const LOOKS: Record<string, string> = {
+  "tyre wear": "worn tyres", "lifting to save fuel or energy": "lifting to save fuel", "loss of power": "power faults", "loss of grip or damage": "grip faults", "braking problem": "braking faults", "driver mistake": "driver mistakes",
+};
+/** What was measured differently from the driver's good laps, in plain words. `x` holds the opening values and then all readings. */
+export function differences(l: SlowLap): string[] {
+  const v = l.x, out: string[] = [], add = (yes: boolean, s: string) => { if (yes) out.push(s); }, km = (x: number) => `${Math.abs(x * 10).toFixed(0)} km/h`;
+  add(v[3] >= 0.5, `The tyres were ${Math.round(v[2] * 30)} laps old, which costs about ${secs(v[3], 1)} a lap by the wear of this race`);
+  add(v[4] >= 1 / 3 || v[5] >= 1 / 3, "Another car was less than two seconds ahead for part of the lap");
+  add(v[9] * 2 >= 0.5, `The other cars were ${secs(v[9] * 2, 1)} slower too`);
+  if (!l.can[4]) return [...out, "Too much telemetry is missing on this lap to compare speed and pedals"];
+  add(Math.abs(v[10]) >= 0.3, `Top speed was ${km(v[10])} ${v[10] > 0 ? "higher" : "lower"}`);
+  add(v[13] <= -0.3 || v[14] <= -0.3 || v[15] <= -0.3, `Lowest speeds were down, by ${list([[v[13], "slow"], [v[14], "medium"], [v[15], "fast"]].filter(([x]) => (x as number) <= -0.3).map(([x, n]) => `${km(x as number)} in ${n} corners`))}`);
+  add(v[17] >= 0.3, `One corner cost ${secs(v[17], 1)} more than any other`);
+  add(Math.abs(v[18]) >= 0.4, `Braking began ${Math.abs(v[18] * 20).toFixed(0)} m ${v[18] > 0 ? "later" : "earlier"}`);
+  add(v[19] >= 0.4, `Braking took ${(v[19] * 20).toFixed(0)} m longer`);
+  add(v[21] <= -0.3, `Full throttle was used for ${Math.round(-v[21] * 10)}% less of the lap`);
+  add(v[22] >= 0.2, `The car rolled ${Math.round(v[22] * 20) * 10} m more with both pedals up`);
+  return out.length ? out : ["Nothing stands out: a little time was lost in many places"];
+}
+/** The timing data comes first. Without a fact, the lap may only look like an artificial fault, and no cause is ever named. */
+export function slowSay(l: SlowLap, last: Name, looks: string, done: boolean): string {
   const start = `Lap ${l.lap} took ${last(l.code)} ${secs(l.loss, 1)} longer than the good laps around it, with fuel and track taken out.`;
   if (l.facts.length) return `${start} The timing data shows why: ${list(l.facts.map((f) => FACT[f]))}.`;
   const none = `${start} The timing data does not explain it: no pit stop, no flag, no rain that slowed the field, and no car ahead that clearly held this one up.`;
-  if (!opened && !done) return `${none} Open more checks yourself, or let the agent choose.`;
-  const checks = `${opened || "no"} more ${opened === 1 ? "check" : "checks"}`;
-  return named[0] === "not enough evidence" ? `${none} After ${checks} there is not enough evidence to name a cause. The agent must be at least ${pct(limit)} sure.` : `${none} After ${checks} the agent names ${named[0]}, and is ${pct(named[1])} sure.`;
+  if (!done) return `${none} Open the other checks to see what was different.`;
+  return LOOKS[looks] ? `${none} It looks most like our artificial ${LOOKS[looks]}. That is not a cause: no real lap has a known one to check this against.` : `${none} It does not look clearly like any of our artificial faults, so only what was measured differently is listed.`;
 }
 export const slowest = (d: Slow, code: string) => d.laps.filter((l) => l.code === code).sort((a, b) => a.lap - b.lap);

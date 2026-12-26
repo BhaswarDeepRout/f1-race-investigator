@@ -44,6 +44,7 @@ describe.each(["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"])("driver pages
     for (const c of Object.keys(progress.drivers)) {
       const s = progressSay(progress, c, race.year, (x) => lastOf(race.year, x)), q = progress.drivers[c];
       whole(s);
+      expect(s).not.toMatch(/\b[A-Z]{3}\b/);
       if (q.seasons.length > 1 && q.seasons.at(-1)!.year === race.year) expect(s).toContain("No progress can be shown");
       for (const x of q.seasons) { expect(x.year).toBeLessThanOrEqual(race.year); expect(x.races).toBeGreaterThanOrEqual(progress.least); expect(x.low).toBeLessThanOrEqual(x.gap); expect(x.high).toBeGreaterThanOrEqual(x.gap); }
       for (const x of q.here) expect(race.teams[x.mate]).toBe(race.teams[c]);
@@ -51,7 +52,12 @@ describe.each(["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"])("driver pages
   });
   it("pressure: full sentences for every driver and kind, and the chasing cars are in the race", () => {
     for (const [c, d] of Object.entries(pressure.drivers)) {
-      for (const k of ["behind", "last", "rain"] as PressureKind[]) whole(pressureSay(pressure, c, k, race.year, last));
+      for (const k of ["behind", "last", "rain"] as PressureKind[]) {
+        const s = pressureSay(pressure, c, k, race.year, last, id === "2025-monaco");
+        whole(s);
+        expect(s).toMatch(/^No difference between drivers could be shown\./);
+        expect(s.includes("on purpose")).toBe(id === "2025-monaco" && k !== "rain");
+      }
       for (const [lap, who, gap, share] of d.close) { expect(who in race.teams).toBe(true); expect(gap).toBeLessThan(pressure.close); expect(share).toBeLessThan(0.02); expect(lap).toBeLessThanOrEqual(file.total_laps); }
     }
   });

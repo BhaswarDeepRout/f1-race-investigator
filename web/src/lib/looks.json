@@ -1,0 +1,39 @@
+{
+ "cases": 1008,
+ "right": 0.797,
+ "says_something": 0.767,
+ "right_when_it_does": 0.865,
+ "checks_after_the_four": 3.76,
+ "kinds": {
+  "tyre wear": {
+   "cases": 144,
+   "said": 97,
+   "right": 61
+  },
+  "lifting to save fuel or energy": {
+   "cases": 144,
+   "said": 139,
+   "right": 128
+  },
+  "loss of power": {
+   "cases": 144,
+   "said": 151,
+   "right": 133
+  },
+  "loss of grip or damage": {
+   "cases": 144,
+   "said": 81,
+   "right": 73
+  },
+  "braking problem": {
+   "cases": 144,
+   "said": 144,
+   "right": 138
+  },
+  "driver mistake": {
+   "cases": 144,
+   "said": 161,
+   "right": 136
+  }
+ }
+}
