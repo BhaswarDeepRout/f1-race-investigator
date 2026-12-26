@@ -18,6 +18,13 @@ def spread(q: pd.DataFrame, n: int = LAPS) -> pd.DataFrame:
     return q if len(q) <= n else q.iloc[np.round(np.linspace(0, len(q) - 1, n)).astype(int)]
 
 
+def even_throttle(car: np.ndarray) -> np.ndarray:
+    """Some cars' sensors read 99% at full throttle or 1% with the foot off, season after season. That names the car, not the driver, so both ends are cut off."""
+    car = car.copy()
+    car[:, 1] = np.clip((car[:, 1] - 5) / 90, 0, 1) * 100
+    return car
+
+
 def corner_starts(corners: np.ndarray, n: int) -> np.ndarray:
     """First point of the window of each corner that fits inside the lap."""
     out, last = [], -APART

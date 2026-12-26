@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import gitstore as g
 from f1ri import net as N
 from f1ri import windows as W
+from f1ri.power import wait_for_battery
 
 P = N.CONFIG["pretrain"]
 MODELS = g.DATA / "models"
@@ -85,6 +86,8 @@ if __name__ == "__main__":
         order = rng.permutation(np.repeat(np.arange(len(laps)), P["windows_per_lap"]))
         net.train()
         for k in range(steps):
+            if k % 50 == 0 and (stopped := time.time()) and wait_for_battery():
+                began += time.time() - stopped
             lap = order[k * P["batch"] : (k + 1) * P["batch"]]
             car, known, turn = laps.cut(lap, (rng.random(len(lap)) * (laps.size[lap] - W.WINDOW + 1)).astype(int))
             shown = known & N.hide(rng, len(lap), *P["hidden_points"])

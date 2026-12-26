@@ -5,6 +5,7 @@
     python scripts/40_lap_points.py one 2019 german-grand-prix
 """
 
+import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -20,6 +21,7 @@ from f1ri import gitstore as g
 from f1ri import telemetry as tel
 from f1ri import text as t
 from f1ri import windows as W
+from f1ri.power import wait_for_battery
 
 OUT = g.DATA / "points"
 FIELDS = ["speed", "throttle", "brake", "gear", "rpm", "x", "y"]
@@ -31,6 +33,7 @@ def build(job):
     began, file = time.time(), OUT / str(y) / f"{key}.npz"
     if file.exists():
         return y, key, 0, 0, 0.0, "done before"
+    wait_for_battery()
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
     mine = laps[(laps.year == y) & (laps.event == key) & (laps.session == "Race") & laps.clean].sort_values(["drv", "lap"])
     labelled = mine.groupby("drv", group_keys=False)[mine.columns.tolist()].apply(F.spread)
@@ -45,7 +48,16 @@ def build(job):
     corners = f"{event}/Race/corners.json"
     store = g.scratch(str(y), f"{y}-{key}")
     try:
-        g.fetch(store, [tree[p] for p in (*paths, corners) if p in tree])
+        ids = [tree[p] for p in (*paths, corners) if p in tree]
+        for i in range(0, len(ids), 120):  # small batches, because long downloads are sometimes cut off
+            for again in range(4):
+                try:
+                    g.fetch(store, ids[i : i + 120])
+                    break
+                except subprocess.CalledProcessError:
+                    if again == 3:
+                        raise
+                    time.sleep(3)
         raw = tel.read_json(store, tree, [*paths, *([corners] if corners in tree else [])])
         data, best = {}, {(r.drv, r.lap) for r in fast.itertuples()}
         for p in paths:

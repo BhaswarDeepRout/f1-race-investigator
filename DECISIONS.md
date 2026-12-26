@@ -197,3 +197,14 @@ and 100% of the race weekends as labels. Only the length of training is chosen, 
 2. Pre-training helped only if a pre-trained model beats the network from scratch by the same rule. This is read at 25%, 50% and 100% of the labels.
 3. If the winner's teammate score does not stay above 50% with its whole interval, the feature is called a car fingerprint.
 4. `scripts/43_fingerprint.py score` runs once. It was tried first with drivers mixed up within each team and weekend.
+
+**Changed on the same day, still before any score on 2024 or 2025.** The first try on 2023, learned from 2022, looked too good: the right driver in about half of all windows. A search for leaks on those two seasons found:
+
+- Sensors give cars away. Full throttle reads 99% in some cars and 100% in others, and one car reads 1% with the foot off, in both seasons. Both ends of the throttle are now cut off for every model (below 5% counts as 0, above
+  95% as 100). This changed the score by less than one point.
+- Most of the score comes from speed, gear and engine speed together, which give away the gearing and so the team. That is what the car checks are for. The winner is also trained once more without gear and engine speed, for
+  information only.
+- Without gear and engine speed, teammates were still told apart 62.5% of the time (interval 60.9% to 64.4%).
+- The longest training tried was best for every model, so longer ones were added. The shortest within one point of the best is used.
+- Chosen on 2023 by that rule: LightGBM 200 trees, network from scratch 16 passes, new last layer 100 passes, fully fine-tuned 8 passes. The best share of right drivers on 2023 was 30.7%, 51.7%, 38.8% and 51.5%. The network from
+  scratch was still best at its longest length, by 1.2 points. No longer one is added.

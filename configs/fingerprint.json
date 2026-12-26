@@ -1,0 +1,32 @@
+{
+ "chosen_on": "2023, learned from 2022, seed 0, share of windows with the right driver",
+ "tried": {
+  "LightGBM on hand-made features": {
+   "100": 0.2834,
+   "200": 0.2972,
+   "400": 0.3051,
+   "800": 0.307
+  },
+  "network from scratch": {
+   "4": 0.4701,
+   "8": 0.5052,
+   "16": 0.5171
+  },
+  "pre-trained, new last layer only": {
+   "15": 0.3607,
+   "40": 0.3763,
+   "100": 0.3879
+  },
+  "pre-trained, fully fine-tuned": {
+   "4": 0.4688,
+   "8": 0.5083,
+   "16": 0.5151
+  }
+ },
+ "chosen": {
+  "LightGBM on hand-made features": 200,
+  "network from scratch": 16,
+  "pre-trained, new last layer only": 100,
+  "pre-trained, fully fine-tuned": 8
+ }
+}

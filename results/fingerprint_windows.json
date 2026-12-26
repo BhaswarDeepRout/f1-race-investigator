@@ -1,0 +1,30 @@
+{
+ "2022": {
+  "windows": 26940,
+  "races": 22,
+  "drivers": 22,
+  "laps": 2506,
+  "left_out_for_missing_readings": 0.193
+ },
+ "2023": {
+  "windows": 25827,
+  "races": 22,
+  "drivers": 22,
+  "laps": 2530,
+  "left_out_for_missing_readings": 0.255
+ },
+ "2024": {
+  "windows": 31387,
+  "races": 24,
+  "drivers": 24,
+  "laps": 2761,
+  "left_out_for_missing_readings": 0.175
+ },
+ "2025": {
+  "windows": 24363,
+  "races": 24,
+  "drivers": 21,
+  "laps": 2720,
+  "left_out_for_missing_readings": 0.366
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "share_of_laps": 1.0,
+ "laps": 54652,
+ "races": 110,
+ "parameters": 338213,
+ "minutes": 31.2,
+ "loss_by_pass": [
+  0.17327,
+  0.10264,
+  0.09276,
+  0.08763,
+  0.08425,
+  0.08107,
+  0.07831,
+  0.07693
+ ],
+ "held_out_races": [
+  "2018 brazilian-grand-prix",
+  "2018 monaco-grand-prix",
+  "2019 bahrain-grand-prix",
+  "2019 japanese-grand-prix",
+  "2020 belgian-grand-prix",
+  "2020 styrian-grand-prix",
+  "2021 british-grand-prix",
+  "2021 russian-grand-prix",
+  "2022 bahrain-grand-prix",
+  "2022 mexico-city-grand-prix",
+  "2023 bahrain-grand-prix",
+  "2023 miami-grand-prix"
+ ],
+ "windows_checked": 7106,
+ "units": {
+  "speed": "km/h",
+  "throttle": "%",
+  "brake": "share",
+  "gear": "gears",
+  "rpm": "rpm"
+ },
+ "typical_error": {
+  "64 m hidden": {
+   "speed": {
+    "network": 3.24,
+    "straight_line": 7.429,
+    "middle_of_all_laps": 7.263
+   },
+   "throttle": {
+    "network": 7.261,
+    "straight_line": 14.302,
+    "middle_of_all_laps": 12.739
+   },
+   "brake": {
+    "network": 0.116,
+    "straight_line": 0.209,
+    "middle_of_all_laps": 0.151
+   },
+   "gear": {
+    "network": 0.202,
+    "straight_line": 0.356,
+    "middle_of_all_laps": 0.473
+   },
+   "rpm": {
+    "network": 264.642,
+    "straight_line": 556.289,
+    "middle_of_all_laps": 538.357
+   },
+   "races_where_the_network_is_better_for_speed": "12 of 12"
+  },
+  "128 m hidden": {
+   "speed": {
+    "network": 4.362,
+    "straight_line": 17.29,
+    "middle_of_all_laps": 7.275
+   },
+   "throttle": {
+    "network": 9.847,
+    "straight_line": 23.425,
+    "middle_of_all_laps": 12.699
+   },
+   "brake": {
+    "network": 0.136,
+    "straight_line": 0.302,
+    "middle_of_all_laps": 0.153
+   },
+   "gear": {
+    "network": 0.261,
+    "straight_line": 0.589,
+    "middle_of_all_laps": 0.472
+   },
+   "rpm": {
+    "network": 362.042,
+    "straight_line": 818.338,
+    "middle_of_all_laps": 537.817
+   },
+   "races_where_the_network_is_better_for_speed": "12 of 12"
+  },
+  "256 m hidden": {
+   "speed": {
+    "network": 6.604,
+    "straight_line": 35.25,
+    "middle_of_all_laps": 7.344
+   },
+   "throttle": {
+    "network": 11.987,
+    "straight_line": 34.916,
+    "middle_of_all_laps": 12.683
+   },
+   "brake": {
+    "network": 0.159,
+    "straight_line": 0.395,
+    "middle_of_all_laps": 0.153
+   },
+   "gear": {
+    "network": 0.337,
+    "straight_line": 0.974,
+    "middle_of_all_laps": 0.468
+   },
+   "rpm": {
+    "network": 460.162,
+    "straight_line": 1120.967,
+    "middle_of_all_laps": 535.791
+   },
+   "races_where_the_network_is_better_for_speed": "12 of 12"
+  }
+ }
+}

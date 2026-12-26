@@ -2,6 +2,7 @@
 
     python scripts/43_fingerprint.py settings   choose the length of training on 2023, learned from 2022
     python scripts/43_fingerprint.py score      2024 and 2025, once; refuses to run again while the result exists
+    python scripts/43_fingerprint.py pedals     the winner again without gear and engine speed, which give the car away; for information, also once
     python scripts/43_fingerprint.py shuffled   the same run with drivers mixed up within each team and weekend; for testing the script
 """
 
@@ -20,22 +21,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import fingerprint as F
 from f1ri import gitstore as g
 from f1ri import net as N
+from f1ri.power import wait_for_battery
 
 MODELS = g.DATA / "models"
 NAMES = ["LightGBM on hand-made features", "network from scratch", "pre-trained, new last layer only", "pre-trained, fully fine-tuned"]
 SHARES, SEEDS, BATCH = [0.25, 0.5, 1.0], [0, 1, 2], 256
-GRID = {NAMES[0]: [100, 200, 400], NAMES[1]: [2, 4, 8], NAMES[2]: [5, 15, 40], NAMES[3]: [2, 4, 8]}  # trees, or passes over the labelled windows
+GRID = {NAMES[0]: [100, 200, 400, 800], NAMES[1]: [4, 8, 16], NAMES[2]: [15, 40, 100], NAMES[3]: [4, 8, 16]}  # trees, or passes over the labelled windows
 RATE = {NAMES[1]: (2e-3, 2e-3), NAMES[2]: (0, 3e-3), NAMES[3]: (5e-4, 2e-3)}  # learning rate of the network and of the last layer
 TREES = dict(learning_rate=0.05, num_leaves=31, min_child_samples=50, reg_lambda=5, subsample=0.8, subsample_freq=1, colsample_bytree=0.8)
+CLOSE = 0.01  # the shortest training within this much of the best is chosen
 CHOSEN = g.ROOT / "configs" / "fingerprint.json"
 
 
-def load(check, learn, mixed=False):
-    """Learning and checking windows with the same drivers in both."""
+def load(check, learn, mode=""):
+    """Learning and checking windows with the same drivers in both. mode: "shuffled", "pedals" or nothing."""
     parts = {}
     for y in (*learn, check):
         z = np.load(MODELS / f"corners-{y}.npz")
-        parts[y] = pd.read_parquet(MODELS / f"corners-{y}.parquet"), z["car"], z["turn"]
+        parts[y] = pd.read_parquet(MODELS / f"corners-{y}.parquet"), F.even_throttle(z["car"]), z["turn"]
+        if mode == "pedals":
+            parts[y][1][:, 3:] = N.MEAN[3:, None]
     row, car, turn = pd.concat([parts[y][0] for y in learn], ignore_index=True), np.concatenate([parts[y][1] for y in learn]), np.concatenate([parts[y][2] for y in learn])
     q, qcar, qturn = parts[check]
     weekends = row.drop_duplicates(["year", "event", "driver"]).driver.value_counts()
@@ -50,7 +55,7 @@ def load(check, learn, mixed=False):
     pairs = q.drop_duplicates(["event", "team", "driver"]).groupby(["event", "team"]).driver.apply(list)
     mate = {(e, d): next(iter(number[o] for o in crew if o != d), -1) for (e, _), crew in pairs.items() for d in crew}
     mates = np.array([mate[k] for k in zip(q.event, q.driver)])
-    if mixed:  # within one team and weekend nothing but chance is left to tell drivers apart
+    if mode == "shuffled":  # within one team and weekend nothing but chance is left to tell drivers apart
         rng = np.random.default_rng(9)
         for d, v in ((row, y), (q, yq)):
             for i in d.groupby(["year", "event", "team"]).indices.values():
@@ -83,10 +88,11 @@ def chances(model, x):
 
 def train(job):
     """One model, one seed, one share of the labels. Returns the chance of each driver for every checked window, for each length asked for."""
-    name, check, learn, share, seed, lengths, mixed = job
+    name, check, learn, share, seed, lengths, mode = job
+    wait_for_battery()
     torch.set_num_threads(2)
     torch.manual_seed(seed)
-    d, began, out = load(check, learn, mixed), time.time(), {}
+    d, began, out = load(check, learn, mode), time.time(), {}
     use, classes = some(d["row"], share, seed), len(d["drivers"])
     y = d["y"][use]
     if name == NAMES[0]:
@@ -94,7 +100,7 @@ def train(job):
         for n in lengths:
             m = lgb.LGBMClassifier(n_estimators=n, random_state=seed, n_jobs=2, verbose=-1, **TREES)
             p = np.zeros((len(b), classes))
-            m.fit(a, y)
+            m.fit(a, y, callbacks=[lambda e: e.iteration % 25 == 0 and wait_for_battery() or None])
             p[:, m.classes_] = m.predict_proba(b)
             out[n] = p.astype(np.float32)
         return job, out, time.time() - began
@@ -119,10 +125,25 @@ def train(job):
     return job, out, time.time() - began
 
 
+def kept(job):
+    """Train, or read what an earlier, interrupted run already finished."""
+    name, check, _, share, seed, lengths, mode = job
+    file = MODELS / "fingerprint" / f"{NAMES.index(name)}-{check}-{share:g}-{seed}-{'-'.join(map(str, lengths))}{mode}.npz"
+    if file.exists():
+        z = np.load(file)
+        return job, {n: z[str(n)] for n in lengths}, 0.0
+    job, out, took = train(job)
+    file.parent.mkdir(exist_ok=True)
+    part = file.with_suffix(".part.npz")
+    np.savez(part, **{str(n): p for n, p in out.items()})
+    part.replace(file)
+    return job, out, took
+
+
 def run(jobs, workers=7):
     began = time.time()
     with ProcessPoolExecutor(workers) as ex:
-        for i, f in enumerate(as_completed([ex.submit(train, j) for j in jobs]), 1):
+        for i, f in enumerate(as_completed([ex.submit(kept, j) for j in jobs]), 1):
             job, out, took = f.result()
             print(f"{i}/{len(jobs)}  {time.time() - began:5.0f} s  {job[0]}, {job[1]}, {job[3]:.0%} of the labels, seed {job[4]}: {took:.0f} s", flush=True)
             yield job, out
@@ -149,9 +170,9 @@ if __name__ == "__main__":
     if kind == "settings":
         (check, learn), table = next(iter(F.REHEARSAL.items())), {n: {} for n in NAMES}
         d = load(check, learn)
-        for job, out in run([(n, check, learn, 1.0, 0, GRID[n], False) for n in NAMES]):
+        for job, out in run([(n, check, learn, 1.0, 0, GRID[n], "") for n in NAMES]):
             table[job[0]] = {k: round(float((p.argmax(1) == d["yq"]).mean()), 4) for k, p in out.items()}
-        chosen = {n: max(t, key=t.get) for n, t in table.items()}
+        chosen = {n: min(k for k, v in t.items() if v >= max(t.values()) - CLOSE) for n, t in table.items()}
         note = f"{check}, learned from {learn[0]}, seed 0, share of windows with the right driver"
         CHOSEN.write_text(json.dumps(dict(chosen_on=note, tried=table, chosen=chosen), indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps(table, indent=1), chosen)
@@ -161,8 +182,20 @@ if __name__ == "__main__":
         sys.exit("Scored already. The result is in results/fingerprint.json.")
     chosen = json.loads(CHOSEN.read_text(encoding="utf-8"))["chosen"]
     seeds, shares = (SEEDS[:1], [1.0]) if mixed else (SEEDS, SHARES)
-    data = {check: load(check, learn, mixed) for check, learn in F.SEASONS.items()}
-    jobs = [(n, c, learn, s, seed, [chosen[n]], mixed) for s in shares[::-1] for n in NAMES for c, learn in F.SEASONS.items() for seed in seeds]
+    if kind == "pedals":
+        out, name = json.loads(result.read_text(encoding="utf-8")), json.loads(result.read_text(encoding="utf-8"))["winner"]
+        if "without_gear_and_engine_speed" in out:
+            sys.exit("Done already.")
+        data = {c: load(c, learn, "pedals") for c, learn in F.SEASONS.items()}
+        found = {(j[1], j[4]): next(iter(o.values())) for j, o in run([(name, c, learn, 1.0, s, [chosen[name]], "pedals") for c, learn in F.SEASONS.items() for s in SEEDS], 6)}
+        each = [F.scores(np.asarray(found[c, s]), d["yq"], d["mates"], d["learned_team"]) for s in SEEDS for c, d in data.items()]
+        weekend = np.concatenate([(str(c) + d["q"].event).to_numpy() for c, d in data.items()])
+        both = {k: np.mean([np.concatenate([each[2 * i][k], each[2 * i + 1][k]]) for i in range(len(SEEDS))], axis=0) for k in each[0]}
+        out["without_gear_and_engine_speed"] = {k: dict(zip(("mean", "low", "high"), (round(x, 4) for x in F.interval(v, weekend)))) for k, v in both.items()}
+        result.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        sys.exit(json.dumps(out["without_gear_and_engine_speed"], indent=1))
+    data = {check: load(check, learn, kind) for check, learn in F.SEASONS.items()}
+    jobs = [(n, c, learn, s, seed, [chosen[n]], kind) for s in shares[::-1] for n in NAMES for c, learn in F.SEASONS.items() for seed in seeds]
     found = {job[:2] + job[3:5]: next(iter(out.values())) for job, out in run(jobs)}
     weekend = np.concatenate([(str(c) + d["q"].event).to_numpy() for c, d in data.items()])
     season = np.concatenate([np.full(len(d["yq"]), c) for c, d in data.items()])

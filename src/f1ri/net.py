@@ -9,6 +9,7 @@ from torch import nn
 
 from . import gitstore as g
 from . import windows as W
+from .power import wait_for_battery
 
 CONFIG = json.loads((g.ROOT / "configs" / "network.json").read_text(encoding="utf-8"))
 CAR = 5  # speed, throttle, brake, gear and engine speed; the sideways position is left out, because the source has none (see DATA.md)
@@ -127,6 +128,8 @@ def fit(model: nn.Module, groups: list, x: torch.Tensor, y: torch.Tensor, passes
     for _ in range(passes):
         order = rng.permutation(len(x))
         for k in range(steps):
+            if k % 50 == 0:
+                wait_for_battery()
             i = order[k * batch : (k + 1) * batch]
             with quick():
                 out = model(x[i])

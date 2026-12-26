@@ -33,6 +33,6 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
 - **Frozen speeds.** Sometimes the source repeats an old speed and then jumps. The rule that finds them is in `docs/how-it-is-worked-out.md`.
 - Fields are the same in every season from 2018 to 2025. A driver has no file for a lap that was not completed, so the lap of a crash is
   sometimes missing.
-- The document repo has no documents for the 2021 Styrian Grand Prix. There are no race control files for the 2018 Australian Grand Prix.
+- The document repo has no documents for the 2021 Styrian Grand Prix. There are no race control files for the 2018 Australian Grand Prix, and no telemetry for the 2018 Bahrain Grand Prix.
 - Some documents are only partly turned into text. Ones without a readable decision are not used.
 - **2026 is locked.** Only lists of file names have been fetched, and the 2026 names were not read.

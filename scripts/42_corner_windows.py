@@ -16,6 +16,7 @@ from f1ri import windows as W
 laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
 laps = laps[(laps.session == "Race") & laps.clean].sort_values(["drv", "lap"])
 info = {}
+(g.DATA / "models").mkdir(exist_ok=True)
 for y in [int(a) for a in sys.argv[1:]] or range(2022, 2026):
     assert y <= 2025, "2026 is locked"
     car, turn, rows, dropped, total = [], [], [], 0, 0

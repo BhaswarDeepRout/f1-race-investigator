@@ -123,3 +123,20 @@ def test_training_starts_fresh_every_time():
         N.fit(model, groups, x, y, 6, 64, np.random.default_rng(0))
         right.append(float((model(x).argmax(1) == y).float().mean()))
     assert right[0] > 0.9 and right[1] == right[0]
+
+
+def test_heavy_work_waits_while_the_battery_is_low():
+    from f1ri import power
+
+    levels, rests = iter([18, 20, 21]), []
+    assert power.wait_for_battery(lambda: next(levels), rests.append) and rests == [30, 30]
+    assert not power.wait_for_battery(lambda: 21, rests.append) and not power.wait_for_battery(lambda: None, rests.append)
+
+
+def test_throttle_sensors_do_not_name_the_car():
+    from f1ri import fingerprint as F
+
+    car = np.zeros((2, 5, 3), np.float32)
+    car[0, 1], car[1, 1] = [0, 50, 100], [1.4, 50, 99]
+    even = F.even_throttle(car)
+    assert np.array_equal(even[0, 1], even[1, 1]) and even[0, 1].tolist() == [0, 50, 100] and car[1, 1, 2] == 99
