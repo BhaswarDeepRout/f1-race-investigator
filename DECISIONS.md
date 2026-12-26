@@ -344,3 +344,41 @@ distance (1.30).
   worse than keeping the places at its start (1.5), and the page says so.
 - **Every prediction in the app now has its own figure for each race of the app** beside the unseen one. This showed that the band of the tyre-wear forecast holds only 48% of the real laps at Monaco 2025 instead of 80%. The page warns about it there.
 
+### 2026-12-27, Milestone 5, batch 3: fixed before the checks on unseen races
+
+**Steward agent.** Question: what usually happens to an incident like this one? Cases: every noted incident with a known outcome from 2022, in all sessions, without notes that state their own result. Each season is predicted from earlier ones; 2024 and 2025 are the check, and the three weekends
+of the app are also reported alone. On 2023, a logistic regression on the usual outcome, the kind of session, the number of cars, the first lap and whether a turn is named did no better than the usual outcome for the offence (AUC 0.68 for both). On 2024 and 2025 it replaces the usual outcome
+only if the 95% range of its gain in AUC, over race weekends, stays above zero. Otherwise the usual outcome is the model, as with the text model of Milestone 1. The usual outcome is pulled towards the average as if there were 5 cases more.
+
+- The agent starts with the average, opens the record of the offence, and then similar past cases and telemetry. Only the record of the offence moves its answer, unless the regression wins. Telemetry is a fact beside the case, never a reason.
+- **Not enough evidence** when the chance of a penalty is between 40% and 60%. On 2023 it then answered 64% of the cases and was right in 72% of those, against 58% when it had to answer all.
+- No FIA text is shown. The words on the page are our own, made from the car numbers, the turn and the offence.
+
+**Penalty consistency.** Question: did incidents like this one end the same way? Only older cases with the same offence, from before the weekend, nearest first. Distance: other kind of session 1, each car more or less 1, first lap or not 1, turn named or not 0.5, a quarter for each year apart,
+and for two cars with telemetry the average difference of 8 values. Chosen on 2023, where the same circuit did not help. Check on 2024 and 2025: the 5 most similar cases must share the outcome more often than all older cases with the same offence do on average, which is what random ones would
+give. At least 6 older cases are needed. A case that ended differently is shown as "ended differently", never as wrong.
+
+**"Why is this car slow?"** Question: what most likely made this lap slow? Ten checks, one step each, and eleven causes. A pit stop is added to the ten causes of the plan, because the timing data shows it and the real events include it. The recipes are in `src/f1ri/faults.py`, written before any training.
+
+- **A lap** is compared with the driver's best 6 clean laps on the same kind of tyre within 12 laps, after taking out fuel and track. It counts as slow from 0.8 seconds.
+- **Training:** artificial faults in ordinary dry laps of 2018 to 2022, 24 for each cause and race, and 2023 to choose with. **Kept apart:** the circuits of São Paulo, Abu Dhabi and Monaco in every season, faults of 1.2 to 1.8 and 3 to 4.5 seconds (training has 0.8 to 1.2 and 1.8 to 3), and tyre wear and traffic
+  together. For that pair either cause counts as right. Half of the "not enough evidence" cases are real faults with the telemetry missing, and half are a little slower everywhere.
+- **Unseen races:** São Paulo 2025, Abu Dhabi 2024 and Monaco 2024. The three of the app are reported alone.
+- **Learning:** a small network first names the cause from any set of opened checks. A searcher that knows the answer always opens the check that helps most, and a second network copies it. Reinforcement learning then gives 1 for the right cause and takes 0.05 for each check. It stays only if this reward is higher than
+  that of copying on 2023, with a 95% range over races above zero, for the middle of three seeds.
+- **Compared with:** the same naming network with the checks in the order of the plan, in random order, and all ten; and a decision tree that may open as many checks. Reported after 1 to 6 checks.
+- **Real events** are chosen by rule from the timing data alone, among laps at least 0.8 seconds slow: a pit stop (lap into or out of the pits); flags (any flag on the lap, no pit stop); weather (rain or wet-weather tyres, the field at least 0.8 seconds slow, no flag); traffic (less than 1 second behind at the start and at
+  the end, the car ahead at least 0.5 seconds slower than this car's good laps, no flag, no rain). The checks read the same timing data, so this shows that the agent looks in the right place, not that it is right about faults that nobody can see.
+- **The telemetry network of Milestone 4** may read the four telemetry checks instead of our own numbers. It replaces them only if it is better on 2023, with a range over races above zero.
+
+**Mistake finder.** Question: where did a driver possibly make a mistake? 60 laps of the three unseen races and 30 of the app's races were drawn and labelled by eye first, by the AI assistant and not by a person, and committed (`2c6ea63`) before the finder was written. While labelling it became clear that the source gives
+positions on one line, so running wide cannot be seen; only the speed hints at it.
+
+- **Rule,** set on the German race of 2019 and the Hungarian races of 2021 and 2023: one corner loses at least 0.45 seconds, 1.8 times as much as the next worst one and 4 times the driver's usual scatter there; the car is at least 8 km/h slower at the slowest point or on the way out; and it does not brake more than 20 metres
+  earlier than usual, because that is lifting or letting someone by. Laps with a flag, a pit stop or more than 10% missing readings are not searched, nor is lap 1.
+- **Check:** how many of the labelled mistakes it finds, and how many of its finds are labelled. "Unsure" counts as no mistake, and is also reported as one. Compared with the simplest rule: the lap is at least 0.7 seconds slow. The prediction error of the telemetry network is tried as well, and replaces the rule only if it sorts
+  the 60 laps better, with a range above zero.
+
+**Track limits map.** Question: where did drivers lose lap times for leaving the track? Every lap time that race control deleted for track limits in 2020 to 2025, once each, without those given back. Check: the FIA's own lists of deleted lap times for qualifying, sprints and races of 2024 and 2025, by car and lap time. In 2022 and 2023,
+where the reading of both was developed, 96% of the listed laps were found. Rules and enforcement changed from year to year, so the page says that years cannot be compared.
+

@@ -25,8 +25,11 @@ def key_of(race: str) -> tuple[int, str]:
     return r["year"], t.event_key(r["year"], r["event"])
 
 
-def loss_table(race: pd.DataFrame) -> pd.DataFrame:
-    """Every lap of a race with `good`, the lap numbers of the good laps, and `loss`, the seconds lost against them once the lap effect (fuel and track) is taken out."""
+def loss_table(race: pd.DataFrame, have: set | None = None) -> pd.DataFrame:
+    """Every lap of a race with `good`, the lap numbers of the good laps, and `loss`, the seconds lost against them once the lap effect (fuel and track) is taken out.
+
+    With `have`, only laps with telemetry, given as (driver, lap), can be good laps.
+    """
     d = P.with_traffic(race).sort_values(["drv", "lap"]).reset_index(drop=True)
     f = P.fit(d)
     effect = np.zeros(int(d.lap.max()) + 1) if f is None else np.r_[0, f["b"]["lap"]]
@@ -38,7 +41,7 @@ def loss_table(race: pd.DataFrame) -> pd.DataFrame:
         rate = dict(zip(f["tyres"], f["b"]["tyre"][n:]))
         d["wear_s"] = [rate.get(k, 0.0) * (a if np.isfinite(a) else 1) / 10 for k, a in zip(d.compound, d.life)]
     for _, q in d.groupby("drv"):
-        clean = q[q.clean]
+        clean = q[q.clean & (True if have is None else pd.Series([(r.drv, int(r.lap)) in have for r in q.itertuples()], index=q.index))]
         for i in q.index:
             r = q.loc[i]
             near = clean[(clean.compound == r.compound) & ((clean.lap - r.lap).abs() <= AROUND) & (clean.lap != r.lap)]
