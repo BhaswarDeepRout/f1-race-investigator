@@ -266,6 +266,7 @@ function Incident({ race, people }: { race: HomeRace; people: People }) {
           : <><p>{said === i.penalty ? "Same as the stewards." : "The stewards decided otherwise."} {i.penalty && i.who ? `${last(i.who)} got ${i.outcome} for ${i.reason}.` : "They took no further action."}</p>
             <a className="b black" href={replayLink(id, { t: Math.max(0, Math.round(i.at - 10)), d: a })}>Watch it</a></>}
       </div>
+      <More group="Incidents" race={id} />
     </article>
   );
 }

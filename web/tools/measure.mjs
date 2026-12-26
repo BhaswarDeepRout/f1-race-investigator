@@ -8,7 +8,8 @@ import { chromium } from "playwright-core";
 const URL = "http://127.0.0.1:4173/f1-race-investigator/";
 const SIMULATED = JSON.parse(readFileSync("src/lib/simulated.json", "utf8"));
 const part = process.argv[2] ?? "all", RESULT = "../results/site_checks.json", before = JSON.parse(readFileSync(RESULT, "utf8"));
-const rate = {}, loading = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost", "drivers/tyres", "races/forecast", "constructors/pits", "races/what-if", "races/strategist"], began = Date.now();
+const rate = {}, loading = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost", "drivers/tyres", "races/forecast", "constructors/pits", "races/what-if", "races/strategist",
+  "incidents/stewards", "incidents/consistency", "incidents/slow", "incidents/mistakes", "incidents/limits"], began = Date.now();
 const real = part === "behaviour" ? null : await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
 const press = (page, name) => page.getByRole("button", { name, exact: typeof name === "string" }).first().click();
 
@@ -80,7 +81,8 @@ await real.close();
 if (part !== "frames") {
 const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 // Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
-const LOADS = [["home", ""], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"]];
+const LOADS = [["home", ""], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
+  ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"]];
 const one = async ([name, hash]) => {
   const ctx = await hidden.newContext(phone), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
@@ -98,7 +100,7 @@ await Promise.all(Array.from({ length: 4 }, async () => { while (LOADS.length) a
 
 /** Every team, driver, step and ghost of a feature in one race: no error, and never a half-filled sentence or number. */
 async function through(page, id) {
-  const ctx = await hidden.newContext({ viewport: { width: 1440, height: 900 } }), p = await ctx.newPage(), bad = [];
+  const ctx = await hidden.newContext({ viewport: { width: 1440, height: 900 }, ...(page.startsWith("incidents") ? { reducedMotion: "reduce" } : {}) }), p = await ctx.newPage(), bad = [];
   p.on("console", (m) => m.type() === "error" && bad.push(m.text()));
   p.on("pageerror", (e) => bad.push(e.message));
   await p.goto(`${URL}#/${page}/${id}`);
@@ -107,7 +109,7 @@ async function through(page, id) {
     const wait = () => new Promise((r) => setTimeout(r, 25)), out = [], set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
     const look = () => out.push(document.querySelector(".said").innerText, document.querySelector(".feature").innerText, document.querySelector(".strip")?.innerText ?? "");
     look();
-    for (const b of document.querySelectorAll(".split > .rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button, .sets li button")) { b.click(); await wait(); look(); }
+    for (const b of document.querySelectorAll(".split > .rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button, .sets li button, .list button, .checks button")) { b.click(); await wait(); look(); }
     const picks = document.querySelectorAll(".chase select");
     for (const s of picks) for (const o of [...s.querySelectorAll("option")]) { set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); await wait(); look(); }
     // Every fifth lap of a slider, and every kind of tyre.
@@ -119,7 +121,7 @@ async function through(page, id) {
     return { tried: out.length / 3, odd: out.filter((t) => /undefined|NaN|null|Infinity/.test(t)).slice(0, 3) };
   });
   await ctx.close();
-  return bad.length || seen.odd.length || (seen.tried < 10 && !(id === "2024-sao-paulo" && page === "races/forecast")) ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
+  return bad.length || seen.odd.length || (seen.tried < 10 && !(id === "2024-sao-paulo" && page === "races/forecast") && page !== "incidents/limits") ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
 }
 /** Steps through the three races at both sizes. The words are measured on the page itself, not taken from the map. */
 async function labels() {
@@ -171,6 +173,35 @@ await Promise.all([
       if (bad.length || !/cannot be simulated/.test(no) || !hides || /cannot/.test(await q.locator(".said").innerText())) shut.push(`${hash}: ${bad[0] ?? no}`);
       await q.context().close();
     }
+    // The steward page keeps the outcome to itself until the visitor has decided, for every incident of every race.
+    const early = [];
+    await Promise.all(["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map(async (id) => {
+      const q = await (await hidden.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage(), d = JSON.parse(readFileSync(`public/data/races/${id}-stewards.json`, "utf8")).cases;
+      await q.goto(`${URL}#/incidents/stewards/${id}`);
+      await q.waitForSelector(".decide");
+      for (let i = 0; i < d.length; i++) {
+        await q.locator(".list button").nth(i).click();
+        const before = await q.locator(".page").innerText();
+        await q.locator(".decide button").nth(i % 3).click();
+        await q.waitForSelector(".ends");
+        const after = await q.locator(".ends").innerText(), n = await q.locator(".steps li").count();
+        if (/reprimand|warning|-second penalty|no further action|a fine|The stewards\n/i.test(before) || !/The stewards/.test(after) || (i % 3 < 2) !== /\nYou\n|^You\n/m.test(after) || n !== (d[i].facts ? 4 : 3)) early.push(`${id} ${i}: ${after}`);
+      }
+      await q.context().close();
+    }));
+    behaviour["steward agent: no outcome before the visitor has decided, then every step and the real one"] = early.length ? early.slice(0, 3).join("; ") : true;
+    // The agent opens checks by itself and stops, and a visitor can open one instead.
+    const w = await (await hidden.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage();
+    await w.goto(`${URL}#/incidents/slow/2025-abu-dhabi?d=LEC`);
+    await w.waitForSelector(".checks");
+    await w.locator(".checks button").nth(2).click();
+    const own = await w.locator('.checks [aria-pressed="true"]').count();
+    await press(w, "Start again");
+    await press(w, "Let the agent choose");
+    await w.waitForFunction(() => /stopped by itself|does not name a cause/.test(document.querySelector(".causes").innerText));
+    const opened = await w.locator('.checks [aria-pressed="true"]').count(), told = Number((await w.locator(".strip .in > div").nth(2).locator("b").innerText()));
+    behaviour["why is this car slow: a visitor can open a check, and the agent opens as many as it says and stops"] = own === 1 && opened === told ? true : `${own} ${opened} ${told}`;
+    await w.context().close();
     behaviour["a car that cannot be simulated gets no place, and the page leads to one that can"] = shut.length ? shut.join("; ") : true;
     const p = await start(hidden, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, "#/drivers/ghost/2025-monaco?d=NOR"), at = () => p.locator(".line input").inputValue();
     await press(p, "Start both");

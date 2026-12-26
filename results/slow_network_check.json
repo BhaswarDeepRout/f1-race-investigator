@@ -1,0 +1,37 @@
+{
+ "trained_on": [
+  2021,
+  2022
+ ],
+ "artificial_faults_of_2023": {
+  "cases": 5016,
+  "right": {
+   "own_numbers": 0.927,
+   "network": 0.939
+  },
+  "network_better_by": {
+   "value": 0.013,
+   "low": 0.004,
+   "high": 0.023
+  }
+ },
+ "real_laps_of_the_development_races": {
+  "laps": 666,
+  "average_over_causes": {
+   "own_numbers": 0.773,
+   "network": 0.763
+  },
+  "by_race": {
+   "own_numbers": {
+    "2019-german": 0.704,
+    "2021-hungarian": 0.821,
+    "2023-hungarian": 0.794
+   },
+   "network": {
+    "2019-german": 0.759,
+    "2021-hungarian": 0.726,
+    "2023-hungarian": 0.804
+   }
+  }
+ }
+}

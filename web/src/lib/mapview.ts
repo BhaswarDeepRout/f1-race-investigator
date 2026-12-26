@@ -60,7 +60,8 @@ export function cornerNumbers(c: CanvasRenderingContext2D, m: Float32Array, corn
   c.textAlign = "center";
   c.textBaseline = "middle";
   const put: [number, number][] = [];
-  for (const q of corners) {
+  // Numbers that stand out are placed first, so that a neighbour cannot push them away.
+  for (const q of strong ? [...corners].sort((a, b) => Number(strong(b.name)) - Number(strong(a.name))) : corners) {
     const i = Math.min(N - 1, Math.floor(q.at * N)), dx = m[i * 2 + 2] - m[i * 2], dy = m[i * 2 + 3] - m[i * 2 + 1], d = Math.hypot(dx, dy) || 1;
     const places = [1, -1].map((s) => {
       const x = m[i * 2] - (dy / d) * far * s, y = m[i * 2 + 1] + (dx / d) * far * s;
@@ -69,7 +70,7 @@ export function cornerNumbers(c: CanvasRenderingContext2D, m: Float32Array, corn
       return { x, y, room };
     });
     const best = places[0].room > places[1].room ? places[0] : places[1];
-    if (best.room < need || put.some(([x, y]) => Math.hypot(x - best.x, y - best.y) < 15)) continue;
+    if (best.room < (strong?.(q.name) ? need - 6 : need) || put.some(([x, y]) => Math.hypot(x - best.x, y - best.y) < 15)) continue;
     put.push([best.x, best.y]);
     const on = strong?.(q.name);
     type(c, (small ? 12 : 13) + (on ? 3 : 0), on ? 850 : 700);

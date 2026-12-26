@@ -87,3 +87,17 @@ export function bytes(text: string): Uint8Array {
   for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
   return out;
 }
+export type Car = { n: number; code: string | null };
+export type Outcome = { penalty: boolean; outcome: string; link?: string; official?: boolean };
+export type PastCase = Outcome & { year: number; event: string; session: string; lap: number | null; turn: string | null; cars: Car[]; seen: boolean };
+export type Facts = { closest: number | null; swapped: number | null; gap: number | null; faster: number | null };
+export type StewardCase = Outcome & {
+  id: string; session: string; lap: number | null; turn: string | null; at: number | null; cars: Car[]; offence: string; chance: number; known: number; known_penalties: number;
+  older: number; older_penalties: number; facts: Facts | null; t: number | null; similar: PastCase[];
+};
+export type Stewards = { first: number; before: number; average: number; past: number; hold: number; unsure: [number, number]; nearest: number; cases: StewardCase[] };
+export type Limits = { laps: { session: string; code: string; turn: string | null; time: number | null }[]; since: number; years: Record<string, Record<string, number>> };
+export type Mistake = { code: string; lap: number; corner: string; at: number; lost: number; loss: number; next: number; slowest: number; way_out: number; later: number; kind: "in" | "out"; compound: string; now: (number | null)[]; usual: (number | null)[] };
+export type Mistakes = { searched: number; step: number; before: number; after: number; laps: Mistake[] };
+export type SlowLap = { code: string; lap: number; loss: number; x: number[]; can: number[]; known: string | null; where: number[] | null };
+export type Slow = { slow: number; checks: Record<string, number>; causes: string[]; opening: number; laps: SlowLap[] };

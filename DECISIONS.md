@@ -371,7 +371,7 @@ give. At least 6 older cases are needed. A case that ended differently is shown 
   the end, the car ahead at least 0.5 seconds slower than this car's good laps, no flag, no rain). The checks read the same timing data, so this shows that the agent looks in the right place, not that it is right about faults that nobody can see.
 - **The telemetry network of Milestone 4** may read the four telemetry checks instead of our own numbers. It replaces them only if it is better on 2023, with a range over races above zero.
 
-**Mistake finder.** Question: where did a driver possibly make a mistake? 60 laps of the three unseen races and 30 of the app's races were drawn and labelled by eye first, by the AI assistant and not by a person, and committed (`2c6ea63`) before the finder was written. While labelling it became clear that the source gives
+**Mistake finder.** Question: where did a driver possibly make a mistake? 60 laps of the three unseen races and 30 of the app's races were drawn and labelled by eye first, by the AI assistant and not by a person, and committed ("Label 90 laps by eye before the mistake finder exists") before the finder was written. While labelling it became clear that the source gives
 positions on one line, so running wide cannot be seen; only the speed hints at it.
 
 - **Rule,** set on the German race of 2019 and the Hungarian races of 2021 and 2023: one corner loses at least 0.45 seconds, 1.8 times as much as the next worst one and 4 times the driver's usual scatter there; the car is at least 8 km/h slower at the slowest point or on the way out; and it does not brake more than 20 metres
@@ -385,7 +385,7 @@ where the reading of both was developed, 96% of the listed laps were found. Rule
 
 ### 2026-12-27, the fault recipes are written again, after the first check of "why is this car slow?" had been seen
 
-The first check is kept in `results/slow_check_first.json` and `9397feb`. On artificial faults the agent was right in 92% of the unseen cases. On real events of the unseen races it was right in only 21% to 38%, on traffic almost never, and it often opened no check at all. The causes were looked for only in
+The first check is kept in `results/slow_check_first.json`, committed before anything was changed. On artificial faults the agent was right in 92% of the unseen cases. On real events of the unseen races it was right in only 21% to 38%, on traffic almost never, and it often opened no check at all. The causes were looked for only in
 the three development races (Germany 2019, Hungary 2021 and 2023), where the same happens:
 
 1. In training only pit stops ever lost more than 5 seconds. Any very slow lap was therefore called a pit stop at once, also behind the safety car.
@@ -410,3 +410,17 @@ The rule stays the same: accepted if better than the first version on real event
 **The third version is used, although one reading of the rule is missed by a little** (`results/slow_versions.json`). On real events of the development races it reaches 0.60 to 0.68 with its three seeds, against 0.41 to 0.43 for the first version. On the artificial faults of 2023 the rule allowed a loss of 3 points, but did not say on which
 faults. On its own ones the middle seed is right in 89.8%, against 91.6% for the first version on its own: 1.8 points less. On the faults of the first version, which contain the contradictions listed above, the three seeds lose 3.4, 4.6 and 2.3 points, 3.4 on average, which is over the limit. It is used because the aim is real
 laps, where the difference is far bigger. This was decided before the third version was run on any unseen race.
+
+### 2026-12-27, Milestone 5, batch 3: results
+
+- **Steward agent:** the regression reached AUC 0.711 against 0.685 for the usual outcome, a gain of 0.025 (−0.001 to 0.057). The rule needs a range above zero, so the usual outcome stays and the page says so. It answers 66% of the cases and is right in 74% of those; "no penalty" every time would be right in 68%. In the app's races it is right in 2 of 5
+  answers at São Paulo, 10 of 12 at Abu Dhabi and 9 of 13 at Monaco.
+- **Penalty consistency:** the 5 most similar cases share the outcome in 62.7% of comparisons, any older case with the same offence in 61.5%. The difference of 1.3 points could be chance (−0.7 to 3.3), so this check failed. The page shows similar cases, but says that they tell little more than the offence.
+- **Track limits map:** 798 of 804 lap times on the FIA's lists of 2024 and 2025 (99%), without the app's weekends. In those, all 120.
+- **Mistake finder:** of 60 unseen laps, 2 were labelled as a mistake, and the finder picked exactly these. The 6 "unsure" ones it left out. In the app's races it found 2 of 5, naming the next turn both times, and picked 1 lap that was not labelled. With so few mistakes this says little about how many it misses. The network's prediction error sorted the laps
+  no better (−0.06, −0.18 to 0.03), so the rule stays.
+- **"Why is this car slow?":** reinforcement learning beat copying (reward +0.025 on 2023 with the middle seed, range above zero) and is used. On unseen artificial faults of sizes never seen it is right in 87% after 2.9 checks, against 34% for the fixed order and 37% for the decision tree after 3. On tyre wear and traffic together the fixed order is as good or better,
+  because it happens to begin with these two. On real laps of unseen races it is right in 98% for pit stops, 87% for flags and only 14% for traffic. The first version had 82%, 9% and 4%. In the app: 82% at São Paulo, 75% at Abu Dhabi and 42% at Monaco, where most slow laps are traffic.
+- São Paulo 2024 had no ordinary dry laps, so no artificial faults could be made there.
+- **The telemetry network of Milestone 4 is not used here, although the rule above spoke for it.** On the artificial faults of 2023 it reads the telemetry checks better than our own numbers, 93.9% against 92.7% with all ten checks (range of the gain 0.4 to 2.3 points). After seeing this, one more comparison was added, because this batch had shown how little artificial
+  faults can say about real laps: on 666 real laps of the development races it is no better, 76.3% against 77.3%. So the simpler numbers stay. They are also the ones that a visitor can read on the page. The network was not tried on any unseen race (`results/slow_network_check.json`).

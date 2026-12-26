@@ -163,7 +163,7 @@ def slow_and_mistakes(race):
         found.append(dict(code=r.drv, lap=int(r.lap), corner=q["corner"], at=q["at"], lost=q["lost"], loss=float(r.loss), next=q["next"], slowest=q["slowest"],
                           way_out=q["way_out"], later=q["later"], kind=q["kind"],
                           compound=r.compound[0], now=[round(float(v)) if np.isfinite(v) else None for v in now[i, 0]], usual=[round(float(v)) if np.isfinite(v) else None for v in u[i, 0]]))
-    write(race, "mistakes", dict(searched=len(rows), step=f.step, before=M.BEFORE, after=M.AFTER, laps=sorted(found, key=lambda v: -v["lost"])), 2)
+    write(race, "mistakes", dict(searched=len(rows), step=f.step, before=M.BEFORE, after=M.AFTER, laps=sorted(found, key=lambda v: -v["lost"])))
     slow = []
     for r, x, can, info in F.real_laps(f, f.table, f.rain):
         where = [float(v.sum()) for v in np.array_split(info["lost"], BINS)] if info["lost"] is not None else None

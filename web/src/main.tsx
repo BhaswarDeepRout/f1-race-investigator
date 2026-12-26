@@ -9,6 +9,7 @@ import { Moves, Still } from "./ui/bits";
 const Replay = lazy(() => import("./pages/Replay"));
 const FEATURES = { teammates: lazy(() => import("./pages/Teammates")), strengths: lazy(() => import("./pages/Strengths")), pace: lazy(() => import("./pages/Pace")), ghost: lazy(() => import("./pages/Ghost")),
   tyres: lazy(() => import("./pages/Tyres")), forecast: lazy(() => import("./pages/Forecast")), pits: lazy(() => import("./pages/Pits")), "what-if": lazy(() => import("./pages/WhatIf")), strategist: lazy(() => import("./pages/Strategist")),
+  stewards: lazy(() => import("./pages/Stewards")), consistency: lazy(() => import("./pages/Consistency")), slow: lazy(() => import("./pages/WhySlow")), mistakes: lazy(() => import("./pages/Mistakes")), limits: lazy(() => import("./pages/TrackLimits")),
 };
 
 function App() {

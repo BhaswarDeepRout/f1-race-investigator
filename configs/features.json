@@ -4,21 +4,51 @@
   "name": "Steward agent",
   "group": "Incidents",
   "starts_with": "Logistic regression",
-  "checked_against": "Usual outcome for the offence, text only"
+  "checked_against": "Usual outcome for the offence, text only",
+  "id": "stewards",
+  "path": "incidents/stewards",
+  "question": "What usually happens to an incident like this one?",
+  "least": "A race control note that names the cars. If the note names the offence, the answer rests on earlier incidents for the same offence. Telemetry of both cars is shown when it exists.",
+  "check": "In 2024 and 2025, {stcases} incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in {stusual}% of pairs, where 50% is a coin toss. A learned model with more details reached {stmodel}%, but the gain could be chance (95% range {stlow} to {sthigh} points), so the usual outcome is used. The agent answered {stansw}% of the cases and was right in {stright}% of those; always saying \"no penalty\" would be right in {stalways}% of them.",
+  "weakness": "It knows how often an offence is punished, not what happened on track. Two very different crashes get the same chance, and it never sees the videos, radio or hearings that the stewards have.",
+  "related": [
+   "consistency",
+   "replay"
+  ]
  },
  {
   "n": 2,
   "name": "Penalty consistency",
   "group": "Incidents",
   "starts_with": "Similar past cases",
-  "checked_against": "Random cases with the same offence"
+  "checked_against": "Random cases with the same offence",
+  "id": "consistency",
+  "path": "incidents/consistency",
+  "question": "Did incidents like this one end the same way?",
+  "least": "At least 6 older incidents for the same offence, from 2022 on. With fewer, only the cases that exist are listed.",
+  "check": "In 2024 and 2025, the {conear} most similar older cases of {cocases} incidents ended the same way in {cosim}% of comparisons, against {corand}% for any older case with the same offence. The difference could be chance (95% range {colow} to {cohigh} points). So being similar in this data says little more than having the same offence.",
+  "weakness": "Similar here means similar in the note and, for some pairs of cars, in the telemetry. What decides a case, such as who was ahead at the apex, is mostly not in this data. So a different ending does not show that decisions are inconsistent.",
+  "related": [
+   "stewards",
+   "limits"
+  ]
  },
  {
   "n": 3,
   "name": "Why is this car slow? agent",
   "group": "Incidents",
   "starts_with": "Small neural network",
-  "checked_against": "Fixed checklist, decision tree"
+  "checked_against": "Fixed checklist, decision tree",
+  "id": "slow",
+  "path": "incidents/slow",
+  "question": "What most likely made this lap slow?",
+  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. Four of the ten checks need telemetry on at least 90% of the lap.",
+  "check": "On artificial faults in {slraces} unseen races, the agent names the right cause in {slright}% after {slchecks} checks on average. After as many checks, the same network is right in {slplan}% when it opens them in a fixed order, and a decision tree in {sltree}%. All ten checks give {slall}%. On {slevents} real laps of those races where the timing data shows the cause, it is right in {slreal}%: {slkinds}.",
+  "weakness": "It misses most real traffic: a car held up behind another one usually gets another name, above all at Monaco. It learned from faults that we made ourselves. A loss of power, a damaged car or an order to save fuel cannot be checked with public data, so for those the answer is only a suggestion.",
+  "related": [
+   "mistakes",
+   "tyres"
+  ]
  },
  {
   "n": 4,
@@ -224,14 +254,34 @@
   "name": "Mistake finder",
   "group": "Incidents",
   "starts_with": "Rules on telemetry",
-  "checked_against": "60 laps checked by hand"
+  "checked_against": "90 laps labelled by the AI assistant before it was written",
+  "id": "mistakes",
+  "path": "incidents/mistakes",
+  "question": "Where did a driver possibly make a mistake?",
+  "least": "Telemetry on at least 90% of a lap without a flag or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
+  "check": "Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. The finder picked {mifound} of them, and {miboth} of the {milab} laps labelled as a mistake {miwere} among these. The simplest rule, a lap at least 0.7 s slow, picks {milap} laps to find the same. With so few labelled mistakes, this shows that it rarely raises a false alarm, not how many it misses.",
+  "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner looks the same.",
+  "related": [
+   "slow",
+   "ghost"
+  ]
  },
  {
   "n": 22,
   "name": "Track limits map",
   "group": "Incidents",
   "starts_with": "Calculation",
-  "checked_against": "Official deleted lap times"
+  "checked_against": "Official deleted lap times",
+  "id": "limits",
+  "path": "incidents/limits",
+  "question": "Where did drivers lose lap times for leaving the track?",
+  "least": "Race control's messages about deleted lap times, which name the car, the turn and the lap time. They exist for every race weekend from 2020.",
+  "check": "The FIA publishes its own lists of deleted lap times. For {lisess} sessions in 2024 and 2025, {lifound} of {lilisted} lap times on these lists are on this map ({lishare}%). Another {limore} were deleted in race control's messages but are not on the lists.",
+  "weakness": "It shows laps that were deleted, not every car that left the track. The rules, the way they are enforced, the kerbs and the gravel changed from year to year, so seasons cannot be compared.",
+  "related": [
+   "mistakes",
+   "stewards"
+  ]
  },
  {
   "n": 23,

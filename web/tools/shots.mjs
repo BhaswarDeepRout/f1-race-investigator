@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const OUT = join(homedir(), "f1data", "preview", "milestone5-batch2"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
+const OUT = join(homedir(), "f1data", "preview", "milestone5-batch3"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" }), problems = [];
 const sizes = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
@@ -100,7 +100,8 @@ for (const [name, id, a, b] of [["norris-piastri", "2024-sao-paulo", "NOR", "PIA
   }
 }]);
 // The feature pages, each on one of the three races, whole page and first screen.
-const FEATURES = [["teammates", "drivers/teammates/2025-abu-dhabi?d=NOR", null], ["strengths", "constructors/strengths/2025-monaco?", "Medium corners"], ["pace", "drivers/pace/2024-sao-paulo", "Take them out one by one"], ["ghost", "drivers/ghost/2025-monaco?d=NOR&vs=then LEC", "Start both"], ["replay-words", "replay/2024-sao-paulo?lap=45&d=OCO", "Play"],
+const FEATURES = [["stewards", "incidents/stewards/2024-sao-paulo", "Penalty"], ["consistency", "incidents/consistency/2025-monaco", null], ["slow", "incidents/slow/2025-abu-dhabi?d=NOR&lap=18", "Let the agent choose"], ["mistakes", "incidents/mistakes/2024-sao-paulo", null], ["limits", "incidents/limits/2025-monaco", "Turn 1"],
+  ["teammates", "drivers/teammates/2025-abu-dhabi?d=NOR", null], ["strengths", "constructors/strengths/2025-monaco?", "Medium corners"], ["pace", "drivers/pace/2024-sao-paulo", "Take them out one by one"], ["ghost", "drivers/ghost/2025-monaco?d=NOR&vs=then LEC", "Start both"], ["replay-words", "replay/2024-sao-paulo?lap=45&d=OCO", "Play"],
   ["tyres", "drivers/tyres/2025-abu-dhabi", "Medium"], ["forecast", "races/forecast/2025-abu-dhabi", "Show what happened"], ["pits", "constructors/pits/2025-monaco", null], ["what-if", "races/what-if/2025-abu-dhabi?d=LEC", null], ["strategist", "races/strategist/2025-abu-dhabi?d=LEC", "Stay out 5 laps"]];
 for (const size of ["desktop", "phone"]) for (const [name, hash, act] of FEATURES) jobs.push([`feature-${size}-${name}`, async () => {
   const p = await open(size, `#/${hash}`);
@@ -108,7 +109,7 @@ for (const size of ["desktop", "phone"]) for (const [name, hash, act] of FEATURE
   await p.screenshot({ path: join(OUT, `${size}-${name}-2-whole.png`), fullPage: true });
   if (act) {
     await press(p, act);
-    await p.waitForTimeout(name === "ghost" ? 9000 : 1750);
+    await p.waitForTimeout(name === "ghost" ? 9000 : ["slow", "stewards"].includes(name) ? 5000 : 1750);
     await shot(p, `${size}-${name}-3-moving`);
   }
   // Nothing may stick out to the side.

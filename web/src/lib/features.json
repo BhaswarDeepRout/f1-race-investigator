@@ -1,4 +1,61 @@
 {
+ "stewards": {
+  "n": 1,
+  "name": "Steward agent",
+  "group": "Incidents",
+  "path": "incidents/stewards",
+  "question": "What usually happens to an incident like this one?",
+  "related": [
+   "consistency",
+   "replay"
+  ],
+  "least": "A race control note that names the cars. If the note names the offence, the answer rests on earlier incidents for the same offence. Telemetry of both cars is shown when it exists.",
+  "check": "In 2024 and 2025, 570 incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in 68% of pairs, where 50% is a coin toss. A learned model with more details reached 71%, but the gain could be chance (95% range −0.1 to +5.7 points), so the usual outcome is used. The agent answered 66% of the cases and was right in 74% of those; always saying \"no penalty\" would be right in 68% of them.",
+  "weakness": "It knows how often an offence is punished, not what happened on track. Two very different crashes get the same chance, and it never sees the videos, radio or hearings that the stewards have.",
+  "here": {
+   "2024-sao-paulo": "The agent answered 5 of 10 incidents and was right in 2 of them. Always saying \"no penalty\" would be right in 2. Here it is no better than that.",
+   "2025-abu-dhabi": "The agent answered 12 of 19 incidents and was right in 10 of them. Always saying \"no penalty\" would be right in 8.",
+   "2025-monaco": "The agent answered 13 of 15 incidents and was right in 9 of them. Always saying \"no penalty\" would be right in 9. Here it is no better than that."
+  }
+ },
+ "consistency": {
+  "n": 2,
+  "name": "Penalty consistency",
+  "group": "Incidents",
+  "path": "incidents/consistency",
+  "question": "Did incidents like this one end the same way?",
+  "related": [
+   "stewards",
+   "limits"
+  ],
+  "least": "At least 6 older incidents for the same offence, from 2022 on. With fewer, only the cases that exist are listed.",
+  "check": "In 2024 and 2025, the 5 most similar older cases of 519 incidents ended the same way in 63% of comparisons, against 62% for any older case with the same offence. The difference could be chance (95% range −0.7 to +3.3 points). So being similar in this data says little more than having the same offence.",
+  "weakness": "Similar here means similar in the note and, for some pairs of cars, in the telemetry. What decides a case, such as who was ahead at the apex, is mostly not in this data. So a different ending does not show that decisions are inconsistent.",
+  "here": {
+   "2024-sao-paulo": "For 10 incidents with enough older cases, similar ones ended the same way in 60%, and any with the same offence in 45%.",
+   "2025-abu-dhabi": "For 16 incidents with enough older cases, similar ones ended the same way in 65%, and any with the same offence in 64%.",
+   "2025-monaco": "For 13 incidents with enough older cases, similar ones ended the same way in 49%, and any with the same offence in 59%. Here similar cases say less than that."
+  }
+ },
+ "slow": {
+  "n": 3,
+  "name": "Why is this car slow? agent",
+  "group": "Incidents",
+  "path": "incidents/slow",
+  "question": "What most likely made this lap slow?",
+  "related": [
+   "mistakes",
+   "tyres"
+  ],
+  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. Four of the ten checks need telemetry on at least 90% of the lap.",
+  "check": "On artificial faults in 3 unseen races, the agent names the right cause in 87% after 2.9 checks on average. After as many checks, the same network is right in 34% when it opens them in a fixed order, and a decision tree in 37%. All ten checks give 91%. On 535 real laps of those races where the timing data shows the cause, it is right in 63%: 98% of 161 for pit stop, 87% of 175 for flags, 14% of 199 for traffic.",
+  "weakness": "It misses most real traffic: a car held up behind another one usually gets another name, above all at Monaco. It learned from faults that we made ourselves. A loss of power, a damaged car or an order to save fuel cannot be checked with public data, so for those the answer is only a suggestion.",
+  "here": {
+   "2024-sao-paulo": "The track was wet, so no artificial faults could be made here. On 237 real laps with a known cause it is right in 82%: 86% of 148 for flags, 100% of 67 for pit stop, 0% of 22 for traffic.",
+   "2025-abu-dhabi": "On artificial faults it is right in 89%. On 113 real laps with a known cause it is right in 75%: 100% of 54 for pit stop, 52% of 59 for traffic.",
+   "2025-monaco": "On artificial faults it is right in 80%. On 386 real laps with a known cause it is right in 42%: 67% of 109 for flags, 86% of 74 for pit stop, 13% of 203 for traffic. Do not rely on it in this race."
+  }
+ },
  "teammates": {
   "n": 5,
   "name": "Teammate comparison",
@@ -147,6 +204,44 @@
    "2024-sao-paulo": "10 of 15 cars finish within the range of their real plan, and the middle of it is 1.3 places off, against 2.3 for \"nothing changes\". No place is shown for 5 cars that cannot be simulated.",
    "2025-abu-dhabi": "20 of 20 cars finish within the range of their real plan, and the middle of it is 0.3 places off, against 3.0 for \"nothing changes\". No place is shown for 6 cars that cannot be simulated.",
    "2025-monaco": "13 of 18 cars finish within the range of their real plan, and the middle of it is 1.7 places off, against 2.0 for \"nothing changes\". No place is shown for 6 cars that cannot be simulated."
+  }
+ },
+ "mistakes": {
+  "n": 21,
+  "name": "Mistake finder",
+  "group": "Incidents",
+  "path": "incidents/mistakes",
+  "question": "Where did a driver possibly make a mistake?",
+  "related": [
+   "slow",
+   "ghost"
+  ],
+  "least": "Telemetry on at least 90% of a lap without a flag or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
+  "check": "Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. The finder picked 2 of them, and 2 of the 2 laps labelled as a mistake were among these. The simplest rule, a lap at least 0.7 s slow, picks 39 laps to find the same. With so few labelled mistakes, this shows that it rarely raises a false alarm, not how many it misses.",
+  "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner looks the same.",
+  "here": {
+   "2024-sao-paulo": "Of 10 laps labelled here, 4 looked like a mistake. The finder picked 3, 2 of them labelled as one.",
+   "2025-abu-dhabi": "Of 10 laps labelled here, none looked like a mistake. The finder picked none.",
+   "2025-monaco": "Of 10 laps labelled here, 1 looked like a mistake. The finder picked none."
+  }
+ },
+ "limits": {
+  "n": 22,
+  "name": "Track limits map",
+  "group": "Incidents",
+  "path": "incidents/limits",
+  "question": "Where did drivers lose lap times for leaving the track?",
+  "related": [
+   "mistakes",
+   "stewards"
+  ],
+  "least": "Race control's messages about deleted lap times, which name the car, the turn and the lap time. They exist for every race weekend from 2020.",
+  "check": "The FIA publishes its own lists of deleted lap times. For 100 sessions in 2024 and 2025, 798 of 804 lap times on these lists are on this map (99%). Another 50 were deleted in race control's messages but are not on the lists.",
+  "weakness": "It shows laps that were deleted, not every car that left the track. The rules, the way they are enforced, the kerbs and the gravel changed from year to year, so seasons cannot be compared.",
+  "here": {
+   "2024-sao-paulo": "45 of 45 lap times on the FIA's lists are on this map.",
+   "2025-abu-dhabi": "41 of 41 lap times on the FIA's lists are on this map.",
+   "2025-monaco": "34 of 34 lap times on the FIA's lists are on this map."
   }
  },
  "ghost": {
