@@ -3,7 +3,7 @@
 An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one
 milestone at a time. Small models only, all of them running in the visitor's browser.
 
-**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. There is no app yet.
+**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. The shared tables are built and checked. The website has its first two pages, a home page and a race replay, and is not published yet.
 
 Unofficial and non-commercial. Not connected to Formula 1, the FIA or any team.
 
@@ -74,6 +74,25 @@ This is not proof that telemetry is useless. In a rough simulation made in plann
 The moment of each incident was found automatically: within 1 minute of the FIA time in 126 of 157 cases (80%). Left out of every model because it could not be placed or measured: 5 of 76 penalties and 4 of 95 cases without one.
 
 The [20 most confident mistakes](results/telemetry_mistakes.md) are explained in plain words.
+
+### Shared tables, checked against official data
+
+Every race and sprint from 2018 to 2025. Each mismatch is listed in [table_mismatches.csv](results/table_mismatches.csv).
+
+| Compared | Values | Mismatches | Races with one |
+|---|---|---|---|
+| Laps completed | 3,441 | 62 | 7 of 173 |
+| Finishing order | 3,335 | 47 (and 317 explained by a penalty or disqualification after the race) | 7 of 172 |
+| Fastest lap time | 3,153 | 82 | 43 of 163 |
+| Fastest lap number | 3,153 | 49 | 16 of 163 |
+| Number of stops | 2,202 | 59 | 21 of 117 |
+| Total pit lane time | 1,929 | 88 | 44 of 109 |
+| Pit stop lap | 1,076 | 11 | 7 of 34 |
+| Pit lane time | 1,059 | 6 | 6 of 34 |
+| Lap time | 13,026 | 0 | 0 of 11 |
+| Position each lap | 13,026 | 0 | 0 of 11 |
+
+The replay has the official order at the end of every lap for 3,712 of 3,712 positions in 3 races. All 24 circuit outlines are within 1.9% of the official length.
 <!-- /results -->
 
 `penalty` means that the stewards imposed anything on the official list, including a reprimand, warning or fine.
@@ -99,6 +118,17 @@ $env:PYTHONUTF8 = "1"
 Then run `02_build_tables.py`, `03_build_incidents.py`, `05_check_seasons.py`, `06_baselines.py`, `07_report.py` and `08_readme.py` from
 `scripts` in that order. `04_link_sample.py` draws links to read by hand. For the telemetry test, run `09_fetch_pairs.py --go` and then `10` to `16`.
 `14_telemetry_test.py` scores once and refuses to run again while its result file exists. Tests: `.venv\Scripts\python -m pytest`.
+
+The website needs Node 22 or later. Scripts `20` to `31` make and check its data, which is already in `web/public/data`.
+
+```powershell
+cd web
+npm ci
+npm run build
+npm run preview
+```
+
+How each number is worked out: [docs/how-it-is-worked-out.md](docs/how-it-is-worked-out.md).
 
 ## Licence
 

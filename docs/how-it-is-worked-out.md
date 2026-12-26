@@ -29,8 +29,33 @@ The checks against official data are in `results/table_checks.json`, with every 
 
 ## Replay
 
-- **Position of a car:** its measured position, matched to the nearest place on the outline, twice a second. Between two readings the car moves evenly. When a car is parked or in the pit lane it is
-  shown beside the nearest part of the track.
-- **Order and gap at any moment:** the order follows the distance driven. The gap is the time since the car ahead passed the same place.
-- **No spoilers:** everything on the replay page is worked out from data up to the replay clock, half a second behind it. A test changes everything after the clock and checks that nothing on the page changes.
+- **Position of a car:** its measured position, matched to the nearest place on the outline, twice a second. When a car is parked or in the pit lane it is shown beside the nearest part of the
+  track.
+- **Order and gap at any moment:** the order follows the distance driven. The gap is the time since the car ahead passed the same place. Both use the positions as they are.
+- **Drawing the cars:** positions arrive unevenly, so a car drawn straight from them surges. For drawing only, each car's distance is lightly smoothed (the average of five readings, weighted 1, 2, 3, 2, 1) and
+  follows a curve between readings that never goes backwards. The effect is measured in `results/drawing_checks.json`.
+- **No spoilers:** the race is shown two seconds behind the replay clock. Smoothing and the curve need readings up to two seconds after the moment shown, so nothing later than the clock is used. A test
+  changes everything after the clock and checks that nothing on the page changes, including the drawn cars.
 - **Cars that stop:** a car's data ends with its last finished lap, because the source has none for a lap that was not finished. The page then says "no data", and "out" once a lap and a half have passed.
+
+## Two laps compared
+
+- **Place on the lap:** from the car's own speed, which is smoother than its measured position, and then shifted slightly so that it reaches the end of each sector exactly at the official sector time.
+- **Time lost so far:** the difference between the times at which both cars reached the same place. It is exact at the end of each sector. `results/trace_checks.json` shows how far the saved files are from the
+  source, and how far the time at the end of sector 2 is off when that sector time is left out. The first lap is not compared, because it starts from a standstill.
+- **Saved files:** 512 speeds a lap, each stored on its own as a 16-bit number in steps of 0.1 km/h. A test unpacks every saved lap with the website's own code and compares it with the source.
+- **Missing speed readings:** the source fills holes with a straight line. Holes over 0.6 seconds are marked on the chart, and nobody is called faster there. From 1.8 seconds, or 1.2 where the speed falls by 30 km/h or
+  more, the speed is worked out from the measured positions instead. A test on hidden real readings shows that this is better only for long holes (`results/speed_holes.json`).
+- **Frozen speed readings:** sometimes the source repeats an old speed and then jumps, for example 311 and then 147 km/h. A repeat of at least 0.3 seconds counts as missing when one of these is true:
+  1. no new message came from the car (the engine speed is repeated too, or the throttle reads above 100%), and the next speed differs by at least 8 km/h or nothing came for 2 seconds;
+  2. the driver was off the throttle or braking for at least 0.2 seconds of it, and the next speed is at least 8 km/h lower;
+  3. the next speed is further away than a car can brake (200 km/h per second) or accelerate (120).
+
+  Anything else, such as top speed or the pit lane limit, is kept. `results/frozen_readings.json` compares the rule with measured positions, which it never uses. It was written on the three replay races. Three older races
+  were used only as a check. They were looked at more than once, because the first look showed that speed and position clocks can be apart, by almost half a second in the 2019 race. That is now corrected in the check.
+- **Corner groups:** neighbouring corners, cut at the longest straights.
+- **Line colours:** the team colours. If two are hard to tell apart, also for people who are colour-blind, the second driver gets another colour and the label says so.
+
+## Helmets, plates and cars
+
+Original drawings in our own colours for each team (`configs/teams.json`). Names, numbers and teams come from the timing data of that season (`web/src/lib/grid.json`). No real helmet, logo or photo is used.

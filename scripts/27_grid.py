@@ -1,0 +1,44 @@
+"""Write the one file with every driver, number and team in the app, by season, from the timing data. Colours and team codes come from configs/teams.json."""
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from f1ri import gitstore as g
+from f1ri import telemetry as tel
+from f1ri import text as t
+
+WEB = g.ROOT / "web"
+own = json.loads((g.ROOT / "configs" / "teams.json").read_text(encoding="utf-8"))
+laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet", columns=["year", "event", "session", "drv", "dNum", "team"])
+laps = laps[laps.session == "Race"].drop_duplicates()
+names = dict(own["names"])
+for y in range(2021, 2026):
+    tree = g.tree(str(y))
+    for d in tel.read_json(str(y), tree, [p for p in tree if p.endswith("/Race/drivers.json")]).values():
+        names |= {x["driver"]: f"{x['fn']} {x['ln']}" for x in d["drivers"] if x.get("ln") and x["driver"] not in own["names"]}
+need = {}  # season -> driver -> events shown in the app
+for f in (WEB / "public" / "data" / "races").glob("*.json"):
+    if not f.stem.endswith("-traces"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for x in d["drivers"]:
+            need.setdefault(d["year"], {}).setdefault(x["code"], set()).add(t.event_key(d["year"], d["event"]))
+for f in (WEB / "public" / "data" / "circuits").glob("*.json"):
+    d = json.loads(f.read_text(encoding="utf-8"))
+    need.setdefault(d["year"], {}).setdefault(d["lap"]["driver"], set()).add(t.event_key(d["year"], d["event"]))
+out = {}
+for y in sorted(need):
+    drivers = {}
+    for c, events in sorted(need[y].items()):
+        q = laps[(laps.year == y) & (laps.drv == c) & laps.event.isin(events)]
+        assert q.dNum.nunique() == 1, f"{y} {c}: more than one number"
+        first, _, last = names[c].partition(" ")
+        drivers[c] = dict(name=names[c], last=own["last_names"].get(c, last), number=int(q.dNum.iloc[0]))
+    used = sorted(set(laps[(laps.year == y) & laps.drv.isin(drivers) & laps.event.isin(set().union(*need[y].values()))].team))
+    out[y] = dict(teams={k: dict(zip(("code", "main", "dark", "accent"), own[str(y)][k])) for k in used}, drivers=drivers)
+(WEB / "src" / "lib" / "grid.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+for y, d in out.items():
+    print(y, len(d["teams"]), "teams,", {c: x["number"] for c, x in d["drivers"].items()})

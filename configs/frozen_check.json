@@ -1,0 +1,8 @@
+{
+ "why": "Used only to check the rule for frozen readings, which was written on the three replay races: round 11 of 2019, 2021 and 2023.",
+ "races": [
+  { "id": "2019-german", "year": 2019, "event": "German Grand Prix" },
+  { "id": "2021-hungarian", "year": 2021, "event": "Hungarian Grand Prix" },
+  { "id": "2023-hungarian", "year": 2023, "event": "Hungarian Grand Prix" }
+ ]
+}

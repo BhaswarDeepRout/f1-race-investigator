@@ -1,0 +1,23 @@
+{
+ "2024-sao-paulo": {
+  "drawn_speed_error_kmh": {
+   "straight_lines": 25.6,
+   "smoothed": 7.3
+  },
+  "moved_by_smoothing_m": 1.3
+ },
+ "2025-abu-dhabi": {
+  "drawn_speed_error_kmh": {
+   "straight_lines": 33.0,
+   "smoothed": 10.7
+  },
+  "moved_by_smoothing_m": 1.7
+ },
+ "2025-monaco": {
+  "drawn_speed_error_kmh": {
+   "straight_lines": 22.6,
+   "smoothed": 8.4
+  },
+  "moved_by_smoothing_m": 1.3
+ }
+}

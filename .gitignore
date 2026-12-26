@@ -9,7 +9,7 @@ dist/
 # never commit: plan, planning scripts, raw data, FIA documents or their text, credentials
 PROMPT.md
 planning/
-data/
+/data/
 f1data/
 *.pdf
 *.parquet

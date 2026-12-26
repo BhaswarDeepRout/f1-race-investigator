@@ -1,0 +1,56 @@
+{
+ "2024-sao-paulo": {
+  "laps": 324,
+  "speed_worst_kmh": 0.05,
+  "laps_over_0_1_kmh": 0,
+  "time_curve_error_s": {
+   "typical": 0.003,
+   "worst": 0.047
+  },
+  "chart_gap_error_s": {
+   "pairs": 17,
+   "middle_of_the_worst": 0.008,
+   "worst": 0.03
+  },
+  "sector_2_left_out_s": {
+   "typical": 0.032,
+   "laps": 324
+  }
+ },
+ "2025-abu-dhabi": {
+  "laps": 178,
+  "speed_worst_kmh": 0.05,
+  "laps_over_0_1_kmh": 0,
+  "time_curve_error_s": {
+   "typical": 0.005,
+   "worst": 0.072
+  },
+  "chart_gap_error_s": {
+   "pairs": 19,
+   "middle_of_the_worst": 0.019,
+   "worst": 0.05
+  },
+  "sector_2_left_out_s": {
+   "typical": 0.126,
+   "laps": 178
+  }
+ },
+ "2025-monaco": {
+  "laps": 266,
+  "speed_worst_kmh": 0.05,
+  "laps_over_0_1_kmh": 0,
+  "time_curve_error_s": {
+   "typical": 0.007,
+   "worst": 0.087
+  },
+  "chart_gap_error_s": {
+   "pairs": 19,
+   "middle_of_the_worst": 0.048,
+   "worst": 0.058
+  },
+  "sector_2_left_out_s": {
+   "typical": 0.061,
+   "laps": 266
+  }
+ }
+}

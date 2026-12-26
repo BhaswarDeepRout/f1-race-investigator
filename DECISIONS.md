@@ -155,3 +155,12 @@ Scored once, at commit `c61e37d`. **Fail:** the gain is below 0.05 AUC and its i
 
 The inputs, settings and model code are the ones in commit `c61e37d`. The incident finder and the label rules also stay as they were in that commit.
 At this point no 2026 race control message, lap, telemetry file or document had been opened. Only lists of file names had been fetched.
+
+### 2026-12-26, Milestone 3: speeds in the lap traces
+
+- The first trace files stored each step between two points in one byte, which cut hard braking to 12.7 km/h a step. Every speed is now stored on its own as a 16-bit number. The website's own code now unpacks every
+  saved lap in a test.
+- Frozen speed readings now count as missing. The rule is in `docs/how-it-is-worked-out.md`, its code in `f1ri/replay.py`, and the check against positions in `results/frozen_readings.json`. Limits were chosen on the three replay
+  races. No outcome or model score was involved.
+- Lap 1 is no longer offered as a best lap, because its time curve was wrong by seconds: it starts from a standstill.
+- The telemetry test of Milestone 2 used the readings as they were, frozen ones included. It stays as it is, and so do the inputs of the second look on 2026.

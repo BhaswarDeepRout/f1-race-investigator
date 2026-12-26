@@ -55,6 +55,19 @@ out += ["", f"Telemetry added {diff['auc']:.3f} AUC (95% interval {diff['interva
         f"({pct(fc['finder']['share_of_all'])}). Left out of every model because it could not be placed or measured: {scored['penalty']['left_out']} of {scored['penalty']['cases']} penalties and "
         f"{scored['no penalty']['left_out']} of {scored['no penalty']['cases']} cases without one.", "",
         "The [20 most confident mistakes](results/telemetry_mistakes.md) are explained in plain words."]
+tc, rc = (json.loads((R / f"{n}.json").read_text(encoding="utf-8")) for n in ("table_checks", "replay_checks"))
+circuits = pd.read_json(R / "circuits.json")
+a = tc["all"]
+replay = {k: v for k, v in rc.items() if k != "corner_times"}
+out += ["", "### Shared tables, checked against official data", "", "Every race and sprint from 2018 to 2025. Each mismatch is listed in [table_mismatches.csv](results/table_mismatches.csv).", "",
+        "| Compared | Values | Mismatches | Races with one |", "|---|---|---|---|"]
+for name, v in a.items():
+    known = sum(v.get("explained", {}).values())
+    note = f" (and {known} explained by a penalty or disqualification after the race)" if known else ""
+    out.append(f"| {name[0].upper() + name[1:]} | {v['compared']:,} | {v['mismatches']}{note} | {v['sessions_with_mismatch']} of {v['sessions']} |")
+out += ["", f"The replay has the official order at the end of every lap for {sum(v['positions_compared'] - v['positions_wrong'] for v in replay.values()):,} of "
+        f"{sum(v['positions_compared'] for v in replay.values()):,} positions in {len(replay)} races. "
+        f"All {len(circuits)} circuit outlines are within {circuits['difference_%'].abs().max():.1f}% of the official length."]
 p = ROOT / "README.md"
 text = p.read_text(encoding="utf-8")
 p.write_text(re.sub(r"(<!-- results -->\n).*(<!-- /results -->)", lambda m: m[1] + "\n".join(out) + "\n" + m[2], text, flags=re.S), encoding="utf-8")

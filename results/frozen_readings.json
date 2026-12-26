@@ -1,0 +1,98 @@
+{
+ "races the rule was written on": {
+  "races": [
+   "2024-sao-paulo",
+   "2025-abu-dhabi",
+   "2025-monaco"
+  ],
+  "frozen": {
+   "stretches": 1527,
+   "was_changing": 0.23,
+   "standard_error": 0.02
+  },
+  "kept": {
+   "stretches": 18258,
+   "was_changing": -0.52,
+   "standard_error": 0.07
+  },
+  "kept_with_8_kmh_change_ahead": {
+   "stretches": 2402,
+   "was_changing": -0.37,
+   "standard_error": 0.07
+  },
+  "frozen_under_1_s_while_slowing": {
+   "stretches": 1058,
+   "metres_too_far_before": 1.7,
+   "metres_too_far_after": -0.7
+  },
+  "flat_out_above_280_for_1_s": {
+   "stretches": 443,
+   "called_frozen": 37
+  },
+  "by_race": {
+   "2024-sao-paulo": {
+    "frozen": 110,
+    "of": 6079,
+    "clock_offset_s": 0.06
+   },
+   "2025-abu-dhabi": {
+    "frozen": 1132,
+    "of": 10342,
+    "clock_offset_s": 0.08
+   },
+   "2025-monaco": {
+    "frozen": 285,
+    "of": 3364,
+    "clock_offset_s": 0.08
+   }
+  }
+ },
+ "races it was only checked on": {
+  "races": [
+   "2019-german",
+   "2021-hungarian",
+   "2023-hungarian"
+  ],
+  "frozen": {
+   "stretches": 255,
+   "was_changing": 0.28,
+   "standard_error": 0.2
+  },
+  "kept": {
+   "stretches": 8725,
+   "was_changing": -0.25,
+   "standard_error": 0.15
+  },
+  "kept_with_8_kmh_change_ahead": {
+   "stretches": 1172,
+   "was_changing": -0.43,
+   "standard_error": 0.11
+  },
+  "frozen_under_1_s_while_slowing": {
+   "stretches": 190,
+   "metres_too_far_before": 2.7,
+   "metres_too_far_after": 0.6
+  },
+  "flat_out_above_280_for_1_s": {
+   "stretches": 91,
+   "called_frozen": 4
+  },
+  "by_race": {
+   "2019-german": {
+    "frozen": 106,
+    "of": 4410,
+    "clock_offset_s": -0.47
+   },
+   "2021-hungarian": {
+    "frozen": 24,
+    "of": 1439,
+    "clock_offset_s": 0.06
+   },
+   "2023-hungarian": {
+    "frozen": 125,
+    "of": 3131,
+    "clock_offset_s": 0.06
+   }
+  }
+ }
+}
