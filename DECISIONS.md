@@ -210,3 +210,22 @@ and 100% of the race weekends as labels. Only the length of training is chosen, 
   scratch was still best at its longest length, by 1.2 points. No longer one is added.
 - With the drivers mixed up within each team and weekend, all four models preferred the driver to the teammate 49.8% to 49.9% of the time, and every interval included 50%. So the script gives nothing away. Only the teammate score of that run was
   read. The real score started after this.
+
+### 2026-12-26, Milestone 4: after the fingerprint score
+
+Scored once, on 49,828 corners from 48 race weekends of 2024 and 2025. By the rules fixed beforehand:
+
+- **Winner: the network from scratch,** with the right driver in 48.8% of corners (46.8% to 50.9%). LightGBM had 25.8%.
+- **Pre-training did not help.** The fine-tuned network was behind the same network from scratch at 25% (1.8 points), 50% (0.8) and 100% of the labels (0.6), each time with the whole interval below zero. With only a new last layer it was
+  10 to 17 points behind. So the network from scratch is used from here on.
+- The winner preferred the driver to the teammate 72.8% of the time (71.2% to 74.4%), so by rule 3 it need not be called a car fingerprint.
+
+One limit of this comparison: the length of training was chosen at 100% of the labels, 16 passes from scratch and 8 when fine-tuned. At 25% neither length was chosen again.
+
+Done after seeing the score:
+
+- The run-once guard also stopped the check without gear and engine speed, which was planned beforehand. The guard now stops only the score. The saved score was not changed.
+- `scripts/44_who_moved.py` was added, because a renamed team (AlphaTauri to RB) had been counted as a change of team. It is for information and changes no decision. Drivers who really moved were recognised in only 21% of corners, and Hamilton at
+  Ferrari in 6%. So the app must say that the fingerprint knows a driver mostly in a familiar car, and must not present it as pure driving style.
+- Without gear and engine speed, the winner had the right driver in 26.3% of corners (24.9% to 27.8%) and preferred the driver to the teammate 63.6% of the time (62.6% to 64.5%). So nearly half of the main score goes, but something beyond
+  gearing remains.

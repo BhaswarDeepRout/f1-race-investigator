@@ -59,3 +59,12 @@ The checks against official data are in `results/table_checks.json`, with every 
 ## Helmets, plates and cars
 
 Original drawings in our own colours for each team (`configs/teams.json`). Names, numbers and teams come from the timing data of that season (`web/src/lib/grid.json`). No real helmet, logo or photo is used.
+
+## Telemetry network and driver fingerprint
+
+- **Points:** one every 8 m along the lap, with speed, throttle, brake, gear, engine speed and how the track turns. Frozen or missing readings stay marked as missing and are never filled in.
+- **Learning without labels:** parts of a window are hidden and the network fills them in. It never sees the driver, team, season or car number.
+- **One corner:** 320 m before it to 192 m after it. Six clean laps for each driver and race. A corner with any missing reading is left out, which costs more corners in 2025 than in other seasons.
+- **Fair seasons:** 2024 is learned from 2022 and 2023, and 2025 from 2023 and 2024. New drivers are left out, because nothing was there to learn them from.
+- **Teammates:** the share of corners where the real driver gets a higher chance than the teammate. 50% is chance.
+- **What it does not show:** the car's gearing and sensors give the team away, and set-up differs between teammates. So a recognised corner is not proof of a driving style.

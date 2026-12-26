@@ -50,15 +50,18 @@ def fingerprint(f, pre):
             "| Right driver | " + " | ".join(share(f["scores"][n]["100%"]["driver"]) for n in names) + " |",
             "| Guess the team, then toss a coin | " + " | ".join(share(f["scores"][n]["100%"]["team_then_coin"]) for n in names) + " |",
             "| Prefers the driver to the teammate (50% is chance) | " + " | ".join(share(f["scores"][n]["100%"]["against_teammate"]) for n in names) + " |", ""]
-    out += [f"The winner {apart} ({share(best['against_teammate'])})." + (" Much of the score still comes from the car, through its gearing." if f["tells_teammates_apart"] else "")]
+    out += [f"The winner {apart}: {share(best['against_teammate'])}."]
     if "without_gear_and_engine_speed" in f:
         w = f["without_gear_and_engine_speed"]
         out += ["", f"Without gear and engine speed, which give the car away, the winner is right in {share(w['driver'])} of corners "
                 f"and prefers the driver to the teammate in {share(w['against_teammate'])}."]
-    rows = [(y, d, v) for y, m in f["changed_teams"].items() for d, v in m[f["winner"]].items()]
-    out += ["", "Drivers who changed teams, as seen by the winner:", "",
-            "| Season | Driver | From | To | Called themselves | Called their old teammate | Called a driver of the new team |", "|---|---|---|---|---|---|---|"]
-    out += [f"| {y} | {d} | {v['from']} | {v['to']} | {pct(v['called_themselves'])} | {pct(v['called_old_teammate'])} | {pct(v['called_a_driver_of_the_new_team'])} |" for y, d, v in rows]
+    m = json.loads((R / "fingerprint_movers.json").read_text(encoding="utf-8"))
+    out += ["", f"**It mostly knows a driver in a familiar car.** The winner names {share(m['right_driver_who_stayed'])} of corners right for drivers still in the team they were learned in, "
+            f"but only {share(m['right_driver_who_moved'])} for drivers who moved. Where both teammates stayed, it tells them apart {share(m['against_teammate_when_both_stayed'])} of the time. "
+            "This table was made after the score and changed no decision.", "",
+            "| Season | Driver | Learned at | Now at | Corners | Recognised | Taken for a driver who was at the new team before |", "|---|---|---|---|---|---|---|"]
+    out += [f"| {v['season']} | {v['driver']} | {v['before']} | {v['now']} | {v['windows']:,} | {pct(v['called_themselves'])} | "
+            + ("nobody to choose" if v["called_a_driver_of_the_new_team"] is None else pct(v["called_a_driver_of_the_new_team"])) + " |" for v in m["moves"]]
     return out
 
 

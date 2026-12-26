@@ -103,6 +103,41 @@ A small network (338,213 parameters) filled in hidden parts of 54,652 race laps 
 | 64 m hidden | 3.2 | 7.4 | 7.3 |
 | 128 m hidden | 4.4 | 17.3 | 7.3 |
 | 256 m hidden | 6.6 | 35.2 | 7.3 |
+
+### Can one corner tell who is driving?
+
+49,828 corners from 48 race weekends in 2024 and 2025, each season learned from the two before it. Guessing gives 5% to 6%. The mean of three runs, with a 95% interval from resampling race weekends.
+
+| Model | Right driver, 25% of the labels | 50% | 100% |
+|---|---|---|---|
+| LightGBM on hand-made features | 21.1% (20.2 to 21.9) | 23.6% (22.7 to 24.5) | 25.8% (24.6 to 26.9) |
+| Network from scratch | 37.7% (36.1 to 39.2) | 43.7% (41.8 to 45.5) | 48.8% (46.8 to 50.9) |
+| Pre-trained, new last layer only | 27.5% (26.3 to 28.7) | 29.9% (28.6 to 31.3) | 31.6% (30.1 to 33.1) |
+| Pre-trained, fully fine-tuned | 35.9% (34.2 to 37.5) | 42.9% (40.9 to 44.9) | 48.2% (46.2 to 50.3) |
+
+**Winner by the rule fixed beforehand:** network from scratch. Pre-training never beat the same network from scratch.
+
+| Is it the driver or the car? | LightGBM on hand-made features | Network from scratch | Pre-trained, new last layer only | Pre-trained, fully fine-tuned |
+|---|---|---|---|---|
+| Right driver | 25.8% (24.6 to 26.9) | 48.8% (46.8 to 50.9) | 31.6% (30.1 to 33.1) | 48.2% (46.2 to 50.3) |
+| Guess the team, then toss a coin | 20.1% (19.2 to 21.0) | 32.2% (31.1 to 33.2) | 22.7% (21.7 to 23.6) | 32.1% (31.1 to 33.2) |
+| Prefers the driver to the teammate (50% is chance) | 60.8% (59.8 to 61.7) | 72.8% (71.2 to 74.4) | 65.2% (63.9 to 66.6) | 71.6% (69.8 to 73.3) |
+
+The winner tells teammates apart better than chance: 72.8% (71.2 to 74.4).
+
+Without gear and engine speed, which give the car away, the winner is right in 26.3% (24.9 to 27.8) of corners and prefers the driver to the teammate in 63.6% (62.6 to 64.5).
+
+**It mostly knows a driver in a familiar car.** The winner names 53.4% (50.7 to 56.4) of corners right for drivers still in the team they were learned in, but only 21.0% (19.3 to 22.7) for drivers who moved. Where both teammates stayed, it tells them apart 74.8% (73.0 to 76.5) of the time. This table was made after the score and changed no decision.
+
+| Season | Driver | Learned at | Now at | Corners | Recognised | Taken for a driver who was at the new team before |
+|---|---|---|---|---|---|---|
+| 2025 | COL | Williams | Alpine | 883 | 0% | 31% |
+| 2025 | HAM | Mercedes | Ferrari | 1,281 | 6% | 77% |
+| 2025 | HUL | Haas F1 Team | Sauber | 1,276 | 69% | nobody to choose |
+| 2025 | LAW | Racing Bulls | Red Bull Racing | 113 | 6% | 70% |
+| 2025 | OCO | Alpine | Haas F1 Team | 1,280 | 6% | 31% |
+| 2025 | SAI | Ferrari | Williams | 1,152 | 7% | 21% |
+| 2025 | TSU | Racing Bulls | Red Bull Racing | 1,075 | 34% | 49% |
 <!-- /results -->
 
 `penalty` means that the stewards imposed anything on the official list, including a reprimand, warning or fine.
@@ -130,7 +165,7 @@ Then run `02_build_tables.py`, `03_build_incidents.py`, `05_check_seasons.py`, `
 `14_telemetry_test.py` scores once and refuses to run again while its result file exists. Tests: `.venv\Scripts\python -m pytest`.
 
 For the telemetry network and the driver fingerprint, run `40_lap_points.py pretrain` and `40_lap_points.py label`, then `41_pretrain.py 1`, `42_corner_windows.py`,
-and `43_fingerprint.py` with `settings`, `score` and `pedals` in that order. Its score also runs only once.
+and `43_fingerprint.py` with `settings`, `score` and `pedals` in that order. Its score also runs only once. `44_who_moved.py` then looks at drivers who changed teams.
 
 The website needs Node 22 or later. Scripts `20` to `31` make and check its data, which is already in `web/public/data`.
 

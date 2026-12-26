@@ -1,0 +1,1089 @@
+{
+ "windows": 49828,
+ "weekends": 48,
+ "drivers": {
+  "2024": 21,
+  "2025": 16
+ },
+ "chance": {
+  "2024": 0.0476,
+  "2025": 0.0625
+ },
+ "left_out_not_seen_before": {
+  "2024": {
+   "COL": 537,
+   "BEA": 283,
+   "DOO": 73
+  },
+  "2025": {
+   "BEA": 1301,
+   "HAD": 1206,
+   "ANT": 1143,
+   "BOR": 1115,
+   "DOO": 264
+  }
+ },
+ "settings": {
+  "LightGBM on hand-made features": 200,
+  "network from scratch": 16,
+  "pre-trained, new last layer only": 100,
+  "pre-trained, fully fine-tuned": 8
+ },
+ "scores": {
+  "LightGBM on hand-made features": {
+   "25%": {
+    "driver": {
+     "mean": 0.2112,
+     "low": 0.2023,
+     "high": 0.2193,
+     "seeds": [
+      0.2113,
+      0.2099,
+      0.2123
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.1721,
+     "low": 0.1644,
+     "high": 0.1797,
+     "seeds": [
+      0.173,
+      0.1717,
+      0.1717
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.5805,
+     "low": 0.5729,
+     "high": 0.5876,
+     "seeds": [
+      0.5809,
+      0.5777,
+      0.5829
+     ]
+    }
+   },
+   "50%": {
+    "driver": {
+     "mean": 0.2363,
+     "low": 0.2271,
+     "high": 0.2449,
+     "seeds": [
+      0.234,
+      0.2376,
+      0.2372
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.1876,
+     "low": 0.1801,
+     "high": 0.1954,
+     "seeds": [
+      0.1867,
+      0.1893,
+      0.187
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.5957,
+     "low": 0.5871,
+     "high": 0.6037,
+     "seeds": [
+      0.5978,
+      0.5913,
+      0.5982
+     ]
+    }
+   },
+   "100%": {
+    "driver": {
+     "mean": 0.2581,
+     "low": 0.246,
+     "high": 0.2693,
+     "seeds": [
+      0.2578,
+      0.2573,
+      0.2592
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.201,
+     "low": 0.1917,
+     "high": 0.2098,
+     "seeds": [
+      0.2007,
+      0.201,
+      0.2012
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.608,
+     "low": 0.5978,
+     "high": 0.6171,
+     "seeds": [
+      0.6086,
+      0.6076,
+      0.6079
+     ]
+    }
+   }
+  },
+  "network from scratch": {
+   "25%": {
+    "driver": {
+     "mean": 0.3768,
+     "low": 0.3613,
+     "high": 0.3925,
+     "seeds": [
+      0.375,
+      0.3718,
+      0.3837
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.2647,
+     "low": 0.255,
+     "high": 0.2742,
+     "seeds": [
+      0.2639,
+      0.2621,
+      0.2681
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.6891,
+     "low": 0.6758,
+     "high": 0.702,
+     "seeds": [
+      0.6859,
+      0.691,
+      0.6902
+     ]
+    }
+   },
+   "50%": {
+    "driver": {
+     "mean": 0.4367,
+     "low": 0.4183,
+     "high": 0.4553,
+     "seeds": [
+      0.4394,
+      0.437,
+      0.4338
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.2953,
+     "low": 0.2851,
+     "high": 0.3053,
+     "seeds": [
+      0.2955,
+      0.2957,
+      0.2946
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.7129,
+     "low": 0.6975,
+     "high": 0.7275,
+     "seeds": [
+      0.7115,
+      0.7149,
+      0.7122
+     ]
+    }
+   },
+   "100%": {
+    "driver": {
+     "mean": 0.4882,
+     "low": 0.4678,
+     "high": 0.509,
+     "seeds": [
+      0.4884,
+      0.4897,
+      0.4866
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.3217,
+     "low": 0.3114,
+     "high": 0.3319,
+     "seeds": [
+      0.3219,
+      0.322,
+      0.3212
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.7282,
+     "low": 0.7115,
+     "high": 0.7444,
+     "seeds": [
+      0.7273,
+      0.7296,
+      0.7275
+     ]
+    }
+   }
+  },
+  "pre-trained, new last layer only": {
+   "25%": {
+    "driver": {
+     "mean": 0.2749,
+     "low": 0.2631,
+     "high": 0.2873,
+     "seeds": [
+      0.275,
+      0.2739,
+      0.2759
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.2045,
+     "low": 0.1963,
+     "high": 0.2129,
+     "seeds": [
+      0.2051,
+      0.2052,
+      0.2031
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.6344,
+     "low": 0.6221,
+     "high": 0.6463,
+     "seeds": [
+      0.6328,
+      0.634,
+      0.6364
+     ]
+    }
+   },
+   "50%": {
+    "driver": {
+     "mean": 0.299,
+     "low": 0.2857,
+     "high": 0.3132,
+     "seeds": [
+      0.2993,
+      0.3007,
+      0.297
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.2173,
+     "low": 0.2086,
+     "high": 0.226,
+     "seeds": [
+      0.2173,
+      0.2194,
+      0.2152
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.6476,
+     "low": 0.6336,
+     "high": 0.6612,
+     "seeds": [
+      0.6463,
+      0.6488,
+      0.6477
+     ]
+    }
+   },
+   "100%": {
+    "driver": {
+     "mean": 0.316,
+     "low": 0.3015,
+     "high": 0.3312,
+     "seeds": [
+      0.3162,
+      0.316,
+      0.3158
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.2265,
+     "low": 0.2173,
+     "high": 0.2357,
+     "seeds": [
+      0.2266,
+      0.2265,
+      0.2264
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.6524,
+     "low": 0.6386,
+     "high": 0.6656,
+     "seeds": [
+      0.6527,
+      0.6521,
+      0.6523
+     ]
+    }
+   }
+  },
+  "pre-trained, fully fine-tuned": {
+   "25%": {
+    "driver": {
+     "mean": 0.359,
+     "low": 0.3425,
+     "high": 0.3753,
+     "seeds": [
+      0.36,
+      0.3437,
+      0.3732
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.2627,
+     "low": 0.2527,
+     "high": 0.2723,
+     "seeds": [
+      0.2626,
+      0.256,
+      0.2694
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.6641,
+     "low": 0.6497,
+     "high": 0.6778,
+     "seeds": [
+      0.6604,
+      0.6581,
+      0.6739
+     ]
+    }
+   },
+   "50%": {
+    "driver": {
+     "mean": 0.4288,
+     "low": 0.4086,
+     "high": 0.4489,
+     "seeds": [
+      0.4327,
+      0.4303,
+      0.4233
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.296,
+     "low": 0.2852,
+     "high": 0.3065,
+     "seeds": [
+      0.2979,
+      0.2983,
+      0.2919
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.7018,
+     "low": 0.6843,
+     "high": 0.7184,
+     "seeds": [
+      0.7026,
+      0.7014,
+      0.7015
+     ]
+    }
+   },
+   "100%": {
+    "driver": {
+     "mean": 0.4823,
+     "low": 0.4615,
+     "high": 0.5033,
+     "seeds": [
+      0.4855,
+      0.4803,
+      0.4811
+     ]
+    },
+    "team_then_coin": {
+     "mean": 0.3214,
+     "low": 0.311,
+     "high": 0.3318,
+     "seeds": [
+      0.3226,
+      0.3204,
+      0.3213
+     ]
+    },
+    "against_teammate": {
+     "mean": 0.716,
+     "low": 0.6979,
+     "high": 0.7329,
+     "seeds": [
+      0.7169,
+      0.7158,
+      0.7152
+     ]
+    }
+   }
+  }
+ },
+ "differences_in_driver_right": {
+  "network from scratch minus LightGBM on hand-made features": {
+   "25%": {
+    "mean": 0.1656,
+    "low": 0.1522,
+    "high": 0.1794
+   },
+   "50%": {
+    "mean": 0.2005,
+    "low": 0.1853,
+    "high": 0.2161
+   },
+   "100%": {
+    "mean": 0.2301,
+    "low": 0.2141,
+    "high": 0.2466
+   }
+  },
+  "pre-trained, new last layer only minus LightGBM on hand-made features": {
+   "25%": {
+    "mean": 0.0637,
+    "low": 0.0531,
+    "high": 0.0746
+   },
+   "50%": {
+    "mean": 0.0628,
+    "low": 0.0508,
+    "high": 0.0754
+   },
+   "100%": {
+    "mean": 0.0579,
+    "low": 0.0459,
+    "high": 0.0698
+   }
+  },
+  "pre-trained, fully fine-tuned minus LightGBM on hand-made features": {
+   "25%": {
+    "mean": 0.1478,
+    "low": 0.134,
+    "high": 0.162
+   },
+   "50%": {
+    "mean": 0.1925,
+    "low": 0.1762,
+    "high": 0.2097
+   },
+   "100%": {
+    "mean": 0.2242,
+    "low": 0.2081,
+    "high": 0.2412
+   }
+  },
+  "pre-trained, new last layer only minus network from scratch": {
+   "25%": {
+    "mean": -0.1019,
+    "low": -0.1092,
+    "high": -0.0949
+   },
+   "50%": {
+    "mean": -0.1377,
+    "low": -0.1482,
+    "high": -0.1277
+   },
+   "100%": {
+    "mean": -0.1723,
+    "low": -0.185,
+    "high": -0.16
+   }
+  },
+  "pre-trained, fully fine-tuned minus network from scratch": {
+   "25%": {
+    "mean": -0.0178,
+    "low": -0.0235,
+    "high": -0.0125
+   },
+   "50%": {
+    "mean": -0.0079,
+    "low": -0.0139,
+    "high": -0.002
+   },
+   "100%": {
+    "mean": -0.006,
+    "low": -0.0103,
+    "high": -0.0015
+   }
+  },
+  "pre-trained, fully fine-tuned minus pre-trained, new last layer only": {
+   "25%": {
+    "mean": 0.0841,
+    "low": 0.0768,
+    "high": 0.0912
+   },
+   "50%": {
+    "mean": 0.1298,
+    "low": 0.1199,
+    "high": 0.1394
+   },
+   "100%": {
+    "mean": 0.1663,
+    "low": 0.1548,
+    "high": 0.1785
+   }
+  }
+ },
+ "winner": "network from scratch",
+ "more_than_the_team": {
+  "LightGBM on hand-made features": {
+   "mean": 0.0572,
+   "low": 0.0519,
+   "high": 0.0621
+  },
+  "network from scratch": {
+   "mean": 0.1665,
+   "low": 0.1534,
+   "high": 0.18
+  },
+  "pre-trained, new last layer only": {
+   "mean": 0.0895,
+   "low": 0.0817,
+   "high": 0.0977
+  },
+  "pre-trained, fully fine-tuned": {
+   "mean": 0.1609,
+   "low": 0.1479,
+   "high": 0.1745
+  }
+ },
+ "tells_teammates_apart": true,
+ "by_season": {
+  "2024": {
+   "LightGBM on hand-made features": {
+    "driver": 0.2506,
+    "team_then_coin": 0.1898,
+    "against_teammate": 0.6219
+   },
+   "network from scratch": {
+    "driver": 0.4963,
+    "team_then_coin": 0.3123,
+    "against_teammate": 0.748
+   },
+   "pre-trained, new last layer only": {
+    "driver": 0.3108,
+    "team_then_coin": 0.2166,
+    "against_teammate": 0.6672
+   },
+   "pre-trained, fully fine-tuned": {
+    "driver": 0.4875,
+    "team_then_coin": 0.312,
+    "against_teammate": 0.7425
+   }
+  },
+  "2025": {
+   "LightGBM on hand-made features": {
+    "driver": 0.27,
+    "team_then_coin": 0.2186,
+    "against_teammate": 0.5786
+   },
+   "network from scratch": {
+    "driver": 0.4756,
+    "team_then_coin": 0.3365,
+    "against_teammate": 0.6859
+   },
+   "pre-trained, new last layer only": {
+    "driver": 0.3241,
+    "team_then_coin": 0.2421,
+    "against_teammate": 0.6207
+   },
+   "pre-trained, fully fine-tuned": {
+    "driver": 0.4741,
+    "team_then_coin": 0.3363,
+    "against_teammate": 0.6595
+   }
+  }
+ },
+ "whole_lap_driver_right": {
+  "LightGBM on hand-made features": {
+   "2024": 0.4641,
+   "2025": 0.4578
+  },
+  "network from scratch": {
+   "2024": 0.756,
+   "2025": 0.646
+  },
+  "pre-trained, new last layer only": {
+   "2024": 0.5218,
+   "2025": 0.5261
+  },
+  "pre-trained, fully fine-tuned": {
+   "2024": 0.7141,
+   "2025": 0.6349
+  }
+ },
+ "changed_teams": {
+  "2024": {
+   "LightGBM on hand-made features": {
+    "BOT": {
+     "windows": 1672,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.301,
+     "called_old_teammate": 0.161,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.045
+    },
+    "LAW": {
+     "windows": 439,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.007,
+     "called_old_teammate": 0.166,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.001
+    },
+    "RIC": {
+     "windows": 1189,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.067,
+     "called_old_teammate": 0.196,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.021
+    },
+    "TSU": {
+     "windows": 1571,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.335,
+     "called_old_teammate": 0.032,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.044
+    },
+    "ZHO": {
+     "windows": 1608,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.371,
+     "called_old_teammate": 0.057,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.071
+    }
+   },
+   "network from scratch": {
+    "BOT": {
+     "windows": 1672,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.616,
+     "called_old_teammate": 0.116,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.028
+    },
+    "LAW": {
+     "windows": 439,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.267,
+     "called_old_teammate": 0.26,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.004
+    },
+    "RIC": {
+     "windows": 1189,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.304,
+     "called_old_teammate": 0.241,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.018
+    },
+    "TSU": {
+     "windows": 1571,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.68,
+     "called_old_teammate": 0.05,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.034
+    },
+    "ZHO": {
+     "windows": 1608,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.724,
+     "called_old_teammate": 0.046,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.029
+    }
+   },
+   "pre-trained, new last layer only": {
+    "BOT": {
+     "windows": 1672,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.389,
+     "called_old_teammate": 0.157,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.04
+    },
+    "LAW": {
+     "windows": 439,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.036,
+     "called_old_teammate": 0.121,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.001
+    },
+    "RIC": {
+     "windows": 1189,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.077,
+     "called_old_teammate": 0.151,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.019
+    },
+    "TSU": {
+     "windows": 1571,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.419,
+     "called_old_teammate": 0.016,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.033
+    },
+    "ZHO": {
+     "windows": 1608,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.556,
+     "called_old_teammate": 0.055,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.049
+    }
+   },
+   "pre-trained, fully fine-tuned": {
+    "BOT": {
+     "windows": 1672,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.635,
+     "called_old_teammate": 0.12,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.028
+    },
+    "LAW": {
+     "windows": 439,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.271,
+     "called_old_teammate": 0.358,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.002
+    },
+    "RIC": {
+     "windows": 1189,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.328,
+     "called_old_teammate": 0.259,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.025
+    },
+    "TSU": {
+     "windows": 1571,
+     "from": "AlphaTauri",
+     "to": "RB",
+     "called_themselves": 0.672,
+     "called_old_teammate": 0.051,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.038
+    },
+    "ZHO": {
+     "windows": 1608,
+     "from": "Alfa Romeo",
+     "to": "Kick Sauber",
+     "called_themselves": 0.734,
+     "called_old_teammate": 0.051,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.032
+    }
+   }
+  },
+  "2025": {
+   "LightGBM on hand-made features": {
+    "COL": {
+     "windows": 883,
+     "from": "Williams",
+     "to": "Alpine",
+     "called_themselves": 0.0,
+     "called_old_teammate": 0.025,
+     "called_a_driver_of_the_new_team": 0.121,
+     "others_called_this_driver": 0.005
+    },
+    "HAM": {
+     "windows": 1281,
+     "from": "Mercedes",
+     "to": "Ferrari",
+     "called_themselves": 0.093,
+     "called_old_teammate": 0.02,
+     "called_a_driver_of_the_new_team": 0.617,
+     "others_called_this_driver": 0.048
+    },
+    "HUL": {
+     "windows": 1276,
+     "from": "Haas F1 Team",
+     "to": "Kick Sauber",
+     "called_themselves": 0.48,
+     "called_old_teammate": 0.0,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.067
+    },
+    "LAW": {
+     "windows": 1162,
+     "from": "RB",
+     "to": "Racing Bulls",
+     "called_themselves": 0.02,
+     "called_old_teammate": 0.376,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.002
+    },
+    "OCO": {
+     "windows": 1280,
+     "from": "Alpine",
+     "to": "Haas F1 Team",
+     "called_themselves": 0.091,
+     "called_old_teammate": 0.005,
+     "called_a_driver_of_the_new_team": 0.095,
+     "others_called_this_driver": 0.043
+    },
+    "SAI": {
+     "windows": 1152,
+     "from": "Ferrari",
+     "to": "Williams",
+     "called_themselves": 0.106,
+     "called_old_teammate": 0.068,
+     "called_a_driver_of_the_new_team": 0.168,
+     "others_called_this_driver": 0.1
+    },
+    "TSU": {
+     "windows": 1184,
+     "from": "RB",
+     "to": "Red Bull Racing",
+     "called_themselves": 0.291,
+     "called_old_teammate": 0.009,
+     "called_a_driver_of_the_new_team": 0.308,
+     "others_called_this_driver": 0.068
+    }
+   },
+   "network from scratch": {
+    "COL": {
+     "windows": 883,
+     "from": "Williams",
+     "to": "Alpine",
+     "called_themselves": 0.001,
+     "called_old_teammate": 0.001,
+     "called_a_driver_of_the_new_team": 0.317,
+     "others_called_this_driver": 0.004
+    },
+    "HAM": {
+     "windows": 1281,
+     "from": "Mercedes",
+     "to": "Ferrari",
+     "called_themselves": 0.051,
+     "called_old_teammate": 0.01,
+     "called_a_driver_of_the_new_team": 0.8,
+     "others_called_this_driver": 0.049
+    },
+    "HUL": {
+     "windows": 1276,
+     "from": "Haas F1 Team",
+     "to": "Kick Sauber",
+     "called_themselves": 0.713,
+     "called_old_teammate": 0.0,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.046
+    },
+    "LAW": {
+     "windows": 1162,
+     "from": "RB",
+     "to": "Racing Bulls",
+     "called_themselves": 0.415,
+     "called_old_teammate": 0.303,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.006
+    },
+    "OCO": {
+     "windows": 1280,
+     "from": "Alpine",
+     "to": "Haas F1 Team",
+     "called_themselves": 0.058,
+     "called_old_teammate": 0.002,
+     "called_a_driver_of_the_new_team": 0.32,
+     "others_called_this_driver": 0.023
+    },
+    "SAI": {
+     "windows": 1152,
+     "from": "Ferrari",
+     "to": "Williams",
+     "called_themselves": 0.071,
+     "called_old_teammate": 0.009,
+     "called_a_driver_of_the_new_team": 0.203,
+     "others_called_this_driver": 0.067
+    },
+    "TSU": {
+     "windows": 1184,
+     "from": "RB",
+     "to": "Red Bull Racing",
+     "called_themselves": 0.387,
+     "called_old_teammate": 0.017,
+     "called_a_driver_of_the_new_team": 0.465,
+     "others_called_this_driver": 0.035
+    }
+   },
+   "pre-trained, new last layer only": {
+    "COL": {
+     "windows": 883,
+     "from": "Williams",
+     "to": "Alpine",
+     "called_themselves": 0.0,
+     "called_old_teammate": 0.015,
+     "called_a_driver_of_the_new_team": 0.092,
+     "others_called_this_driver": 0.002
+    },
+    "HAM": {
+     "windows": 1281,
+     "from": "Mercedes",
+     "to": "Ferrari",
+     "called_themselves": 0.044,
+     "called_old_teammate": 0.016,
+     "called_a_driver_of_the_new_team": 0.71,
+     "others_called_this_driver": 0.045
+    },
+    "HUL": {
+     "windows": 1276,
+     "from": "Haas F1 Team",
+     "to": "Kick Sauber",
+     "called_themselves": 0.555,
+     "called_old_teammate": 0.0,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.061
+    },
+    "LAW": {
+     "windows": 1162,
+     "from": "RB",
+     "to": "Racing Bulls",
+     "called_themselves": 0.126,
+     "called_old_teammate": 0.338,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.004
+    },
+    "OCO": {
+     "windows": 1280,
+     "from": "Alpine",
+     "to": "Haas F1 Team",
+     "called_themselves": 0.048,
+     "called_old_teammate": 0.002,
+     "called_a_driver_of_the_new_team": 0.177,
+     "others_called_this_driver": 0.033
+    },
+    "SAI": {
+     "windows": 1152,
+     "from": "Ferrari",
+     "to": "Williams",
+     "called_themselves": 0.143,
+     "called_old_teammate": 0.026,
+     "called_a_driver_of_the_new_team": 0.2,
+     "others_called_this_driver": 0.085
+    },
+    "TSU": {
+     "windows": 1184,
+     "from": "RB",
+     "to": "Red Bull Racing",
+     "called_themselves": 0.316,
+     "called_old_teammate": 0.009,
+     "called_a_driver_of_the_new_team": 0.285,
+     "others_called_this_driver": 0.057
+    }
+   },
+   "pre-trained, fully fine-tuned": {
+    "COL": {
+     "windows": 883,
+     "from": "Williams",
+     "to": "Alpine",
+     "called_themselves": 0.0,
+     "called_old_teammate": 0.006,
+     "called_a_driver_of_the_new_team": 0.345,
+     "others_called_this_driver": 0.003
+    },
+    "HAM": {
+     "windows": 1281,
+     "from": "Mercedes",
+     "to": "Ferrari",
+     "called_themselves": 0.031,
+     "called_old_teammate": 0.008,
+     "called_a_driver_of_the_new_team": 0.856,
+     "others_called_this_driver": 0.049
+    },
+    "HUL": {
+     "windows": 1276,
+     "from": "Haas F1 Team",
+     "to": "Kick Sauber",
+     "called_themselves": 0.733,
+     "called_old_teammate": 0.0,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.046
+    },
+    "LAW": {
+     "windows": 1162,
+     "from": "RB",
+     "to": "Racing Bulls",
+     "called_themselves": 0.441,
+     "called_old_teammate": 0.293,
+     "called_a_driver_of_the_new_team": 0.0,
+     "others_called_this_driver": 0.008
+    },
+    "OCO": {
+     "windows": 1280,
+     "from": "Alpine",
+     "to": "Haas F1 Team",
+     "called_themselves": 0.033,
+     "called_old_teammate": 0.001,
+     "called_a_driver_of_the_new_team": 0.373,
+     "others_called_this_driver": 0.025
+    },
+    "SAI": {
+     "windows": 1152,
+     "from": "Ferrari",
+     "to": "Williams",
+     "called_themselves": 0.02,
+     "called_old_teammate": 0.007,
+     "called_a_driver_of_the_new_team": 0.207,
+     "others_called_this_driver": 0.075
+    },
+    "TSU": {
+     "windows": 1184,
+     "from": "RB",
+     "to": "Red Bull Racing",
+     "called_themselves": 0.353,
+     "called_old_teammate": 0.024,
+     "called_a_driver_of_the_new_team": 0.495,
+     "others_called_this_driver": 0.034
+    }
+   }
+  }
+ },
+ "without_gear_and_engine_speed": {
+  "driver": {
+   "mean": 0.2632,
+   "low": 0.2487,
+   "high": 0.2783
+  },
+  "team_then_coin": {
+   "mean": 0.1916,
+   "low": 0.1829,
+   "high": 0.2008
+  },
+  "against_teammate": {
+   "mean": 0.6357,
+   "low": 0.6262,
+   "high": 0.6452
+  }
+ }
+}

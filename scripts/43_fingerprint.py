@@ -178,7 +178,7 @@ if __name__ == "__main__":
         print(json.dumps(table, indent=1), chosen)
         sys.exit()
     mixed = kind == "shuffled"
-    if result.exists() and not mixed:
+    if kind == "score" and result.exists():
         sys.exit("Scored already. The result is in results/fingerprint.json.")
     chosen = json.loads(CHOSEN.read_text(encoding="utf-8"))["chosen"]
     seeds, shares = (SEEDS[:1], [1.0]) if mixed else (SEEDS, SHARES)
@@ -193,7 +193,8 @@ if __name__ == "__main__":
         both = {k: np.mean([np.concatenate([each[2 * i][k], each[2 * i + 1][k]]) for i in range(len(SEEDS))], axis=0) for k in each[0]}
         out["without_gear_and_engine_speed"] = {k: dict(zip(("mean", "low", "high"), (round(x, 4) for x in F.interval(v, weekend)))) for k, v in both.items()}
         result.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-        sys.exit(json.dumps(out["without_gear_and_engine_speed"], indent=1))
+        print(json.dumps(out["without_gear_and_engine_speed"], indent=1))
+        sys.exit()
     data = {check: load(check, learn, kind) for check, learn in F.SEASONS.items()}
     jobs = [(n, c, learn, s, seed, [chosen[n]], kind) for s in shares[::-1] for n in NAMES for c, learn in F.SEASONS.items() for seed in seeds]
     found = {job[:2] + job[3:5]: next(iter(out.values())) for job, out in run(jobs)}

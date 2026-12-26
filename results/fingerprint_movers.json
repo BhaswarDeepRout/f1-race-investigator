@@ -1,0 +1,87 @@
+{
+ "note": "Looked at after the score; it changes no decision.",
+ "model": "network from scratch",
+ "right_driver_who_stayed": {
+  "windows": 42768,
+  "mean": 0.5342,
+  "low": 0.5069,
+  "high": 0.5641
+ },
+ "right_driver_who_moved": {
+  "windows": 7060,
+  "mean": 0.2098,
+  "low": 0.1931,
+  "high": 0.2272
+ },
+ "against_teammate_when_both_stayed": {
+  "windows": 33564,
+  "mean": 0.7475,
+  "low": 0.7299,
+  "high": 0.7653
+ },
+ "moves": [
+  {
+   "season": 2025,
+   "driver": "COL",
+   "before": "Williams",
+   "now": "Alpine",
+   "windows": 883,
+   "called_themselves": 0.0,
+   "called_a_driver_of_the_new_team": 0.307
+  },
+  {
+   "season": 2025,
+   "driver": "HAM",
+   "before": "Mercedes",
+   "now": "Ferrari",
+   "windows": 1281,
+   "called_themselves": 0.057,
+   "called_a_driver_of_the_new_team": 0.771
+  },
+  {
+   "season": 2025,
+   "driver": "HUL",
+   "before": "Haas F1 Team",
+   "now": "Sauber",
+   "windows": 1276,
+   "called_themselves": 0.69,
+   "called_a_driver_of_the_new_team": null
+  },
+  {
+   "season": 2025,
+   "driver": "LAW",
+   "before": "Racing Bulls",
+   "now": "Red Bull Racing",
+   "windows": 113,
+   "called_themselves": 0.062,
+   "called_a_driver_of_the_new_team": 0.702
+  },
+  {
+   "season": 2025,
+   "driver": "OCO",
+   "before": "Alpine",
+   "now": "Haas F1 Team",
+   "windows": 1280,
+   "called_themselves": 0.064,
+   "called_a_driver_of_the_new_team": 0.307
+  },
+  {
+   "season": 2025,
+   "driver": "SAI",
+   "before": "Ferrari",
+   "now": "Williams",
+   "windows": 1152,
+   "called_themselves": 0.069,
+   "called_a_driver_of_the_new_team": 0.207
+  },
+  {
+   "season": 2025,
+   "driver": "TSU",
+   "before": "Racing Bulls",
+   "now": "Red Bull Racing",
+   "windows": 1075,
+   "called_themselves": 0.335,
+   "called_a_driver_of_the_new_team": 0.487
+  }
+ ]
+}
