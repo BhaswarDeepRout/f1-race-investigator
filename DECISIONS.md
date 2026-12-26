@@ -522,3 +522,37 @@ kept their order. 10 more from each race of the app in the same way (5, 1 and 4)
 
 **Labelled from drawings** of the gap between the two cars along three laps, with the facts beside them: pit visits, flags, time lost against each car's own pace, whether they are teammates, and whether a car stopped soon after. Names, race and the feature's verdict are hidden. The label is "overtake" or "no overtake" with a reason. The AI assistant labels them, not a person, and the
 labels are committed before racecraft is run.
+
+### 2026-12-27, Milestone 5, batch 5: fixed before the checks on unseen races
+
+Seasons 2019 to 2023 were used to build and choose. **Unseen: all races of 2024 and 2025 without the app's three**, which are reported alone. Laps, passes and gaps of one race are not independent, so every 95% range comes from drawing whole races again. A pass and a clear road mean the same everywhere (see above).
+
+**Racecraft.** Question: who won places on the track, at the start, by overtaking and by defending?
+
+- **Start:** places on the FIA's starting grid against the order at the end of lap 1, only among cars that were on the grid and finished the lap, so nobody gains a place because another car stopped. **Overtakes:** every pass, made and lost. Not counted: a change of order on a lap with a pit visit by either car, a flag, a safety car, a car that stops within 2 laps
+  or loses at least 5 seconds on that lap, and a teammate who loses at least 1 second on it, because that car may have been asked to move over. A lapped car is never passed for a place. **Defending:** laps that began with another car less than a second behind, and how many of them ended with the driver still ahead.
+- **Check:** the 30 labelled events of the three unseen races; at least 27 must agree. The 29 of the app's races are reported alone. Beside it, the order at the end of lap 1 against the official places.
+- **Least needed:** a finished lap. Defending is shown as a share only from 10 such laps.
+
+**Overtake chance.** Question: how likely is a pass on this lap? A logistic regression for every lap on a clear track that began less than a second behind the next car. Inputs known when the lap begins: the usual rate for that gap and circuit in earlier seasons, the difference in clear pace known so far, the gap, tyre age and kind, whether the car ahead is held up itself, the first laps, and rain
+tyres. Each season is learned from the seasons before it, from 2019 on.
+
+- **Baseline:** the usual rate for that gap (five groups) and circuit in earlier seasons. **Check:** the log loss must be lower than the baseline's, with a range above zero. Of the laps with a chance of 60% to 80%, the share that ended in a pass must have a range that contains the average chance.
+- On 2022 and 2023 the log loss was 0.278 and 0.250, against 0.349 and 0.318.
+
+**Following another car.** Question: how much time does a car lose behind another one? Regression of true race pace: seconds lost on laps that began less than 1 second behind, and 1 to 2 seconds behind, against the same car's laps on a clear road, with tyre, tyre age, fuel and track taken out. At least 5 laps of each kind. Dry-tyre laps only. Beside it, how much of the loss the pace of the car
+ahead explains: a car stuck behind a slower one can at best do its lap time.
+
+- **Check:** for laps less than 1 second behind, the loss of each team in each race is predicted by the field's average loss of earlier seasons, and by "no loss", the same car's laps on a clear road. The first must miss by less, with a range above zero. The team's own earlier loss, pulled towards the field as if there were 10 races more, is reported too; teams are said to differ only if it beats the field.
+- **For the app's races,** speeds in slow, medium and fast corners and on straights come from full telemetry: laps with a car less than a second ahead against the same driver's clear laps on the same kind of tyre within 10 laps.
+
+**Safety car luck.** Question: who gained or lost places and time while the race was slowed down? A period is a run of laps on which most cars met a safety car, a virtual safety car or a red flag. The order at the end of the last lap before it is compared with the order at the end of its last lap, among the cars that ended both.
+
+- **Check:** the order before and after must agree with the official places for at least 99% of the cars. Beside it: what a stop costs under a safety car and on a clear track.
+- Periods that start on the first two laps or last until the flag are left out. Luck means places or time, not a judgement about anyone.
+
+**Turning points.** Question: when did the race tilt? After every lap, a logistic regression shares 100% between the cars still running: the chance to be first on the road at the flag. Inputs: gap, place, clear pace known so far, a stop still owed under the tyre rules, laps to go, and the flag on that lap. Learned from earlier seasons only, each race counted alike.
+
+- **Nothing later is used.** The race distance is the one announced before the start, the flag is that of the lap itself, and a lap is not left out because later laps show that it was slow. A test changes everything after a lap and checks that nothing shown for that lap changes.
+- **Baseline:** "the current leader wins", as the share of cars in that place and tenth of the race that won in earlier seasons. **Check:** the log loss for the winner must be lower than the baseline's, with a range above zero, and the group of 60% to 80% must pass the same test as above. Also reported: how often the favourite won, against the leader.
+- **A turning point** is a lap on which a car's chance moved by at least 20 points. The page says what happened on that lap. It does not say who caused it.
