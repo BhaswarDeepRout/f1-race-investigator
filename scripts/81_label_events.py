@@ -1,6 +1,7 @@
 """Draws the events that are labelled by eye for racecraft. No name, race or verdict is on the drawings, and this script does not use the rule for an overtake.
 
-    python scripts/81_label_events.py   writes the drawings to f1data/preview/events and the list of events to results/pass_events.json
+    python scripts/81_label_events.py   writes the drawings to f1data/preview/events and the list of events to results/pass_events.json,
+                                       which became results/pass_labels.json
 """
 
 import json
@@ -71,7 +72,8 @@ def draw(axes, f, e, number):
         ax.axhline(0, color="#555", lw=0.8)
         lo, hi = ax.get_ylim()
         ax.set_ylim(min(lo, -1), max(hi, 1))
-        ax.set_title(f"{'EVENT ' + str(number) + '  ' if n == m - 1 else ''}lap {'before' if n < m else 'after' if n > m else 'OF THE EVENT'}\nA: {facts(f, a, n)}\nB: {facts(f, c, n)}", fontsize=8, loc="left")
+        name = "before" if n < m else "after" if n > m else "OF THE EVENT"
+        ax.set_title(f"{f'EVENT {number}  ' if n == m - 1 else ''}lap {name}\nA: {facts(f, a, n)}\nB: {facts(f, c, n)}", fontsize=8, loc="left")
         ax.tick_params(labelsize=7)
     axes[0].set_ylabel("s B is behind A", fontsize=8)
     axes[2].set_xlabel("; ".join(x for x in note if x), fontsize=9)
