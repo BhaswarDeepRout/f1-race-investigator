@@ -1,0 +1,84 @@
+{
+ "train": "2018 to 2022",
+ "chosen_on": "2023",
+ "cost_of_a_check": 0.05,
+ "seeds": [
+  {
+   "seed": 0,
+   "seconds": 146,
+   "cases": 21120,
+   "copy_reward": {
+    "value": 0.731,
+    "low": 0.711,
+    "high": 0.749
+   },
+   "better_reward": {
+    "value": 0.77,
+    "low": 0.749,
+    "high": 0.79
+   },
+   "gain": {
+    "value": 0.039,
+    "low": 0.03,
+    "high": 0.048
+   },
+   "copy_right": 0.869,
+   "better_right": 0.908,
+   "copy_checks": 2.76,
+   "better_checks": 2.76,
+   "all_checks_right": 0.942
+  },
+  {
+   "seed": 1,
+   "seconds": 146,
+   "cases": 21120,
+   "copy_reward": {
+    "value": 0.74,
+    "low": 0.721,
+    "high": 0.76
+   },
+   "better_reward": {
+    "value": 0.775,
+    "low": 0.754,
+    "high": 0.794
+   },
+   "gain": {
+    "value": 0.034,
+    "low": 0.026,
+    "high": 0.043
+   },
+   "copy_right": 0.878,
+   "better_right": 0.916,
+   "copy_checks": 2.75,
+   "better_checks": 2.82,
+   "all_checks_right": 0.945
+  },
+  {
+   "seed": 2,
+   "seconds": 148,
+   "cases": 21120,
+   "copy_reward": {
+    "value": 0.742,
+    "low": 0.721,
+    "high": 0.76
+   },
+   "better_reward": {
+    "value": 0.772,
+    "low": 0.751,
+    "high": 0.792
+   },
+   "gain": {
+    "value": 0.03,
+    "low": 0.022,
+    "high": 0.037
+   },
+   "copy_right": 0.872,
+   "better_right": 0.91,
+   "copy_checks": 2.6,
+   "better_checks": 2.76,
+   "all_checks_right": 0.943
+  }
+ ],
+ "middle_seed": 1,
+ "picker": "better"
+}

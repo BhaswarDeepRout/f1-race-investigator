@@ -1,0 +1,36 @@
+{
+ "nearest": 5,
+ "too_few_older_cases": 51,
+ "all": {
+  "cases": 519,
+  "similar_agree": 0.627,
+  "random_agree": 0.615
+ },
+ "better_by": {
+  "value": 0.013,
+  "low": -0.007,
+  "high": 0.033
+ },
+ "two_cars": {
+  "cases": 263,
+  "similar_agree": 0.573,
+  "random_agree": 0.556
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "cases": 10,
+   "similar_agree": 0.6,
+   "random_agree": 0.454
+  },
+  "2025-abu-dhabi": {
+   "cases": 16,
+   "similar_agree": 0.65,
+   "random_agree": 0.645
+  },
+  "2025-monaco": {
+   "cases": 13,
+   "similar_agree": 0.492,
+   "random_agree": 0.591
+  }
+ }
+}

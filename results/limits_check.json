@@ -1,0 +1,100 @@
+{
+ "lists": 193,
+ "lists_not_readable": 6,
+ "developed_on": {
+  "sessions": 85,
+  "listed": 1028,
+  "found": 990,
+  "share": 0.963,
+  "only_in_messages": 13
+ },
+ "unseen": {
+  "sessions": 100,
+  "listed": 804,
+  "found": 798,
+  "share": 0.993,
+  "only_in_messages": 50
+ },
+ "by_season": {
+  "2022": {
+   "sessions": 38,
+   "listed": 368,
+   "found": 363,
+   "share": 0.986,
+   "only_in_messages": 0
+  },
+  "2023": {
+   "sessions": 47,
+   "listed": 660,
+   "found": 627,
+   "share": 0.95,
+   "only_in_messages": 13
+  },
+  "2024": {
+   "sessions": 57,
+   "listed": 480,
+   "found": 476,
+   "share": 0.992,
+   "only_in_messages": 26
+  },
+  "2025": {
+   "sessions": 51,
+   "listed": 444,
+   "found": 442,
+   "share": 0.995,
+   "only_in_messages": 29
+  }
+ },
+ "most_missing": [
+  {
+   "weekend": "2024 australian-grand-prix",
+   "session": "Race",
+   "listed": 2,
+   "found": 1
+  },
+  {
+   "weekend": "2024 canadian-grand-prix",
+   "session": "Race",
+   "listed": 29,
+   "found": 28
+  },
+  {
+   "weekend": "2024 italian-grand-prix",
+   "session": "Race",
+   "listed": 13,
+   "found": 12
+  }
+ ],
+ "app_races": {
+  "2024-sao-paulo": {
+   "sessions": 4,
+   "listed": 45,
+   "found": 45,
+   "share": 1.0,
+   "only_in_messages": 0
+  },
+  "2025-abu-dhabi": {
+   "sessions": 2,
+   "listed": 41,
+   "found": 41,
+   "share": 1.0,
+   "only_in_messages": 1
+  },
+  "2025-monaco": {
+   "sessions": 2,
+   "listed": 34,
+   "found": 34,
+   "share": 1.0,
+   "only_in_messages": 4
+  }
+ },
+ "deleted_by_season": {
+  "2019": 64,
+  "2020": 787,
+  "2021": 888,
+  "2022": 377,
+  "2023": 694,
+  "2024": 579,
+  "2025": 586
+ }
+}

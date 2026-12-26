@@ -1,0 +1,613 @@
+{
+ "seed": 1,
+ "picker": "better",
+ "unseen": {
+  "races": [
+   "2025-sao-paulo",
+   "2024-abu-dhabi",
+   "2024-monaco"
+  ],
+  "fault_sizes_seen": {
+   "cases": 792,
+   "after": {
+    "1": {
+     "agent": 0.562,
+     "copy": 0.545,
+     "plan_order": 0.295,
+     "random_order": 0.384,
+     "decision_tree": 0.182
+    },
+    "2": {
+     "agent": 0.73,
+     "copy": 0.674,
+     "plan_order": 0.323,
+     "random_order": 0.497,
+     "decision_tree": 0.273
+    },
+    "3": {
+     "agent": 0.838,
+     "copy": 0.803,
+     "plan_order": 0.414,
+     "random_order": 0.587,
+     "decision_tree": 0.35
+    },
+    "4": {
+     "agent": 0.891,
+     "copy": 0.869,
+     "plan_order": 0.505,
+     "random_order": 0.652,
+     "decision_tree": 0.423
+    },
+    "5": {
+     "agent": 0.924,
+     "copy": 0.891,
+     "plan_order": 0.716,
+     "random_order": 0.721,
+     "decision_tree": 0.505
+    },
+    "6": {
+     "agent": 0.931,
+     "copy": 0.896,
+     "plan_order": 0.826,
+     "random_order": 0.78,
+     "decision_tree": 0.58
+    }
+   },
+   "all_checks": 0.923,
+   "on_its_own": {
+    "right": {
+     "value": 0.918,
+     "low": 0.83,
+     "high": 0.97
+    },
+    "checks": 2.96,
+    "better_than_tree": {
+     "value": 0.568,
+     "low": 0.5,
+     "high": 0.614
+    },
+    "better_than_plan_order": {
+     "value": 0.504,
+     "low": 0.47,
+     "high": 0.53
+    },
+    "compared_after": 3
+   },
+   "not_enough_evidence": {
+    "said": 0.076,
+    "said_and_true": 1.0,
+    "true": 0.091,
+    "true_and_said": 0.833
+   }
+  },
+  "fault_sizes_never_seen": {
+   "cases": 792,
+   "after": {
+    "1": {
+     "agent": 0.569,
+     "copy": 0.533,
+     "plan_order": 0.251,
+     "random_order": 0.347,
+     "decision_tree": 0.178
+    },
+    "2": {
+     "agent": 0.766,
+     "copy": 0.684,
+     "plan_order": 0.297,
+     "random_order": 0.491,
+     "decision_tree": 0.258
+    },
+    "3": {
+     "agent": 0.888,
+     "copy": 0.812,
+     "plan_order": 0.386,
+     "random_order": 0.605,
+     "decision_tree": 0.327
+    },
+    "4": {
+     "agent": 0.929,
+     "copy": 0.876,
+     "plan_order": 0.476,
+     "random_order": 0.683,
+     "decision_tree": 0.39
+    },
+    "5": {
+     "agent": 0.942,
+     "copy": 0.907,
+     "plan_order": 0.715,
+     "random_order": 0.751,
+     "decision_tree": 0.491
+    },
+    "6": {
+     "agent": 0.946,
+     "copy": 0.915,
+     "plan_order": 0.854,
+     "random_order": 0.821,
+     "decision_tree": 0.552
+    }
+   },
+   "all_checks": 0.939,
+   "on_its_own": {
+    "right": {
+     "value": 0.879,
+     "low": 0.845,
+     "high": 0.905
+    },
+    "checks": 2.45,
+    "better_than_tree": {
+     "value": 0.621,
+     "low": 0.576,
+     "high": 0.652
+    },
+    "better_than_plan_order": {
+     "value": 0.582,
+     "low": 0.561,
+     "high": 0.602
+    },
+    "compared_after": 2
+   },
+   "not_enough_evidence": {
+    "said": 0.068,
+    "said_and_true": 1.0,
+    "true": 0.091,
+    "true_and_said": 0.75
+   }
+  },
+  "tyre_wear_and_traffic_together": {
+   "cases": 72,
+   "after": {
+    "1": {
+     "agent": 0.736,
+     "copy": 0.528,
+     "plan_order": 0.903,
+     "random_order": 0.861,
+     "decision_tree": 1.0
+    },
+    "2": {
+     "agent": 0.75,
+     "copy": 0.625,
+     "plan_order": 1.0,
+     "random_order": 0.819,
+     "decision_tree": 1.0
+    },
+    "3": {
+     "agent": 0.875,
+     "copy": 0.639,
+     "plan_order": 1.0,
+     "random_order": 0.792,
+     "decision_tree": 0.0
+    },
+    "4": {
+     "agent": 0.847,
+     "copy": 0.764,
+     "plan_order": 1.0,
+     "random_order": 0.764,
+     "decision_tree": 0.0
+    },
+    "5": {
+     "agent": 0.889,
+     "copy": 0.833,
+     "plan_order": 0.944,
+     "random_order": 0.847,
+     "decision_tree": 0.0
+    },
+    "6": {
+     "agent": 0.903,
+     "copy": 0.875,
+     "plan_order": 0.889,
+     "random_order": 0.861,
+     "decision_tree": 0.653
+    }
+   },
+   "all_checks": 0.875,
+   "on_its_own": {
+    "right": {
+     "value": 0.903,
+     "low": 0.792,
+     "high": 0.958
+    },
+    "checks": 4.1,
+    "better_than_tree": {
+     "value": 0.903,
+     "low": 0.792,
+     "high": 0.958
+    },
+    "better_than_plan_order": {
+     "value": -0.097,
+     "low": -0.208,
+     "high": -0.042
+    },
+    "compared_after": 4
+   },
+   "not_enough_evidence": {
+    "said": 0.0,
+    "said_and_true": null,
+    "true": 0.0,
+    "true_and_said": null
+   }
+  }
+ },
+ "app": {
+  "races": [
+   "2025-abu-dhabi",
+   "2025-monaco"
+  ],
+  "fault_sizes_seen": {
+   "cases": 528,
+   "after": {
+    "1": {
+     "agent": 0.54,
+     "copy": 0.517,
+     "plan_order": 0.305,
+     "random_order": 0.369,
+     "decision_tree": 0.182
+    },
+    "2": {
+     "agent": 0.712,
+     "copy": 0.64,
+     "plan_order": 0.331,
+     "random_order": 0.472,
+     "decision_tree": 0.273
+    },
+    "3": {
+     "agent": 0.83,
+     "copy": 0.748,
+     "plan_order": 0.413,
+     "random_order": 0.547,
+     "decision_tree": 0.33
+    },
+    "4": {
+     "agent": 0.867,
+     "copy": 0.818,
+     "plan_order": 0.508,
+     "random_order": 0.616,
+     "decision_tree": 0.379
+    },
+    "5": {
+     "agent": 0.892,
+     "copy": 0.864,
+     "plan_order": 0.739,
+     "random_order": 0.695,
+     "decision_tree": 0.445
+    },
+    "6": {
+     "agent": 0.896,
+     "copy": 0.873,
+     "plan_order": 0.816,
+     "random_order": 0.742,
+     "decision_tree": 0.496
+    }
+   },
+   "all_checks": 0.888,
+   "on_its_own": {
+    "right": {
+     "value": 0.884,
+     "low": 0.875,
+     "high": 0.894
+    },
+    "checks": 3.08,
+    "better_than_tree": {
+     "value": 0.555,
+     "low": 0.538,
+     "high": 0.572
+    },
+    "better_than_plan_order": {
+     "value": 0.472,
+     "low": 0.458,
+     "high": 0.485
+    },
+    "compared_after": 3
+   },
+   "not_enough_evidence": {
+    "said": 0.068,
+    "said_and_true": 1.0,
+    "true": 0.091,
+    "true_and_said": 0.75
+   }
+  },
+  "fault_sizes_never_seen": {
+   "cases": 528,
+   "after": {
+    "1": {
+     "agent": 0.593,
+     "copy": 0.5,
+     "plan_order": 0.246,
+     "random_order": 0.366,
+     "decision_tree": 0.18
+    },
+    "2": {
+     "agent": 0.739,
+     "copy": 0.646,
+     "plan_order": 0.273,
+     "random_order": 0.483,
+     "decision_tree": 0.265
+    },
+    "3": {
+     "agent": 0.86,
+     "copy": 0.775,
+     "plan_order": 0.373,
+     "random_order": 0.578,
+     "decision_tree": 0.309
+    },
+    "4": {
+     "agent": 0.915,
+     "copy": 0.856,
+     "plan_order": 0.456,
+     "random_order": 0.653,
+     "decision_tree": 0.377
+    },
+    "5": {
+     "agent": 0.934,
+     "copy": 0.888,
+     "plan_order": 0.703,
+     "random_order": 0.714,
+     "decision_tree": 0.449
+    },
+    "6": {
+     "agent": 0.932,
+     "copy": 0.894,
+     "plan_order": 0.862,
+     "random_order": 0.788,
+     "decision_tree": 0.515
+    }
+   },
+   "all_checks": 0.932,
+   "on_its_own": {
+    "right": {
+     "value": 0.875,
+     "low": 0.807,
+     "high": 0.943
+    },
+    "checks": 2.64,
+    "better_than_tree": {
+     "value": 0.566,
+     "low": 0.527,
+     "high": 0.606
+    },
+    "better_than_plan_order": {
+     "value": 0.502,
+     "low": 0.447,
+     "high": 0.557
+    },
+    "compared_after": 3
+   },
+   "not_enough_evidence": {
+    "said": 0.07,
+    "said_and_true": 1.0,
+    "true": 0.091,
+    "true_and_said": 0.771
+   }
+  },
+  "tyre_wear_and_traffic_together": {
+   "cases": 48,
+   "after": {
+    "1": {
+     "agent": 0.646,
+     "copy": 0.438,
+     "plan_order": 0.958,
+     "random_order": 0.833,
+     "decision_tree": 1.0
+    },
+    "2": {
+     "agent": 0.583,
+     "copy": 0.5,
+     "plan_order": 1.0,
+     "random_order": 0.729,
+     "decision_tree": 1.0
+    },
+    "3": {
+     "agent": 0.667,
+     "copy": 0.604,
+     "plan_order": 1.0,
+     "random_order": 0.708,
+     "decision_tree": 0.0
+    },
+    "4": {
+     "agent": 0.771,
+     "copy": 0.667,
+     "plan_order": 1.0,
+     "random_order": 0.792,
+     "decision_tree": 0.0
+    },
+    "5": {
+     "agent": 0.833,
+     "copy": 0.729,
+     "plan_order": 0.979,
+     "random_order": 0.812,
+     "decision_tree": 0.0
+    },
+    "6": {
+     "agent": 0.854,
+     "copy": 0.771,
+     "plan_order": 0.917,
+     "random_order": 0.833,
+     "decision_tree": 0.542
+    }
+   },
+   "all_checks": 0.875,
+   "on_its_own": {
+    "right": {
+     "value": 0.854,
+     "low": 0.792,
+     "high": 0.917
+    },
+    "checks": 4.5,
+    "better_than_tree": {
+     "value": 0.854,
+     "low": 0.792,
+     "high": 0.917
+    },
+    "better_than_plan_order": {
+     "value": -0.146,
+     "low": -0.208,
+     "high": -0.083
+    },
+    "compared_after": 4
+   },
+   "not_enough_evidence": {
+    "said": 0.0,
+    "said_and_true": null,
+    "true": 0.0,
+    "true_and_said": null
+   }
+  },
+  "by_race": {
+   "2025-abu-dhabi": {
+    "right": {
+     "value": 0.919,
+     "low": 0.919,
+     "high": 0.919
+    },
+    "checks": 2.74,
+    "better_than_tree": {
+     "value": 0.572,
+     "low": 0.572,
+     "high": 0.572
+    },
+    "better_than_plan_order": {
+     "value": 0.521,
+     "low": 0.521,
+     "high": 0.521
+    },
+    "compared_after": 3
+   },
+   "2025-monaco": {
+    "right": {
+     "value": 0.841,
+     "low": 0.841,
+     "high": 0.841
+    },
+    "checks": 2.99,
+    "better_than_tree": {
+     "value": 0.549,
+     "low": 0.549,
+     "high": 0.549
+    },
+    "better_than_plan_order": {
+     "value": 0.453,
+     "low": 0.453,
+     "high": 0.453
+    },
+    "compared_after": 3
+   }
+  }
+ },
+ "real_events": {
+  "2025-sao-paulo": {
+   "slow_laps": 411,
+   "events": 246,
+   "right": 0.305,
+   "checks": 1.49,
+   "by_cause": {
+    "flags": {
+     "events": 117,
+     "right": 0.0
+    },
+    "pit stop": {
+     "events": 75,
+     "right": 0.987
+    },
+    "traffic": {
+     "events": 54,
+     "right": 0.019
+    }
+   }
+  },
+  "2024-abu-dhabi": {
+   "slow_laps": 229,
+   "events": 111,
+   "right": 0.378,
+   "checks": 0.98,
+   "by_cause": {
+    "flags": {
+     "events": 48,
+     "right": 0.167
+    },
+    "pit stop": {
+     "events": 56,
+     "right": 0.554
+    },
+    "traffic": {
+     "events": 7,
+     "right": 0.429
+    }
+   }
+  },
+  "2024-monaco": {
+   "slow_laps": 482,
+   "events": 178,
+   "right": 0.208,
+   "checks": 3.27,
+   "by_cause": {
+    "flags": {
+     "events": 10,
+     "right": 0.7
+    },
+    "pit stop": {
+     "events": 30,
+     "right": 0.9
+    },
+    "traffic": {
+     "events": 138,
+     "right": 0.022
+    }
+   }
+  },
+  "2024-sao-paulo": {
+   "slow_laps": 324,
+   "events": 237,
+   "right": 0.35,
+   "checks": 0.75,
+   "by_cause": {
+    "flags": {
+     "events": 148,
+     "right": 0.108
+    },
+    "pit stop": {
+     "events": 67,
+     "right": 1.0
+    },
+    "traffic": {
+     "events": 22,
+     "right": 0.0
+    }
+   }
+  },
+  "2025-abu-dhabi": {
+   "slow_laps": 305,
+   "events": 113,
+   "right": 0.398,
+   "checks": 2.65,
+   "by_cause": {
+    "pit stop": {
+     "events": 54,
+     "right": 0.537
+    },
+    "traffic": {
+     "events": 59,
+     "right": 0.271
+    }
+   }
+  },
+  "2025-monaco": {
+   "slow_laps": 763,
+   "events": 386,
+   "right": 0.22,
+   "checks": 2.49,
+   "by_cause": {
+    "flags": {
+     "events": 109,
+     "right": 0.239
+    },
+    "pit stop": {
+     "events": 74,
+     "right": 0.784
+    },
+    "traffic": {
+     "events": 203,
+     "right": 0.005
+    }
+   }
+  }
+ }
+}

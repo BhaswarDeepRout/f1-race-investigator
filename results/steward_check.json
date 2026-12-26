@@ -1,0 +1,114 @@
+{
+ "model": "usual",
+ "unsure_between": [
+  0.4,
+  0.6
+ ],
+ "usual_auc": {
+  "value": 0.685,
+  "low": 0.631,
+  "high": 0.733
+ },
+ "regression_auc": {
+  "value": 0.711,
+  "low": 0.674,
+  "high": 0.746
+ },
+ "regression_better_by": {
+  "value": 0.025,
+  "low": -0.001,
+  "high": 0.057
+ },
+ "all": {
+  "cases": 570,
+  "penalties": 222,
+  "answered": 379,
+  "right_when_answered": 0.741,
+  "right_on_all": 0.651,
+  "always_no_penalty": 0.611,
+  "always_no_penalty_on_the_answered": 0.683
+ },
+ "by_season": {
+  "2024": {
+   "cases": 252,
+   "penalties": 109,
+   "answered": 170,
+   "right_when_answered": 0.688,
+   "right_on_all": 0.607,
+   "always_no_penalty": 0.567,
+   "always_no_penalty_on_the_answered": 0.635,
+   "auc": 0.634
+  },
+  "2025": {
+   "cases": 318,
+   "penalties": 113,
+   "answered": 209,
+   "right_when_answered": 0.785,
+   "right_on_all": 0.686,
+   "always_no_penalty": 0.645,
+   "always_no_penalty_on_the_answered": 0.722,
+   "auc": 0.718
+  }
+ },
+ "said_and_happened": [
+  {
+   "chance": "0% to 30%",
+   "cases": 90,
+   "said": 0.174,
+   "happened": 0.211
+  },
+  {
+   "chance": "30% to 40%",
+   "cases": 253,
+   "said": 0.373,
+   "happened": 0.285
+  },
+  {
+   "chance": "40% to 60%",
+   "cases": 191,
+   "said": 0.512,
+   "happened": 0.534
+  },
+  {
+   "chance": "60% to 75%",
+   "cases": 16,
+   "said": 0.681,
+   "happened": 0.562
+  },
+  {
+   "chance": "75% to 100%",
+   "cases": 20,
+   "said": 0.878,
+   "happened": 1.0
+  }
+ ],
+ "app_races": {
+  "2024-sao-paulo": {
+   "cases": 10,
+   "penalties": 5,
+   "answered": 5,
+   "right_when_answered": 0.4,
+   "right_on_all": 0.3,
+   "always_no_penalty": 0.5,
+   "always_no_penalty_on_the_answered": 0.4
+  },
+  "2025-abu-dhabi": {
+   "cases": 19,
+   "penalties": 8,
+   "answered": 12,
+   "right_when_answered": 0.833,
+   "right_on_all": 0.684,
+   "always_no_penalty": 0.579,
+   "always_no_penalty_on_the_answered": 0.667
+  },
+  "2025-monaco": {
+   "cases": 15,
+   "penalties": 6,
+   "answered": 13,
+   "right_when_answered": 0.692,
+   "right_on_all": 0.733,
+   "always_no_penalty": 0.6,
+   "always_no_penalty_on_the_answered": 0.692
+  }
+ }
+}

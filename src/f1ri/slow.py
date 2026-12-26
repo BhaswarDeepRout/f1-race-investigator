@@ -55,6 +55,23 @@ def loss_table(race: pd.DataFrame, have: set | None = None) -> pd.DataFrame:
     return d
 
 
+def beside(d: pd.DataFrame) -> pd.DataFrame:
+    """What the timing says around each lap: the gap when it ended, and how much the field and the teammate lost on it."""
+    d = d.copy()
+    d["ahead_end"] = d.groupby("drv").ahead_s.shift(-1)
+    racing = d[~d.in_lap & ~d.out_lap & d.loss.notna()]
+    by_lap = {n: q for n, q in racing.groupby("lap")}
+    field, mate = [], []
+    for r in d.itertuples():
+        q = by_lap.get(r.lap)
+        o = q[q.drv != r.drv] if q is not None else None
+        field.append(float(o.loss.median()) if o is not None and len(o) >= 3 else 0.0)
+        m = o.loss[o.team == r.team] if o is not None else []
+        mate.append(float(m.iloc[0]) if len(m) else np.nan)
+    d["field"], d["mate"] = field, mate
+    return d
+
+
 def seconds(speed: np.ndarray, lap_time: float, step: float) -> np.ndarray:
     """Seconds spent on each 8 metre step, adding up to the lap time. Missing speeds are joined by a straight line."""
     v = speed.copy()
@@ -79,6 +96,14 @@ class Full:
         laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
         self.table = loss_table(laps[(laps.year == y) & (laps.event == e) & (laps.session == "Race")])
         self.year, self.event = y, e
+        self.table = beside(self.table)
+        self.loss = {(r.drv, r.lap): r.loss for r in self.table.itertuples()}
+        # lap time of the car directly ahead on the road when the lap began
+        road = self.table[self.table.lST.notna()].sort_values("lST", kind="stable")
+        self.ahead = {(d, n): a for d, n, a in zip(road.drv, road.lap, road.time.shift()) if np.isfinite(a)}
+        w = pd.read_parquet(g.DATA / "shared" / "weather.parquet")
+        w = w[(w.year == y) & (w.event == e) & (w.session == "Race")]
+        self.rain = {(r.drv, r.lap): bool(r.rain) for r in w.itertuples()}
 
     def lap(self, drv: str, lap: int) -> np.ndarray | None:
         i = self.row.get((drv, int(lap)))

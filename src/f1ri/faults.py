@@ -249,3 +249,45 @@ def surroundings(cause: str, r, want: float, rng) -> tuple[dict, list[float]]:
     elif cause == "driver mistake":
         before = list(rng.normal(0, 0.25, 2))
     return x, before
+
+
+# --- Real laps --------------------------------------------------------------------------------------------------------------------
+
+SLOW = 0.8  # seconds: from here a lap counts as slow
+FLAG = {"clear": 0, "yellow": 1, "safety car": 2, "virtual safety car": 2, "red flag": 2}
+
+
+def real_laps(full, table, weather):
+    """Every slow lap of a race with its readings. `table` has the timing around each lap and `weather` whether it rained on it.
+
+    Rain and wet-weather tyres count only when the driver's good laps did not have them, because they explain nothing otherwise.
+    """
+    from . import slow as S
+
+    wet_tyre = {(r.drv, r.lap): r.compound in ("INTERMEDIATE", "WET") for r in table.itertuples()}
+    d = table[table.finished & (table.lap > 1) & (table.loss >= SLOW) & table.good.notna() & table.time.notna()]
+    for r in d.itertuples():
+        now, usual = full.lap(r.drv, r.lap), full.usual(r.drv, r.good)
+        rain, wet = (bool(s.get((r.drv, r.lap), False)) and np.mean([bool(s.get((r.drv, n), False)) for n in r.good]) < 0.5 for s in (weather, wet_tyre))
+        before = [x for x in (full.loss.get((r.drv, r.lap - k)) for k in (2, 1)) if x is not None and np.isfinite(x)]
+        tele = None
+        if now is not None and usual is not None and np.isnan(now[:, 0]).mean() <= 0.10:
+            lost = S.seconds(now[:, 0], r.time, full.step) - S.seconds(usual[:, 0], r.time - r.loss, full.step)
+            tele = telemetry(now, usual, shape(usual, [c["at"] for c in full.corners], full.step), lost, full.step)
+        side = timing(float(r.life) if np.isfinite(r.life) else 1.0, r.wear_s, r.ahead_s, r.ahead_end, FLAG[r.flag], rain, wet, r.field, r.mate, r.in_lap, r.out_lap)
+        x, can = row(tele, side)
+        yield r, np.r_[opening(r.loss, before), x], can, dict(rain=rain, wet=wet, ahead=full.ahead.get((r.drv, r.lap)))
+
+
+def known_cause(r, info) -> str | None:
+    """The cause that the timing data alone shows, by the written rule. None when it shows none, or more than one."""
+    if r.in_lap or r.out_lap:
+        return "pit stop"
+    if FLAG[r.flag]:
+        return "flags"
+    if (info["rain"] or info["wet"]) and r.field >= SLOW:
+        return "weather"
+    held = info["ahead"]  # lap time of the car ahead, when both cars began and ended the lap within a second of each other
+    if not (info["rain"] or info["wet"]) and held is not None and r.ahead_s < 1 and r.ahead_end < 1 and held - (r.time - r.loss) >= 0.5:
+        return "traffic"
+    return None
