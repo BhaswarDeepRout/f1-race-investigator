@@ -35,10 +35,10 @@ function Page({ race, circuit, people, data }: Shown & { data: Cars }) {
         <summary>Every team as a table</summary>
         <div>
           <table>
-            <thead><tr><th scope="col">Team</th>{here.map((x) => <th key={x} scope="col">{x[0].toUpperCase() + x.slice(1)}, s a lap</th>)}<th scope="col">Top speed, km/h</th><th scope="col">Laps</th></tr></thead>
-            <tbody>{Object.entries(data.teams).map(([n, t]) => <tr key={n}><th scope="row">{n}</th>{here.map((x) => <td key={x}>{t.seconds ? signed(t.seconds[KINDS.indexOf(x)]) : "–"}</td>)}<td>{t.top === undefined ? "–" : signed(t.top, 1)}</td><td>{t.laps}</td></tr>)}</tbody>
+            <thead><tr><th scope="col">Team</th>{here.map((x) => <th key={x} scope="col">{x[0].toUpperCase() + x.slice(1)}, s a lap</th>)}<th scope="col">Top speed, km/h</th><th scope="col">Clear laps, of clean ones</th></tr></thead>
+            <tbody>{Object.entries(data.teams).map(([n, t]) => <tr key={n}><th scope="row">{n}</th>{here.map((x) => <td key={x}>{t.seconds ? signed(t.seconds[KINDS.indexOf(x)]) : "–"}</td>)}<td>{t.top === undefined ? "–" : signed(t.top, 1)}</td><td>{t.laps} of {t.clean}</td></tr>)}</tbody>
           </table>
-          <p>All numbers are against the average team, and a minus in seconds is faster. Every clean lap is compared with what the field did on the same laps of the race, two laps either way, because cars get lighter and the track changes. A corner reaches 120 m to each side of its slowest point, or halfway to the next one. A numbered bend where the cars lose less than 10 km/h counts as part of a straight.</p>
+          <p>All numbers are against the average team, and a minus in seconds is faster. Only laps that began more than {data.clear} seconds behind the car ahead are used, because a lap spent behind another car shows that car. Every such lap is compared with what the field did on the same laps of the race, two laps either way, because cars get lighter and the track changes. A corner reaches 120 m to each side of its slowest point, or halfway to the next one. A numbered bend where the cars lose less than 10 km/h counts as part of a straight.</p>
           <p>The middle car spends {here.map((x) => `${Math.round(data.share[KINDS.indexOf(x)] * 100)}% of the lap ${x === "straights" ? "on straights" : `in ${x}`}`).join(", ")}.</p>
         </div>
       </details>}>
@@ -50,7 +50,7 @@ function Page({ race, circuit, people, data }: Shown & { data: Cars }) {
           <div className="zoom" role="group" aria-label="Part of the lap">
             {here.map((x) => <button key={x} aria-pressed={x === kind} onClick={() => look(x)}>{x[0].toUpperCase() + x.slice(1)}</button>)}
           </div>
-          <p className="cap">{kind[0].toUpperCase() + kind.slice(1)}, {MEANS[kind]}: seconds a lap against the average car. Left is faster. The thin line is the 95% range.</p>
+          <p className="cap">{kind[0].toUpperCase() + kind.slice(1)}, {MEANS[kind]}: seconds a lap against the average car. Left is faster. The thin line is the 95% range. Only laps on a clear road count, and the last number says how many.</p>
           <ol>
             {rows.map(({ name, t, v }, i) => {
               const r = t.range?.[k], X = (s: number) => 50 + (s / most) * 48;
@@ -62,13 +62,13 @@ function Page({ race, circuit, people, data }: Shown & { data: Cars }) {
                       {v !== null && <i style={{ left: `${Math.min(50, X(v))}%`, width: `${Math.abs(X(v) - 50)}%`, background: name === team ? "#fff" : teamOf(year, name).main }} />}
                       {r && <em style={{ left: `${X(r[0])}%`, width: `${X(r[1]) - X(r[0])}%` }} />}
                     </span>
-                    <b>{v === null ? "too few" : signed(v)}</b>
+                    <b>{v === null ? "too few" : signed(v)}</b><small>{t.laps} laps</small>
                   </button>
                 </li>
               );
             })}
           </ol>
-          <p className="crew">{crew.map((p) => <Helmet key={p.code} who={p} number />)}<span>{team}<small>{me.top === undefined ? "" : `Top speed ${signed(me.top, 1)} km/h against the average car, from ${me.laps} laps`}</small></span></p>
+          <p className="crew">{crew.map((p) => <Helmet key={p.code} who={p} number />)}<span>{team}<small>{me.top === undefined ? "" : `Top speed ${signed(me.top, 1)} km/h against the average car. ${me.laps} of ${me.clean} clean laps were on a clear road`}</small></span></p>
         </div>
       </div>
     </Feature>

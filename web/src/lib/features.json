@@ -6,12 +6,12 @@
   "path": "drivers/teammates",
   "question": "Which teammate was faster, and where?",
   "least": "At least 5 laps that both drove on the same lap number, both clean, on the same kind of tyre.",
-  "weakness": "Tyre age, traffic and team orders are not taken out, so a gap is not proof of who drives better. True race pace takes out tyres and traffic.",
   "related": [
    "pace",
    "ghost"
   ],
-  "check": "On three unseen races, the gap at the end of a sector is typically 0.04 s off the official one. Spreading the lap gap evenly over the lap is 0.19 s off. In 22 of 22 sectors with a clear gap, the right teammate is ahead."
+  "check": "On three unseen races, the gap at the end of a sector is typically 0.04 s off the official one. Spreading the lap gap evenly over the lap is 0.19 s off. In 22 of 22 sectors with a clear gap, the right teammate is ahead.",
+  "weakness": "Tyre age, traffic and team orders are not taken out of the shared laps, so that gap is not proof of who drives better. The true race pace beside it takes out tyres, fuel and traffic, and the page says when the two disagree."
  },
  "pace": {
   "n": 6,
@@ -20,12 +20,12 @@
   "path": "drivers/pace",
   "question": "Who was really fastest, without tyres, fuel and traffic?",
   "least": "At least 10 clean laps for a driver.",
-  "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow.",
   "related": [
    "teammates",
    "strengths"
   ],
-  "check": "In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost."
+  "check": "In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost.",
+  "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow."
  },
  "strengths": {
   "n": 10,
@@ -33,13 +33,13 @@
   "group": "Constructors",
   "path": "constructors/strengths",
   "question": "Where on the track does each car win and lose time?",
-  "least": "At least 10 clean laps from the two cars of a team together.",
-  "weakness": "It measures the car, its drivers and its set-up together. Straights are the weakest part: the first half of a race hardly predicts the second there. In rain the order can be wrong, as in Australia in 2025.",
+  "least": "At least 10 clean laps from the two cars of a team together, each more than 2 seconds behind the car ahead when it began.",
   "related": [
    "pace",
    "teammates"
   ],
-  "check": "In 45 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.64 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.14 s, against 0.22 s when every car is called average."
+  "check": "In 42 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.69 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.152 s, against 0.223 s when every car is called average.",
+  "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app it is close: the first half of a race predicts the second to 0.186 s, against 0.201 s when every car is called average, and in slow corners it does worse than that. In rain the order can be wrong, as in Australia in 2025."
  },
  "replay": {
   "n": 16,
@@ -48,12 +48,12 @@
   "path": "replay",
   "question": "Who was where at any moment of the race?",
   "least": "Every car needs positions and official lap times. A car without data for a lap is shown as \"no data\", never guessed.",
-  "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late.",
   "related": [
    "ghost",
    "pace"
   ],
-  "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions."
+  "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions.",
+  "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late."
  },
  "ghost": {
   "n": 23,
@@ -62,11 +62,11 @@
   "path": "drivers/ghost",
   "question": "If two laps started together, who would be ahead at each point?",
   "least": "A lap with at most 10% of its speed readings missing. Lap 1 is never used, because it starts from a standstill.",
-  "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons.",
   "related": [
    "teammates",
    "replay"
   ],
-  "check": "On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off."
+  "check": "On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off.",
+  "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons."
  }
 }

@@ -3,19 +3,12 @@
 import numpy as np
 import pandas as pd
 
-from .laps import blocks
+from .laps import CLEAR, blocks, with_traffic
 
-NEAR = (1.0, 2.0)  # seconds to the car ahead on the road at the start of the lap: closer than the first, closer than the second
+NEAR = (1.0, CLEAR)  # seconds to the car ahead on the road at the start of the lap: closer than the first, closer than the second
 SPIKE = 3.0  # laps further from the fit than this many times the usual miss are left out (a mistake, a yellow flag that was not shown, lifting to save fuel)
 ENOUGH = 10  # clean laps before a driver gets a result
 SETTINGS = dict(smooth=1.0, hold=1.0)  # chosen on 2022 and 2023, see results/pace_settings.json
-
-
-def with_traffic(race: pd.DataFrame) -> pd.DataFrame:
-    """Every lap of a race with the seconds to the car ahead on the road, whatever lap that car was on, when the lap began."""
-    d = race[race.lST.notna()].sort_values("lST", kind="stable").copy()
-    d["ahead_s"] = d.lST.diff().fillna(np.inf)
-    return d
 
 
 def parts(d: pd.DataFrame, laps: int, tyres: list[str]) -> dict[str, np.ndarray]:
@@ -119,8 +112,8 @@ def left_out_stints(race: pd.DataFrame, smooth: float, hold: float, folds: int =
     return pd.DataFrame(rows)
 
 
-def ranges(race: pd.DataFrame, rounds: int = 200, size: int = 5) -> dict[str, tuple[float, float]]:
-    """95% range of each driver's pace against the average driver, from refitting the race on resampled blocks of each driver's laps."""
+def draws(race: pd.DataFrame, rounds: int = 200, size: int = 5) -> dict[str, np.ndarray]:
+    """Each driver's pace against the average driver in repeats of the regression on resampled blocks of each driver's laps."""
     f, rng, got = fit(race), np.random.default_rng(0), {}
     for _ in range(rounds):
         rows = [q.iloc[blocks(np.arange(len(q)), size, rng)] for _, q in f["d"].groupby("drv", sort=True)]
@@ -130,4 +123,9 @@ def ranges(race: pd.DataFrame, rounds: int = 200, size: int = 5) -> dict[str, tu
         level = b["driver"] - b["driver"].mean()
         for c, v in zip(f["drivers"], level):
             got.setdefault(c, []).append(v)
-    return {c: (float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))) for c, v in got.items()}
+    return {c: np.array(v) for c, v in got.items()}
+
+
+def spread(v: np.ndarray) -> tuple[float, float]:
+    """95% range."""
+    return float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))

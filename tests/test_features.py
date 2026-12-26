@@ -59,7 +59,7 @@ class Made:
             for lap in range(2, 32):
                 t = C.unpinned(base, 80 - 0.05 * lap)
                 t = t + np.interp(L.GRID, [0, 0.19, 0.21, 1], [0, 0, 0.3, 0.3]) * (team == "A")
-                rows.append(dict(drv=drv, team=team, lap=lap, time=t[-1], clean=True, usable=True, compound="HARD", life=float(lap + 5 * (drv == "A2")),
+                rows.append(dict(drv=drv, team=team, lap=lap, time=t[-1], clean=True, usable=True, clear=True, compound="HARD", life=float(lap + 5 * (drv == "A2")),
                                  s1=np.interp(0.3, L.GRID, t), s2=20.0, s3=20.0))
                 speed.append(base)
                 time.append(t)
@@ -81,6 +81,21 @@ def test_a_team_with_too_few_laps_has_no_result():
     r = Made()
     r.table.loc[(r.table.team == "A") & (r.table.lap > 5), "clean"] = False
     assert "seconds" not in C.strengths(r, ranges=False)["teams"]["A"]
+
+
+def test_a_car_stuck_behind_another_does_not_count_as_slow():
+    r = Made()
+    held = ((r.table.drv == "B1") & (r.table.lap % 2 == 0)).to_numpy()
+    r.time[held] += np.interp(L.GRID, [0, 0.19, 0.21, 1], [0, 0, 2.0, 2.0])  # two seconds lost in the slow corner behind a slower car
+    before = C.strengths(r, ranges=False)["teams"]["B"]
+    r.table.loc[held, "clear"] = False
+    after = C.strengths(r, ranges=False)["teams"]["B"]
+    assert after["laps"] == before["laps"] - 15 and after["seconds"][0] == pytest.approx(-0.1, abs=0.01)
+
+
+def test_the_road_is_clear_when_nobody_is_close_whatever_lap_they_are_on():
+    d = pd.DataFrame(dict(drv=["A", "B", "C"], lap=[10, 9, 10], lST=[100.0, 101.5, 104.0]))  # B is a lap down, but still close behind A on the road
+    assert L.with_traffic(d).ahead_s.tolist() == [np.inf, 1.5, 2.5]
 
 
 def test_teammates_are_compared_on_shared_laps_only():
@@ -157,7 +172,13 @@ def test_saved_files_hold_what_was_worked_out(race):
             assert a["name"] == b["name"] and abs(a["gap"] - b["gap"]) < 1e-4
     again = C.strengths(r, ranges=False)["teams"]
     for team, t in cars["teams"].items():
-        assert t["laps"] == again[team]["laps"] and np.allclose(t.get("seconds", []), again[team].get("seconds", []), atol=1e-4)
+        assert t["laps"] == again[team]["laps"] <= t["clean"] and np.allclose(t.get("seconds", []), again[team].get("seconds", []), atol=1e-4)
+    pace = {d["code"]: d["pace"] for d in json.loads((folder / f"{race['id']}-pace.json").read_text(encoding="utf-8"))["drivers"]}
+    for t in mates["teams"]:
+        a, b = t["drivers"]
+        assert ("pace" in t) == (a in pace and b in pace)
+        if "pace" in t:
+            assert abs(t["pace"]["gap"] - (pace[b] - pace[a])) < 2e-4 and t["pace"]["low"] < t["pace"]["high"]
     # No offered lap breaks the written limit.
     ok = set(map(tuple, r.table[r.table.usable][["drv", "lap"]].to_numpy()))
     traces = json.loads((folder / f"{race['id']}-traces.json").read_text(encoding="utf-8"))

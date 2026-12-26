@@ -3,7 +3,7 @@ import { onBlack, pairColors } from "../lib/color";
 import type { Mates } from "../lib/data";
 import { personOf, teamOf } from "../lib/grid";
 import { keep, recall } from "../lib/settings";
-import { matesSay, secs } from "../lib/say";
+import { disagree, matesSay, secs } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
@@ -75,6 +75,13 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Mates; que
           ))}
         </ol>
         <div className="stage">
+          {t.pace && (
+            <div className={disagree(t) ? "two odd" : "two"}>
+              <div><span>On {t.laps} shared {t.laps === 1 ? "lap" : "laps"}</span><b>{t.gap === undefined ? "Too few" : `${last(t.gap > 0 ? a : b)} by ${secs(t.gap)}`}</b></div>
+              <div><span>True race pace, {t.pace.laps[0]} and {t.pace.laps[1]} laps</span><b>{Math.abs(t.pace.gap) < 0.05 ? "Level" : `${last(t.pace.gap > 0 ? a : b)} by ${secs(t.pace.gap)}`}</b></div>
+              {disagree(t) && <p>These two disagree. True race pace takes out tyres, fuel and traffic, so it is the fairer one.</p>}
+            </div>
+          )}
           <div className="who">{side(a, colors.a, false, null)}{side(b, colors.b, true, colors.name)}</div>
           <canvas ref={canvas} className="plan" role="img" aria-label={`The ${race.event} circuit as raced in ${circuit.year}. Each corner has the colour of the teammate who was faster there.`}
             onPointerMove={(e) => { const p = view.current?.near(e.clientX, e.clientY); look(p === null || p === undefined || !t.corners ? null : (t.corners[data.edges.findIndex((x) => x > p) - 1]?.name ?? null)); }}

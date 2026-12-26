@@ -270,3 +270,13 @@ predicted. It must beat the plain average lap time. A harder comparison is repor
 - **Car strengths is the weakest.** On straights, the first half of a race predicts the second to 0.13 seconds, against 0.15 when every car is called average.
 - **The replay check was too kind.** Cars that crossed the line in the same half second were ordered by the official position itself. They are now ordered by their own lap end. That turns 3,712 of 3,712 right positions in the app into 3,710.
 
+**Changed on 2026-12-26 after the unseen check had been seen, on the owner's review:**
+
+- **Car strengths uses only laps on a clear road,** which began more than 2 seconds behind the car ahead, the limit already used in true race pace. With all laps, Monaco 2025 mostly showed who was stuck behind whom: in slow corners McLaren goes from -1.35 to
+  -0.53 seconds, Ferrari from -1.05 to -0.40, and Mercedes from +0.48 to -0.04. A team still needs 10 laps.
+- **Its check was repeated on the same unseen races, so it is no longer a first look.** The race is now split at the middle of the laps that are used. The first half predicts the second to 0.152 seconds, against 0.223 when every car is called average. In the
+  three races of the app it is close: 0.186 against 0.201, and worse than average in slow corners (0.337 against 0.260). Split at the middle of all clean laps, the unseen figure would be 0.128. The stricter split is used. The speed trap comparison now also uses
+  clear laps, with at least 3 of them for each team in the lap points. That leaves 42 of 45 races, and the agreement is 0.69 instead of 0.64.
+- **Pages that compare two drivers' race laps also show true race pace.** On the teammate page the two measures "disagree" when they point opposite ways and at least one of them is clear (its 95% range leaves out zero), or when one is clear and the other is not and
+  is less than half as large. Then that is said first. In the replay it appears only when the race has ended, because it uses the whole race.
+

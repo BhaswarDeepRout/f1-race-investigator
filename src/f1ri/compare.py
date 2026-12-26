@@ -141,7 +141,7 @@ def against_field(value: np.ndarray, lap: np.ndarray) -> np.ndarray:
 def strengths(race: Race, only: np.ndarray | None = None, ranges: bool = True) -> dict:
     """Seconds a lap that each team wins or loses against the average team in each kind of place, and its speeds there. Negative seconds are faster."""
     cut, t = sections(race), race.table
-    use = (t.clean & t.usable).to_numpy() & (True if only is None else only)
+    use = (t.clean & t.usable & t.clear).to_numpy() & (True if only is None else only)  # a lap spent behind another car shows that car, not this one
     at, kind = np.r_[[s["start"] for s in cut], 1.0], np.array([KINDS.index(s["kind"]) for s in cut])
     each = parts_of_lap(race.time[use], at)
     secs = np.stack([each[:, kind == k].sum(1) for k in range(4)], 1)

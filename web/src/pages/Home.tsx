@@ -11,6 +11,7 @@ import { read, Surface, type } from "../lib/surface";
 import { Track } from "../lib/track";
 import { daysUntil, nextWeekend } from "../lib/weekend";
 import { Helmet, lineUp, Plate, RacePicker, useData } from "../ui/bits";
+import { PaceNote } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry } from "../ui/Telemetry";
 import { useWall } from "../ui/useWall";
@@ -136,7 +137,9 @@ function RaceSection({ race, picker }: { race: HomeRace; picker: React.ReactNode
       {circuit && traces && a.trace && b.trace && (
         <Telemetry year={race.year} circuit={circuit} traces={traces} people={people} one={{ code: a.code, trace: a.trace }} two={{ code: b.code, trace: b.trace }}
           title={`${a.trace.lap === b.trace.lap ? "Same lap, same tyres" : "Same tyres"}, ${gap >= 0.95 && gap < 1.05 ? "one second" : gap >= 1 ? `${gap.toFixed(1)} seconds` : `${gap.toFixed(2)} seconds`} apart`}
-          lead={`The best laps of ${personOf(race.year, a.code).last} and ${personOf(race.year, b.code).last}. Zoom into some corners, or move along the lap.`} />
+          lead={`The best laps of ${personOf(race.year, a.code).last} and ${personOf(race.year, b.code).last}. Zoom into some corners, or move along the lap.`}>
+          <PaceNote race={race.id} year={race.year} a={a.code} b={b.code} gap={gap} />
+        </Telemetry>
       )}
     </>
   );

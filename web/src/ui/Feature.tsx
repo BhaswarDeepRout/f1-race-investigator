@@ -1,9 +1,17 @@
 import { useEffect, useMemo, type ReactNode } from "react";
 import features from "../lib/features.json";
-import type { Circuit, HomeRace } from "../lib/data";
+import type { Circuit, HomeRace, Pace } from "../lib/data";
+import { personOf } from "../lib/grid";
 import { featureLink, type Page } from "../lib/route";
+import { lapAndPaceSay } from "../lib/say";
 import { keep, recall } from "../lib/settings";
 import { lineUp, Outline, RacePicker, RACES, useData } from "./bits";
+
+/** One line under two compared laps: what true race pace over the whole race says about the same two drivers. */
+export function PaceNote({ race, year, a, b, gap }: { race: string; year: number; a: string; b: string; gap: number }) {
+  const pace = useData<Pace>(`races/${race}-pace.json`);
+  return pace && a !== b ? <p className="cap pace-note">{lapAndPaceSay(a, b, gap, pace, (c) => personOf(year, c).last)}</p> : null;
+}
 
 export type Shown = { race: HomeRace; circuit: Circuit; people: ReturnType<typeof lineUp> };
 type Id = keyof typeof features;

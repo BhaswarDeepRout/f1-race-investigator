@@ -9,7 +9,7 @@ import accuracy from "../lib/accuracy.json";
 import { speedOf } from "../lib/telemetry";
 import { Helmet, lineUp, Outline, RacePicker, RACES, useData } from "../ui/bits";
 import { replaySay } from "../lib/say";
-import { Trust } from "../ui/Feature";
+import { PaceNote, Trust } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry, type Entry } from "../ui/Telemetry";
 import { useWall } from "../ui/useWall";
@@ -88,6 +88,7 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
             <label className="versus">Compare with
               <select value={other.code} onChange={(e) => setRival(e.target.value)}>{others.map((o) => <option key={o.code} value={o.code}>{last(o.code)}, {lapTime(o.trace.time)}</option>)}</select>
             </label>
+            {snap.over ? <PaceNote race={file.id} year={file.year} a={mine.code} b={other.code} gap={other.trace.time - mine.trace.time} /> : <p className="cap pace-note">Their true race pace appears here when the race has ended, because it uses the whole race.</p>}
             {hidden.map((h) => <p key={h.code} className="cap">{last(h.code)} was quicker on lap {h.lap}, but that lap has too many missing speed readings to be compared.</p>)}
           </Telemetry>
           <Stand circuit={circuit} entry={mine} name={last(picked)} />

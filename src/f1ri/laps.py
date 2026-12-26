@@ -13,6 +13,16 @@ from . import text as t
 GRID = np.arange(R.SAMPLES) / (R.SAMPLES - 1)
 
 
+CLEAR = 2.0  # seconds to the car ahead when a lap began: with more than this the road is clear
+
+
+def with_traffic(race: pd.DataFrame) -> pd.DataFrame:
+    """Every lap of a race with the seconds to the car ahead on the road, whatever lap that car was on, when the lap began."""
+    d = race[race.lST.notna()].sort_values("lST", kind="stable").copy()
+    d["ahead_s"] = d.lST.diff().fillna(np.inf)
+    return d
+
+
 def of_race(table: pd.DataFrame, race: dict) -> pd.DataFrame:
     return table[(table.year == race["year"]) & (table.event == t.event_key(race["year"], race["event"])) & (table.session == "Race")]
 
@@ -85,9 +95,10 @@ class Race:
     def __init__(self, race: dict):
         z = np.load(g.DATA / "shared" / "traces" / f"{race['id']}.npz")
         self.speed, self.time, self.hole, self.sectors = z["speed"], z["time"], z["hole"], z["sectors"].tolist()
-        laps = of_race(pd.read_parquet(g.DATA / "shared" / "laps.parquet"), race).set_index(["drv", "lap"])
+        laps = with_traffic(of_race(pd.read_parquet(g.DATA / "shared" / "laps.parquet"), race)).set_index(["drv", "lap"])
         self.table = laps.loc[list(zip(z["driver"], z["lap"]))].reset_index()
         self.table["missing"], self.table["stray"] = z["missing"], stray(self.speed, self.time)
+        self.table["clear"] = self.table.ahead_s > CLEAR
         self.table["usable"] = (self.table.missing <= R.LIMIT) & ~self.table.stray
         circuit = json.loads((g.ROOT / "web" / "public" / "data" / "circuits" / f"{race['id']}.json").read_text(encoding="utf-8"))
         self.id, self.year, self.length, self.corners = race["id"], race["year"], circuit["length"], circuit["corners"]

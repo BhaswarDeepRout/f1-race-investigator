@@ -8,7 +8,7 @@ import { lapOf, leadAt, lostBy, placeAt } from "./ghost";
 import { personOf, teamOf } from "./grid";
 import { BEHIND, Replay } from "./replay";
 import { featureLink, parse } from "./links";
-import { carsSay, ghostSay, KINDS, level, matesSay, paceSay, rankBy, replaySay } from "./say";
+import { carsSay, disagree, ghostSay, KINDS, lapAndPaceSay, level, matesSay, paceSay, rankBy, replaySay } from "./say";
 import { read as valueAt } from "./surface";
 
 const read = <T,>(p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8")) as T;
@@ -54,7 +54,7 @@ describe.each(ids)("features of %s", (id) => {
     const shown = Object.values(cars.teams).filter((t) => t.seconds);
     for (const t of Object.values(cars.teams)) expect(!!t.seconds).toBe(t.laps >= cars.least);
     KINDS.forEach((_, k) => expect(Math.abs(shown.reduce((s, t) => s + t.seconds![k], 0))).toBeLessThan(0.002 * shown.length));
-    for (const name of Object.keys(cars.teams)) whole(carsSay(name, cars));
+    for (const [name, t] of Object.entries(cars.teams)) { whole(carsSay(name, cars)); expect(t.laps).toBeLessThanOrEqual(t.clean); }
   });
 
   it("race pace: every step adds up, and drivers with too few laps are named", () => {
@@ -71,6 +71,7 @@ describe.each(ids)("features of %s", (id) => {
     expect(rankBy(pace, (d) => d.pace).get(pace.drivers[0].code)).toBe(1);
     expect(level(pace)[0].code).toBe(pace.drivers[0].code);
     whole(paceSay(pace, last));
+    for (const a of file.drivers) for (const b of file.drivers) if (a !== b) whole(lapAndPaceSay(a.code, b.code, 0.1, pace, last));
   });
 
   it("ghost lap: exact at the end, at every official sector time, and never backwards", () => {
@@ -130,13 +131,38 @@ describe.skipIf(!existsSync(join(SOURCE, "2024-monaco.json"))).each([["2024-sao-
   });
 });
 
+describe("teammates whose two measures disagree", () => {
+  const row = (id: string, a: string, b: string) => read<Mates>(`races/${id}-mates.json`).teams.find((t) => t.drivers[0] === a && t.drivers[1] === b)!;
+  const say = (id: string, a: string, b: string) => matesSay(row(id, a, b), (c) => personOf(2025, c).last);
+  it("Norris is 0.87 s faster than Piastri at Abu Dhabi, but level in true race pace", () => {
+    expect(disagree(row("2025-abu-dhabi", "NOR", "PIA"))).toBe(true);
+    expect(say("2025-abu-dhabi", "NOR", "PIA")).toMatch(/^Two measures disagree\. Over 22 laps [^.]*, Norris was 0\.87 s a lap faster than Piastri\. But in true race pace, with tyres, fuel and traffic taken out, they were level\./);
+  });
+  it("Sainz is 3.13 s faster than Albon at Monaco over 6 laps, but Albon is 0.2 s faster in true race pace", () => {
+    expect(disagree(row("2025-monaco", "ALB", "SAI"))).toBe(true);
+    expect(say("2025-monaco", "ALB", "SAI")).toMatch(/^Two measures disagree\. Over 6 laps [^.]*, Sainz was 3\.13 s a lap faster than Albon\. But in true race pace, [^.]*, Albon was 0\.20 s a lap faster, which is within the normal spread\./);
+  });
+  it("does not cry wolf when both say the same", () => {
+    expect(disagree(row("2025-abu-dhabi", "HAM", "LEC"))).toBe(false);
+    expect(say("2025-abu-dhabi", "HAM", "LEC")).toMatch(/^Leclerc was 1\.60 s a lap faster than Hamilton, .* In true race pace Leclerc was 0\.57 s a lap faster as well\./);
+  });
+});
+
 describe("sentences", () => {
   const name = (c: string) => ({ A: "Ames", B: "Bell" })[c]!;
   const row = { team: "T", drivers: ["A", "B"] as [string, string], laps: 20, gap: 0.3, low: 0.2, high: 0.4, older: 0, corners: [{ name: "1", gap: 0.2, a: 90, b: 88 }, { name: "2", gap: -0.05, a: 90, b: 95 }] };
   it("name the faster teammate, and say so when it is not clear", () => {
-    expect(matesSay(row, name)).toBe("Ames was 0.30 s a lap faster than Bell, over 20 laps that both drove clean on the same kind of tyre. Most of it came around turn 1 (0.20 s). Bell was quicker around turn 2, by 0.05 s.");
+    expect(matesSay(row, name)).toBe("Ames was 0.30 s a lap faster than Bell, over 20 laps that both drove clean on the same kind of tyre. On the shared laps, most of it came around turn 1 (0.20 s). Bell was quicker around turn 2, by 0.05 s.");
     expect(matesSay({ ...row, low: -0.1 }, name)).toMatch(/^No clear difference\./);
     expect(matesSay({ team: "T", drivers: ["A", "B"], laps: 1 }, name)).toMatch(/share only 1 lap /);
+  });
+  it("put one lap beside the whole race, and say so when they differ", () => {
+    const one = (code: string, pace: number) => ({ code, laps: 40, raw: pace, tyre: 0, lap: 0, traffic: 0, pace, low: pace, high: pace });
+    const p = { drivers: [one("A", 90), one("B", 90.3)], too_few: {}, least: 10, used: 1, clean: 1, near: [1, 2] as [number, number], traffic: [0, 0] as [number, number], wear: {} };
+    expect(lapAndPaceSay("A", "B", 0.4, p, name)).toBe("These are single laps. Over the whole race, Ames was 0.30 s a lap faster in true race pace as well.");
+    expect(lapAndPaceSay("B", "A", 0.4, p, name)).toBe("These are single laps, and the whole race says otherwise: in true race pace Ames was 0.30 s a lap faster.");
+    expect(lapAndPaceSay("A", "B", 0.4, { ...p, drivers: [one("A", 90), one("B", 90.02)] }, name)).toMatch(/level in true race pace\.$/);
+    expect(lapAndPaceSay("A", "B", 0.4, { ...p, drivers: [one("A", 90)] }, name)).toMatch(/no true race pace for Bell: 10 clean laps/);
   });
   it("say who finishes ahead of the ghost, and who led on the way", () => {
     expect(ghostSay("Ames", "Bell", [0, -0.2, 0.1])).toBe("Ames finishes 0.100 s ahead. Bell was ahead by up to 0.20 s, 50% of the way round.");

@@ -38,7 +38,7 @@
   "question": "Which teammate was faster, and where?",
   "least": "At least 5 laps that both drove on the same lap number, both clean, on the same kind of tyre.",
   "check": "On three unseen races, the gap at the end of a sector is typically {mate} s off the official one. Spreading the lap gap evenly over the lap is {even} s off. In {same} sectors with a clear gap, the right teammate is ahead.",
-  "weakness": "Tyre age, traffic and team orders are not taken out, so a gap is not proof of who drives better. True race pace takes out tyres and traffic.",
+  "weakness": "Tyre age, traffic and team orders are not taken out of the shared laps, so that gap is not proof of who drives better. The true race pace beside it takes out tyres, fuel and traffic, and the page says when the two disagree.",
   "related": [
    "pace",
    "ghost"
@@ -91,9 +91,9 @@
   "id": "strengths",
   "path": "constructors/strengths",
   "question": "Where on the track does each car win and lose time?",
-  "least": "At least 10 clean laps from the two cars of a team together.",
+  "least": "At least 10 clean laps from the two cars of a team together, each more than 2 seconds behind the car ahead when it began.",
   "check": "In {traps} unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of {trap} (1 is the same order, 0 is chance). The first half of a race predicts the second half to {half} s, against {none} s when every car is called average.",
-  "weakness": "It measures the car, its drivers and its set-up together. Straights are the weakest part: the first half of a race hardly predicts the second there. In rain the order can be wrong, as in Australia in 2025.",
+  "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app it is close: the first half of a race predicts the second to {apphalf} s, against {appnone} s when every car is called average, and in slow corners it does worse than that. In rain the order can be wrong, as in Australia in 2025.",
   "related": [
    "pace",
    "teammates"

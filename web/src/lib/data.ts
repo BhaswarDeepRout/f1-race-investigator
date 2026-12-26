@@ -33,12 +33,14 @@ export type Mates = {
   teams: {
     team: string; drivers: [string, string]; laps: number; gap?: number; low?: number; high?: number; faster?: [number, number]; sectors?: [number, number, number]; older?: number;
     corners?: { name: string; gap: number; a: number; b: number }[];
+    /** The same pair in true race pace. As in `gap`, plus means that the first driver was faster. */
+    pace?: { gap: number; low: number; high: number; laps: [number, number] };
   }[];
 };
 export type Kind = "slow corners" | "medium corners" | "fast corners" | "straights";
 export type Cars = {
-  sections: { start: number; end: number; kind: Kind; corners: string[]; speed?: number }[]; share: number[]; field_top: number; least: number; removed: Record<string, number>;
-  teams: Record<string, { laps: number; seconds?: number[]; slowest?: (number | null)[]; top?: number; range?: [number, number][] }>;
+  sections: { start: number; end: number; kind: Kind; corners: string[]; speed?: number }[]; share: number[]; field_top: number; least: number; clear: number; removed: Record<string, number>;
+  teams: Record<string, { laps: number; clean: number; seconds?: number[]; slowest?: (number | null)[]; top?: number; range?: [number, number][] }>;
 };
 export type PaceRow = { code: string; laps: number; raw: number; tyre: number; lap: number; traffic: number; pace: number; low: number; high: number };
 export type Pace = { drivers: PaceRow[]; too_few: Record<string, number>; least: number; used: number; clean: number; near: [number, number]; traffic: [number, number]; wear: Record<string, number> };

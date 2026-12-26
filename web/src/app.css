@@ -258,7 +258,7 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
 .bars .cap { margin: 14px 0 10px; }
 .bars ol { position: relative; height: 420px; }
 .bars li { position: absolute; inset: 0 0 auto; height: 42px; transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
-.bars li button { width: 100%; height: 42px; display: grid; grid-template-columns: 74px 1fr 62px; gap: 14px; align-items: center; padding: 0 12px 0 10px; }
+.bars li button { width: 100%; height: 42px; display: grid; grid-template-columns: 74px 1fr 56px 52px; gap: 14px; align-items: center; padding: 0 12px 0 10px; }
 .bars li button:hover, .paces li button:hover { background: var(--panel2); }
 .bars li button[aria-pressed="true"], .paces li button[aria-pressed="true"] { background: var(--red); }
 .bars li b, .paces li b { text-align: right; font-weight: 800; font-stretch: 85%; font-size: 17px; white-space: nowrap; }
@@ -266,6 +266,15 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
 .axis i { position: absolute; inset-block: 0; transition: left 0.45s cubic-bezier(0.3, 0.8, 0.3, 1), width 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .axis em { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #fff; box-shadow: 0 0 0 1px var(--black); }
 .bars .axis { background: linear-gradient(#5c5b63, #5c5b63) no-repeat center / 1px 100%; }
+.bars li small { color: var(--quiet); text-align: right; white-space: nowrap; }
+.bars li [aria-pressed="true"] small { color: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 0; margin: 16px 0 4px; background: var(--panel2); }
+.two > div { padding: 14px 18px; }
+.two > div + div { border-left: 1px solid var(--line); }
+.two span { display: block; font-size: 14px; color: #cfccce; }
+.two b { font-size: 26px; font-stretch: 72%; font-weight: 850; line-height: 1.1; }
+.two p { grid-column: 1 / -1; padding: 10px 18px 12px; background: var(--red3); font-weight: 650; }
+.pace-note { flex-basis: 100%; }
 .crew { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-weight: 750; }
 .crew .hm { width: 58px; height: 52px; }
 .crew small { display: block; font-weight: 500; font-size: 14px; color: #cfccce; }

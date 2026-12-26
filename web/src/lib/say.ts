@@ -12,30 +12,63 @@ export const ordinal = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th"
 type Name = (code: string) => string;
 
 export type MateRow = Mates["teams"][number];
-/** Which teammate was faster, where, and what else differed. */
+const clear = (g: { low?: number; high?: number }) => g.low! > 0 || g.high! < 0;
+/** Closer than this, two paces are called level. */
+const LEVEL = 0.05;
+/** True when shared laps and true race pace do not tell the same story: they point opposite ways and one of them is clear, or one is clear and the other small and unsure. */
+export function disagree(t: MateRow): boolean {
+  if (t.gap === undefined || !t.pace) return false;
+  const a = { gap: t.gap, sure: clear(t) }, b = { gap: t.pace.gap, sure: clear(t.pace) };
+  if (!a.sure && !b.sure) return false;
+  const other = (x: typeof a, y: typeof a) => x.sure && !y.sure && Math.abs(y.gap) < Math.abs(x.gap) / 2;
+  return Math.sign(a.gap) !== Math.sign(b.gap) || other(a, b) || other(b, a);
+}
+/** Which teammate was faster, where, and what else differed. When true race pace says something else, that comes first. */
 export function matesSay(t: MateRow, last: Name, least = 5): string {
-  const [A, B] = t.drivers.map(last);
-  if (t.gap === undefined) return `${A} and ${B} cannot be compared here: they share only ${t.laps} ${t.laps === 1 ? "lap" : "laps"} that both drove clean on the same kind of tyre, and ${least} are needed.`;
-  const unsure = t.low! <= 0 && t.high! >= 0, slower = t.gap > 0 ? B : A, faster = t.gap > 0 ? A : B, sign = t.gap > 0 ? 1 : -1;
-  const first = unsure
-    ? `No clear difference. Over ${t.laps} shared laps, ${A} and ${B} were ${secs(t.gap)} a lap apart, which is within the normal spread.`
-    : `${faster} was ${secs(t.gap)} a lap faster than ${slower}, over ${t.laps} laps that both drove clean on the same kind of tyre.`;
+  const [A, B] = t.drivers.map(last), p = t.pace;
+  const quick = (g: number) => (g > 0 ? A : B), slow = (g: number) => (g > 0 ? B : A);
+  const paceWords = !p ? "" : Math.abs(p.gap) < LEVEL ? "they were level" : `${quick(p.gap)} was ${secs(p.gap)} a lap faster${clear(p) ? "" : ", which is within the normal spread"}`;
+  if (t.gap === undefined) {
+    return `${A} and ${B} cannot be compared lap by lap here: they share only ${t.laps} ${t.laps === 1 ? "lap" : "laps"} that both drove clean on the same kind of tyre, and ${least} are needed.${p ? ` In true race pace ${paceWords}.` : ""}`;
+  }
+  const unsure = !clear(t), sign = t.gap > 0 ? 1 : -1, faster = quick(t.gap), slower = slow(t.gap);
+  const over = `${t.laps} laps that both drove clean on the same kind of tyre`;
+  let first: string;
+  if (disagree(t)) {
+    const shared = unsure ? `there was no clear difference between ${A} and ${B}` : `${faster} was ${secs(t.gap)} a lap faster than ${slower}`;
+    first = `Two measures disagree. Over ${over}, ${shared}. But in true race pace, with tyres, fuel and traffic taken out, ${paceWords}.`;
+  } else {
+    first = unsure
+      ? `No clear difference. Over ${t.laps} shared laps, ${A} and ${B} were ${secs(t.gap)} a lap apart, which is within the normal spread.`
+      : `${faster} was ${secs(t.gap)} a lap faster than ${slower}, over ${over}.`;
+    if (p) first += ` In true race pace ${paceWords}${!unsure && clear(p) ? " as well" : ""}.`;
+  }
   const sorted = [...t.corners!].map((c) => ({ name: c.name, v: c.gap * sign })).sort((a, b) => b.v - a.v), won = sorted.slice(0, 2).filter((c) => c.v >= 0.02), lost = sorted[sorted.length - 1];
-  const where = won.length ? ` ${unsure ? `${faster} gained most` : "Most of it came"} around ${won.length > 1 ? "turns" : "turn"} ${list(won.map((c) => `${c.name} (${secs(c.v)})`))}.` : "";
+  const where = won.length ? ` On the shared laps, ${unsure ? `${faster} gained most` : "most of it came"} around ${won.length > 1 ? "turns" : "turn"} ${list(won.map((c) => `${c.name} (${secs(c.v)})`))}.` : "";
   const back = lost.v <= -0.02 ? ` ${slower} was quicker around turn ${lost.name}, by ${secs(lost.v)}.` : "";
-  const old = Math.round(t.older!), tyres = Math.abs(old) >= 3 ? ` On these laps, ${old > 0 ? B : A}'s tyres were usually ${Math.abs(old)} laps older, which can explain part of the gap.` : "";
+  const old = Math.round(t.older!), tyres = Math.abs(old) >= 3 ? ` There, ${old > 0 ? B : A}'s tyres were usually ${Math.abs(old)} laps older, which can explain part of the gap.` : "";
   return first + where + back + tyres;
+}
+
+/** Two single laps beside the pace of the whole race. `gap` is how much slower the second driver was on the lap. */
+export function lapAndPaceSay(a: string, b: string, gap: number, p: Pace, last: Name): string {
+  const [x, y] = [a, b].map((c) => p.drivers.find((d) => d.code === c)), missing = [a, b].filter((c) => !p.drivers.some((d) => d.code === c));
+  if (!x || !y) return `These are single laps. There is no true race pace for ${list(missing.map(last))}: ${p.least} clean laps are needed.`;
+  const over = y.pace - x.pace, quick = last(over > 0 ? a : b);
+  if (Math.abs(over) < LEVEL) return "These are single laps. Over the whole race, the two were level in true race pace.";
+  if (Math.sign(over) !== Math.sign(gap) && Math.abs(gap) >= 0.0005) return `These are single laps, and the whole race says otherwise: in true race pace ${quick} was ${secs(over)} a lap faster.`;
+  return `These are single laps. Over the whole race, ${quick} was ${secs(over)} a lap faster in true race pace${Math.abs(gap) >= 0.0005 ? " as well" : ""}.`;
 }
 
 /** Where a car won and lost time against the average car. */
 export function carsSay(team: string, d: Cars): string {
   const t = d.teams[team];
-  if (!t.seconds) return `${team} has only ${t.laps} clean ${t.laps === 1 ? "lap" : "laps"} here, and ${d.least} are needed.`;
+  if (!t.seconds) return `${team} has only ${t.laps} clean ${t.laps === 1 ? "lap" : "laps"} on a clear road here, and ${d.least} are needed.`;
   const has = KINDS.map((k, i) => ({ k, v: t.seconds![i], here: d.sections.some((s) => s.kind === k) })).filter((x) => x.here);
   const won = has.filter((x) => x.v <= -0.03).sort((a, b) => a.v - b.v), lost = has.filter((x) => x.v >= 0.03).sort((a, b) => b.v - a.v), all = has.reduce((s, x) => s + x.v, 0);
   const each = (l: typeof has) => list(l.map((x, i) => `${secs(x.v)}${i ? "" : " a lap"} ${x.k === "straights" ? "on the" : "in"} ${x.k}`));
   const parts = won.length && lost.length ? `gained ${each(won)}, and lost ${each(lost)}` : won.length ? `gained ${each(won)}` : lost.length ? `lost ${each(lost)}` : "was within 0.03 s of the average car everywhere";
-  return `Against the average car, ${team} ${parts}. Together that is ${secs(all)} a lap ${all < 0 ? "faster" : "slower"}, over ${t.laps} clean laps.`;
+  return `Against the average car, ${team} ${parts}. Together that is ${secs(all)} a lap ${all < 0 ? "faster" : "slower"}, over ${t.laps} laps on a clear road.`;
 }
 
 /** Drivers whose pace cannot be told apart from the fastest one. */

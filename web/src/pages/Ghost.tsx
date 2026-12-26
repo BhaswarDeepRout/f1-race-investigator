@@ -8,7 +8,7 @@ import { keep, recall, useSettings } from "../lib/settings";
 import { ghostSay, secs } from "../lib/say";
 import { read, Surface, type } from "../lib/surface";
 import { Helmet, lineUp, useData } from "../ui/bits";
-import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
+import { Feature, Loading, PaceNote, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
 
 type Pick = { code: string; year: number; team: string; second: boolean; trace: GhostLap; sectors: [number, number] };
@@ -184,6 +184,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; qu
             </select></label>
           </div>
         </div>
+        {ghost.year === race.year && !same && <PaceNote race={race.id} year={race.year} a={you.code} b={ghost.code} gap={ghost.trace.time - you.trace.time} />}
         {gone && <p className="cap">{last(you)} was quicker on lap {gone.lap} ({lapTime(gone.time)}), but that lap has too many missing speed readings to be compared.</p>}
         <div className="field">
           <canvas ref={canvas} className="plan" role="img" aria-label={`The ${race.event} circuit as raced in ${circuit.year}, with both cars on the lap`} />

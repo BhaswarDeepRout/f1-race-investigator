@@ -36,11 +36,22 @@ def build(race):
     r = L.Race(race)
     table = L.of_race(pd.read_parquet(g.DATA / "shared" / "laps.parquet"), race).reset_index(drop=True)
     removed = r.table[~r.table.usable & r.table.clean]
-    write(race, "mates", dict(edges=C.edges(r.corners), sectors=r.sectors, teams=C.teammates(r)))
-    write(race, "cars", C.strengths(r) | dict(least=C.TEAM_LAPS, removed={k: int(v) for k, v in removed.groupby("team").size().items()}))
-    f, wide = P.fit(table), P.ranges(table)
+    clean = r.table[r.table.clean].groupby("team").size()
+    cars = C.strengths(r)
+    for name, row in cars["teams"].items():
+        row["clean"] = int(clean[name])
+    write(race, "cars", cars | dict(clear=L.CLEAR, least=C.TEAM_LAPS, removed={k: int(v) for k, v in removed.groupby("team").size().items()}))
+    f, again = P.fit(table), P.draws(table)
+    wide = {c: P.spread(v) for c, v in again.items()}
     s, k = P.steps(f), len(f["tyres"])
     level = s.pace.mean()
+    teams = C.teammates(r)
+    for x in teams:  # the same pair in true race pace; plus means that the first driver was faster, as in the gap on shared laps
+        a, b = x["drivers"]
+        if a in s.index and b in s.index:
+            low, high = P.spread(again[b] - again[a])
+            x["pace"] = dict(gap=s.pace[b] - s.pace[a], low=low, high=high, laps=[int(s.laps[a]), int(s.laps[b])])
+    write(race, "mates", dict(edges=C.edges(r.corners), sectors=r.sectors, teams=teams))
     drivers = [dict(code=c, laps=x.laps, raw=x.raw, tyre=x.tyre, lap=x.lap, traffic=x.traffic, pace=x.pace, low=level + wide[c][0], high=level + wide[c][1])
                for c, x in s.sort_values("pace").iterrows()]
     known = set(s.index)

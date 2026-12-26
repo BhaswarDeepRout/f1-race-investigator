@@ -53,43 +53,80 @@
   }
  },
  "strengths": {
-  "trap_races": 45,
+  "laps_used": "clean, and more than 2 seconds behind the car ahead when they began",
+  "trap_races": 42,
   "trap_agreement": {
-   "value": 0.637,
-   "low": 0.556,
-   "high": 0.708
+   "value": 0.691,
+   "low": 0.615,
+   "high": 0.761
   },
-  "trap_lowest": -0.43,
-  "trap_middle": 0.69,
+  "trap_lowest": -0.09,
+  "trap_middle": 0.74,
   "halves": {
-   "values": 84,
+   "values": 66,
    "miss_from_first_half_s": {
-    "value": 0.135,
-    "low": 0.108,
-    "high": 0.163
+    "value": 0.152,
+    "low": 0.123,
+    "high": 0.183
    },
    "miss_field_average_s": {
-    "value": 0.224,
+    "value": 0.223,
     "low": 0.181,
-    "high": 0.27
+    "high": 0.267
    },
    "better_by_s": {
-    "value": 0.089,
-    "low": 0.053,
-    "high": 0.13
+    "value": 0.071,
+    "low": 0.041,
+    "high": 0.1
    },
    "by_kind": {
     "slow corners": [
-     0.167,
-     0.325
+     0.229,
+     0.303
     ],
     "medium corners": [
-     0.108,
-     0.196
+     0.138,
+     0.18
     ],
     "straights": [
-     0.13,
-     0.152
+     0.089,
+     0.187
+    ]
+   }
+  },
+  "halves_in_the_app": {
+   "values": 62,
+   "miss_from_first_half_s": {
+    "value": 0.186,
+    "low": 0.126,
+    "high": 0.265
+   },
+   "miss_field_average_s": {
+    "value": 0.201,
+    "low": 0.157,
+    "high": 0.251
+   },
+   "better_by_s": {
+    "value": 0.015,
+    "low": -0.079,
+    "high": 0.09
+   },
+   "by_kind": {
+    "slow corners": [
+     0.337,
+     0.26
+    ],
+    "medium corners": [
+     0.135,
+     0.154
+    ],
+    "fast corners": [
+     0.042,
+     0.024
+    ],
+    "straights": [
+     0.124,
+     0.237
     ]
    }
   }

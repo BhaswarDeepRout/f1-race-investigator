@@ -80,11 +80,14 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Shared laps:** the same lap number, both laps clean, on the same kind of tyre. At least 5.
 - **Gap:** the middle one of the differences on those laps, with a 95% range from resampling blocks of 5 laps. Sectors use the official times.
 - **Corner:** its part of the lap reaches halfway to the neighbouring corners.
+- **True race pace beside it:** tyres, fuel and traffic are not taken out of shared laps, so the same pair is also shown in true race pace. The page says so first when the two disagree: they point opposite ways and at least one is clear, or one is clear and the
+  other is unsure and less than half as large.
 
 ## Car strengths
 
 - **Corner:** 120 m to each side of its slowest point, or halfway to the next corner. Slow is under 120 km/h, medium up to 200, fast above. A numbered bend where the field loses less than 10 km/h belongs to a straight.
-- **Fair comparison:** each clean lap is compared with the middle time of all cars on the same laps of the race, two laps either way, because cars get lighter and the track changes.
+- **Clear road:** only clean laps that began more than 2 seconds behind the car ahead. A lap spent behind another car shows that car, not this one.
+- **Fair comparison:** each such lap is compared with the middle time of all cars on the same laps of the race, two laps either way, because cars get lighter and the track changes.
 - **Result:** the middle of a team's laps, against the average team. At least 10 laps.
 
 ## True race pace
