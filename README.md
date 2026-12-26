@@ -1,4 +1,9 @@
-# F1 Race Investigator
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BhaswarDeepRout/BhaswarDeepRout/main/assets/readme-f1-race-investigator-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/BhaswarDeepRout/BhaswarDeepRout/main/assets/readme-f1-race-investigator-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/BhaswarDeepRout/BhaswarDeepRout/main/assets/readme-f1-race-investigator-dark.svg">
+  <img src="https://raw.githubusercontent.com/BhaswarDeepRout/BhaswarDeepRout/main/assets/readme-f1-race-investigator-light.svg" width="100%" alt="F1 Race Investigator: Investigates past Formula 1 races, from steward decisions to race replays. Trains its own small network on telemetry.">
+</picture>
 
 An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one
 milestone at a time. Small models only, all of them running in the visitor's browser.
