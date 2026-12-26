@@ -491,3 +491,15 @@ drawing whole races again, so each race counts once.
 - **Driver progress:** no progress could be shown. The real order of the seasons misses the next one by 0.236% of the lap time, shuffled orders by 0.271%, and the 95% range of the difference is −0.037 to 0.114. The plain average of the earlier seasons is closer than either, 0.186%.
 - **Pressure and rain:** no difference between drivers could be shown for any of the three. With a car close behind, the field lost 0.10 s a lap (0.07 to 0.13) in 48 unseen races. A driver's own earlier figure beats the field's average a little (0.009 s, range above zero), but not the assumption of no change (0.005 s, −0.007 to 0.017), and both were asked for.
   For the last 10 laps nothing helps. Rain has only 6 unseen races, too few to tell.
+
+### 2026-12-27, changes to batches 3 and 4 after their checks had been seen
+
+**All changes in this section came after the checks on the unseen races.** The owner found that the slow-car page quoted 87%, a score with nothing open at the start, while the page starts with four checks open and may not name what the timing data shows: about 61% in that set-up. The rules below were written before the new scores were worked out.
+
+- **What the page may say.** When the timing data explains a lap, only that. Otherwise no cause is named. The page may say that the lap "looks most like our artificial ... faults", for six kinds: tyre wear, lifting, loss of power, loss of grip or damage, braking problem, driver mistake. What the timing data can show (pit stop, flags, weather, traffic) is always left out, and tyre wear
+  too when the tyres are no older than on the good laps. Otherwise the page lists what was measured differently.
+- **Which reader.** Three are compared in exactly this set-up on the artificial faults of 2023, from simple to complex: a hand-written rule with one limit for each kind, a decision tree (at most 6 questions, at least 50 cases in a leaf, learned from 2018 to 2022), and the network with the agent that chooses its checks. A more complex one replaces a simpler one only if it is right
+  more often, with a 95% range over races above zero.
+- **Certainty.** The lowest of 50%, 55% and so on up to 95% at which "looks most like" is right in at least 4 of 5 of the 2023 faults for which it is said.
+- **Score.** Only the score of the chosen reader in this set-up is quoted: on the artificial faults of the three unseen races, all six kinds and "not enough evidence", sizes seen and not seen in training. The app's races are reported alone. Tyre wear and traffic together are left out, because the page would show the traffic first.
+- **State.** No real lap has a known cause of these six kinds, so the check says nothing about real laps. The state is "checked on artificial faults only".
