@@ -1,6 +1,7 @@
 """Laps with artificial faults for "why is this car slow?", and what the ten checks read on each of them. Kept outside the repo.
 
     python scripts/62_slow_cases.py train   2018 to 2022 to learn from and 2023 to choose with, without the circuits of the app and of the unseen races
+    python scripts/62_slow_cases.py real    real slow laps of all nine races whose cause the timing data shows
     python scripts/62_slow_cases.py net     the training laps again, read by the telemetry network of Milestone 4 instead of our own numbers
     python scripts/62_slow_cases.py test    the three unseen races and the three of the app: fault sizes seen in training, sizes never seen, and two causes at once
 """
@@ -71,6 +72,18 @@ def network(now, usual, shapes, turning, step):
     return np.stack(out).astype(np.float16)
 
 
+def real(race):
+    """The readings of every slow lap whose cause the timing data shows by the written rule."""
+    f, rows, n = S.Full(race), [], 0
+    for r, x, can, info in F.real_laps(f, f.table, f.rain):
+        n += 1
+        if cause := F.known_cause(r, info):
+            rows.append((x, can, F.CAUSES.index(cause), r.drv, int(r.lap)))
+    x, can, cause, driver, lap = zip(*rows)
+    np.savez_compressed(OUT / "real" / f"{race}.npz", x=np.array(x, np.float32), can=np.array(can, np.float32), cause=cause, driver=driver, lap=lap, slow_laps=n)
+    return race, "", n, f"{len(rows)} with a known cause"
+
+
 def build(job):
     y, key, race, sizes, net = job
     wait_for_battery()
@@ -79,7 +92,7 @@ def build(job):
     if len(corners) < 5:
         return key, y, 0, "no corners"
     d = S.beside(table)
-    d = d[d.clean & d.loss.abs().le(0.4) & d.good.notna() & ~d.compound.isin(["INTERMEDIATE", "WET"])]
+    d = d[d.clean & d.loss.between(-0.4, 0.7) & d.good.notna() & ~d.compound.isin(["INTERMEDIATE", "WET"])]
     base, usual, shapes, keep = [], [], [], []
     for r in d.sample(frac=1, random_state=3).itertuples():  # ordinary dry laps in random order
         i = row.get((r.drv, int(r.lap)))
@@ -105,14 +118,11 @@ def build(job):
     plans = [([c], s) for c in F.CAUSES for s in sizes] + ([(list(F.HELD_PAIR), "pair")] if race else [])
     for causes, size in plans:
         at = rng.integers(0, len(keep), EACH)
-        lo_hi = F.SIZES["train" if size == "pair" else size]
-        want = np.array([rng.uniform(*lo_hi[k]) for k in rng.integers(0, 2, EACH)])
         cause = causes[0]
         blind = cause == "not enough evidence"  # half of these are a real fault that nobody can see, because the telemetry is missing
         hide = blind & (np.arange(EACH) % 2 == 0)
-        if cause == "pit stop":
-            want = want * 6
-        laps = F.put_in(causes, base[at], [shapes[i] for i in at], step, want, gain, fall, rng)
+        w = F.wanted(cause, "train" if size == "pair" else size, EACH, rng)
+        laps = F.put_in(causes, base[at], [shapes[i] for i in at], step, w["want"], gain, fall, rng, w["whole"], w["into"])
         if net:
             seen.append(network(laps, np.stack([usual[i] for i in at]), [shapes[i] for i in at], turning, step))
         for k, i in enumerate(at):
@@ -123,8 +133,8 @@ def build(job):
             loss = float(lost.sum())
             if cause == "pit stop":
                 now = now.copy()
-                now[(slice(0, 40) if rng.random() < 0.5 else slice(-40, None)), :5] = np.nan
-            side, before = F.surroundings(causes[0], r, loss, rng)
+                now[(slice(-40, None) if w["into"][k] else slice(0, 40)), :5] = np.nan
+            side, before = F.surroundings(causes[0], r, loss, rng, w["whole"][k], w["into"][k])
             for c in causes[1:]:
                 more, _ = F.surroundings(c, r, loss, rng)
                 side |= {a: b for a, b in more.items() if a in ("ahead", "ahead_end")}
@@ -141,6 +151,12 @@ def build(job):
 
 if __name__ == "__main__":
     (OUT / "net").mkdir(parents=True, exist_ok=True)
+    (OUT / "real").mkdir(exist_ok=True)
+    if sys.argv[1] == "real":
+        with ProcessPoolExecutor(5) as ex:
+            for q in ex.map(real, [r for v in S.RACES.values() for r in v]):
+                print(*q, flush=True)
+        sys.exit()
     if sys.argv[1] in ("train", "net"):
         jobs = [(y, f.stem, None, ("train",), sys.argv[1] == "net") for y in range(2018, 2024) for f in sorted((g.DATA / "points" / str(y)).glob("*.npz")) if f.stem not in F.HELD_TRACKS]
     else:

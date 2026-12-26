@@ -146,7 +146,7 @@ def recipe(cause: str, s: np.ndarray, base: np.ndarray, sh: list[dict], step: fl
     if cause == "loss of grip or damage":
         return v * (1 - s * grip * (0.12 + 0.4 * fast)) * (1 - 0.04 * s), pull, stop
     if cause == "traffic":
-        return v * (1 - 0.3 * s * grip) * (1 + plan["tow"][:, None] * (1 - grip)), pull - 0.45 * s * slow_part, stop
+        return v * (1 - 0.3 * s * grip) * (1 + plan["tow"][:, None] * (1 - grip)), pull - 0.45 * s * slow_part, stop - 0.5 * s * plan["dirty"][:, None]
     if cause == "weather":
         return v * (1 - 0.45 * s * grip) * (1 - 0.05 * s), pull - 0.35 * s, stop - 0.4 * s
     if cause == "loss of power":
@@ -180,15 +180,27 @@ def recipe(cause: str, s: np.ndarray, base: np.ndarray, sh: list[dict], step: fl
     return v * (1 - 0.12 * s), pull, stop  # a little slower everywhere: nothing points to a cause
 
 
+BIG = {"train": ((5, 9), (14, 24), (32, 40)), "held out": ((9, 14), (24, 32))}  # seconds lost by a pit stop or behind the safety car
+
+
+def wanted(cause: str, size: str, m: int, rng) -> dict:
+    """Seconds to lose for `m` cases, and what telemetry and timing must agree on: a flag over the whole lap, and into or out of the pits."""
+    whole = (cause == "flags") & (rng.random(m) < 0.5)
+    ranges, big = SIZES[size], BIG[size]
+    want = np.array([rng.uniform(*(big[rng.integers(len(big))] if cause == "pit stop" or w else ranges[rng.integers(len(ranges))])) for w in whole])
+    return dict(want=want, whole=whole, into=rng.random(m) < 0.5)
+
+
 def plan_for(m: int, corners: int, rng) -> dict:
     return dict(tow=rng.uniform(0, 0.03, m), where=rng.random((m, 40)) < 0.5, corner=rng.integers(0, max(corners, 1), m), early=rng.random(m), long=rng.random(m), into=rng.random(m) < 0.5,
-                zone=rng.uniform(300, 1200, m), whole=rng.random(m) < 0.35, **{"from": rng.uniform(0, 0.8, m)})
+                zone=rng.uniform(300, 1200, m), whole=np.zeros(m, bool), dirty=rng.random(m), **{"from": rng.uniform(0, 0.8, m)})
 
 
-def put_in(causes: list[str], base: np.ndarray, sh: list[dict], step: float, want: np.ndarray, gain, fall, rng) -> np.ndarray:
+def put_in(causes: list[str], base: np.ndarray, sh: list[dict], step: float, want: np.ndarray, gain, fall, rng, whole=None, into=None) -> np.ndarray:
     """Laps `base` (laps, places, channels) with one cause, or two together, that lose `want` seconds. The severity is found by halving."""
     m, n = base.shape[:2]
     plan, t0 = plan_for(m, max(len(z["spots"]) for z in sh), rng), (step * 3.6 / np.maximum(base[:, :, 0], 15)).sum(1)
+    plan |= {k: v for k, v in (("whole", whole), ("into", into)) if v is not None}
     if "lifting to save fuel or energy" in causes:  # at least the first hard braking zone
         plan["where"][:, 0] = True
 
@@ -222,7 +234,7 @@ def put_in(causes: list[str], base: np.ndarray, sh: list[dict], step: float, wan
     return out
 
 
-def surroundings(cause: str, r, want: float, rng) -> tuple[dict, list[float]]:
+def surroundings(cause: str, r, want: float, rng, whole: bool = False, into: bool = False) -> tuple[dict, list[float]]:
     """What the timing data would show beside the fault: everything real about the lap `r`, except what the cause itself changes. Also the losses of the two laps before."""
     age, wear = float(r.life) if np.isfinite(r.life) else 1.0, float(r.wear_s)
     rate = wear / max(age, 1)
@@ -235,17 +247,22 @@ def surroundings(cause: str, r, want: float, rng) -> tuple[dict, list[float]]:
     elif cause == "traffic":
         x["ahead"], x["ahead_end"] = rng.uniform(0.2, 1.3, 2)
     elif cause == "flags":
-        x["flag"] = 2 if want >= 1.8 and rng.random() < 0.4 else 1
+        x["flag"] = 2 if whole else 1
         x["field"], x["mate"] = (want * rng.uniform(0.7, 1.2) if x["flag"] == 2 else want * rng.uniform(0, 0.7) for _ in range(2))
-        before = list(rng.normal(0, 0.25, 2))
+        before = [want * k for k in rng.uniform(0.5, 1.3, 2)] if whole and rng.random() < 0.5 else list(rng.normal(0, 0.25, 2))
     elif cause == "weather":
         x["rain"] = bool(rng.random() < 0.75)
         x["wet"] = bool(not x["rain"] or rng.random() < 0.3)
         x["field"], x["mate"] = want * rng.uniform(0.7, 1.2), want * rng.uniform(0.6, 1.3)
     elif cause == "pit stop":
-        x["pit_in"] = bool(rng.random() < 0.5)
+        x["pit_in"] = bool(into)
         x["pit_out"] = not x["pit_in"]
         before = list(rng.normal(0, 0.25, 2)) if x["pit_in"] else [float(rng.normal(0, 0.25)), float(rng.uniform(2, 20))]
+        if rng.random() < 1 / 3:  # many stops are made under a safety car
+            x["flag"] = 1 if rng.random() < 0.2 else 2
+            if x["flag"] == 2:
+                x["field"], x["mate"] = want * rng.uniform(0.3, 1.2), want * rng.uniform(0.3, 1.2)
+                before = [want * k for k in rng.uniform(0.3, 1.3, 2)] if rng.random() < 0.5 else before
     elif cause == "driver mistake":
         before = list(rng.normal(0, 0.25, 2))
     return x, before

@@ -85,10 +85,18 @@ def tree_right(t, c):
     return (q == c.cause.numpy()) | (q == c.also.numpy())
 
 
-def real(race):
-    f = S.Full(race)
-    rows = [(x, can, cause) for r, x, can, info in F.real_laps(f, f.table, f.rain) if (cause := F.known_cause(r, info))]
-    return race, len([1 for _ in F.real_laps(f, f.table, f.rain)]), rows
+def real(race, namer, picker):
+    """The agent on the real events of one race."""
+    z = np.load(CASES / "real" / f"{race}.npz")
+    q = A.Cases(z["x"], z["can"], z["cause"])
+    opened, p = A.run(picker, namer, q)
+    ok, kind = A.right(p, q).numpy(), np.array([F.CAUSES[i] for i in z["cause"]])
+    every = A.right(A.names(namer, q, torch.ones(len(q), A.K)), q).numpy()
+    said = np.array([F.CAUSES[i] for i in p.argmax(1)])
+    return dict(slow_laps=int(z["slow_laps"]), events=len(q), right=round(float(ok.mean()), 3), all_ten_checks_right=round(float(every.mean()), 3), checks=round(float(opened.sum(1).mean()), 2),
+                average_over_causes=round(float(np.mean([ok[kind == k].mean() for k in sorted(set(kind))])), 3),
+                by_cause={k: dict(events=int((kind == k).sum()), right=round(float(ok[kind == k].mean()), 3), all_ten_checks_right=round(float(every[kind == k].mean()), 3),
+                                  usually_said=max(sorted(set(said[kind == k])), key=lambda v: (said[kind == k] == v).sum())) for k in sorted(set(kind))})
 
 
 def compared(c, race, namer, picker, copy, forest):
@@ -107,7 +115,8 @@ def compared(c, race, namer, picker, copy, forest):
     plan = A.right(A.names(namer, c, A.fixed(c, k, list(range(A.K)))), c).numpy()
     return dict(cases=len(c), after=out, all_checks=share(A.right(A.names(namer, c, torch.ones(len(c), A.K)), c)),
                 on_its_own=dict(right=ranged(ok.numpy(), race), checks=round(float(opened.sum(1).mean()), 2),
-                                better_than_tree=ranged(ok.numpy().astype(float) - tree_right(forest[k], c), race), better_than_plan_order=ranged(ok.numpy().astype(float) - plan, race), compared_after=k),
+                                better_than_tree=ranged(ok.numpy().astype(float) - tree_right(forest[k], c), race), better_than_plan_order=ranged(ok.numpy().astype(float) - plan, race),
+                                compared_after=k),
                 not_enough_evidence=dict(said=share(said), said_and_true=share(is_none[said]) if said.any() else None, true=share(is_none),
                                          true_and_said=share(said[is_none]) if is_none.any() else None))
 
@@ -117,8 +126,10 @@ if __name__ == "__main__":
         with ProcessPoolExecutor(3) as ex:
             seeds = list(ex.map(one_seed, SEEDS))
         middle = sorted(seeds, key=lambda s: s["gain"]["value"])[1]
+        pick = "better" if middle["gain"]["low"] > 0 else "copy"
         write("slow_choice.json", dict(train="2018 to 2022", chosen_on="2023", cost_of_a_check=A.COST, seeds=seeds,
-                                    middle_seed=middle["seed"], picker="better" if middle["gain"]["low"] > 0 else "copy"))
+                                    middle_seed=middle["seed"], picker=pick,
+                                    real_events_of_the_development_races={r: real(r, *nets(middle["seed"], pick)) for r in S.RACES["develop"]}))
     if sys.argv[1] == "check":
         choice = json.loads((g.ROOT / "results" / "slow_choice.json").read_text(encoding="utf-8"))
         namer, picker = nets(choice["middle_seed"], choice["picker"])
@@ -135,18 +146,5 @@ if __name__ == "__main__":
             if group == "app":
                 out[group]["by_race"] = {r: compared(c[single & torch.tensor(race == r)], race[single.numpy() & (race == r)], namer, picker, copy, forest)["on_its_own"]
                                          for r in sorted(set(race))}
-        with ProcessPoolExecutor(6) as ex:
-            events = {r: (n, rows) for r, n, rows in ex.map(real, S.RACES["unseen"] + S.RACES["app"])}
-        done = {}
-        for r, (n, rows) in events.items():
-            if not rows:
-                done[r] = dict(slow_laps=n, events=0)
-                continue
-            q = A.Cases(np.array([x for x, _, _ in rows]), np.array([a for _, a, _ in rows]), [F.CAUSES.index(k) for _, _, k in rows])
-            opened, p = A.run(picker, namer, q)
-            ok = A.right(p, q).numpy()
-            kind = np.array([k for _, _, k in rows])
-            done[r] = dict(slow_laps=n, events=len(rows), right=round(float(ok.mean()), 3), checks=round(float(opened.sum(1).mean()), 2),
-                           by_cause={k: dict(events=int((kind == k).sum()), right=round(float(ok[kind == k].mean()), 3)) for k in sorted(set(kind))})
-        out["real_events"] = done
+        out["real_events"] = {r: real(r, namer, picker) for r in S.RACES["unseen"] + S.RACES["app"]}
         write("slow_check.json", out)

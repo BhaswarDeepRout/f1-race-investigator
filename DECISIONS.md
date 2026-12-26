@@ -382,3 +382,19 @@ positions on one line, so running wide cannot be seen; only the speed hints at i
 **Track limits map.** Question: where did drivers lose lap times for leaving the track? Every lap time that race control deleted for track limits in 2020 to 2025, once each, without those given back. Check: the FIA's own lists of deleted lap times for qualifying, sprints and races of 2024 and 2025, by car and lap time. In 2022 and 2023,
 where the reading of both was developed, 96% of the listed laps were found. Rules and enforcement changed from year to year, so the page says that years cannot be compared.
 
+
+### 2026-12-27, the fault recipes are written again, after the first check of "why is this car slow?" had been seen
+
+The first check is kept in `results/slow_check_first.json` and `9397feb`. On artificial faults the agent was right in 92% of the unseen cases. On real events of the unseen races it was right in only 21% to 38%, on traffic almost never, and it often opened no check at all. The causes were looked for only in
+the three development races (Germany 2019, Hungary 2021 and 2023), where the same happens:
+
+1. In training only pit stops ever lost more than 5 seconds. Any very slow lap was therefore called a pit stop at once, also behind the safety car.
+2. Whether the car entered or left the pits, and whether a flag covered the whole lap, was drawn separately for the telemetry and for the timing data, so the two contradicted each other. No pit stop ever happened under a flag, while many real ones do.
+3. Cars in artificial traffic did not brake earlier. Real ones do.
+4. The laps that got a fault were almost perfect ones, within 0.4 seconds of the driver's best.
+
+**Changed:** pit stops lose 5 to 40 seconds, and half of the flags are a safety car over the whole lap with the same losses (kept apart for testing: 9 to 14 and 24 to 32 seconds). Telemetry and timing now tell the same story. A third of the pit stops happen under a flag. Traffic brakes earlier by a random amount. Laps up to 0.7
+seconds slow get faults. Everything else stays, including the circuits, sizes and the pair kept apart.
+
+**Accepted only if,** on the three development races, the average over causes of the share of real events named right is higher than before, and on the artificial faults of 2023 it loses no more than 3 points. The check on the unseen races and the app's races is then repeated once, and both results are reported. The second
+one is no longer a first look.
