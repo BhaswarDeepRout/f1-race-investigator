@@ -35,7 +35,31 @@ export function refused(f: StrategyFile, before: History, plan: Plan, from: numb
 }
 
 export type Spread = { low: number; mid: number; high: number };
-const spread = (v: number[]): Spread => ({ low: Math.round(quantile(v, 0.1)), mid: Math.round(quantile(v, 0.5)), high: Math.round(quantile(v, 0.9)) });
+const spread = (v: number[]): Spread => ({ low: Math.floor(quantile(v, 0.1)), mid: Math.round(quantile(v, 0.5)), high: Math.ceil(quantile(v, 0.9)) });
+/** More places than this between the best and the worst of 8 in 10 runs is of no use: saying that nothing changes has a range of 7 places in 2022 and 2023. */
+export const WIDE = 6;
+export type Doubt = "outside" | "wide";
+/** Why no place may be shown for a changed plan: the simulation does not give the real result for the real plan, or a range is too wide to be useful. */
+export function doubt(c: Compared): Doubt | null {
+  if (c.truth < c.real.low || c.truth > c.real.high) return "outside";
+  return c.real.high - c.real.low > WIDE || c.mine.high - c.mine.low > WIDE ? "wide" : null;
+}
+/** The plan that "what if" opens with: the first stop that is not free comes five laps earlier, if that is allowed. */
+export function openingPlan(f: StrategyFile, code: string): Stop[] {
+  const real = realPlan(f, code, 1), i = real.stops.findIndex((s) => !s.free), early = real.stops.map((s, k) => (k === i ? { ...s, lap: Math.max(2, s.lap - 5) } : s));
+  return i >= 0 && !refused(f, historyOf(f, code, 1), { ...real, stops: early }, 1) ? early : real.stops;
+}
+/** What the page shows for a changed plan: both plans start from the real race, on the lap before they first differ. */
+export function whatIf(f: StrategyFile, code: string, stops: Stop[]): Compared & { from: number } {
+  const real = realPlan(f, code, 1).stops, from = Math.max(1, Math.min(...[...real, ...stops].map((s) => s.lap), f.total) - 1), c = f.cars[code];
+  const later = (s: Stop[]): Plan => ({ start: c.tyre[from - 1] as Kind, age: c.age[from - 1], stops: s.filter((x) => x.lap > from) });
+  return { from, ...compare(f, code, later(stops), later(real), from, "whole") };
+}
+/** What the game shows at the flag, from the first lap that can be judged. */
+export function played(f: StrategyFile, code: string, stops: Stop[]): Compared {
+  const from = opening(f), c = f.cars[code], start = { start: c.tyre[from - 1] as Kind, age: c.age[from - 1] };
+  return compare(f, code, { ...start, stops }, { ...realPlan(f, code, from), ...start }, from, "known");
+}
 export type Compared = { mine: Spread; real: Spread; gain: Spread | null; truth: number; lead: number[] };
 /** Two plans with the same luck. `gain` is how many seconds earlier the changed plan ends, where both drive the same number of laps; `lead` is the middle of that at the end of each lap, from the same runs. */
 export function compare(f: StrategyFile, code: string, mine: Plan, real: Plan, from: number, sight: Sight, runs = 200): Compared {

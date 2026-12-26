@@ -318,3 +318,29 @@ pace: in 2022 and 2023 those were off by about five places.
   changes. The ranges hold 88%, 83% and, in the game, 91%.
 - **Races with both dry-weather and wet-weather tyres** were also run: 3.621 places off, worse than nothing changes (2.126). They are not offered.
 
+### 2026-12-27, the race simulation is corrected, after its unseen check had been seen
+
+The owner checked what the pages show, not only the unseen races. In the app, the real plan was 2.9 places off at Abu Dhabi 2025, 3.7 at Monaco 2025 and 1.6 at São Paulo 2024, and 16 of 53 cars finished outside their range. The page did not say so. **All changes below
+came after the unseen check had been seen, so the repeated figures are not a first look.** Every one of them was chosen on 2022 and 2023, on the cases that the page shows (672 cars, places off):
+
+| Change | Places off, 2022 and 2023 |
+|---|---|
+| Before | 1.89 |
+| Passing is judged on the clear lap, as it was learned (found by the owner) | 1.74 |
+| Following a car costs nothing by itself. That cost had been measured on laps that were held up, and the simulation holds the car up as well, so it was counted twice | 1.55 |
+| A car that is held up no longer drops behind the car that follows it, and nobody loses a place behind a safety car | 1.31, with the two above |
+| A slow lap is judged from cars with a clear road. In a queue most cars are slow, but the track is not | 1.27 |
+| Passing is learned only from laps on which the second car would have caught the first | 1.26 |
+
+A slow stop at Monaco now costs its time on the lap into the pits, because the pit box comes before the finish line. That changed almost nothing. Tried and not kept: giving a car the delay of the cars around it on slow laps (1.35), and learning passing from any
+distance (1.30).
+
+- **Luck settings,** chosen again on 2022 and 2023 for 80% in range: 0.08 seconds in pace, 0.3 a lap and 15% in wear when the whole race is known (81%), and 0.12, 0.25 and 20% in the game (81%).
+- **When no place is shown for a changed plan:** if the real result lies outside the range of the real plan, or if a range is wider than 6 places from best to worst. In 2022 and 2023, "nothing changes from the order before the stop" has itself a range of 7 places for
+  8 of 10 cars, so a wider one says nothing. This refuses 17% of the cars in unseen races, and 15% in the game.
+- **Unseen races again:** 0.676 places off after a stop (before 1.139), 1.371 when judged before the stop (1.519), 0.881 for exactly what the page shows, and 1.007 in the game (1.794). Nothing changes: 2.28. The ranges hold
+  87% and 89%. Judged before the stop, the range now holds only 70%, because its luck setting is the one of the game, which learns more on every lap. No page shows that case.
+- **The three races of the app,** exactly as shown: Abu Dhabi 0.3, Monaco 1.72 and São Paulo 1.33 places off, with 10 of 53 cars outside their range. In the game 1.1, 1.83 and 1.4. At Monaco the game is
+  worse than keeping the places at its start (1.5), and the page says so.
+- **Every prediction in the app now has its own figure for each race of the app** beside the unseen one. This showed that the band of the tyre-wear forecast holds only 48% of the real laps at Monaco 2025 instead of 80%. The page warns about it there.
+

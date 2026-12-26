@@ -33,10 +33,6 @@ def one(race):
     return C.sector_check(r), C.ghost_check(r), halves(r)
 
 
-def app_halves(race):
-    return halves(L.Race(race))
-
-
 def trap(y):
     """Order of the teams by top speed from telemetry, against the official speed trap, for each race of a season."""
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
@@ -72,9 +68,10 @@ if __name__ == "__main__":
     unseen, app = L.races("check_races"), {(r["year"], t.event_key(r["year"], r["event"])) for r in L.races("replay_races")}
     with ProcessPoolExecutor(5) as ex:
         far = [ex.submit(trap, y) for y in (2024, 2025)]
-        parts, own = list(ex.map(one, unseen)), pd.concat(ex.map(app_halves, L.races("replay_races")), ignore_index=True)
+        parts, own = list(ex.map(one, unseen)), list(ex.map(one, L.races("replay_races")))
         traps = pd.DataFrame([r for f in far for r in f.result() if (r["year"], r["event"]) not in app])
     mates, ghosts, apart = (pd.concat(x, ignore_index=True) for x in zip(*parts))
+    own_mates, own_ghosts, own = (pd.concat(x, ignore_index=True) for x in zip(*own))
     out = dict(unseen_races=[r["id"] for r in unseen])
     miss = {k: (mates[k] - mates.real).abs() for k in ("telemetry", "even")}
     middle = mates.groupby(["race", "team", "sector"])[["real", "telemetry", "even"]].median()
@@ -98,6 +95,15 @@ if __name__ == "__main__":
 
     out["strengths"] = dict(laps_used=f"clean, and more than {L.CLEAR:.0f} seconds behind the car ahead when they began", trap_races=len(traps), trap_agreement=ranged(traps.agree, size=1),
                             trap_lowest=round(float(traps.agree.min()), 2), trap_middle=round(float(traps.agree.median()), 2), halves=said(apart), halves_in_the_app=said(own))
+
+    def mean(v):
+        return round(float(v.abs().mean()), 3)
+
+    # What a visitor sees: the three races of the app, each on its own.
+    out["app_races"] = {r["id"]: dict(
+        teammates=dict(lap_pairs=int(len(m) / 2), miss_s=mean(m.telemetry - m.real), even_spread_s=mean(m.even - m.real)), ghost=dict(laps=len(q), miss_s=mean(q.own), field_lap_s=mean(q.field)),
+        strengths=dict(values=len(h), miss_from_first_half_s=mean(h.second - h["first"]), miss_field_average_s=mean(h.second)))
+        for r in L.races("replay_races") for m, q, h in [[d[d.race == r["id"]] for d in (own_mates, own_ghosts, own)]]}
     (g.ROOT / "results" / "compare_checks.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
     print(traps.sort_values("agree").head(5).to_string())

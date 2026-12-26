@@ -27,10 +27,10 @@ def one(job):
     return pd.concat(out)
 
 
-def run(years, grid, leave=()):
+def run(years, grid, leave=(), only=None):
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
     laps = laps[laps.year.isin(years) & (laps.session == "Race")]
-    jobs = [(k, d.reset_index(drop=True), grid) for k, d in laps.groupby(["year", "event"]) if k not in leave]
+    jobs = [(k, d.reset_index(drop=True), grid) for k, d in laps.groupby(["year", "event"]) if k not in leave and (only is None or k in only)]
     with ProcessPoolExecutor(7) as ex:
         return pd.concat(ex.map(one, jobs)).reset_index(drop=True)
 
@@ -55,10 +55,15 @@ if __name__ == "__main__":
         (g.ROOT / "results" / "pace_settings.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(table.unstack().round(3).to_string(), "\n", best, plain, d.race.nunique(), "races")
     else:
-        app = {(r["year"], t.event_key(r["year"], r["event"])) for r in L.races("replay_races")}
+        app = {(r["year"], t.event_key(r["year"], r["event"])): r["id"] for r in L.races("replay_races")}
         d = run([2024, 2025], [tuple(P.SETTINGS.values())], app)
         miss = {k: (d[k] - d.real).abs() for k in ("model", "plain", "moved")}
         out = dict(races=int(d.race.nunique()), stints=len(d), laps=int(d.laps.sum()), typical_miss_s={k: ranged(v, d.race) for k, v in miss.items()},
                    better_than_plain_s=ranged(miss["plain"] - miss["model"], d.race), better_than_moved_s=ranged(miss["moved"] - miss["model"], d.race))
+        own, names = run([2024, 2025], [tuple(P.SETTINGS.values())], only=set(app)), app
+        out["app_races"] = {}
+        for k, q in own.groupby("race"):
+            y, e = k.split("/")
+            out["app_races"][names[int(y), e]] = dict(stints=len(q), **{m: round(float((q[m] - q.real).abs().mean()), 2) for m in ("model", "plain", "moved")})
         (g.ROOT / "results" / "pace_check.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps(out, indent=1))

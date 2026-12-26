@@ -130,5 +130,58 @@
     ]
    }
   }
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "teammates": {
+    "lap_pairs": 313,
+    "miss_s": 0.041,
+    "even_spread_s": 0.168
+   },
+   "ghost": {
+    "laps": 768,
+    "miss_s": 0.032,
+    "field_lap_s": 0.152
+   },
+   "strengths": {
+    "values": 18,
+    "miss_from_first_half_s": 0.149,
+    "miss_field_average_s": 0.265
+   }
+  },
+  "2025-abu-dhabi": {
+   "teammates": {
+    "lap_pairs": 268,
+    "miss_s": 0.065,
+    "even_spread_s": 0.222
+   },
+   "ghost": {
+    "laps": 1047,
+    "miss_s": 0.071,
+    "field_lap_s": 0.283
+   },
+   "strengths": {
+    "values": 24,
+    "miss_from_first_half_s": 0.126,
+    "miss_field_average_s": 0.206
+   }
+  },
+  "2025-monaco": {
+   "teammates": {
+    "lap_pairs": 266,
+    "miss_s": 0.048,
+    "even_spread_s": 0.204
+   },
+   "ghost": {
+    "laps": 1175,
+    "miss_s": 0.039,
+    "field_lap_s": 0.148
+   },
+   "strengths": {
+    "values": 20,
+    "miss_from_first_half_s": 0.291,
+    "miss_field_average_s": 0.138
+   }
+  }
  }
 }

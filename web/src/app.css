@@ -358,6 +358,14 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .stops-edit .zoom { margin: 0; }
 .stops-edit .zoom button { background: #2c2c32; }
 .stops-edit .zoom button[aria-pressed="true"] { background: var(--red); }
+.warn { margin: 0; padding: 12px 26px; background: var(--red3); font-weight: 700; }
+.cannot { margin: 20px 26px 0; padding: 22px 24px 24px; background: var(--red3); }
+.cannot p { font-weight: 650; margin-bottom: 14px; }
+.cannot ul { display: flex; flex-wrap: wrap; gap: 10px; }
+.cannot button { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 18px 4px 12px; background: var(--black); font-weight: 750; }
+.cannot button:hover { background: var(--red); }
+.cannot .hm { width: 34px; height: 30px; }
+.trust .here { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.22); }
 .stops-edit .odd { background: var(--red3); padding: 12px 18px; font-weight: 650; }
 .stops-edit input, .gapline input { accent-color: var(--red-hover); width: 100%; height: 44px; cursor: pointer; }
 .gapline { position: relative; margin: 6px 26px 0; }
@@ -467,6 +475,8 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .pitwall { grid-template-columns: minmax(0, 1fr); }
   .near { border-right: 0; border-bottom: 1px solid var(--line); }
   .near li { height: 38px; }
+  .cannot { margin-inline: 16px; padding: 18px 16px; }
+  .warn { padding-inline: 16px; }
   .calls .b { flex: 1 1 calc(50% - 8px); padding: 0 8px; }
   .after { min-width: 0; margin-left: auto; }
   .split, .split.cars { grid-template-columns: minmax(0, 1fr); }

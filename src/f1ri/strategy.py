@@ -5,6 +5,7 @@ import pandas as pd
 
 from . import pace as P
 from . import wear as W
+from .laps import CLEAR
 
 SHORT = {"SOFT": "S", "MEDIUM": "M", "HARD": "H", "INTERMEDIATE": "I", "WET": "W"}
 LEAST = 60  # clean laps of all cars together before pace can be judged
@@ -71,10 +72,15 @@ def expected(e: dict, code: str, lap: int, kind: str, age: float) -> float | Non
 
 
 def slowed(race: pd.DataFrame, e: dict, lap: int) -> float:
-    """How much slower than expected most cars were on a lap, for example behind the virtual safety car. Cars in the pits are not counted."""
+    """How much slower than expected a lap was for everyone, for example behind the virtual safety car. Cars in the pits are not counted.
+
+    Cars that began the lap less than 2 seconds behind another one are left out when enough others remain: a queue is not the track being slow. `race` needs `ahead_s`.
+    """
     q = race[(race.lap == lap) & race.finished & ~race.in_lap & ~race.out_lap & race.time.notna()]
-    out = [r.time - x for r in q.itertuples() if (x := expected(e, r.drv, lap, SHORT.get(r.compound, "?"), r.life if np.isfinite(r.life) else 1)) is not None]
-    return float(np.median(out)) if len(out) >= 3 else 0.0
+    out = [(r.time - x, r.ahead_s) for r in q.itertuples() if (x := expected(e, r.drv, lap, SHORT.get(r.compound, "?"), r.life if np.isfinite(r.life) else 1)) is not None]
+    free = [late for late, ahead in out if ahead > CLEAR]
+    use = free if len(free) >= 3 else [late for late, _ in out]
+    return float(np.median(use)) if len(use) >= 3 else 0.0
 
 
 def stop_costs(race: pd.DataFrame, stops: pd.DataFrame, e: dict, states: list[str]) -> pd.DataFrame:

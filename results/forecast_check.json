@@ -1,4 +1,20 @@
 {
+ "app_races": {
+  "2025-abu-dhabi": {
+   "forecasts": 6923,
+   "miss_s": 0.41,
+   "line_s": 0.69,
+   "no_change_s": 0.45,
+   "within_range": 0.84
+  },
+  "2025-monaco": {
+   "forecasts": 7758,
+   "miss_s": 1.01,
+   "line_s": 1.55,
+   "no_change_s": 1.1,
+   "within_range": 0.48
+  }
+ },
  "races": 40,
  "forecasts": 230938,
  "miss_s": {

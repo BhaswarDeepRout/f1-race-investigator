@@ -23,5 +23,22 @@
   "value": 0.04,
   "low": 0.028,
   "high": 0.052
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "teams": 9,
+   "miss_s": 0.61,
+   "field_average_s": 0.66
+  },
+  "2025-abu-dhabi": {
+   "teams": 10,
+   "miss_s": 0.29,
+   "field_average_s": 0.35
+  },
+  "2025-monaco": {
+   "teams": 10,
+   "miss_s": 0.31,
+   "field_average_s": 0.39
+  }
  }
 }

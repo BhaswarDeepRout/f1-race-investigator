@@ -21,6 +21,7 @@ from f1ri import text as t
 OUT, WEB = g.DATA / "strategy", g.ROOT / "web" / "public" / "data" / "races"
 NOTHING = dict(base={"SOFT": -0.1, "MEDIUM": 0.0, "HARD": 0.2}, wear={}, near=[0.0, 0.0])
 OLDEST = 2019  # the first season with today's names of the dry tyres
+CAUGHT = 0.3  # seconds: this close at the end of the lap counts as caught, as in web/src/lib/strategy.ts
 SHARED = 3.0  # how strongly one circuit's passing is pulled towards the usual circuit
 
 
@@ -32,7 +33,7 @@ def load():
 
 
 def look_back(job):
-    """One past race: tyres, traffic, what stops cost, and every pair of cars that ran close together."""
+    """One past race: tyres, traffic, what stops cost, and every pair of cars in which the second one would have caught the first on its clear lap: the moment the simulation asks about."""
     (y, e), d, stops = job
     d = d.reset_index(drop=True)
     f = S.judge(d, None, NOTHING)
@@ -51,7 +52,7 @@ def look_back(job):
             if c.lST - a.lST >= 1 or a.in_lap or a.out_lap or c.in_lap or c.out_lap or not (a.finished and c.finished) or not np.isfinite([a.time, c.time]).all():
                 continue
             x = S.expected(f, c.drv, m, S.SHORT.get(c.compound, "?"), c.life if np.isfinite(c.life) else 1)
-            if x is not None:
+            if x is not None and c.lST + x < a.sesT + CAUGHT:
                 pairs.append((y, e, a.time - x, c.sesT < a.sesT))
     return (y, e), S.W.is_dry(d), f, cost, pairs
 
@@ -72,7 +73,7 @@ def passing(pairs: pd.DataFrame, event: str) -> list[float]:
 
 def build(job):
     (y, e), name, d, stops, normal, usual, rules = job
-    d = d.reset_index(drop=True)
+    d = S.P.with_traffic(d).sort_values(["drv", "lap"]).reset_index(drop=True)
     total, dry = int(d.lap.max()), S.W.is_dry(d)
     states = S.lap_states(d, total)
     began = float(d[d.lap == 1].lST.min())
@@ -89,7 +90,7 @@ def build(job):
 
     def tidy(f, n):
         return dict(pace={c: round(v, 3) for c, v in f["pace"].items()}, kinds={k: [round(x, 3) for x in v] for k, v in f["kinds"].items()},
-                    near=[round(x, 3) for x in f["near"]], stop=[round(x, 2) for x in stop_cost(n)])
+                    stop=[round(x, 2) for x in stop_cost(n)])
 
     known = []
     for n in range(1, total + 1):

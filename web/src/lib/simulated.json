@@ -1,0 +1,114 @@
+{
+ "what_if": {
+  "2024-sao-paulo": {
+   "cars": 15,
+   "place_miss": 1.33,
+   "nothing_changes": 2.33,
+   "inside": 10,
+   "outside": [
+    "ALO",
+    "GAS",
+    "HAM",
+    "OCO",
+    "PER"
+   ],
+   "too_wide": []
+  },
+  "2025-abu-dhabi": {
+   "cars": 20,
+   "place_miss": 0.3,
+   "nothing_changes": 3,
+   "inside": 20,
+   "outside": [],
+   "too_wide": [
+    "BEA",
+    "BOR",
+    "HAM",
+    "HUL",
+    "OCO",
+    "SAI"
+   ]
+  },
+  "2025-monaco": {
+   "cars": 18,
+   "place_miss": 1.72,
+   "nothing_changes": 2,
+   "inside": 13,
+   "outside": [
+    "HAD",
+    "HUL",
+    "LEC",
+    "RUS",
+    "SAI"
+   ],
+   "too_wide": [
+    "TSU"
+   ]
+  }
+ },
+ "game": {
+  "2024-sao-paulo": {
+   "cars": 15,
+   "place_miss": 1.4,
+   "nothing_changes": 3.4,
+   "inside": 9,
+   "outside": [
+    "ALO",
+    "BEA",
+    "GAS",
+    "HAM",
+    "NOR",
+    "OCO"
+   ],
+   "too_wide": []
+  },
+  "2025-abu-dhabi": {
+   "cars": 20,
+   "place_miss": 1.1,
+   "nothing_changes": 2.6,
+   "inside": 20,
+   "outside": [],
+   "too_wide": [
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "HAD",
+    "HAM",
+    "OCO",
+    "SAI",
+    "STR",
+    "TSU"
+   ]
+  },
+  "2025-monaco": {
+   "cars": 18,
+   "place_miss": 1.83,
+   "nothing_changes": 1.5,
+   "inside": 16,
+   "outside": [
+    "LAW",
+    "SAI"
+   ],
+   "too_wide": [
+    "RUS"
+   ]
+  }
+ },
+ "forecast": {
+  "2025-abu-dhabi": {
+   "forecasts": 6923,
+   "miss_s": 0.41,
+   "line_s": 0.69,
+   "no_change_s": 0.45,
+   "within_range": 0.84
+  },
+  "2025-monaco": {
+   "forecasts": 7758,
+   "miss_s": 1.01,
+   "line_s": 1.55,
+   "no_change_s": 1.1,
+   "within_range": 0.48
+  }
+ }
+}

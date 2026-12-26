@@ -55,13 +55,13 @@ export function Feature({ id, race, title, say, children, facts, notes }: {
 
 /** The check against a known fact, the least it needs, its main weakness, and two related features. */
 export function Trust({ id, race, notes }: { id: Id; race: string; notes?: ReactNode }) {
-  const f = features[id];
+  const f = features[id], here = (f.here as Record<string, string>)[race], name = RACES.find((r) => r[0] === race)?.[1];
   return (
     <section className="block trust">
       <div className="in">
         <h2>How far to trust it</h2>
         <dl>
-          <div><dt>How it was checked</dt><dd>{f.check}</dd></div>
+          <div><dt>How it was checked</dt><dd>{f.check}</dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>
           <div><dt>What it needs</dt><dd>{f.least}</dd></div>
           <div className="weak"><dt>Main weakness</dt><dd>{f.weakness}</dd></div>
         </dl>

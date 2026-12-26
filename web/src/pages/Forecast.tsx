@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Forecast as File } from "../lib/data";
 import { lapTime, TYRES } from "../lib/format";
 import { personOf } from "../lib/grid";
+import simulated from "../lib/simulated.json";
 import { keep, recall, useSettings } from "../lib/settings";
 import { forecastSay, secs, signed } from "../lib/say";
 import { Helmet, Outline, useData } from "../ui/bits";
@@ -24,7 +25,7 @@ function Page({ race, people, data }: Shown & { data: File }) {
 }
 
 function Dry({ race, people, data, last }: Pick<Shown, "race" | "people"> & { data: File; last: (c: string) => string }) {
-  const { motion } = useSettings(), all = Object.keys(data.made!).sort((a, b) => last(a).localeCompare(last(b)));
+  const held = (simulated.forecast as Record<string, { within_range: number }>)[race.id]?.within_range ?? 1, { motion } = useSettings(), all = Object.keys(data.made!).sort((a, b) => last(a).localeCompare(last(b)));
   const [me, pick] = useState(() => { const d = recall("driver"); return d && data.made![d] ? d : all[0]; });
   const laps = Object.keys(data.made![me]).map(Number), [want, go] = useState(20), lap = laps.reduce((b, n) => (Math.abs(n - want) < Math.abs(b - want) ? n : b), laps[0]);
   const [told, tell] = useState(false), [running, run] = useState(false);
@@ -45,10 +46,10 @@ function Dry({ race, people, data, last }: Pick<Shown, "race" | "people"> & { da
   return (
     <Feature id="forecast" race={race.id} title={TITLE} say={forecastSay(data, me, lap, last)}
       facts={[
-        { value: `${signed(d10)} s`, label: `Lap time in ${data.far} laps, against now`, mark: <Helmet who={people.get(me)!} number /> },
+        { value: `${signed(d10)} s`, label: `In ${data.far} laps, against now`, mark: <Helmet who={people.get(me)!} number /> },
         { value: `${signed(d10 - fuel)} s`, label: "From the tyres, an estimate" },
         { value: `${signed(fuel)} s`, label: "From lighter fuel, usual here" },
-        { value: `${m.age} laps`, label: `Age of the ${TYRES[m.kind].toLowerCase()} tyres`, mark: <span className="mark"><Outline id={race.id} /></span> },
+        { value: `${m.age} laps`, label: `On ${TYRES[m.kind].toLowerCase()} tyres`, mark: <span className="mark"><Outline id={race.id} /></span> },
       ]}
       notes={<details>
         <summary>How this is worked out</summary>
@@ -58,6 +59,7 @@ function Dry({ race, people, data, last }: Pick<Shown, "race" | "people"> & { da
         </div>
       </details>}>
       <div className="chase forecast">
+        {held < 0.7 && <p className="warn" role="note">In this race the band held only {Math.round(held * 100)}% of the real laps, not 80%. Do not rely on it here.</p>}
         <div className="who">
           <label className="versus">Driver<select value={me} onChange={(e) => { pick(e.target.value); keep("driver", e.target.value); }}>{all.map((c) => <option key={c} value={c}>{last(c)}</option>)}</select></label>
           <p className="cap" aria-live="polite">{told ? (later.length ? `${hit} of the next ${later.length} clean laps were inside the band.` : "No clean lap followed.") : "The band shows where 8 of 10 laps should fall."}</p>

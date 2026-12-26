@@ -1,8 +1,8 @@
 /* A race simulation for one car. All other cars keep the times they really drove, so nobody reacts to the changed plan. The checks in tools/check-strategy.mjs run this same code. */
 
 export type Kind = "S" | "M" | "H" | "I" | "W";
-/** Pace and tyres: `pace` on a clear road, `kinds` holds the level of a tyre and its wear for 10 laps, `near` the cost of a car less than 1 or 2 seconds ahead, `stop` the seconds lost into and out of the pits. */
-export type Judged = { pace: Record<string, number>; kinds: Record<string, [number, number]>; near: [number, number]; stop: [number, number] };
+/** Pace and tyres: `pace` on a clear road, `kinds` holds the level of a tyre and its wear for 10 laps, `stop` the seconds lost into and out of the pits. */
+export type Judged = { pace: Record<string, number>; kinds: Record<string, [number, number]>; stop: [number, number] };
 export type Visit = { lap: number; kind: string; seconds: number | null; at: number; why: string; extra: number; over: number | null };
 export type StrategyCar = { team: string; end: number[]; tyre: string; age: number[]; fresh: number[]; visits: Visit[] };
 export type StrategyFile = {
@@ -26,7 +26,7 @@ export type Run = { end: number[]; tyre: Kind[]; age: number[]; from: number };
 export type Sight = "whole" | "known" | number;
 
 /** How much single runs differ, in seconds: less when the whole race is known. Chosen on 2022 and 2023 so that about 8 of 10 real results fall within the range. */
-export const NOISE = { whole: { level: 0.1, lap: 0.35, wear: 0.2 }, known: { level: 0.25, lap: 0.42, wear: 0.42 } };
+export const NOISE = { whole: { level: 0.08, lap: 0.3, wear: 0.15 }, known: { level: 0.12, lap: 0.25, wear: 0.2 } };
 const HELD = 0.7, SAFETY = 0.8, RESTART = 1, CHEAPER = { v: 0.72, s: 0.8 } as Record<string, number>;
 
 export function dice(seed: number, spread: number[], n = NOISE.known): Dice {
@@ -60,40 +60,50 @@ function seen(f: StrategyFile, code: string, n: number, sight: Sight) {
 
 /** Drive from the end of lap `from` (at time `t0`) to the end of lap `upto`. Without dice the most likely run comes out. */
 export function drive(f: StrategyFile, code: string, plan: Plan, from: number, t0: number, upto = f.total, sight: Sight = "whole", d: Dice | null = null): Run {
-  const others = Object.entries(f.cars).filter(([c]) => c !== code).map(([, x]) => x), inPits = others.map((x) => new Set(x.visits.flatMap((v) => [v.lap, v.lap + 1])));
+  const others = Object.entries(f.cars).filter(([c]) => c !== code).map(([, x]) => ({ x, pits: new Set(x.visits.flatMap((v) => [v.lap, v.lap + 1])) }));
   const stops = new Map(plan.stops.map((s) => [s.lap, s]));
   let kind = plan.start, age = plan.age, t = t0, out: Stop | null = null;
   const run: Run = { end: [], tyre: [], age: [], from };
   /** Without dice: the chance of still being stuck behind a car, lap after lap. The car gets by when that falls below one half. */
-  const stuck = new Map<number, number>();
+  const stuck = new Map<StrategyCar, number>();
   const last = stops.get(from);
   if (last) { kind = last.kind; age = (last.age ?? 1) - 1; out = last; }
   for (let n = from + 1; n <= upto; n++) {
     age++;
-    const j = seen(f, code, n, sight), state = f.states[n - 1], into = stops.get(n);
+    const j = seen(f, code, n, sight), state = f.states[n - 1], into = stops.get(n), began = t;
     if (!j) break;
-    const [base, wear] = j.kinds[kind] ?? [0, 0], began = t, cost = CHEAPER[state] ?? 1;
-    // Cars on the same lap that were ahead at the line, the nearest first.
-    const ahead = others.map((x, i) => ({ x, i, was: n === 1 ? Infinity : x.end[n - 2], now: x.end[n - 1] })).filter((o) => o.now !== undefined && o.was < began).sort((a, b) => b.was - a.was);
+    // The other cars on this lap: those that began it ahead, the nearest first, and those that began it behind and stay on the road.
+    const road = others.map(({ x, pits }) => ({ x, was: n === 1 ? Infinity : x.end[n - 2], now: x.end[n - 1], pits: pits.has(n) })).filter((o) => o.now !== undefined);
+    const ahead = road.filter((o) => o.was < began).sort((a, b) => b.was - a.was), behind = road.filter((o) => o.was >= began && !o.pits).map((o) => o.now);
+    /** Just behind a car, but never behind one that began the lap further back: nobody is passed by being held up. */
+    const tuck = (now: number, gap: number) => now + Math.min(gap, (Math.min(...behind.filter((x) => x > now)) - now) / 2);
     if (state === "r") {
-      t = ahead.length ? Math.max(...ahead.map((o) => o.now)) + RESTART : Math.min(...others.map((x) => x.end[n - 1] ?? Infinity)) - RESTART;
+      t = ahead.length ? tuck(Math.max(...ahead.map((o) => o.now)), RESTART) : Math.min(...road.map((o) => o.now)) - RESTART;
     } else {
+      const [base, wear] = j.kinds[kind] ?? [0, 0], cost = CHEAPER[state] ?? 1, pitIn = into && !into.free ? into : null, pitOut = out && !out.free ? out : null;
+      // The lap on a clear road. A car in front costs time only by holding this one up, below. Passing was learned from the same clear lap.
       let lap = state === "s" && f.quick[n - 1] !== null ? f.quick[n - 1]! : j.level + base + Math.max(0, wear * (1 + (d?.wear ?? 0))) * (age / 10) + (state === "g" ? 0 : j.slow) + (d ? d.level + d.lap() : 0);
-      const gap = ahead.length ? began - ahead[0].was : 99, pitting = (into && !into.free) || (out && !out.free);
-      if (state === "g" && !(out && !out.free)) lap += gap < 1 ? j.near[0] : gap < 2 ? j.near[1] : 0;
-      if (into && !into.free) lap += j.stop[0] * cost;
-      if (out && !out.free) lap += j.stop[1] * cost + (out.extra ?? 0) + (d ? d.stop() : 0);
+      // A slow stop costs its time on the lap that holds the pit box: before the finish line, as at Monaco, or after it.
+      const boxFirst = j.stop[0] > j.stop[1], slowly = (s: Stop) => (s.extra ?? 0) + (d ? d.stop() : 0);
+      if (pitIn) lap += j.stop[0] * cost + (boxFirst ? slowly(pitIn) : 0);
+      if (pitOut) lap += j.stop[1] * cost + (boxFirst ? 0 : slowly(pitOut));
       t = began + lap;
-      if (!pitting || state === "s") {
+      if (state === "s") {
+        for (const o of ahead) if (!o.pits && t < o.now + 0.01) t = tuck(o.now, SAFETY);
+      } else if (!pitIn && !pitOut) {
         for (const o of ahead) {
-          if (inPits[o.i].has(n) || t >= o.now + (state === "s" ? SAFETY : 0.3)) continue;
-          if (state === "s") { t = o.now + SAFETY; continue; }
+          if (o.pits || t >= o.now + 0.3) continue;
           const edge = Math.min(3, Math.max(-2, o.now - o.was - lap)), chance = state === "v" ? 0 : 1 / (1 + Math.exp(-(f.passing[0] + f.passing[1] * edge)));
-          stuck.set(o.i, (stuck.get(o.i) ?? 1) * (1 - chance));
-          if (d ? d.pass() < chance : stuck.get(o.i)! < 0.5) continue;
-          t = o.now + HELD;
+          stuck.set(o.x, (stuck.get(o.x) ?? 1) * (1 - chance));
+          if (d ? d.pass() < chance : stuck.get(o.x)! < 0.5) continue;
+          t = tuck(o.now, HELD);
           break;
         }
+      }
+      // Behind a safety car nobody may pass, so the car also stays in front of those that began the lap behind it.
+      if ("sv".includes(state) && !pitIn && !pitOut && behind.length) {
+        const front = Math.max(-Infinity, ...ahead.filter((o) => !o.pits).map((o) => o.now)), next = Math.min(...behind);
+        if (t > next && next > front) t = Math.max(next - 0.1, front === -Infinity ? next - 0.2 : (front + next) / 2);
       }
     }
     run.end.push(t);

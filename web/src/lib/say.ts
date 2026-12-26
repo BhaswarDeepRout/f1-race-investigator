@@ -1,5 +1,5 @@
 import type { Cars, Forecast, Kind, Mates, Pace, PaceRow, Pits, Tyres } from "./data";
-import type { Compared } from "./plans";
+import { doubt, WIDE, type Compared, type Doubt } from "./plans";
 import { TYRES } from "./format";
 import type { Snapshot } from "./replay";
 
@@ -144,8 +144,17 @@ export function pitsSay(p: Pits, last: Name): string {
   const season = crews.length > 1 ? ` Over the season up to here, ${crews[0][0]} loses least and ${crews[crews.length - 1][0]} most, ${secs(crews[crews.length - 1][1].over! - crews[0][1].over!)} apart.` : "";
   return `The middle stop took ${p.middle.toFixed(1)} s from pit entry to pit exit. ${last(best.code)}'s on lap ${best.lap} was the quickest, by ${secs(best.over!, 1)}.${out ? ` ${out} ${out === 1 ? "stop is" : "stops are"} not counted, because of a penalty, a teammate or a delay.` : ""}${season}`;
 }
+/** Why there is no place for a changed plan of this car. Says what the simulation gives for the plan that was really driven, so that a reader can judge it. */
+export function doubtSay(who: string, c: Compared, why: Doubt): string {
+  const real = c.real.low === c.real.high ? ordinal(c.real.low) : `${ordinal(c.real.low)} to ${ordinal(c.real.high)}`;
+  if (why === "outside") return `${who} cannot be simulated in this race. For the plan that ${who} really drove, the simulation gives ${real}, but in the race ${who} was ${ordinal(c.truth)} on the road. So no place is shown for a changed plan.`;
+  const wide = c.real.high - c.real.low > WIDE ? c.real : c.mine;
+  return `${who} cannot be simulated in this race with this plan. The simulation can only say ${ordinal(wide.low)} to ${ordinal(wide.high)}, which is more than ${WIDE} places from best to worst and too wide to be of use. So no place is shown for a changed plan.`;
+}
 /** Never says that a team was wrong: only what the simulation gives. */
 export function whatIfSay(code: string, last: Name, c: Compared, same: boolean): string {
+  const why = doubt(c);
+  if (why) return doubtSay(last(code), c, why);
   const who = last(code), check = `In the race, ${who} was ${ordinal(c.truth)} on the road.`;
   if (same) return `This is the plan that ${who} really drove. The simulation gives ${places(c.real)}. ${check} Move a stop to see what might have changed.`;
   const by = c.gain ? (Math.abs(c.gain.mid) < 0.5 ? " The race time stays about the same" : ` The race would take about ${secs(c.gain.mid, 0)} ${c.gain.mid > 0 ? "less" : "more"}`) + ` (8 of 10 times between ${gainWord(c.gain.high)} and ${gainWord(c.gain.low)}).` : "";
@@ -153,6 +162,8 @@ export function whatIfSay(code: string, last: Name, c: Compared, same: boolean):
 }
 const gainWord = (v: number) => (Math.abs(v) < 0.5 ? "no change" : `${Math.abs(v).toFixed(0)} s ${v > 0 ? "less" : "more"}`);
 export function strategistSay(who: string, c: Compared): string {
+  const why = doubt(c);
+  if (why) return doubtSay(who, c, why);
   const better = c.mine.mid < c.real.mid ? "Your plan does better in the simulation." : c.mine.mid > c.real.mid ? "The real plan does better in the simulation." : "Both plans come out about level.";
   return `Your plan leads to ${places(c.mine)}. The real plan, in the same simulation, leads to ${places(c.real)}. ${better} In the race, ${who} was ${ordinal(c.truth)} on the road. The team decided without knowing how the race would go on, just like you.`;
 }

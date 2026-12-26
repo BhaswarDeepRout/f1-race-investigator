@@ -258,55 +258,56 @@
   }
  },
  "loading": {
-  "teammates": {
-   "title_ms": 1881,
-   "circuit_visible_ms": 2600
-  },
   "car strengths": {
-   "title_ms": 1915,
-   "circuit_visible_ms": 2631
+   "title_ms": 3028,
+   "circuit_visible_ms": 3435
   },
   "home": {
-   "title_ms": 2202,
-   "circuit_visible_ms": 2650
+   "title_ms": 3561,
+   "circuit_visible_ms": 3901
+  },
+  "teammates": {
+   "title_ms": 2665,
+   "circuit_visible_ms": 4325
   },
   "replay": {
-   "title_ms": 1910,
-   "circuit_visible_ms": 3759
+   "title_ms": 2546,
+   "circuit_visible_ms": 5200
   },
   "race pace": {
-   "title_ms": 1824,
-   "circuit_visible_ms": 1947
+   "title_ms": 2458,
+   "circuit_visible_ms": 2833
   },
   "tyres": {
-   "title_ms": 1824,
-   "circuit_visible_ms": 2073
+   "title_ms": 2478,
+   "circuit_visible_ms": 2935
   },
   "ghost lap": {
-   "title_ms": 1828,
-   "circuit_visible_ms": 2528
+   "title_ms": 3634,
+   "circuit_visible_ms": 3887
   },
   "forecast": {
-   "title_ms": 1851,
-   "circuit_visible_ms": 2254
+   "title_ms": 2627,
+   "circuit_visible_ms": 3405
   },
   "pit lane": {
-   "title_ms": 1793,
-   "circuit_visible_ms": 2015
-  },
-  "what if": {
-   "title_ms": 1780,
-   "circuit_visible_ms": 2206
+   "title_ms": 2474,
+   "circuit_visible_ms": 4041
   },
   "strategist": {
-   "title_ms": 1828,
-   "circuit_visible_ms": 2093
+   "title_ms": 2505,
+   "circuit_visible_ms": 3455
+  },
+  "what if": {
+   "title_ms": 2533,
+   "circuit_visible_ms": 4076
   }
  },
  "behaviour": {
-  "ghost lap: moves in steps with motion off, works with the keyboard, and ends on the gap in the sentence": true,
-  "what if: milliseconds until the answer changes, on a processor 4 times slower": 313,
+  "a car that cannot be simulated gets no place, and the page leads to one that can": true,
+  "what if: milliseconds until the answer changes, on a processor 4 times slower": 854,
   "the chosen race and driver stay when moving between features": true,
+  "ghost lap: moves in steps with motion off, works with the keyboard, and ends on the gap in the sentence": true,
   "feature pages: every team, driver, step and ghost opens without an error or a half-filled number": true,
   "a tap skips the unrolling, and the marker follows the pointer": true,
   "keyboard: replay, telemetry chart and speed wall": true,
@@ -321,20 +322,20 @@
    "kb": 90.4
   },
   "assets/Forecast.js": {
-   "kb": 6,
-   "compressed_kb": 2.6
+   "kb": 6.2,
+   "compressed_kb": 2.7
   },
   "assets/Ghost.js": {
-   "kb": 8.5,
+   "kb": 8.6,
    "compressed_kb": 3.6
   },
-  "assets/index.js": {
-   "kb": 298.1,
-   "compressed_kb": 97.7
-  },
   "assets/index.css": {
-   "kb": 28.6,
-   "compressed_kb": 7.2
+   "kb": 29.1,
+   "compressed_kb": 7.3
+  },
+  "assets/index.js": {
+   "kb": 311.1,
+   "compressed_kb": 102.1
   },
   "assets/Pace.js": {
    "kb": 5.4,
@@ -344,21 +345,25 @@
    "kb": 5.2,
    "compressed_kb": 2.1
   },
-  "assets/plans.js": {
-   "kb": 6.8,
-   "compressed_kb": 3.1
-  },
   "assets/Replay.js": {
    "kb": 7.3,
    "compressed_kb": 3.1
+  },
+  "assets/simulated.js": {
+   "kb": 1,
+   "compressed_kb": 0.4
+  },
+  "assets/Simulated.js": {
+   "kb": 0.7,
+   "compressed_kb": 0.4
   },
   "assets/stints.js": {
    "kb": 0.7,
    "compressed_kb": 0.5
   },
   "assets/Strategist.js": {
-   "kb": 6.5,
-   "compressed_kb": 2.8
+   "kb": 6.9,
+   "compressed_kb": 3
   },
   "assets/Strengths.js": {
    "kb": 4.7,
@@ -366,7 +371,7 @@
   },
   "assets/Teammates.js": {
    "kb": 5.4,
-   "compressed_kb": 2.2
+   "compressed_kb": 2.3
   },
   "assets/Tyres.js": {
    "kb": 5.2,
@@ -377,7 +382,7 @@
    "compressed_kb": 1.5
   },
   "assets/WhatIf.js": {
-   "kb": 6.5,
+   "kb": 6.6,
    "compressed_kb": 3
   },
   "data/calendar.json": {
@@ -585,5 +590,5 @@
    "compressed_kb": 0.5
   }
  },
- "total_kb": 3732
+ "total_kb": 3737
 }

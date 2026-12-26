@@ -18,5 +18,17 @@
  },
  "link_between_stints_of_one_race": 0.005,
  "link_over_the_season": -0.003,
- "pairs_of_stints": 686
+ "pairs_of_stints": 686,
+ "app_races": {
+  "2025-abu-dhabi": {
+   "drivers": 20,
+   "miss_s_for_10_laps": 0.15,
+   "same_line": 0.16
+  },
+  "2025-monaco": {
+   "drivers": 18,
+   "miss_s_for_10_laps": 0.43,
+   "same_line": 0.43
+  }
+ }
 }

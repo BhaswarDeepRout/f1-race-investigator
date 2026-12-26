@@ -166,6 +166,8 @@ if __name__ == "__main__":
             print(*page(r, by[r["year"], t.event_key(r["year"], r["event"])], wear, rows, past))
         sys.exit()
     s = season_so_far(wear, order)
+    ids = {(r["year"], t.event_key(r["year"], r["event"])): r["id"] for r in L.races("replay_races")}
+    here = {i: s[(s.year == y) & (s.event == e)] for (y, e), i in ids.items()}
     s = s[(s.year >= 2024) & np.array([k not in app for k in zip(s.year, s.event)])]
     race = [f"{y} {e}" for y, e in zip(s.year, s.event)]
     repeat = []
@@ -176,25 +178,36 @@ if __name__ == "__main__":
     write("wear_check.json", dict(races=len(set(race)), drivers_and_races=len(s), miss_s_for_10_laps=ranged((s.guess - s.real).abs(), race),
                                   miss_same_line=ranged(s.real.abs(), race), better_by=ranged(s.real.abs() - (s.guess - s.real).abs(), race),
                                   link_between_stints_of_one_race=round(float(np.corrcoef(np.array(repeat).T)[0, 1]), 3),
-                                  link_over_the_season=round(float(np.corrcoef(s.guess, s.real)[0, 1]), 3), pairs_of_stints=len(repeat)))
+                                  link_over_the_season=round(float(np.corrcoef(s.guess, s.real)[0, 1]), 3), pairs_of_stints=len(repeat),
+                                  app_races={i: dict(drivers=len(q), miss_s_for_10_laps=round(float((q.guess - q.real).abs().mean()), 2), same_line=round(float(q.real.abs().mean()), 2))
+                                             for i, q in here.items() if len(q)}))
 
     parts, bounds = [], {}
     for y in (2024, 2025):
         before = rows[rows.year < y]
-        m, test = learn(before), rows[(rows.year == y) & np.array([k not in app for k in zip(rows.year, rows.event)])]
+        m, test = learn(before), rows[rows.year == y]  # the races of the app are taken out below and reported on their own
         last = before[before.year == y - 1]
         older = learn(before[before.year < y - 1])
         spare = guess(older, last)
         bounds[y] = {k: width(last.real.to_numpy(float) - spare[k], last.h) for k in ("simple", "trees")}
         parts.append(test.assign(**{f"by_{k}": v for k, v in guess(m, test).items()}))
     d = pd.concat(parts)
+    of_app = np.array([k in app for k in zip(d.year, d.event)])
+    shown, d = d[of_app], d[~of_app]
     race = (d.year.astype(str) + " " + d.event).to_numpy()
     miss = {k: (d[f"by_{k}"] - d.real).abs() for k in ("line", "same", "simple", "trees")}
     gain = ranged(miss["simple"] - miss["trees"], race)
     winner = "trees" if gain["low"] > 0 else "simple"
     low, high = (np.array([bounds[y][winner][h][i] for y, h in zip(d.year, d.h)]) for i in (0, 1))
     off = d.real - d[f"by_{winner}"]
-    write("forecast_check.json", dict(races=len(set(race)), forecasts=len(d), miss_s={k: ranged(v, race) for k, v in miss.items()},
+    own = {}
+    for (y, e), q in shown.groupby(["year", "event"]):
+        lo, hi = (np.array([bounds[y][winner][h][i] for h in q.h]) for i in (0, 1))
+        late = q.real - q[f"by_{winner}"]
+        own[ids[y, e]] = dict(forecasts=len(q), miss_s=round(float(late.abs().mean()), 2),
+                              line_s=round(float((q.by_line - q.real).abs().mean()), 2), no_change_s=round(float((q.by_same - q.real).abs().mean()), 2),
+                              within_range=round(float(((late >= lo) & (late <= hi)).mean()), 2))
+    write("forecast_check.json", dict(app_races=own, races=len(set(race)), forecasts=len(d), miss_s={k: ranged(v, race) for k, v in miss.items()},
                                       simple_better_than_line=ranged(miss["line"] - miss["simple"], race), trees_better_than_simple=gain,
                                       winner=winner, winner_better_than_line=ranged(miss["line"] - miss[winner], race),
                                       winner_better_than_no_change=ranged(miss["same"] - miss[winner], race), within_range=ranged((off >= low) & (off <= high), race),

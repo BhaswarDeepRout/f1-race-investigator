@@ -103,7 +103,7 @@
   "question": "Where on the track does each car win and lose time?",
   "least": "At least 10 clean laps from the two cars of a team together, each more than 2 seconds behind the car ahead when it began.",
   "check": "In {traps} unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of {trap} (1 is the same order, 0 is chance). The first half of a race predicts the second half to {half} s, against {none} s when every car is called average.",
-  "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app it is close: the first half of a race predicts the second to {apphalf} s, against {appnone} s when every car is called average, and in slow corners it does worse than that. In rain the order can be wrong, as in Australia in 2025.",
+  "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app together, the first half of a race predicts the second hardly better than calling every car average ({apphalf} against {appnone} s), and worse in slow corners. In rain the order can be wrong, as in Australia in 2025.",
   "related": [
    "pace",
    "teammates"
@@ -197,9 +197,9 @@
   "id": "what-if",
   "path": "races/what-if",
   "question": "Where would a car have finished with another plan?",
-  "least": "A car that reached the flag, in a race on dry-weather tyres only or on wet-weather tyres only. Only legal plans, and no tyre older than anyone drove it that day.",
-  "check": "The real plans were driven again from the lap before each of {stops} stops in {sraces} unseen races. The finishing place is {swhole} places off, and {searly} when pace is judged only from the laps before the stop. Keeping the order from before the stop is {snothing} places off. The race time is typically {stime} s off.",
-  "weakness": "All other cars keep the times they really drove. In a real race they would have reacted, for example by stopping earlier themselves. New tyres are assumed to be there, and in rain the simulation knows nothing about tyre wear.",
+  "least": "A car that reached the flag, in a race on dry-weather tyres only or on wet-weather tyres only. The simulation must give the real result for the real plan, with a range of at most {wide} places. Otherwise no place is shown for a changed plan.",
+  "check": "In {sraces} unseen races, {scars} cars drove their real plan again, just as this page does it. The finishing place is {spage} places off, against {snothing} for \"nothing changes from the order before the stop\". The real place was within the range {spin}% of the time; the aim was 80%. When pace is judged only from the laps before a stop, it is {searly} places off. The race time is typically {stime} s off.",
+  "weakness": "All other cars keep the times they really drove. In a real race they would have reacted, for example by stopping earlier themselves. About one car in {soneof} cannot be simulated at all. New tyres are assumed to be there, and in rain the simulation knows nothing about tyre wear.",
   "related": [
    "strategist",
    "pits"
@@ -308,9 +308,9 @@
   "id": "strategist",
   "path": "races/strategist",
   "question": "Can you do better with only what was known on that lap?",
-  "least": "A race on dry-weather tyres only or on wet-weather tyres only, a car that reached the flag, and enough clean laps to judge the pace: the game starts then.",
-  "check": "In {sraces} unseen races, {gcars} cars drove their real plan in this game. The real finishing place was within the range {gin}% of the time. The aim was 80%, so the range is a little too wide. The middle of the range is {gmiss} places off.",
-  "weakness": "Nobody reacts to you: the other cars keep the times they really drove. A real team also knows its fuel, its tyre sets and its driver's radio, which are not published.",
+  "least": "A race on dry-weather tyres only or on wet-weather tyres only, a car that reached the flag, and enough clean laps to judge the pace: the game starts then. The game must give the real result for the real plan, with a range of at most {wide} places.",
+  "check": "In {sraces} unseen races, {gcars} cars drove their real plan in this game. The real finishing place was within the range {gin}% of the time; the aim was 80%. The middle of the range is {gmiss} places off, against {gstart} when the places at the start of the game are kept.",
+  "weakness": "Nobody reacts to you: the other cars keep the times they really drove. A real team also knows its fuel, its tyre sets and its driver's radio, which are not published. At Monaco the game is not better than keeping the places at its start.",
   "related": [
    "what-if",
    "forecast"

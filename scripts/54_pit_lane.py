@@ -84,10 +84,13 @@ if __name__ == "__main__":
             print(hold, len(a), "miss", round((a.guess - a.real).abs().groupby(a.race).mean().mean(), 4), "field average", round(a.real.abs().groupby(a.race).mean().mean(), 4))
         print(q[q.over.notna()].groupby(["year", "team"]).over.agg(["mean", "median", "size"]).round(2).to_string())
     else:
-        app = {(r["year"], t.event_key(r["year"], r["event"])) for r in L.races("replay_races")}
+        app = {(r["year"], t.event_key(r["year"], r["event"])): r["id"] for r in L.races("replay_races")}
         a = ahead(d, [2024, 2025], S.HOLD, app)
         q = d[d.year.isin([2024, 2025])]
         out = dict(races=int(a.race.nunique()), team_races=len(a), stops=int(a.stops.sum()), left_out=q.why_not[q.why_not != ""].value_counts().to_dict(), normal=int(q.over.notna().sum()),
                    miss_s=ranged((a.guess - a.real).abs(), a.race), miss_field_average_s=ranged(a.real.abs(), a.race), better_by_s=ranged(a.real.abs() - (a.guess - a.real).abs(), a.race))
+        own = ahead(d, [2024, 2025], S.HOLD)
+        out["app_races"] = {i: dict(teams=len(q), miss_s=round(float((q.guess - q.real).abs().mean()), 2), field_average_s=round(float(q.real.abs().mean()), 2))
+                            for (y, e), i in app.items() for q in [own[own.race == f"{y} {e}"]]}
         (g.ROOT / "results" / "pit_check.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(json.dumps(out, indent=1))

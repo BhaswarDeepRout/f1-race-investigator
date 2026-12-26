@@ -6,6 +6,7 @@ import { gzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 
 const URL = "http://127.0.0.1:4173/f1-race-investigator/";
+const SIMULATED = JSON.parse(readFileSync("src/lib/simulated.json", "utf8"));
 const part = process.argv[2] ?? "all", RESULT = "../results/site_checks.json", before = JSON.parse(readFileSync(RESULT, "utf8"));
 const rate = {}, loading = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost", "drivers/tyres", "races/forecast", "constructors/pits", "races/what-if", "races/strategist"], began = Date.now();
 const real = part === "behaviour" ? null : await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
@@ -157,6 +158,20 @@ await Promise.all([
     behaviour["feature pages: every team, driver, step and ghost opens without an error or a half-filled number"] = bad.length ? bad.join("; ") : true;
   },
   async () => {
+    // A car that cannot be simulated: the page says so, shows no place, and leads to one that can.
+    const shut = [];
+    for (const [hash, kind] of [["races/what-if/2024-sao-paulo?d=", "what_if"], ["races/strategist/2025-abu-dhabi?d=", "game"]]) {
+      const id = hash.split("/")[2].split("?")[0], r = SIMULATED[kind][id], q = await (await hidden.newContext({ viewport: { width: 1440, height: 900 } })).newPage(), bad = [];
+      q.on("pageerror", (e) => bad.push(e.message));
+      await q.goto(`${URL}#/${hash}${[...r.outside, ...r.too_wide][0]}`);
+      await q.waitForSelector(".cannot button");
+      const no = await q.locator(".said").innerText(), hides = !(await q.locator(".field").isVisible());
+      await q.locator(".cannot button").first().click();
+      await q.waitForSelector(".field", { state: "visible" });
+      if (bad.length || !/cannot be simulated/.test(no) || !hides || /cannot/.test(await q.locator(".said").innerText())) shut.push(`${hash}: ${bad[0] ?? no}`);
+      await q.context().close();
+    }
+    behaviour["a car that cannot be simulated gets no place, and the page leads to one that can"] = shut.length ? shut.join("; ") : true;
     const p = await start(hidden, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, "#/drivers/ghost/2025-monaco?d=NOR"), at = () => p.locator(".line input").inputValue();
     await press(p, "Start both");
     const a = await at();

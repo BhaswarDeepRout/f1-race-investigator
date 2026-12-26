@@ -100,6 +100,16 @@ def test_the_laps_around_a_red_flag_are_not_normal_laps():
     assert "".join(Y.lap_states(d, n)) == "gggggrrgyggg"
 
 
+def test_a_queue_is_not_a_slow_track():
+    pace = {c: 90.0 for c in "ABCDEF"}
+    e = dict(pace=pace, lap=[0.0], kinds={"H": [0.0, 0.0]}, traffic=[0, 0])
+    # A, B and C have a clear road and lose half a second. The other three are stuck and lose five.
+    d = pd.DataFrame(dict(drv=list("ABCDEF"), lap=1, finished=True, in_lap=False, out_lap=False, compound="HARD", life=5.0, time=[90.5, 90.5, 90.5, 95, 95, 95], ahead_s=[np.inf, 9, 4, 0.8, 0.9, 1.5]))
+    assert Y.slowed(d, e, 1) == pytest.approx(0.5)
+    d["ahead_s"] = 1.0  # nobody has a clear road: then all of them count
+    assert Y.slowed(d, e, 1) == pytest.approx(2.75)
+
+
 @pytest.mark.skipif(not HERE, reason="needs the tables on this computer")
 @pytest.mark.parametrize("race", APP, ids=lambda r: r["id"])
 def test_what_the_strategist_sees_can_be_worked_out_from_the_laps_so_far(race):

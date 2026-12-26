@@ -124,9 +124,10 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 
 ## "What if they'd pitted earlier?" and beat the strategist
 
-- **One car is simulated, lap by lap,** on top of the real race: pace, tyre wear, the cost of a stop, the cost of following a car, and the chance of getting past one. All other cars keep their real times.
-- **Passing:** how often a car that was so much faster got by at this circuit in earlier seasons. A stop costs less behind the safety car, and nothing during a red flag.
+- **One car is simulated, lap by lap,** on top of the real race: pace, tyre wear, the cost of a stop, and the chance of getting past a car. A car that does not get past is held up behind it. Following costs nothing more. All other cars keep their real times.
+- **Passing:** how often a car that would have caught another one, and was so much faster on a clear lap, got by at this circuit in earlier seasons. A stop costs less behind the safety car, and nothing during a red flag.
 - **Range:** 200 runs with different luck in pace, laps, wear, stops and passing. Both plans get the same luck. The best and the worst tenth are left out.
+- **No place for some cars:** the real plan is driven first. If the real result is not within its range, or a range is wider than 6 places, the page says that this car cannot be simulated in this race.
 - **Rules:** a dry race needs two kinds of tyre, and Monaco 2025 needed three sets (`configs/tyre_rules.json`). Tyres changed under a red flag count as a new set. Other plans are refused.
 - **In the game,** pace, tyres, traffic and stops are judged again after every lap, from laps up to that one and from earlier seasons. A test changes the rest of the race and checks that the page stays the same.
 - **Not offered:** races in which both dry-weather and wet-weather tyres were used. The track then decides the pace, and the simulation was worse than assuming that nothing changes.

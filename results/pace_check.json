@@ -28,5 +28,25 @@
   "value": 0.132,
   "low": 0.099,
   "high": 0.164
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "stints": 15,
+   "model": 0.35,
+   "plain": 2.2,
+   "moved": 0.31
+  },
+  "2025-abu-dhabi": {
+   "stints": 20,
+   "model": 0.24,
+   "plain": 1.34,
+   "moved": 0.51
+  },
+  "2025-monaco": {
+   "stints": 17,
+   "model": 0.84,
+   "plain": 1.09,
+   "moved": 0.93
+  }
  }
 }

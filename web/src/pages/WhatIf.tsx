@@ -2,14 +2,15 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { pairColors } from "../lib/color";
 import { TYRES } from "../lib/format";
 import { personOf, teamOf } from "../lib/grid";
-import { compare, finishers, historyOf, legal, raced, realPlan, refused } from "../lib/plans";
+import { doubt, finishers, historyOf, legal, openingPlan, raced, realPlan, refused, whatIf } from "../lib/plans";
 import { keep, recall } from "../lib/settings";
 import { ordinal, whatIfSay } from "../lib/say";
-import type { Kind, Stop, StrategyFile } from "../lib/strategy";
+import type { Stop, StrategyFile } from "../lib/strategy";
 import type { Runner } from "../lib/trackview";
 import { useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar, stintsOf } from "../ui/stints";
+import { Simulated, startWith } from "../ui/Simulated";
 import { useTrack } from "../ui/useTrack";
 
 const TITLE = "What if they'd pitted earlier?", NONE = new Set<string>();
@@ -21,20 +22,13 @@ const same = (a: Stop[], b: Stop[]) => a.length === b.length && a.every((s, i) =
 
 function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; query: URLSearchParams }) {
   const { year } = race, last = (c: string) => personOf(year, c).last, cars = useMemo(() => finishers(f), [f]), kinds = useMemo(() => raced(f), [f]);
-  const [me, pick] = useState(() => { const d = query.get("d") ?? recall("driver"); return d && cars.includes(d) ? d : cars[0]; });
+  const [me, pick] = useState(() => { const d = query.get("d") ?? recall("driver"); return d && cars.includes(d) ? d : startWith("what_if", f.id, cars); });
   const real = useMemo(() => realPlan(f, me, 1), [f, me]);
-  /** To begin with, the first stop that is not free comes five laps earlier, if that is allowed. */
-  const first = useMemo(() => {
-    const i = real.stops.findIndex((s) => !s.free), early = real.stops.map((s, k) => (k === i ? { ...s, lap: Math.max(2, s.lap - 5) } : s));
-    return i >= 0 && !refused(f, historyOf(f, me, 1), { ...real, stops: early }, 1) ? early : real.stops;
-  }, [real, f, me]);
+  const first = useMemo(() => openingPlan(f, me), [f, me]);
   const [stops, change] = useState<Stop[]>(first), [lap, look] = useState(f.total);
   useEffect(() => { change(first); look(f.total); }, [first, f]);
   const plan = { ...real, stops }, no = refused(f, historyOf(f, me, 1), plan, 1), shown = useDeferredValue(no ? real.stops : stops);
-  // Both plans start from the real race, on the lap before they first differ.
-  const from = Math.max(1, Math.min(...[...real.stops, ...shown].map((s) => s.lap), f.total) - 1);
-  const later = (s: Stop[]) => ({ start: f.cars[me].tyre[from - 1] as Kind, age: f.cars[me].age[from - 1], stops: s.filter((x) => x.lap > from) });
-  const result = useMemo(() => compare(f, me, later(shown), later(real.stops), from, "whole"), [f, me, shown, real, from]); // eslint-disable-line react-hooks/exhaustive-deps
+  const result = useMemo(() => whatIf(f, me, shown), [f, me, shown]), from = result.from, why = no ? null : doubt(result);
   const lines = result.lead;
   const at = Math.max(from, Math.min(lap, from + lines.length)), ahead = at > from ? lines[at - from - 1] : 0, team = people.get(me)!.team, usual = circuit.lap.time * 1.04;
   const empty = useMemo(() => [], []), { canvas, view } = useTrack(circuit, empty, NONE, [40, 40]), colors = pairColors(teamOf(year, team).main, "#ffffff");
@@ -52,16 +46,16 @@ function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; qu
   return (
     <Feature id="what-if" race={race.id} title={TITLE} say={no ? `This plan cannot be shown. ${no}` : whatIfSay(me, last, result, same(shown, real.stops))}
       facts={[
-        { value: word(result.mine), label: `${last(me)} with your plan, 8 of 10 runs` },
+        { value: why ? "Not shown" : word(result.mine), label: `${last(me)} with your plan, 8 of 10 runs` },
         { value: word(result.real), label: "The real plan, 8 of 10 runs" },
         { value: ordinal(result.truth), label: "On the road in the race" },
-        { value: result.gain ? `${result.gain.mid >= 0 ? "−" : "+"}${Math.abs(result.gain.mid).toFixed(0)} s` : "–", label: result.gain ? "Race time, most likely" : "Not the same number of laps" },
+        why ? { value: `${result.real.high - result.real.low + 1}`, label: "Places in the range of the real plan" } : { value: result.gain ? `${result.gain.mid >= 0 ? "−" : "+"}${Math.abs(result.gain.mid).toFixed(0)} s` : "–", label: result.gain ? "Race time, most likely" : "Not the same number of laps" },
       ]}
       notes={<details>
         <summary>How this is worked out</summary>
         <div>
-          <p>One car drives the race again, lap by lap, with its own true race pace, the tyre wear, the usual cost of a stop in this race and the cost of following another car. When it catches a car, how much faster it is and how hard passing was here in earlier seasons decide whether it gets by. All other cars keep their real times. Safety cars, flags and penalties happen as they did.</p>
-          <p>Each plan is driven 200 times with the same luck for both. The range leaves out the best and the worst tenth. {f.rules?.words}{f.dry ? "" : " Tyre wear could not be measured in the rain, so only the time in the pits and the traffic change here."}</p>
+          <p>One car drives the race again, lap by lap, with its own true race pace, the tyre wear and the usual cost of a stop in this race. When it catches a car, how much faster it is and how hard passing was here in earlier seasons decide whether it gets by. Otherwise it is held up. All other cars keep their real times. Safety cars, flags and penalties happen as they did.</p>
+          <p>Each plan is driven 200 times with the same luck for both. The range leaves out the best and the worst tenth. No place is shown when the real result lies outside the range of the real plan, or when a range is wider than 6 places. {f.rules?.words}{f.dry ? "" : " Tyre wear could not be measured in the rain, so only the time in the pits and the traffic change here."}</p>
         </div>
       </details>}>
       <div className="chase whatif">
@@ -84,7 +78,8 @@ function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; qu
           ))}
           {no && <p className="odd" role="status">{no}</p>}
         </div>
-        <div className="field">
+        {why && <Simulated kind="what_if" race={f.id} cars={cars} people={people} last={last} pick={(c) => { pick(c); keep("driver", c); }} />}
+        <div hidden={!!why}><div className="field">
           <canvas ref={canvas} className="plan" role="img" aria-label={`The ${race.event} circuit as raced in ${circuit.year}. After lap ${at}, your plan is ${Math.abs(ahead).toFixed(1)} seconds ${ahead >= 0 ? "ahead of" : "behind"} the real plan.`} />
           <div className="live"><b>{Math.abs(ahead).toFixed(1)} s</b><span>{Math.abs(ahead) < 0.05 ? "level" : ahead > 0 ? "your plan ahead" : "the real plan ahead"} after lap {at}</span></div>
         </div>
@@ -97,7 +92,7 @@ function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; qu
           <span>Your plan ahead</span><span className="low">Real plan ahead</span>
           <input type="range" min={from} max={f.total} value={at} aria-label="Lap to look at" aria-valuetext={`After lap ${at}`} onChange={(e) => look(Number(e.target.value))} />
         </div>
-        <p className="cap" style={{ paddingBottom: 8 }}>The middle of the 200 pairs of runs, lap {from} to {f.total}, up to {top.toFixed(0)} s apart. Move along it to see the two cars on the track.</p>
+        <p className="cap" style={{ paddingBottom: 8 }}>The middle of the 200 pairs of runs, lap {from} to {f.total}, up to {top.toFixed(0)} s apart. Move along it to see the two cars on the track.</p></div>
       </div>
     </Feature>
   );
