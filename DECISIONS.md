@@ -164,3 +164,36 @@ At this point no 2026 race control message, lap, telemetry file or document had 
   races. No outcome or model score was involved.
 - Lap 1 is no longer offered as a best lap, because its time curve was wrong by seconds: it starts from a standstill.
 - The telemetry test of Milestone 2 used the readings as they were, frozen ones included. It stays as it is, and so do the inputs of the second look on 2026.
+
+### 2026-12-26, Milestone 4: fixed before the first fingerprint score
+
+**Data for the network.** Every second clean race lap of each driver, 2018 to 2023, and the laps used as labels (all of them would have taken over two hours to download, and neighbouring laps are nearly the same), one point every 8 m: speed, throttle, brake, gear, engine speed, and how the track turns. Driver, team, season and car number are left out. Frozen and
+missing messages stay missing: those points are 0 for the network, are marked as unknown, and are never asked for in training.
+
+**No sideways position.** The published car positions lie on one line per race weekend: half of them are within about 0.1 m of it in all six races looked at. So the source cannot show where on the track's width a car was, and that channel is left
+out. The two "off the usual line" inputs of the Milestone 2 test therefore carried little, apart from cars that left the track. That test is not repeated.
+
+**Pre-training check.** In each season, the races at places 5 and 15 in alphabetical order are held out. Compared there: the network, a straight line across the hidden part, and, for scale only, the middle of all laps at that place.
+
+**Question of the fingerprint.** One corner in (320 m before to 192 m after), which driver? Six clean laps a driver and race, evenly spread. Windows with any missing reading are left out for every model, so that gaps cannot
+give a car away.
+
+**Seasons.** 2024 is checked after learning from 2022 and 2023, and 2025 after learning from 2023 and 2024. A driver counts when they drove at least 5 weekends in the seasons learned from. New drivers are left out and listed.
+The network's pre-training never saw 2024 or 2025.
+
+**Models,** from simple to complex: LightGBM on 31 hand-made features; the network from scratch; the pre-trained network with only a new last layer; the pre-trained network fully fine-tuned. Three seeds, and 25%, 50%
+and 100% of the race weekends as labels. Only the length of training is chosen, on 2023 learned from 2022 (`configs/fingerprint.json`). That is a small advantage for the pre-trained network, which saw 2023 without labels.
+
+**Scores.** All intervals are 95%, from 10,000 resamples of whole race weekends, over both seasons together and the mean of three seeds.
+
+- Main score: share of windows with the right driver.
+- "Guess the team only": the team that the same model finds most likely, then a coin toss between its drivers.
+- Teammates: how often the driver gets a higher chance than the teammate. 50% is chance.
+- Drivers who changed teams: do they stay themselves, or do they turn into their old or new team?
+
+**Rules.**
+
+1. Start with LightGBM. A more complex model replaces it only if its main score is higher and the interval of the difference stays above zero. The same rule applies at each step up.
+2. Pre-training helped only if a pre-trained model beats the network from scratch by the same rule. This is read at 25%, 50% and 100% of the labels.
+3. If the winner's teammate score does not stay above 50% with its whole interval, the feature is called a car fingerprint.
+4. `scripts/43_fingerprint.py score` runs once. It was tried first with drivers mixed up within each team and weekend.

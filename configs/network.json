@@ -1,0 +1,15 @@
+{
+ "width": 96,
+ "dilations": [1, 2, 4, 8, 1, 2],
+ "kernel": 5,
+ "pretrain": {
+  "seasons": [2018, 2019, 2020, 2021, 2022, 2023],
+  "held_out": "In each season, the races at places 5 and 15 in alphabetical order",
+  "windows_per_lap": 8,
+  "passes": 8,
+  "batch": 512,
+  "learning_rate": 0.002,
+  "hidden_points": [8, 32],
+  "seed": 0
+ }
+}

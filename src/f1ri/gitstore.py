@@ -52,6 +52,30 @@ def ensure_repo(repo: str) -> None:
         git(repo, "update-ref", "--no-deref", "HEAD", sha)
 
 
+def scratch(repo: str, name: str) -> str:
+    """An empty store beside the others for the raw files of one race, so that they can be deleted again without touching anything else."""
+    path = repo_dir(f"tmp-{name}")
+    path.mkdir(parents=True)
+    git(path.name, "init", "-q")
+    git(path.name, "remote", "add", "origin", f"https://github.com/TracingInsights/{repo}.git")
+    git(path.name, "config", "remote.origin.promisor", "true")
+    git(path.name, "config", "remote.origin.partialclonefilter", "blob:none")
+    return path.name
+
+
+def drop_scratch(name: str) -> None:
+    """Delete a store made by `scratch`, and nothing else."""
+    path = repo_dir(name)
+    if not name.startswith("tmp-") or path.parent != DATA / "repos":
+        raise ValueError(f"not a scratch store: {name}")
+
+    def unlock(function, target, _):
+        os.chmod(target, 0o700)
+        function(target)
+
+    shutil.rmtree(path, onexc=unlock)
+
+
 def tree(repo: str) -> dict[str, str]:
     """Path -> blob id for the pinned commit."""
     out = {}

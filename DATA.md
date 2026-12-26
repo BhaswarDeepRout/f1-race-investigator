@@ -28,6 +28,9 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
   session's offset from UTC, which is needed because FIA documents use local track time.
 - Telemetry has about 7.5 rows a second. Car data and position data arrive separately, at roughly half that rate each, and the gaps between
   them are filled by interpolation. It cannot show light contact or centimetres of space.
+- **Positions lie on one line.** In all six races looked at (2019 to 2025), half of the car positions are within about 0.1 m of one line around the track. So they show where on the lap a car is, but not
+  where on the track's width. Speed and position clocks can also be apart: about 0.1 seconds, and almost half a second in the 2019 German race.
+- **Frozen speeds.** Sometimes the source repeats an old speed and then jumps. The rule that finds them is in `docs/how-it-is-worked-out.md`.
 - Fields are the same in every season from 2018 to 2025. A driver has no file for a lap that was not completed, so the lap of a crash is
   sometimes missing.
 - The document repo has no documents for the 2021 Styrian Grand Prix. There are no race control files for the 2018 Australian Grand Prix.
