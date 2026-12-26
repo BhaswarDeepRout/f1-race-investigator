@@ -19,6 +19,12 @@
   "low": 0.7299,
   "high": 0.7653
  },
+ "newcomer_against_the_driver_already_there": {
+  "windows": 4410,
+  "mean": 0.3571,
+  "low": 0.3163,
+  "high": 0.3977
+ },
  "moves": [
   {
    "season": 2025,
@@ -27,7 +33,14 @@
    "now": "Alpine",
    "windows": 883,
    "called_themselves": 0.0,
-   "called_a_driver_of_the_new_team": 0.307
+   "called_a_driver_of_the_new_team": 0.307,
+   "against_the_driver_already_there": [
+    {
+     "against": "GAS",
+     "corners": 883,
+     "preferred": 0.3375
+    }
+   ]
   },
   {
    "season": 2025,
@@ -36,7 +49,14 @@
    "now": "Ferrari",
    "windows": 1281,
    "called_themselves": 0.057,
-   "called_a_driver_of_the_new_team": 0.771
+   "called_a_driver_of_the_new_team": 0.771,
+   "against_the_driver_already_there": [
+    {
+     "against": "LEC",
+     "corners": 1219,
+     "preferred": 0.2404
+    }
+   ]
   },
   {
    "season": 2025,
@@ -45,7 +65,8 @@
    "now": "Sauber",
    "windows": 1276,
    "called_themselves": 0.69,
-   "called_a_driver_of_the_new_team": null
+   "called_a_driver_of_the_new_team": null,
+   "against_the_driver_already_there": []
   },
   {
    "season": 2025,
@@ -54,7 +75,14 @@
    "now": "Red Bull Racing",
    "windows": 113,
    "called_themselves": 0.062,
-   "called_a_driver_of_the_new_team": 0.702
+   "called_a_driver_of_the_new_team": 0.702,
+   "against_the_driver_already_there": [
+    {
+     "against": "VER",
+     "corners": 113,
+     "preferred": 0.1121
+    }
+   ]
   },
   {
    "season": 2025,
@@ -63,7 +91,8 @@
    "now": "Haas F1 Team",
    "windows": 1280,
    "called_themselves": 0.064,
-   "called_a_driver_of_the_new_team": 0.307
+   "called_a_driver_of_the_new_team": 0.307,
+   "against_the_driver_already_there": []
   },
   {
    "season": 2025,
@@ -72,7 +101,14 @@
    "now": "Williams",
    "windows": 1152,
    "called_themselves": 0.069,
-   "called_a_driver_of_the_new_team": 0.207
+   "called_a_driver_of_the_new_team": 0.207,
+   "against_the_driver_already_there": [
+    {
+     "against": "ALB",
+     "corners": 1152,
+     "preferred": 0.4763
+    }
+   ]
   },
   {
    "season": 2025,
@@ -81,7 +117,14 @@
    "now": "Red Bull Racing",
    "windows": 1075,
    "called_themselves": 0.335,
-   "called_a_driver_of_the_new_team": 0.487
+   "called_a_driver_of_the_new_team": 0.487,
+   "against_the_driver_already_there": [
+    {
+     "against": "VER",
+     "corners": 1043,
+     "preferred": 0.4049
+    }
+   ]
   }
  ]
 }

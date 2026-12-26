@@ -67,4 +67,4 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **One corner:** 320 m before it to 192 m after it. Six clean laps for each driver and race. A corner with any missing reading is left out, which costs more corners in 2025 than in other seasons.
 - **Fair seasons:** 2024 is learned from 2022 and 2023, and 2025 from 2023 and 2024. New drivers are left out, because nothing was there to learn them from.
 - **Teammates:** the share of corners where the real driver gets a higher chance than the teammate. 50% is chance.
-- **What it does not show:** the car's gearing and sensors give the team away, and set-up differs between teammates. So a recognised corner is not proof of a driving style.
+- **What it does not show:** the car's gearing and sensors give the team away, and set-up differs between teammates. It knows a driver in a familiar car, not a driving style: a newcomer is usually taken for the driver who was already there.

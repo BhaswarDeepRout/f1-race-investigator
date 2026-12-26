@@ -32,7 +32,8 @@ if __name__ == "__main__":
         right, against = (np.mean([e[k] for e in each], axis=0) for k in ("driver", "against_teammate"))
         before, now = one_name(d["learned_team"]), one_name(q.team)
         stayed = before[y] == now
-        parts.append(np.stack([right, against, stayed, stayed & (mates >= 0) & (before[mates] == now)], 1))
+        mate_stayed = (mates >= 0) & (before[mates] == now)
+        parts.append(np.stack([right, against, stayed, stayed & mate_stayed, ~stayed & mate_stayed], 1))
         weekend.append((str(check) + q.event).to_numpy())
         called = [p.argmax(1) for p in found]
         for i, code in enumerate(d["drivers"]):
@@ -40,14 +41,19 @@ if __name__ == "__main__":
             for team in sorted(set(now[w])):
                 k = w[now[w] == team]
                 others = (before == team) & (np.arange(len(before)) != i)
+                pair = k[mate_stayed[k]]
+                newcomer = [dict(against=str(np.array(d["drivers"])[m]), corners=int((mates[pair] == m).sum()), preferred=round(float(against[pair[mates[pair] == m]].mean()), 4))
+                            for m in np.unique(mates[pair])]
                 moves.append(dict(season=check, driver=code, before=str(before[i]), now=team, windows=len(k), called_themselves=round(float(right[k].mean()), 3),
-                                  called_a_driver_of_the_new_team=round(float(np.mean([others[c[k]].mean() for c in called])), 3) if others.any() else None))
+                                  called_a_driver_of_the_new_team=round(float(np.mean([others[c[k]].mean() for c in called])), 3) if others.any() else None,
+                                  against_the_driver_already_there=newcomer))
     v, weekend = np.concatenate(parts), np.concatenate(weekend)
 
     def spanned(column, rows):
         return dict(windows=int(rows.sum())) | dict(zip(("mean", "low", "high"), (round(x, 4) for x in F.interval(v[rows, column], weekend[rows]))))
 
     out = dict(note="Looked at after the score; it changes no decision.", model=name, right_driver_who_stayed=spanned(0, v[:, 2] == 1), right_driver_who_moved=spanned(0, v[:, 2] == 0),
-               against_teammate_when_both_stayed=spanned(1, v[:, 3] == 1), moves=moves)
+               against_teammate_when_both_stayed=spanned(1, v[:, 3] == 1),
+               newcomer_against_the_driver_already_there=spanned(1, v[:, 4] == 1), moves=moves)
     (R / "fingerprint_movers.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))

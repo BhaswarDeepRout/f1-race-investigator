@@ -56,9 +56,16 @@ def fingerprint(f, pre):
         out += ["", f"Without gear and engine speed, which give the car away, the winner is right in {share(w['driver'])} of corners "
                 f"and prefers the driver to the teammate in {share(w['against_teammate'])}."]
     m = json.loads((R / "fingerprint_movers.json").read_text(encoding="utf-8"))
-    out += ["", f"**It mostly knows a driver in a familiar car.** The winner names {share(m['right_driver_who_stayed'])} of corners right for drivers still in the team they were learned in, "
-            f"but only {share(m['right_driver_who_moved'])} for drivers who moved. Where both teammates stayed, it tells them apart {share(m['against_teammate_when_both_stayed'])} of the time. "
-            "This table was made after the score and changed no decision.", "",
+    pairs = [(v["driver"], o) for v in m["moves"] for o in v["against_the_driver_already_there"]]
+    listed = ", ".join(f"{d} against {o['against']} {pct(o['preferred'])}" for d, o in sorted(pairs, key=lambda x: -x[1]["corners"]))
+    new = m["newcomer_against_the_driver_already_there"]
+    out += ["", "**It knows a driver in a familiar car, not a driving style.** When a driver joins a new team, the network usually picks the teammate who was already there. "
+            "These numbers were worked out after the score and changed no decision.", "",
+            "| Drivers | Corners | Network prefers the right driver to the teammate (50% is chance) |", "|---|---|---|",
+            f"| Both teammates stayed | {m['against_teammate_when_both_stayed']['windows']:,} | {share(m['against_teammate_when_both_stayed'])} |",
+            f"| A newcomer, against the driver already there | {new['windows']:,} | {share(new)} |", "",
+            f"The newcomers of 2025: {listed}. Among all drivers, it names {share(m['right_driver_who_stayed'])} of corners right for those still in the team they were learned in, "
+            f"and {share(m['right_driver_who_moved'])} for those who moved:", "",
             "| Season | Driver | Learned at | Now at | Corners | Recognised | Taken for a driver who was at the new team before |", "|---|---|---|---|---|---|---|"]
     out += [f"| {v['season']} | {v['driver']} | {v['before']} | {v['now']} | {v['windows']:,} | {pct(v['called_themselves'])} | "
             + ("nobody to choose" if v["called_a_driver_of_the_new_team"] is None else pct(v["called_a_driver_of_the_new_team"])) + " |" for v in m["moves"]]

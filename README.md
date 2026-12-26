@@ -127,7 +127,14 @@ The winner tells teammates apart better than chance: 72.8% (71.2 to 74.4).
 
 Without gear and engine speed, which give the car away, the winner is right in 26.3% (24.9 to 27.8) of corners and prefers the driver to the teammate in 63.6% (62.6 to 64.5).
 
-**It mostly knows a driver in a familiar car.** The winner names 53.4% (50.7 to 56.4) of corners right for drivers still in the team they were learned in, but only 21.0% (19.3 to 22.7) for drivers who moved. Where both teammates stayed, it tells them apart 74.8% (73.0 to 76.5) of the time. This table was made after the score and changed no decision.
+**It knows a driver in a familiar car, not a driving style.** When a driver joins a new team, the network usually picks the teammate who was already there. These numbers were worked out after the score and changed no decision.
+
+| Drivers | Corners | Network prefers the right driver to the teammate (50% is chance) |
+|---|---|---|
+| Both teammates stayed | 33,564 | 74.8% (73.0 to 76.5) |
+| A newcomer, against the driver already there | 4,410 | 35.7% (31.6 to 39.8) |
+
+The newcomers of 2025: HAM against LEC 24%, SAI against ALB 48%, TSU against VER 40%, COL against GAS 34%, LAW against VER 11%. Among all drivers, it names 53.4% (50.7 to 56.4) of corners right for those still in the team they were learned in, and 21.0% (19.3 to 22.7) for those who moved:
 
 | Season | Driver | Learned at | Now at | Corners | Recognised | Taken for a driver who was at the new team before |
 |---|---|---|---|---|---|---|

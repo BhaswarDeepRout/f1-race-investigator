@@ -229,3 +229,7 @@ Done after seeing the score:
   Ferrari in 6%. So the app must say that the fingerprint knows a driver mostly in a familiar car, and must not present it as pure driving style.
 - Without gear and engine speed, the winner had the right driver in 26.3% of corners (24.9% to 27.8%) and preferred the driver to the teammate 63.6% of the time (62.6% to 64.5%). So nearly half of the main score goes, but something beyond
   gearing remains.
+
+**Found after the score, on 2026-12-26** (`scripts/44_who_moved.py`, the saved score is unchanged): when a driver joined a new team in 2025, the winner preferred them to the driver who was already there in only 35.7% of corners (31.6% to 39.8%,
+4,410 corners), below a coin toss. Where both teammates stayed it was 74.8%. The fingerprint therefore knows a driver in a familiar car, not a driving style. It is never called driving style, and it is not used as evidence in "driver or car",
+"driver progress" or any claim about who is better. It also cannot rule out that small differences between a team's two cars help it.
