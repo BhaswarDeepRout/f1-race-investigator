@@ -146,7 +146,10 @@ def recipe(cause: str, s: np.ndarray, base: np.ndarray, sh: list[dict], step: fl
     if cause == "loss of grip or damage":
         return v * (1 - s * grip * (0.12 + 0.4 * fast)) * (1 - 0.04 * s), pull, stop
     if cause == "traffic":
-        return v * (1 - 0.3 * s * grip) * (1 + plan["tow"][:, None] * (1 - grip)), pull - 0.45 * s * slow_part, stop - 0.5 * s * plan["dirty"][:, None]
+        share = np.ones((m, n))
+        for i, z in enumerate(sh):  # each corner has its own share of the loss
+            share[i] = plan["share"][i][np.abs(x[0][:, None] - z["spots"][None]).argmin(1)]
+        return v * (1 - 0.45 * s * grip * share) * (1 + plan["tow"][:, None] * (1 - grip)), pull - 0.45 * s * slow_part, stop - 0.5 * s * plan["dirty"][:, None]
     if cause == "weather":
         return v * (1 - 0.45 * s * grip) * (1 - 0.05 * s), pull - 0.35 * s, stop - 0.4 * s
     if cause == "loss of power":
@@ -180,20 +183,22 @@ def recipe(cause: str, s: np.ndarray, base: np.ndarray, sh: list[dict], step: fl
     return v * (1 - 0.12 * s), pull, stop  # a little slower everywhere: nothing points to a cause
 
 
-BIG = {"train": ((5, 9), (14, 24), (32, 40)), "held out": ((9, 14), (24, 32))}  # seconds lost by a pit stop or behind the safety car
+BIG = {"train": ((5, 9), (14, 24), (32, 40)), "held out": ((9, 14), (24, 32))}  # seconds lost behind the safety car, or on a lap out of the pits
+ENTRY = {"train": ((1, 3), (5, 9)), "held out": ((3, 5), (9, 14))}  # and on a lap into the pits: the stop itself counts for the next lap
+SHOWN_BY_TIMING = ("tyre wear", "traffic", "flags", "weather", "pit stop")  # these can be named without telemetry
 
 
 def wanted(cause: str, size: str, m: int, rng) -> dict:
     """Seconds to lose for `m` cases, and what telemetry and timing must agree on: a flag over the whole lap, and into or out of the pits."""
     whole = (cause == "flags") & (rng.random(m) < 0.5)
-    ranges, big = SIZES[size], BIG[size]
-    want = np.array([rng.uniform(*(big[rng.integers(len(big))] if cause == "pit stop" or w else ranges[rng.integers(len(ranges))])) for w in whole])
-    return dict(want=want, whole=whole, into=rng.random(m) < 0.5)
+    into = rng.random(m) < 0.5
+    ranges = [ENTRY[size] if cause == "pit stop" and i else BIG[size] if cause == "pit stop" or w else SIZES[size] for w, i in zip(whole, into)]
+    return dict(want=np.array([rng.uniform(*r[rng.integers(len(r))]) for r in ranges]), whole=whole, into=into)
 
 
 def plan_for(m: int, corners: int, rng) -> dict:
     return dict(tow=rng.uniform(0, 0.03, m), where=rng.random((m, 40)) < 0.5, corner=rng.integers(0, max(corners, 1), m), early=rng.random(m), long=rng.random(m), into=rng.random(m) < 0.5,
-                zone=rng.uniform(300, 1200, m), whole=np.zeros(m, bool), dirty=rng.random(m), **{"from": rng.uniform(0, 0.8, m)})
+                zone=rng.uniform(300, 1200, m), whole=np.zeros(m, bool), dirty=rng.random(m), share=rng.random((m, 40)), **{"from": rng.uniform(0, 0.8, m)})
 
 
 def put_in(causes: list[str], base: np.ndarray, sh: list[dict], step: float, want: np.ndarray, gain, fall, rng, whole=None, into=None) -> np.ndarray:
@@ -258,6 +263,10 @@ def surroundings(cause: str, r, want: float, rng, whole: bool = False, into: boo
         x["pit_in"] = bool(into)
         x["pit_out"] = not x["pit_in"]
         before = list(rng.normal(0, 0.25, 2)) if x["pit_in"] else [float(rng.normal(0, 0.25)), float(rng.uniform(2, 20))]
+        if rng.random() < 1 / 7:
+            x["pit_in"] = x["pit_out"] = True
+        if rng.random() < 1 / 7:
+            x["rain"], x["wet"] = bool(rng.random() < 0.5), True
         if rng.random() < 1 / 3:  # many stops are made under a safety car
             x["flag"] = 1 if rng.random() < 0.2 else 2
             if x["flag"] == 2:
@@ -287,13 +296,13 @@ def real_laps(full, table, weather):
         now, usual = full.lap(r.drv, r.lap), full.usual(r.drv, r.good)
         rain, wet = (bool(s.get((r.drv, r.lap), False)) and np.mean([bool(s.get((r.drv, n), False)) for n in r.good]) < 0.5 for s in (weather, wet_tyre))
         before = [x for x in (full.loss.get((r.drv, r.lap - k)) for k in (2, 1)) if x is not None and np.isfinite(x)]
-        tele = None
+        tele = lost = None
         if now is not None and usual is not None and np.isnan(now[:, 0]).mean() <= 0.10:
             lost = S.seconds(now[:, 0], r.time, full.step) - S.seconds(usual[:, 0], r.time - r.loss, full.step)
             tele = telemetry(now, usual, shape(usual, [c["at"] for c in full.corners], full.step), lost, full.step)
         side = timing(float(r.life) if np.isfinite(r.life) else 1.0, r.wear_s, r.ahead_s, r.ahead_end, FLAG[r.flag], rain, wet, r.field, r.mate, r.in_lap, r.out_lap)
         x, can = row(tele, side)
-        yield r, np.r_[opening(r.loss, before), x], can, dict(rain=rain, wet=wet, ahead=full.ahead.get((r.drv, r.lap)))
+        yield r, np.r_[opening(r.loss, before), x], can, dict(rain=rain, wet=wet, ahead=full.ahead.get((r.drv, r.lap)), lost=lost)
 
 
 def known_cause(r, info) -> str | None:

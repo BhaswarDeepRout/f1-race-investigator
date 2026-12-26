@@ -22,7 +22,7 @@ def surprise(f, now, usual, net, N):
     import torch
 
     n, out = len(now), []
-    for a, c, _ in M.zones(f):
+    for _, c, _ in M.zones(f):
         first = int(np.clip(c - N.W.WINDOW // 2, 0, n - N.W.WINDOW))
         cut = slice(first, first + N.W.WINDOW)
         shown = np.ones(N.W.WINDOW, bool)
@@ -56,7 +56,8 @@ def one(race):
         r, x = laps[q["drv"], q["lap"]], seen[q["drv"], q["lap"]]
         _, now, u = M.lost_at(f, r.drv, r.lap, r.time, r.loss, r.good)
         rest = max(x["next"], 0.05)
-        rows.append(q | dict(found=x["found"], corner=x["corner"], loss=float(r.loss), rule=min(x["lost"] / M.LOSS, x["lost"] / (M.ALONE * rest), x["times"] / M.SPREAD), network=surprise(f, now, u, net, N)))
+        rows.append(q | dict(found=x["found"], corner=x["corner"], loss=float(r.loss), 
+                             rule=min(x["lost"] / M.LOSS, x["lost"] / (M.ALONE * rest), x["times"] / M.SPREAD), network=surprise(f, now, u, net, N)))
     return race, rows, len(seen), sum(x["found"] for x in seen.values())
 
 
@@ -86,7 +87,8 @@ if __name__ == "__main__":
     d = pd.DataFrame([r for _, rows, _, _ in done for r in rows])
     new = d[d.race.isin(S.RACES["unseen"])]
     out = dict(labelled_by="the AI assistant, not a person", unseen=figures(new, ["yes"]), unseen_with_unsure_as_yes=figures(new, ["yes", "unsure"]),
-               sorting_the_unseen_laps=dict(rule=round(auc(new.label == "yes", new["rule"]), 3), network=round(auc(new.label == "yes", new.network), 3), lap_loss=round(auc(new.label == "yes", new.loss), 3),
+               sorting_the_unseen_laps=dict(rule=round(auc(new.label == "yes", new["rule"]), 3), network=round(auc(new.label == "yes", new.network), 3),
+                                            lap_loss=round(auc(new.label == "yes", new.loss), 3),
                                             network_better_by=sorts(new, ["yes"], "network", "rule")),
                app=figures(d[d.race.isin(S.RACES["app"])], ["yes"]), app_with_unsure_as_yes=figures(d[d.race.isin(S.RACES["app"])], ["yes", "unsure"]),
                app_races={r: figures(d[d.race == r], ["yes"]) | dict(with_unsure_as_yes=figures(d[d.race == r], ["yes", "unsure"])["finder"]) for r in S.RACES["app"]},

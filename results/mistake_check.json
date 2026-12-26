@@ -1,0 +1,154 @@
+{
+ "labelled_by": "the AI assistant, not a person",
+ "unseen": {
+  "laps": 60,
+  "finder": {
+   "flagged": 2,
+   "labelled": 2,
+   "both": 2
+  },
+  "lap_at_least_0_7_slow": {
+   "flagged": 39,
+   "labelled": 2,
+   "both": 2
+  },
+  "same_corner": 2
+ },
+ "unseen_with_unsure_as_yes": {
+  "laps": 60,
+  "finder": {
+   "flagged": 2,
+   "labelled": 8,
+   "both": 2
+  },
+  "lap_at_least_0_7_slow": {
+   "flagged": 39,
+   "labelled": 8,
+   "both": 7
+  },
+  "same_corner": 2
+ },
+ "sorting_the_unseen_laps": {
+  "rule": 0.991,
+  "network": 0.931,
+  "lap_loss": 0.991,
+  "network_better_by": {
+   "value": -0.06,
+   "low": -0.184,
+   "high": 0.034
+  }
+ },
+ "app": {
+  "laps": 30,
+  "finder": {
+   "flagged": 3,
+   "labelled": 5,
+   "both": 2
+  },
+  "lap_at_least_0_7_slow": {
+   "flagged": 23,
+   "labelled": 5,
+   "both": 5
+  },
+  "same_corner": 0
+ },
+ "app_with_unsure_as_yes": {
+  "laps": 30,
+  "finder": {
+   "flagged": 3,
+   "labelled": 5,
+   "both": 2
+  },
+  "lap_at_least_0_7_slow": {
+   "flagged": 23,
+   "labelled": 5,
+   "both": 5
+  },
+  "same_corner": 0
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "laps": 10,
+   "finder": {
+    "flagged": 3,
+    "labelled": 4,
+    "both": 2
+   },
+   "lap_at_least_0_7_slow": {
+    "flagged": 8,
+    "labelled": 4,
+    "both": 4
+   },
+   "same_corner": 0,
+   "with_unsure_as_yes": {
+    "flagged": 3,
+    "labelled": 4,
+    "both": 2
+   }
+  },
+  "2025-abu-dhabi": {
+   "laps": 10,
+   "finder": {
+    "flagged": 0,
+    "labelled": 0,
+    "both": 0
+   },
+   "lap_at_least_0_7_slow": {
+    "flagged": 7,
+    "labelled": 0,
+    "both": 0
+   },
+   "same_corner": 0,
+   "with_unsure_as_yes": {
+    "flagged": 0,
+    "labelled": 0,
+    "both": 0
+   }
+  },
+  "2025-monaco": {
+   "laps": 10,
+   "finder": {
+    "flagged": 0,
+    "labelled": 1,
+    "both": 0
+   },
+   "lap_at_least_0_7_slow": {
+    "flagged": 8,
+    "labelled": 1,
+    "both": 1
+   },
+   "same_corner": 0,
+   "with_unsure_as_yes": {
+    "flagged": 0,
+    "labelled": 1,
+    "both": 0
+   }
+  }
+ },
+ "all_laps": {
+  "2025-sao-paulo": {
+   "searched": 1032,
+   "flagged": 13
+  },
+  "2024-abu-dhabi": {
+   "searched": 883,
+   "flagged": 9
+  },
+  "2024-monaco": {
+   "searched": 1171,
+   "flagged": 38
+  },
+  "2024-sao-paulo": {
+   "searched": 800,
+   "flagged": 43
+  },
+  "2025-abu-dhabi": {
+   "searched": 1047,
+   "flagged": 11
+  },
+  "2025-monaco": {
+   "searched": 1174,
+   "flagged": 55
+  }
+ }
+}

@@ -398,3 +398,11 @@ seconds slow get faults. Everything else stays, including the circuits, sizes an
 
 **Accepted only if,** on the three development races, the average over causes of the share of real events named right is higher than before, and on the artificial faults of 2023 it loses no more than 3 points. The check on the unseen races and the app's races is then repeated once, and both results are reported. The second
 one is no longer a first look.
+
+**The second version was trained and compared on the development races only.** The average over causes went from 0.41 to 0.43 (first version, three seeds) to 0.43 to 0.48. That is better, but the same table showed four more things that real laps have and the recipes did not. It was not run on the unseen races. A third and last version adds them:
+
+- Telemetry is missing on many real laps with a pit stop or a safety car. In training, missing telemetry only ever meant "not enough evidence". Now a fifth of the cases whose cause the timing data shows (tyre wear, traffic, flags, weather, pit stop) have no telemetry either.
+- A lap into the pits often loses only 1 to 3 seconds, because the stop itself counts for the next lap. Now such laps lose 1 to 9 seconds in training and laps out of the pits 5 to 40 (kept apart: 3 to 5, 9 to 14 and 24 to 32). One pit lap in seven goes in and out at once, and one in seven comes with rain or wet-weather tyres.
+- Traffic costs time in some corners and not in others, so each corner gets its own random share.
+
+The rule stays the same: accepted if better than the first version on real events of the development races and at most 3 points worse on the artificial faults of 2023. Then the check on the unseen races and the app's races is repeated once, whatever it shows.

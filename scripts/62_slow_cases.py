@@ -120,7 +120,7 @@ def build(job):
         at = rng.integers(0, len(keep), EACH)
         cause = causes[0]
         blind = cause == "not enough evidence"  # half of these are a real fault that nobody can see, because the telemetry is missing
-        hide = blind & (np.arange(EACH) % 2 == 0)
+        hide = blind & (np.arange(EACH) % 2 == 0) | (cause in F.SHOWN_BY_TIMING) & (rng.random(EACH) < 0.2)
         w = F.wanted(cause, "train" if size == "pair" else size, EACH, rng)
         laps = F.put_in(causes, base[at], [shapes[i] for i in at], step, w["want"], gain, fall, rng, w["whole"], w["into"])
         if net:

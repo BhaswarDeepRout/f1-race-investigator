@@ -93,7 +93,8 @@ def real(race, namer, picker):
     ok, kind = A.right(p, q).numpy(), np.array([F.CAUSES[i] for i in z["cause"]])
     every = A.right(A.names(namer, q, torch.ones(len(q), A.K)), q).numpy()
     said = np.array([F.CAUSES[i] for i in p.argmax(1)])
-    return dict(slow_laps=int(z["slow_laps"]), events=len(q), right=round(float(ok.mean()), 3), all_ten_checks_right=round(float(every.mean()), 3), checks=round(float(opened.sum(1).mean()), 2),
+    return dict(slow_laps=int(z["slow_laps"]), events=len(q), right=round(float(ok.mean()), 3), all_ten_checks_right=round(float(every.mean()), 3),
+                checks=round(float(opened.sum(1).mean()), 2),
                 average_over_causes=round(float(np.mean([ok[kind == k].mean() for k in sorted(set(kind))])), 3),
                 by_cause={k: dict(events=int((kind == k).sum()), right=round(float(ok[kind == k].mean()), 3), all_ten_checks_right=round(float(every[kind == k].mean()), 3),
                                   usually_said=max(sorted(set(said[kind == k])), key=lambda v: (said[kind == k] == v).sum())) for k in sorted(set(kind))})
