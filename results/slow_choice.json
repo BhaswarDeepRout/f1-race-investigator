@@ -5,107 +5,107 @@
  "seeds": [
   {
    "seed": 0,
-   "seconds": 124,
+   "seconds": 240,
    "cases": 21648,
    "copy_reward": {
-    "value": 0.742,
-    "low": 0.723,
-    "high": 0.761
+    "value": 0.694,
+    "low": 0.671,
+    "high": 0.714
    },
    "better_reward": {
-    "value": 0.766,
-    "low": 0.75,
-    "high": 0.782
+    "value": 0.74,
+    "low": 0.72,
+    "high": 0.757
    },
    "gain": {
-    "value": 0.024,
-    "low": 0.016,
-    "high": 0.032
+    "value": 0.046,
+    "low": 0.036,
+    "high": 0.055
    },
-   "copy_right": 0.878,
-   "better_right": 0.909,
-   "copy_checks": 2.72,
-   "better_checks": 2.85,
-   "all_checks_right": 0.939
+   "copy_right": 0.837,
+   "better_right": 0.902,
+   "copy_checks": 2.85,
+   "better_checks": 3.24,
+   "all_checks_right": 0.923
   },
   {
    "seed": 1,
-   "seconds": 123,
+   "seconds": 241,
    "cases": 21648,
    "copy_reward": {
-    "value": 0.727,
-    "low": 0.707,
-    "high": 0.746
+    "value": 0.715,
+    "low": 0.695,
+    "high": 0.732
    },
    "better_reward": {
-    "value": 0.771,
-    "low": 0.753,
-    "high": 0.788
+    "value": 0.739,
+    "low": 0.722,
+    "high": 0.754
    },
    "gain": {
-    "value": 0.044,
-    "low": 0.032,
-    "high": 0.055
+    "value": 0.025,
+    "low": 0.017,
+    "high": 0.032
    },
-   "copy_right": 0.864,
-   "better_right": 0.913,
-   "copy_checks": 2.74,
-   "better_checks": 2.84,
-   "all_checks_right": 0.941
+   "copy_right": 0.86,
+   "better_right": 0.898,
+   "copy_checks": 2.9,
+   "better_checks": 3.17,
+   "all_checks_right": 0.923
   },
   {
    "seed": 2,
-   "seconds": 124,
+   "seconds": 219,
    "cases": 21648,
    "copy_reward": {
-    "value": 0.742,
-    "low": 0.721,
-    "high": 0.762
+    "value": 0.723,
+    "low": 0.703,
+    "high": 0.739
    },
    "better_reward": {
-    "value": 0.775,
-    "low": 0.757,
-    "high": 0.793
+    "value": 0.739,
+    "low": 0.722,
+    "high": 0.755
    },
    "gain": {
-    "value": 0.033,
-    "low": 0.026,
-    "high": 0.041
+    "value": 0.017,
+    "low": 0.011,
+    "high": 0.022
    },
-   "copy_right": 0.871,
-   "better_right": 0.919,
-   "copy_checks": 2.59,
-   "better_checks": 2.87,
-   "all_checks_right": 0.94
+   "copy_right": 0.862,
+   "better_right": 0.903,
+   "copy_checks": 2.78,
+   "better_checks": 3.27,
+   "all_checks_right": 0.922
   }
  ],
- "middle_seed": 2,
+ "middle_seed": 1,
  "picker": "better",
  "real_events_of_the_development_races": {
   "2019-german": {
    "slow_laps": 594,
    "events": 425,
-   "right": 0.551,
-   "all_ten_checks_right": 0.699,
-   "checks": 1.47,
-   "average_over_causes": 0.438,
+   "right": 0.871,
+   "all_ten_checks_right": 0.856,
+   "checks": 1.52,
+   "average_over_causes": 0.678,
    "by_cause": {
     "flags": {
      "events": 237,
-     "right": 0.401,
-     "all_ten_checks_right": 0.62,
-     "usually_said": "pit stop"
+     "right": 0.903,
+     "all_ten_checks_right": 0.873,
+     "usually_said": "flags"
     },
     "pit stop": {
      "events": 152,
-     "right": 0.914,
-     "all_ten_checks_right": 0.98,
+     "right": 0.993,
+     "all_ten_checks_right": 1.0,
      "usually_said": "pit stop"
     },
     "traffic": {
      "events": 36,
-     "right": 0.0,
-     "all_ten_checks_right": 0.028,
+     "right": 0.139,
+     "all_ten_checks_right": 0.139,
      "usually_said": "braking problem"
     }
    }
@@ -113,27 +113,27 @@
   "2021-hungarian": {
    "slow_laps": 289,
    "events": 146,
-   "right": 0.534,
-   "all_ten_checks_right": 0.541,
-   "checks": 2.83,
-   "average_over_causes": 0.57,
+   "right": 0.747,
+   "all_ten_checks_right": 0.664,
+   "checks": 2.45,
+   "average_over_causes": 0.641,
    "by_cause": {
     "flags": {
      "events": 6,
-     "right": 0.667,
-     "all_ten_checks_right": 0.833,
+     "right": 0.5,
+     "all_ten_checks_right": 0.667,
      "usually_said": "flags"
     },
     "pit stop": {
      "events": 81,
-     "right": 0.568,
-     "all_ten_checks_right": 0.593,
+     "right": 1.0,
+     "all_ten_checks_right": 0.815,
      "usually_said": "pit stop"
     },
     "traffic": {
      "events": 59,
-     "right": 0.475,
-     "all_ten_checks_right": 0.441,
+     "right": 0.424,
+     "all_ten_checks_right": 0.458,
      "usually_said": "traffic"
     }
    }
@@ -141,10 +141,10 @@
   "2023-hungarian": {
    "slow_laps": 359,
    "events": 95,
-   "right": 0.484,
-   "all_ten_checks_right": 0.821,
-   "checks": 1.96,
-   "average_over_causes": 0.434,
+   "right": 0.863,
+   "all_ten_checks_right": 0.895,
+   "checks": 2.11,
+   "average_over_causes": 0.637,
    "by_cause": {
     "flags": {
      "events": 8,
@@ -154,13 +154,13 @@
     },
     "pit stop": {
      "events": 73,
-     "right": 0.534,
-     "all_ten_checks_right": 0.904,
+     "right": 1.0,
+     "all_ten_checks_right": 1.0,
      "usually_said": "pit stop"
     },
     "traffic": {
      "events": 14,
-     "right": 0.143,
+     "right": 0.286,
      "all_ten_checks_right": 0.286,
      "usually_said": "tyre wear"
     }

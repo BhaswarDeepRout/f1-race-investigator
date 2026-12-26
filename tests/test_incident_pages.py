@@ -1,0 +1,205 @@
+"""The five incident features on made-up cases with a known answer, and on the files that the website loads."""
+
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+import torch
+
+from f1ri import agent as A
+from f1ri import faults as F
+from f1ri import gitstore as g
+from f1ri import laps as L
+from f1ri import limits as K
+from f1ri import mistakes as M
+from f1ri import slow as S
+from f1ri import steward as W
+
+WEB, RESULTS = g.ROOT / "web" / "public" / "data", g.ROOT / "results"
+APP = [r["id"] for r in L.races("replay_races")]
+
+
+def read(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+# --- Steward agent and penalty consistency ---
+
+def cases():
+    t0 = pd.Timestamp("2023-03-01")
+    rows = [("a", 0, "collision", 1), ("b", 30, "collision", 0), ("c", 60, "impeding", 1), ("d", 90, "collision", 1), ("e", 90.1, "collision", 0), ("f", 400, "collision", 0)]
+    d = pd.DataFrame([dict(id=i, note_time=t0 + pd.Timedelta(days=n), offence=o, penalty=p, year=2023 + n // 365, weekend="w3" if i in "de" else f"w-{i}") for i, n, o, p in rows])
+    return d.assign(kind="race", many=2, first=False, turn=True, key="x", n_cars=2, **dict.fromkeys(W.SEEN, np.nan))
+
+
+def test_similar_cases_are_older_from_another_weekend_and_for_the_same_offence():
+    d = cases()
+    case = next(d[d.id == "e"].itertuples())
+    assert set(W.similar(case, d).id) == {"a", "b"}  # not d (same weekend), not f (later), not c (another offence)
+
+
+def test_usual_outcome_is_pulled_to_the_average_and_never_leaves_it_for_an_unknown_offence():
+    d = cases()
+    p, n = W.usual(d, ["collision", "never seen"])
+    m = d.penalty.mean()
+    assert n.tolist() == [5, 0] and p[1] == pytest.approx(m)
+    assert p[0] == pytest.approx((2 + W.HOLD * m) / (5 + W.HOLD))
+
+
+@pytest.mark.parametrize("race", APP)
+def test_incident_files_hold_no_text_of_a_document_and_nothing_from_the_future(race):
+    d, year = read(WEB / "races" / f"{race}-stewards.json"), int(race[:4])
+    assert d["before"] == year and d["cases"]
+    allowed = {"id", "session", "lap", "turn", "at", "cars", "offence", "chance", "known", "known_penalties", "older", "older_penalties", "facts",
+               "penalty", "outcome", "t", "link", "official", "similar"}
+    for c in d["cases"]:
+        assert set(c) <= allowed and set(c["facts"] or {}) <= {"closest", "swapped", "gap", "faster"}
+        for q in [c, *c["similar"]]:  # only short words from closed lists, and links to two known places
+            assert all(len(str(v)) < 60 for k, v in q.items() if k not in ("link", "cars", "similar", "facts"))
+            assert q.get("link", "https://www.fia.com/").startswith(("https://www.fia.com/", "https://github.com/TracingInsights/DDocs/blob/"))
+        assert all(q["year"] <= year for q in c["similar"]) and len(c["similar"]) <= d["nearest"]
+        assert c["older_penalties"] <= c["older"] and c["known_penalties"] <= c["known"]
+        assert c["chance"] == pytest.approx((c["known_penalties"] + d["hold"] * d["average"]) / (c["known"] + d["hold"]), abs=0.002)
+
+
+def test_the_steward_agent_uses_the_usual_outcome_unless_it_was_beaten():
+    r = read(RESULTS / "steward_check.json")
+    assert r["model"] == ("regression" if r["regression_better_by"]["low"] > 0 else "usual")
+    assert set(r["app_races"]) == set(APP)
+
+
+# --- Track limits ---
+
+def test_a_deleted_lap_counts_once_and_not_when_it_is_given_back():
+    where = dict(year=2024, event="Test", session="Race")
+    say = ["CAR 1 (VER) TIME 1:20.500 DELETED - TRACK LIMITS AT TURN 4 LAP 7 15:10:00", "CAR 1 (VER) TIME 1:20.500 DELETED - TRACK LIMITS AT TURN 4 LAP 7 15:10:00",
+           "CAR 4 (NOR) TIME 1:21.000 DELETED - TRACK LIMITS AT TURN 9 LAP 8 15:12:00", "CAR 4 (NOR) TIME 1:21.000 WILL BE REINSTATED"]
+    d = K.from_messages(pd.DataFrame([dict(**where, time=pd.Timestamp("2024-01-01") + pd.Timedelta(minutes=i), msg=m) for i, m in enumerate(say)]))
+    assert [(r.car, r.turn, r.time) for r in d.itertuples()] == [(1, 4, 80.5)]
+
+
+@pytest.mark.parametrize("race", APP)
+def test_track_limit_files_add_up(race):
+    d, corners = read(WEB / "races" / f"{race}-limits.json"), {c["name"] for c in read(WEB / "circuits" / f"{race}.json")["corners"]}
+    assert sum(d["years"][race[:4]].values()) == len(d["laps"])
+    assert max(map(int, d["years"])) == int(race[:4]) and min(map(int, d["years"])) >= d["since"]
+    assert {q["turn"] for q in d["laps"]} - {None} <= corners
+
+
+# --- Why is this car slow? ---
+
+N, STEP = 600, 8.0
+
+
+def made_lap():
+    x = np.arange(N)
+    v = 300 - 190 * np.exp(-(((x - 150) / 22) ** 2)) - 120 * np.exp(-(((x - 350) / 22) ** 2)) - 90 * np.exp(-(((x - 520) / 18) ** 2))
+    d = np.diff(v, append=v[-1])
+    return np.column_stack([v, np.where(d < -0.5, 0, 100), (d < -1.5) * 1.0, np.full(N, 6), np.full(N, 11000), np.zeros(N)])
+
+
+@pytest.mark.parametrize("cause", [c for c in F.CAUSES if c not in ("pit stop",)])
+def test_a_recipe_costs_the_time_it_should_and_never_makes_a_lap_faster(cause):
+    lap = made_lap()
+    base, sh = np.stack([lap] * 6), [F.shape(lap, [0.25, 0.585, 0.866], STEP)] * 6
+    gain, fall = F.limits(base[:, :, 0], base[:, :, 1], base[:, :, 2])
+    want = np.array([0.8, 1.0, 1.5, 2.0, 2.5, 3.0])
+    out = F.put_in([cause], base, sh, STEP, want, gain, fall, np.random.default_rng(0))
+    took = (STEP * 3.6 / np.maximum(out[:, :, 0], 15)).sum(1) - (STEP * 3.6 / base[:, :, 0]).sum(1)
+    assert np.all(took > 0) and np.all(took <= want + 0.15)  # lifting is set in places of 8 metres
+    assert np.abs(took - want)[:4].max() < 0.25
+
+
+def test_the_faults_kept_for_testing_are_not_in_training():
+    for sizes in (F.SIZES, F.BIG, F.ENTRY):
+        for a, b in sizes["train"]:
+            assert all(b <= lo or a >= hi for lo, hi in sizes["held out"])
+    for races in (S.RACES["unseen"], S.RACES["app"]):
+        assert all(S.key_of(r)[1] in F.HELD_TRACKS for r in races)
+    made = g.DATA / "shared" / "slow"
+    if made.exists():
+        assert not [f.name for f in made.glob("20??-*.npz") if f.stem.split("-", 1)[1] in F.HELD_TRACKS]
+
+
+def test_the_agent_cannot_see_a_check_before_it_is_opened():
+    rng = np.random.default_rng(0)
+    x = rng.normal(size=(4, F.START + F.WIDTH))
+    c, other = (A.Cases(q, np.ones((4, A.K)), np.zeros(4)) for q in (x, np.c_[x[:, : F.START], rng.normal(size=(4, F.WIDTH))]))
+    none = torch.zeros(4, A.K)
+    assert torch.equal(A.state(c, none), A.state(other, none))
+    one = none.clone()
+    one[:, 2] = 1
+    changed = (A.state(c, one) != A.state(other, one)).any(0)
+    assert int(changed.sum()) == F.CHECKS[F.NAMES[2]]
+
+
+def test_the_check_was_done_on_the_accepted_agent():
+    choice, check = read(RESULTS / "slow_choice.json"), read(RESULTS / "slow_check.json")
+    assert (check["seed"], check["picker"]) == (choice["middle_seed"], choice["picker"])
+    middle = next(s for s in choice["seeds"] if s["seed"] == choice["middle_seed"])
+    assert choice["picker"] == ("better" if middle["gain"]["low"] > 0 else "copy")
+    assert set(check["real_events"]) == {*S.RACES["unseen"], *S.RACES["app"]}
+
+
+# --- Mistake finder ---
+
+class Race:
+    """One driver, one corner that matters, and laps of 600 places."""
+
+    step, corners = STEP, [dict(name=str(i + 1), at=a) for i, a in enumerate((0.25, 0.585, 0.866))]
+
+    def __init__(self, bad):
+        self.good, self.bad = made_lap(), bad
+        self.points = np.zeros((2, N, 6))
+
+    def lap(self, drv, lap):
+        return self.bad if lap == 9 else self.good
+
+    def usual(self, drv, good):
+        return self.good
+
+
+def looked(bad, f=None):
+    f = f or Race(bad)
+    f.bad = bad
+    t = [(STEP * 3.6 / q[:, 0]).sum() for q in (f.good, bad)]
+    r = pd.Series(dict(drv="A", lap=9, time=t[1], loss=t[1] - t[0], good=[1, 2, 3]))
+    return M.look(f, r, {"A": np.full(3, 0.05)})
+
+
+def test_a_sudden_loss_in_one_corner_is_found_there_and_a_slow_lap_is_not():
+    bad = made_lap()
+    bad[340:385, 0] -= 60
+    q = looked(bad)
+    assert q["found"] and q["corner"] == "2"
+    everywhere = made_lap()
+    everywhere[:, 0] *= 0.98
+    assert not looked(everywhere)["found"]
+
+
+def test_braking_much_earlier_is_not_called_a_mistake():
+    late, early = made_lap(), made_lap()
+    for q, first in ((late, 341), (early, 331)):  # 80 metres apart, with the same loss
+        q[340:385, 0] -= 60
+        q[300:350, 2] = np.arange(300, 350) >= first
+    f = Race(None)
+    f.good[300:350, 2] = np.arange(300, 350) >= 341
+    assert looked(late, f)["found"] and not looked(early, f)["found"]
+
+
+def test_labels_say_who_made_them_and_every_word_about_mistakes_says_possible():
+    assert "not a person" in read(RESULTS / "mistake_labels.json")["labelled_by"]
+    assert all(v.startswith("possible") for v in M.KINDS.values())
+
+
+@pytest.mark.parametrize("race", APP)
+def test_slow_and_mistake_files_fit_the_race(race):
+    slow, found, file = (read(WEB / "races" / f"{race}{w}.json") for w in ("-slow", "-mistakes", ""))
+    laps = {d["code"]: len(d["laps"]["time"]) for d in file["drivers"]}
+    assert all(q["lap"] <= laps[q["code"]] for q in [*slow["laps"], *found["laps"]])
+    assert slow["checks"] == F.CHECKS and slow["causes"] == F.CAUSES
+    for q in slow["laps"]:
+        assert q["loss"] >= F.SLOW - 0.005 and len(q["x"]) == F.START + F.WIDTH and len(q["can"]) == A.K
+        assert q["where"] is None or abs(sum(q["where"]) - q["loss"]) < 0.25
+    assert all(q["lost"] >= M.LOSS - 0.005 for q in found["laps"])

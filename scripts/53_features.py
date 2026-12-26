@@ -8,11 +8,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri.gitstore import ROOT
 
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
-FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check")
+FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
+         "slow_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
+ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_check"))
 unseen = [r["published_positions"] for r in R["replay_checks"]["unseen_races"].values()]
 total = sum(r["positions"] for r in unseen)
+REAL = {k: [v["by_cause"][k] for i, v in SL["real_events"].items() if i in SL["unseen"]["races"] and k in v["by_cause"]] for k in ("pit stop", "flags", "weather", "traffic")}
+REAL = {k: (sum(x["events"] for x in v), sum(x["events"] * x["right"] for x in v)) for k, v in REAL.items() if v}
+FAULTS = SL["unseen"]["fault_sizes_never_seen"]
+OPEN = str(FAULTS["on_its_own"]["compared_after"])
+
+
+def points(x):
+    return f"{'−' if x < 0 else '+'}{abs(100 * x):.1f}"
+
+
 STOPS, PAGE, GAME = S["unseen"], S["unseen"]["what_the_page_shows"], S["unseen"]["game"]
 NUMBERS = {
     "replay": dict(right=f"{total - sum(r['wrong'] for r in unseen):,}", all=f"{total:,}"),
@@ -35,10 +47,27 @@ NUMBERS = {
     "strategist": dict(sraces=GAME["races"], gcars=GAME["cases"], gin=round(100 * GAME["within_range"]), gmiss=f"{GAME['place_miss']['value']:.1f}",
                        gstart=f"{GAME['nothing_changes_place_miss']['value']:.1f}",
                        wide=S["widest_range"]),
+    "stewards": dict(stcases=ST["all"]["cases"], stusual=round(100 * ST["usual_auc"]["value"]), stmodel=round(100 * ST["regression_auc"]["value"]), stlow=points(ST["regression_better_by"]["low"]),
+                     sthigh=points(ST["regression_better_by"]["high"]), stansw=round(100 * ST["all"]["answered"] / ST["all"]["cases"]), stright=round(100 * ST["all"]["right_when_answered"]),
+                     stalways=round(100 * ST["all"]["always_no_penalty_on_the_answered"])),
+    "consistency": dict(conear=CO["nearest"], cocases=CO["all"]["cases"], cosim=round(100 * CO["all"]["similar_agree"]), corand=round(100 * CO["all"]["random_agree"]),
+                        colow=points(CO["better_by"]["low"]), cohigh=points(CO["better_by"]["high"])),
+    "slow": dict(slraces=len(SL["unseen"]["races"]), slright=round(100 * FAULTS["on_its_own"]["right"]["value"]), slchecks=f"{FAULTS['on_its_own']['checks']:.1f}",
+                 slplan=round(100 * FAULTS["after"][OPEN]["plan_order"]), sltree=round(100 * FAULTS["after"][OPEN]["decision_tree"]), slall=round(100 * FAULTS["all_checks"]),
+                 slevents=sum(n for n, _ in REAL.values()), slreal=round(100 * sum(k for _, k in REAL.values()) / sum(n for n, _ in REAL.values())),
+                 slkinds=", ".join(f"{100 * k / n:.0f}% of {n} for {name}" for name, (n, k) in REAL.items())),
+    "mistakes": dict(mifound=MI["unseen"]["finder"]["flagged"], miboth=MI["unseen"]["finder"]["both"], milab=MI["unseen"]["finder"]["labelled"],
+                     miwere="was" if MI["unseen"]["finder"]["both"] == 1 else "were",
+                     milap=MI["unseen"]["lap_at_least_0_7_slow"]["flagged"]),
+    "limits": dict(lisess=LI["unseen"]["sessions"], lifound=f"{LI['unseen']['found']:,}", lilisted=f"{LI['unseen']['listed']:,}", lishare=round(100 * LI["unseen"]["share"]),
+                   limore=LI["unseen"]["only_in_messages"]),
 }
 BEATS = {"tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
          "what-if": min(STOPS[k]["better_than_nothing_changes"]["low"] for k in ("every_stop_judged_from_the_whole_race", "every_stop_judged_before_it", "what_the_page_shows")) > 0,
          "strategist": GAME["within_range"] >= 0.75 and GAME["better_than_nothing_changes"]["low"] > 0,
+         "stewards": ST["regression_better_by"]["low"] > 0, "consistency": CO["better_by"]["low"] > 0, "limits": LI["unseen"]["share"] >= 0.95,
+         "mistakes": MI["unseen"]["finder"]["both"] >= MI["unseen"]["finder"]["labelled"] / 2 and MI["unseen"]["finder"]["flagged"] < MI["unseen"]["lap_at_least_0_7_slow"]["flagged"],
+         "slow": min(FAULTS["on_its_own"][k]["low"] for k in ("better_than_tree", "better_than_plan_order")) > 0 and sum(k for _, k in REAL.values()) / sum(n for n, _ in REAL.values()) >= 0.5,
          "replay": total > 0 and sum(r["wrong"] for r in unseen) / total < 0.01, "teammates": C["teammates"]["better_by_s"]["low"] > 0, "ghost": C["ghost"]["better_by_s"]["low"] > 0,
          "strengths": C["strengths"]["halves"]["better_by_s"]["low"] > 0 and C["strengths"]["trap_agreement"]["low"] > 0,
          "pace": P["better_than_plain_s"]["low"] > 0 and P["better_than_moved_s"]["low"] > 0}
@@ -81,6 +110,26 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
                               f"and {v['no_change_s']:.2f} s for no change. The range held {100 * v['within_range']:.0f}% of the real laps."
         HERE[i]["forecast"] += (
             " It should hold 80%, so do not rely on it in this race." if v["within_range"] < 0.7 else "")
+
+    v = ST["app_races"][i]
+    HERE[i]["stewards"] = f"The agent answered {v['answered']} of {v['cases']} incidents and was right in {round(v['answered'] * v['right_when_answered'])} of them. "\
+                          f"Always saying \"no penalty\" would be right in {round(v['answered'] * v['always_no_penalty_on_the_answered'])}."
+    HERE[i]["stewards"] += "" if v["right_when_answered"] > v["always_no_penalty_on_the_answered"] else " Here it is no better than that."
+    v = CO["app_races"][i]
+    HERE[i]["consistency"] = f"For {v['cases']} incidents with enough older cases, similar ones ended the same way in {100 * v['similar_agree']:.0f}%, "\
+                              f"and any with the same offence in {100 * v['random_agree']:.0f}%."
+    HERE[i]["consistency"] += "" if v["similar_agree"] > v["random_agree"] else " Here similar cases say less than that."
+    v = LI["app_races"][i]
+    HERE[i]["limits"] = f"{v['found']} of {v['listed']} lap times on the FIA's lists are on this map."
+    v = MI["app_races"][i]
+    HERE[i]["mistakes"] = f"Of {v['laps']} laps labelled here, {v['finder']['labelled'] or 'none'} looked like a mistake. The finder picked {v['finder']['flagged'] or 'none'}"\
+                          + (f", {v['finder']['both'] or 'none'} of them labelled as one." if v["finder"]["flagged"] else ".")
+    v, faults = SL["real_events"][i], SL["app"]["by_race"].get(i)
+    HERE[i]["slow"] = (f"On artificial faults it is right in {100 * faults['right']['value']:.0f}%. " if faults
+                        else "The track was wet, so no artificial faults could be made here. ")\
+        + f"On {v['events']} real laps with a known cause it is right in {100 * v['right']:.0f}%: "\
+        + ", ".join(f"{100 * k['right']:.0f}% of {k['events']} for {n}" for n, k in v["by_cause"].items()) + "."
+    HERE[i]["slow"] += " Do not rely on it in this race." if v["right"] < 0.5 else ""
 
 out, app = [], {}
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):

@@ -158,12 +158,14 @@ if __name__ == "__main__":
                 print(*q, flush=True)
         sys.exit()
     if sys.argv[1] in ("train", "net"):
-        jobs = [(y, f.stem, None, ("train",), sys.argv[1] == "net") for y in range(2018, 2024) for f in sorted((g.DATA / "points" / str(y)).glob("*.npz")) if f.stem not in F.HELD_TRACKS]
+        years = range(2021 if sys.argv[1] == "net" else 2018, 2024)  # the network needs far longer to read a lap, so it gets fewer seasons
+        files = [(y, f.stem) for y in years for f in sorted((g.DATA / "points" / str(y)).glob("*.npz")) if f.stem not in F.HELD_TRACKS]
+        jobs = [(y, n, None, ("train",), sys.argv[1] == "net") for y, n in files]
     else:
         jobs = [(*S.key_of(r), r, ("train", "held out"), False) for k in ("unseen", "app") for r in S.RACES[k]]
     jobs = jobs[: int(sys.argv[2])] if len(sys.argv) > 2 else jobs
     began, n = time.time(), 0
-    with ProcessPoolExecutor(7) as ex:
+    with ProcessPoolExecutor(5 if sys.argv[1] == "net" else 7) as ex:
         for f in as_completed([ex.submit(build, j) for j in jobs]):
             r = f.result()
             n += r[2]

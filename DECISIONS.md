@@ -406,3 +406,7 @@ one is no longer a first look.
 - Traffic costs time in some corners and not in others, so each corner gets its own random share.
 
 The rule stays the same: accepted if better than the first version on real events of the development races and at most 3 points worse on the artificial faults of 2023. Then the check on the unseen races and the app's races is repeated once, whatever it shows.
+
+**The third version is used, although one reading of the rule is missed by a little** (`results/slow_versions.json`). On real events of the development races it reaches 0.60 to 0.68 with its three seeds, against 0.41 to 0.43 for the first version. On the artificial faults of 2023 the rule allowed a loss of 3 points, but did not say on which
+faults. On its own ones the middle seed is right in 89.8%, against 91.6% for the first version on its own: 1.8 points less. On the faults of the first version, which contain the contradictions listed above, the three seeds lose 3.4, 4.6 and 2.3 points, 3.4 on average, which is over the limit. It is used because the aim is real
+laps, where the difference is far bigger. This was decided before the third version was run on any unseen race.

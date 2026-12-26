@@ -128,7 +128,8 @@ def stewards(x, links, numbers, race, year, key):
         facts = {k: getattr(r, c) for k, c in SHOWN.items()} if np.isfinite(r.closest_m) else None
         out.append(dict(id=r.id, session=r.session, lap=int(r.lap) if np.isfinite(r.lap) else None, turn=turn, at=corners.get(turn), cars=codes(r), offence=r.offence,
                         chance=float(p[0]), known=int(n[0]),
-                        known_penalties=int(past[past.offence == r.offence].penalty.sum()), older=len(older), older_penalties=int(older.penalty.sum()), facts=facts, penalty=bool(r.penalty), outcome=r.outcome,
+                        known_penalties=int(past[past.offence == r.offence].penalty.sum()), older=len(older), older_penalties=int(older.penalty.sum()),
+                        facts=facts, penalty=bool(r.penalty), outcome=r.outcome,
                         t=round(said[0]) if said else None, **doc(r),
                         similar=[dict(year=int(q.year), event=q.event, session=q.session, lap=int(q.lap) if np.isfinite(q.lap) else None, turn=str(q.turns[0]) if len(q.turns) else None,
                                       cars=codes(q),

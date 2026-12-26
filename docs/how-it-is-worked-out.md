@@ -132,3 +132,13 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **In the game,** pace, tyres, traffic and stops are judged again after every lap, from laps up to that one and from earlier seasons. A test changes the rest of the race and checks that the page stays the same.
 - **Not offered:** races in which both dry-weather and wet-weather tyres were used. The track then decides the pace, and the simulation was worse than assuming that nothing changes.
 
+## Incident pages
+
+- **Steward agent:** (penalties for the offence + 5 × average) ÷ (cases of the offence + 5), from earlier seasons. Between 40% and 60% it says that there is not enough evidence. Similar cases and telemetry are shown, but do not move the number.
+- **Similar cases:** same offence, older, from another weekend. The distance adds 1 for another kind of session, 1 for each car more or less, 1 if only one was on the first lap, 0.5 if only one names a turn, 0.25 for each year apart, and for two
+  cars with telemetry the average difference of 8 values, each divided by its usual spread.
+- **Slow lap:** lap time minus the average of the driver's best 6 clean laps on the same kind of tyre within 12 laps, after taking out fuel and track. From 0.8 s it counts as slow.
+- **The agent:** two networks with two hidden layers of 64. One names the cause from the open checks, the other chooses the next check or stops. It first copies a searcher that knows the answer. Then it earns 1 for the right cause and pays 0.05 for each check.
+  The recipes of the artificial faults are in `src/f1ri/faults.py`.
+- **Possible mistake:** one corner, from 200 m before it to 350 m after it, loses at least 0.45 s, 1.8 times as much as any corner that is not next to it, and 4 times the driver's usual spread there. The car is at least 8 km/h slower, and does not brake more than 20 m early.
+- **Track limits:** every lap time that race control deleted, once, without those it gave back.

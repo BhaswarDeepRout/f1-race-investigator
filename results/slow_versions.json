@@ -1,0 +1,26 @@
+{
+ "first 0": {
+  "artificial_2023_of_the_first_version": 0.908,
+  "real_development": 0.43
+ },
+ "first 1": {
+  "artificial_2023_of_the_first_version": 0.916,
+  "real_development": 0.421
+ },
+ "first 2": {
+  "artificial_2023_of_the_first_version": 0.91,
+  "real_development": 0.405
+ },
+ "third 0": {
+  "artificial_2023_of_the_first_version": 0.874,
+  "real_development": 0.68
+ },
+ "third 1": {
+  "artificial_2023_of_the_first_version": 0.87,
+  "real_development": 0.652
+ },
+ "third 2": {
+  "artificial_2023_of_the_first_version": 0.887,
+  "real_development": 0.603
+ }
+}

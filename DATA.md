@@ -37,4 +37,6 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
   sometimes missing.
 - The document repo has no documents for the 2021 Styrian Grand Prix. There are no race control files for the 2018 Australian Grand Prix, and no telemetry for the 2018 Bahrain Grand Prix.
 - Some documents are only partly turned into text. Ones without a readable decision are not used.
+- **Links to FIA documents.** The app links to fia.com where the document was found under its usual address, which worked for every document it needs up to 2024 and for few of 2025. The others link to the copy in the document repo, and the app says so.
+- **Deleted lap times** come from race control messages, which name car, turn and time from 2020. The FIA's own lists are read only to check them.
 - **2026 is locked.** Only lists of file names have been fetched, and the 2026 names were not read.

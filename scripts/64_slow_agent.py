@@ -1,6 +1,7 @@
 """Trains the agent behind "why is this car slow?" on this laptop and compares it. No GPU.
 
     python scripts/64_slow_agent.py choose   three seeds on 2018 to 2022, compared on 2023: copying against reinforcement learning. Saves the networks to f1data and results/slow_choice.json
+    python scripts/64_slow_agent.py export   the two networks for the website, and 200 cases with Python's answers to test the browser with
     python scripts/64_slow_agent.py check    the unseen races, the three of the app and real events. Writes results/slow_check.json
 """
 
@@ -122,7 +123,37 @@ def compared(c, race, namer, picker, copy, forest):
                                          true_and_said=share(said[is_none]) if is_none.any() else None))
 
 
+def export():
+    """The networks with 4 decimals, and what they answer on 100 artificial faults of unseen races and 100 real laps of the app."""
+    choice = json.loads((g.ROOT / "results" / "slow_choice.json").read_text(encoding="utf-8"))
+    two = nets(choice["middle_seed"], choice["picker"])
+    for n in two:
+        for p in n.parameters():
+            p.data = torch.tensor(np.round(p.detach().double().numpy(), 4), dtype=torch.float64)
+    layers = [[dict(w=v.weight.detach().numpy().ravel().round(4).tolist(), b=v.bias.detach().numpy().round(4).tolist()) for v in (n.a, n.b, n.c)] for n in two]
+    brain = dict(checks=F.CHECKS, causes=F.CAUSES, opening=F.START, hidden=A.HIDDEN, namer=layers[0], picker=layers[1])
+    (g.ROOT / "web" / "public" / "data" / "slow-agent.json").write_text(json.dumps(brain, separators=(",", ":")), encoding="utf-8", newline="\n")
+    made, _, _ = load([CASES / f"{r}.npz" for r in S.RACES["unseen"]])
+    x, can = [made.x.numpy()], [made.can.numpy()]
+    for r in S.RACES["app"]:
+        z = np.load(CASES / "real" / f"{r}.npz")
+        x, can = [*x, z["x"]], [*can, z["can"]]
+    rng, out, cut = np.random.default_rng(4), [], len(made)
+    x, can = np.concatenate(x).astype(float).round(2), np.concatenate(can)
+    at = np.r_[rng.choice(cut, 100, False), cut + rng.choice(len(x) - cut, 100, False)]
+    c = A.Cases(x[at], can[at], np.zeros(200))
+    c.x, c.can = torch.tensor(x[at]), torch.tensor(can[at], dtype=torch.float64)
+    opened, p = A.run(two[1], two[0], c)
+    for i in range(200):
+        out.append(dict(x=x[at[i]].tolist(), can=[int(v) for v in can[at[i]]], opened=[int(k) for k in torch.nonzero(opened[i])[:, 0]],
+                        cause=int(p[i].argmax()), chance=round(float(p[i].max()), 5)))
+    (g.ROOT / "results" / "slow_browser_cases.json").write_text(json.dumps(out, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    print("networks and 200 cases written")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "export":
+        export()
     if sys.argv[1] == "choose":
         with ProcessPoolExecutor(3) as ex:
             seeds = list(ex.map(one_seed, SEEDS))
@@ -141,7 +172,8 @@ if __name__ == "__main__":
             files = [CASES / f"{r}.npz" for r in S.RACES[group] if (CASES / f"{r}.npz").exists()]
             c, race, size = load(files)
             single = c.cause == c.also
-            out[group] = dict(races=[f.stem for f in files], fault_sizes_seen=compared(c[single & torch.tensor(size == "train")], race[single.numpy() & (size == "train")], namer, picker, copy, forest),
+            out[group] = dict(races=[f.stem for f in files],
+                              fault_sizes_seen=compared(c[single & torch.tensor(size == "train")], race[single.numpy() & (size == "train")], namer, picker, copy, forest),
                               fault_sizes_never_seen=compared(c[single & torch.tensor(size == "held out")], race[single.numpy() & (size == "held out")], namer, picker, copy, forest),
                               tyre_wear_and_traffic_together=compared(c[~single], race[~single.numpy()], namer, picker, copy, forest))
             if group == "app":

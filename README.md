@@ -203,7 +203,9 @@ Rules and choices are in [DECISIONS.md](DECISIONS.md), sources and licences in [
 
 - Before 2022, most notes do not say what the offence was, and many investigations were never noted first. The steward models are fitted on 2022 onwards.
 - Some noted incidents have no outcome that could be matched with certainty. They are left out, not guessed.
-- The link samples were read by the AI assistant that wrote the code, not by an independent person.
+- The link samples were read by the AI assistant that wrote the code, not by an independent person. It also labelled the 90 laps of the mistake finder.
+- "Why is this car slow?" learned from faults that were put into normal laps. Being right about these proves nothing about real races, so it is also compared with real laps on which the timing data shows the cause.
+- A warning and a reprimand count as a penalty wherever this project speaks of one.
 
 ## Run it
 
@@ -226,6 +228,9 @@ and `43_fingerprint.py` with `settings`, `score` and `pedals` in that order. Its
 The website needs Node 22 or later. Its data is already in `web/public/data`. To make it again, run `20_fetch_races.py`, once more with `--unseen`,
 then `21` to `24`, `33`, `25` to `32`, and `50` to `56`, with `53_features.py` last. `50` and `54` take `settings` or `check`, `54` and `56` write the website's files with `app`, `56` first needs `rows`,
 and `32_missing_limit.py` runs once more with `--unseen`. The race simulation is checked with `node tools/check-strategy.mjs check` in `web`.
+
+For the incident pages, run `60_full_points.py`, `62_slow_cases.py` with `real`, `train` and `test`, `64_slow_agent.py` with `choose`, `check` and `export`, `63_incident_checks.py`, `65_mistake_check.py`,
+and `66_incident_data.py`, first with `links`. `61_label_laps.py` draws the laps that were labelled by eye. The agent trains on a laptop in about three minutes.
 
 ```powershell
 cd web
