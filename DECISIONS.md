@@ -280,3 +280,30 @@ predicted. It must beat the plain average lap time. A harder comparison is repor
 - **Pages that compare two drivers' race laps also show true race pace.** On the teammate page the two measures "disagree" when they point opposite ways and at least one of them is clear (its 95% range leaves out zero), or when one is clear and the other is not and
   is less than half as large. Then that is said first. In the replay it appears only when the race has ended, because it uses the whole race.
 
+### 2026-12-26, Milestone 5, batch 2: fixed before the checks on unseen races
+
+**Unseen races.** Every setting below was chosen on 2022 and 2023, with 2019 to 2021 as "earlier seasons". The checks use all races of 2024 and 2025 except the three in the app. Knowledge about earlier seasons always comes from before the season of the race.
+Only lap and pit stop tables are used.
+
+**A dry race** is one in which nobody used a wet-weather tyre. In any other race the track changes faster than the tyres, so no tyre wear is reported and nothing is forecast.
+
+**Tyre management.** Question: whose tyres wear faster or slower than the field's? The race is fitted again without the driver, so the effect of fuel and track never comes from the stint that is looked at. What is left over a stint of at least 6 clean laps and 5
+laps of tyre age is the driver's own wear, against the field's line for the same kind of tyre. In 2022 and 2023, a driver's first stints said nothing about the last one (correlation -0.01). Over a season there was a weak link, so the feature shows the season so far, pulled
+strongly towards the field (drivers differ by 0.05 seconds for 10 laps, one stint by 0.3). Check: at least 4 earlier stints of the season predict the driver's wear in the next race. It must beat the same line for every driver, over races. If it does not, the
+page says that we could not show that drivers differ.
+
+**Tyre-wear forecast.** Question: how will the lap time move over the next 10 laps on these tyres? From 4 clean laps in a stint, with only what was known at the end of that lap. Compared: the straight-line trend of the stint (the baseline), no change from the last three laps, a
+ridge regression, and LightGBM on the same inputs (100 trees). The ridge regression must beat the straight line. LightGBM replaces it only if the 95% range of its gain over races stays above zero. The range holds 8 of 10 laps and comes from the misses on the last season before the
+race, predicted from the seasons before that one. The page splits the change into tyres and fuel, with the fuel effect of earlier seasons.
+
+**Pit crew and strategy.** Question: which team loses least time in the pit lane? Time from pit entry to pit exit, never called a stop time, against the middle normal stop of the same race. Not normal: the first stop after a time penalty, a stop within 10 seconds of a
+teammate's, and one more than 10 seconds over the middle. A team's figure is its middle stop of the season so far, pulled towards the field as if there were 16 ordinary stops more. Check: it predicts the team's next race. It must beat the field average.
+
+**"What if they'd pitted earlier?"** Question: where would a car have finished with another plan? One car is simulated and all others keep the times they really drove. Pace, wear and traffic come from the race itself, passing from how often faster cars got by at that circuit
+in earlier seasons. Check: every normal stop on a clear track of a car that reached the flag. From the lap before the stop, the real plan is driven to the end. Its finishing place must be closer to the real one than "nothing changes from the order before the stop".
+Reported twice: with pace judged from the whole race, as on the page, and with pace and tyres judged only from the laps before the stop. Only legal plans are offered. Races in which both dry-weather and wet-weather tyres were used are not offered, because the track then decides the
+pace: in 2022 and 2023 those were off by about five places.
+
+**Beat the strategist.** Question: can you do better with only what was known on that lap? The same simulation, but pace, tyres, traffic and stops are judged again at every lap from laps up to that one. Check: driving the real plan must give the real result within the range of
+8 out of 10 runs, about 8 out of 10 times. How much runs differ (0.25 seconds in pace, 0.42 a lap, 42% in wear) was chosen for that on 2022 and 2023. A test changes everything after a lap and checks that nothing on the page changes.
+

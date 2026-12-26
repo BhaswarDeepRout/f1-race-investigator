@@ -1,0 +1,9 @@
+{
+ "why": "What a legal strategy needs in the races of the app. Tyres changed during a red flag count as a new set but cost no pit stop.",
+ "dry": "At least two kinds of dry-weather tyre, unless wet-weather tyres were used.",
+ "races": {
+  "2024-sao-paulo": { "kinds": 1, "sets": 1, "words": "It rained, so no change of tyres was required." },
+  "2025-abu-dhabi": { "kinds": 2, "sets": 2, "words": "A dry race needs at least two kinds of dry-weather tyre." },
+  "2025-monaco": { "kinds": 2, "sets": 3, "words": "Monaco 2025 required at least three sets of tyres, of at least two kinds." }
+ }
+}

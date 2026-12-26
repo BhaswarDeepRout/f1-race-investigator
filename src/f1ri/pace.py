@@ -21,8 +21,8 @@ def parts(d: pd.DataFrame, laps: int, tyres: list[str]) -> dict[str, np.ndarray]
     return dict(lap=lap, tyre=np.concatenate([kind, kind * age[:, None] / 10], 1), traffic=np.stack([gap < NEAR[0], (gap >= NEAR[0]) & (gap < NEAR[1])], 1).astype(float))
 
 
-def solve(y: np.ndarray, who: np.ndarray, drivers: int, p: dict, smooth: float, hold: float) -> dict:
-    """Least squares with two gentle pulls: the lap effect towards a straight line without sudden steps, tyres and traffic towards no effect."""
+def solve(y: np.ndarray, who: np.ndarray, drivers: int, p: dict, smooth: float, hold: float, prior: np.ndarray | None = None) -> dict:
+    """Least squares with two gentle pulls: the lap effect towards a straight line without sudden steps, tyres and traffic towards no effect, or towards `prior`."""
     D = np.zeros((len(y), drivers))
     D[np.arange(len(y)), who] = 1
     X = np.concatenate([D, p["lap"], p["tyre"], p["traffic"]], 1)
@@ -33,6 +33,8 @@ def solve(y: np.ndarray, who: np.ndarray, drivers: int, p: dict, smooth: float, 
                            np.concatenate([np.zeros((k, drivers + n)), np.eye(k) * hold], 1), np.concatenate([np.zeros((n, drivers)), np.eye(n) * 0.05, np.zeros((n, k))], 1)])
     usual = np.median(y)
     A, goal, m = np.concatenate([X, pull]), np.r_[y - usual, np.zeros(len(pull))], p["tyre"].shape[1]
+    if prior is not None:  # what earlier seasons say about these tyres and about traffic
+        goal[len(y) + len(bend) + 1 : len(y) + len(bend) + 1 + k] = prior * hold
     # Older tyres and a car ahead never make a car faster. Where the laps seem to say so, something else changed, such as the rain, and the effect is left out.
     use, floor = np.ones(A.shape[1], bool), np.r_[np.arange(drivers + n + m // 2, drivers + n + m), np.arange(drivers + n + m, A.shape[1])]
     while True:
