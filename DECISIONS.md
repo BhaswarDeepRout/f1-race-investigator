@@ -442,3 +442,41 @@ the development races were looked at for them.
 - **Reported apart:** the facts are true by the rule that defines them, so they are never counted as a success. The network's own score is on artificial faults, and on real laps with a known cause that it was not told (`results/slow_page_check.json`).
 - **Too few cases to tell:** a check with fewer than 10 real positive cases neither passes nor fails. The mistake finder has 2 among its unseen laps, so its state changes from passed to this.
 - **Who got the penalty:** taken from race control's message, or from the car that the decision document is about. If the two disagree or neither names a car, the page says that the source does not make it clear. One link was corrected: for Norris and Tsunoda at Abu Dhabi 2025 it led to the document that cleared Norris.
+
+### 2026-12-27, Milestone 5, batch 4: fixed before the checks on unseen races
+
+**Driver fingerprint.** Question: can one corner of telemetry tell who is driving? The network trained from scratch and its saved score of Milestone 4 are used as they are: 48.8% of 49,828 corners of 2024 and 2025, against 25.8% for LightGBM and against guessing the team and then tossing a coin. Nothing is trained or scored again, and nothing is chosen from these seasons.
+The page shows the answers saved then, the average of three runs, for every corner that was read in the app's races. They were worked out on a laptop beforehand, so no network is sent to the browser. For each app race, the share of right answers, the share for the teammate question and LightGBM's share are taken from the same saved answers and only reported.
+
+- **Least needed:** a driver with at least 5 race weekends in the two seasons before. Newcomers get no answer, and the page says so.
+- The page says that the network knows a driver in a familiar car, not a driving style, and that it cannot rule out small differences between the two cars of a team.
+
+**Find similar laps.** Question: which laps by other drivers look most like this one? Both speed traces are compared every 8 metres, after taking out what the middle car did within 3 laps on the same kind of tyre (dry or wet). The distance is the root mean square of what is left, in km/h. The 5 closest are shown.
+
+- **Not only because of the car, driver or weather:** a match must be by another driver in another team, and both laps on dry or both on wet-weather tyres. What the field did at that time is taken out, so a drying track or a lighter car does not make laps alike.
+- **Chosen on 2022 and 2023** (44 races): four distances were compared by how alike the official sector times of the matches are, each sector against the lap's own average, so that laps lose time in the same place. The typical difference is 0.155 s, against 0.174 s without taking out the field, 0.161 s without the level of speed, and 0.267 s for random laps.
+  Sector times and pedals are not read by the distance.
+- **Check:** all races of 2024 and 2025 without the app's. The 5 closest laps must be more alike in that sector balance than 5 random allowed laps of the same race, with a 95% range over races above zero. Also reported against the 5 laps with the closest lap time, and for full throttle and braking at the same places. The three app races are reported alone, with all their laps.
+- **Least needed:** both laps with at most 10% missing readings and all three sector times, and at least 20 laps to choose from. The telemetry network is not tried in this round.
+
+**Perfect lap.** Question: how fast would a driver's own best sectors be together? The best official time of each sector in one session, qualifying or race, never mixed, added up. It is called a best case. A lap that race control deleted still counts for its sectors, as on the FIA's lists, and is marked.
+
+- **Developed on** the 2018 weekends of Abu Dhabi, Australia and Austria, where all values of the FIA's lists of best sector times agree. **Check:** the other 2018 weekends, qualifying and race, the only season for which these lists are in the document repo. At least 99% of the values must agree to the thousandth.
+- **App races:** no such lists exist. There, each driver's best lap in the session is compared with the FIA's classification.
+- **Least needed:** one whole lap and at least one time in every sector.
+
+**Driver progress.** Question: has a driver moved closer to or further ahead of the teammate over the seasons? For each race, not sprints, the difference in true race pace to the teammate of that race, in percent of the lap time. Both need at least 10 used laps. A season's figure is the middle of its races, with at least 5 races, and its 95% range comes from
+drawing whole races again, so each race counts once.
+
+- **Check:** the figures of 2024 and 2025 are predicted from a straight line through the driver's earlier seasons, at least 3 of them from 2018 on, and from the same seasons in every other order. Progress is shown to exist only if the real order misses by less than the shuffled ones, with a 95% range over drivers above zero. Otherwise the page says that no progress
+  could be shown. The average of the earlier seasons is reported beside it.
+- **App races:** the difference in that race against the season so far, and against "level with the teammate".
+- The teammate changes too, so a change can come from either of them. The fingerprint is never used here. No words about a person's character.
+
+**Pressure and rain.** Question: does a driver gain or lose time with a car close behind, in the last 10 laps, or in the rain? Everything is measured on clean laps after true race pace has taken out tyres, fuel, track and traffic, against the driver's own other laps of the same race.
+
+- **Car close behind:** another car began the lap less than 1 second behind. **Last 10 laps:** of the race distance. At least 3 such laps and 5 others in a race. **Rain:** the difference to the teammate on laps that both drove on wet-weather tyres, at least 5, minus the difference to the same teammate in the dry races of that season.
+- One figure for each race. The figure of a driver is the average over races, with at least 5 races (3 for rain), and its range comes from drawing whole races again. The teammate of the same season is shown beside it.
+- **Check, for each of the three:** the figure in each race of 2024 and 2025 is predicted in three ways: the driver's own normal laps (no change), the field's average change in earlier seasons, and the driver's own change in earlier seasons, pulled towards the field as if there were 10 average races more (chosen beforehand, not tried out). The driver's own change counts as shown
+  only if it beats both others with a 95% range over races above zero. Otherwise the page says that no difference between drivers could be shown.
+- **App races:** the same figures for that race alone.
