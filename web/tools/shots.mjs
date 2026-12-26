@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const OUT = join(homedir(), "f1data", "preview", "milestone3c"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
+const OUT = join(homedir(), "f1data", "preview", "milestone5-batch1"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" }), problems = [];
 const sizes = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
@@ -16,7 +16,7 @@ async function open(size, hash, race) {
   page.on("console", (m) => m.type() === "error" && problems.push(`${size} ${hash}: ${m.text()}`));
   page.on("pageerror", (e) => problems.push(`${size} ${hash}: ${e.message}`));
   await page.goto(URL + hash);
-  await page.waitForSelector("canvas");
+  await page.waitForSelector("canvas, .paces");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
   return page;
@@ -98,6 +98,22 @@ for (const [name, id, a, b] of [["norris-piastri", "2024-sao-paulo", "NOR", "PIA
     for (let i = 1; i < zooms; i++) { await p.locator(".zoom button").nth(i).click(); await p.waitForTimeout(750); if (size === "desktop" || i === 2) await shot(p, `pair-${name}-${size}-zoom${i}`); }
     await p.context().close();
   }
+}]);
+// The feature pages, each on one of the three races, whole page and first screen.
+const FEATURES = [["teammates", "drivers/teammates/2025-abu-dhabi?d=NOR", null], ["strengths", "constructors/strengths/2025-monaco?", "Medium corners"], ["pace", "drivers/pace/2024-sao-paulo", "Take them out one by one"], ["ghost", "drivers/ghost/2025-monaco?d=NOR&vs=then LEC", "Start both"], ["replay-words", "replay/2024-sao-paulo?lap=45&d=OCO", "Play"]];
+for (const size of ["desktop", "phone"]) for (const [name, hash, act] of FEATURES) jobs.push([`feature-${size}-${name}`, async () => {
+  const p = await open(size, `#/${hash}`);
+  await shot(p, `${size}-${name}-1`);
+  await p.screenshot({ path: join(OUT, `${size}-${name}-2-whole.png`), fullPage: true });
+  if (act) {
+    await press(p, act);
+    await p.waitForTimeout(name === "ghost" ? 9000 : 1750);
+    await shot(p, `${size}-${name}-3-moving`);
+  }
+  // Nothing may stick out to the side.
+  const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  if (wide > 0) problems.push(`${size} ${name}: ${wide} px too wide`);
+  await p.context().close();
 }]);
 const todo = jobs.filter(([n]) => n.includes(only));
 await Promise.all(todo.map(([n, f]) => f().catch((e) => problems.push(`${n}: ${e.message.split("\n")[0]}`))));

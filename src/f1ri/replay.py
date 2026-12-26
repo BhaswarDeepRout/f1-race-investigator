@@ -125,6 +125,15 @@ def holes(t: np.ndarray, real: np.ndarray, longest: float = 0.6) -> list[tuple[i
     return [(int(a), int(b), x, y) for a, b, x, y in ends if t[b] - t[a] > longest]
 
 
+HOLE = 0.6  # seconds without a real reading that count as missing
+LIMIT = 0.10  # a lap with a larger share missing is not compared with others; chosen and checked in results/missing_limit.json
+
+
+def missing_share(t: np.ndarray, real: np.ndarray, lap_time: float) -> float:
+    """Share of the lap's time that lies in holes longer than HOLE."""
+    return float(sum(min(t[b], lap_time) - t[a] for a, b, *_ in holes(t, real, HOLE) if t[a] < lap_time) / lap_time)
+
+
 def rebuild(t: np.ndarray, speed: np.ndarray, real: np.ndarray, metres: np.ndarray, measured: np.ndarray, longest: float | None = None) -> np.ndarray:
     """Speed with its long holes filled from the car's measured positions instead of a straight line.
 
@@ -183,7 +192,7 @@ def lap_trace(d, share: np.ndarray, r, sectors: list[float], official: float) ->
     if splits:
         places = pin(places, t, splits, sectors)
     gaps = [[round(float(places[a]), 4), round(float(places[b]), 4)] for a, b, *_ in holes(t, real)]
-    return dict(speed=trace(places, v), splits=splits, gaps=gaps, places=places, filled=v, real=real)
+    return dict(speed=trace(places, v), splits=splits, gaps=gaps, places=places, filled=v, real=real, missing=missing_share(t, real, r.time))
 
 
 def pack_speed(v: np.ndarray) -> str:
@@ -198,11 +207,17 @@ def unpack_speed(text: str) -> np.ndarray:
     return np.frombuffer(base64.b64decode(text), "<u2") * STEP
 
 
-def best_laps(laps) -> list:
-    """Laps that were the driver's fastest so far when they were set. Lap 1 starts from a standstill behind the line, so it is not compared."""
-    best, out = np.inf, []
+def best_laps(laps, usable=None) -> tuple[list, list]:
+    """Laps that were the driver's fastest so far when they were set, and laps that would have been but cannot be compared (not in `usable`).
+
+    Lap 1 starts from a standstill behind the line, so it is not compared.
+    """
+    best, out, left = np.inf, [], []
     for r in laps.sort_values("lap").itertuples():
         if r.lap > 1 and r.finished and r.time < best:
+            if usable is not None and int(r.lap) not in usable:
+                left.append(int(r.lap))
+                continue
             best = r.time
             out.append(int(r.lap))
-    return out
+    return out, left

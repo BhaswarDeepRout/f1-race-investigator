@@ -1,0 +1,75 @@
+import { useEffect, useMemo, type ReactNode } from "react";
+import features from "../lib/features.json";
+import type { Circuit, HomeRace } from "../lib/data";
+import { featureLink, type Page } from "../lib/route";
+import { keep, recall } from "../lib/settings";
+import { lineUp, Outline, RacePicker, RACES, useData } from "./bits";
+
+export type Shown = { race: HomeRace; circuit: Circuit; people: ReturnType<typeof lineUp> };
+type Id = keyof typeof features;
+const start = (race: string | null) => race ?? recall("race") ?? RACES[0][0];
+
+/** What every feature page needs: the race, its circuit as raced that year, and everyone in it. */
+export function useShown(race: string | null): Shown | null {
+  const id = start(race), races = useData<HomeRace[]>("home.json"), circuit = useData<Circuit>(`circuits/${id}.json`), it = races?.find((r) => r.id === id);
+  const people = useMemo(() => (it ? lineUp(it.year, it.teams) : null), [it]);
+  return it && circuit && people ? { race: it, circuit, people } : null;
+}
+
+/** The frame of a feature page: question, answer in words, the feature itself, a red band with facts, and how far to trust it. */
+export function Feature({ id, race, title, say, children, facts, notes }: {
+  id: Page; race: string | null; title: string; say: ReactNode; children: ReactNode; facts?: { value: ReactNode; label: string; mark?: ReactNode }[]; notes?: ReactNode;
+}) {
+  const at = start(race), f = features[id];
+  useEffect(() => { keep("race", at); }, [at]);
+  useEffect(() => { document.title = `${f.name} | Race Investigator`; }, [f]);
+  return (
+    <>
+      <div className="in page feature">
+        <div className="head">
+          <div>
+            <h1 className="title">{title}</h1>
+            <p className="lead said" aria-live="polite">{say}</p>
+          </div>
+          <RacePicker chosen={at} choose={(r) => { location.hash = featureLink(id, r); }} />
+        </div>
+        {children}
+      </div>
+      {facts && (
+        <div className="strip">
+          <div className="in">{facts.map((x) => <div key={x.label}><b>{x.value}</b><span>{x.label}</span>{x.mark}</div>)}</div>
+        </div>
+      )}
+      <Trust id={id} race={at} notes={notes} />
+    </>
+  );
+}
+
+/** The check against a known fact, the least it needs, its main weakness, and two related features. */
+export function Trust({ id, race, notes }: { id: Id; race: string; notes?: ReactNode }) {
+  const f = features[id];
+  return (
+    <section className="block trust">
+      <div className="in">
+        <h2>How far to trust it</h2>
+        <dl>
+          <div><dt>How it was checked</dt><dd>{f.check}</dd></div>
+          <div><dt>What it needs</dt><dd>{f.least}</dd></div>
+          <div className="weak"><dt>Main weakness</dt><dd>{f.weakness}</dd></div>
+        </dl>
+        {notes && <div className="notes">{notes}</div>}
+        <nav className="next" aria-label="Related">
+          {f.related.map((r) => <a key={r} className="b dark" href={featureLink(r, race)}>{features[r as Id].name}</a>)}
+        </nav>
+      </div>
+    </section>
+  );
+}
+
+/** The title and the circuit come first, then the data. */
+export const Loading = ({ race, title }: { race: string | null; title: string }) => (
+  <div className="in page feature">
+    <div className="head"><h1 className="title">{title}</h1></div>
+    <div className="wait" role="status"><Outline id={start(race)} />Loading</div>
+  </div>
+);

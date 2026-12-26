@@ -1,4 +1,4 @@
-"""Draw the circuit of every race on the calendar and every replay race, from that weekend's own position data, and save it for the website."""
+"""Draw the circuit of every race on the calendar, every replay race and every race used only for checks, from that weekend's own position data, and save it for the website."""
 
 import json
 import re
@@ -78,7 +78,8 @@ def build(job):
 if __name__ == "__main__":
     calendar = json.loads((g.ROOT / "configs" / "calendar.json").read_text(encoding="utf-8"))
     races = json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8"))
-    jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races])
+    unseen = json.loads((g.ROOT / "configs" / "check_races.json").read_text(encoding="utf-8"))["races"]
+    jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races + unseen])
     assert max(y for y, _ in jobs) <= 2025, "2026 is locked"
     (OUT / "circuits").mkdir(parents=True, exist_ok=True)
     KEEP.mkdir(exist_ok=True)

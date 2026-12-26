@@ -1,4 +1,4 @@
-// Frame rates, loading and behaviour of the built site: node tools/measure.mjs. Needs `npm run preview -- --port 4173`. Writes results/site_checks.json.
+// Frame rates, loading and behaviour of the built site: node tools/measure.mjs frames, then node tools/measure.mjs behaviour. Needs `npm run preview -- --port 4173`. Writes results/site_checks.json.
 // Frame rates are measured in a real browser window on this computer, so windows open for about a minute.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -6,7 +6,9 @@ import { gzipSync } from "node:zlib";
 import { chromium } from "playwright-core";
 
 const URL = "http://127.0.0.1:4173/f1-race-investigator/";
-const real = await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
+const part = process.argv[2] ?? "all", RESULT = "../results/site_checks.json", before = JSON.parse(readFileSync(RESULT, "utf8"));
+const rate = {}, loading = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost"], began = Date.now();
+const real = part === "behaviour" ? null : await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
 const press = (page, name) => page.getByRole("button", { name, exact: typeof name === "string" }).first().click();
 
 async function start(browser, options, hash, slower = 1) {
@@ -19,7 +21,7 @@ async function start(browser, options, hash, slower = 1) {
     window.__raw = ask;
   });
   await page.goto(URL + hash);
-  await page.waitForSelector("canvas");
+  await page.waitForSelector("canvas, .paces");
   await page.waitForTimeout(1500);
   if (slower > 1) await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: slower });
   await page.waitForTimeout(slower > 1 ? 1500 : 300);
@@ -38,7 +40,7 @@ async function frames(page, ms, act) {
   const slowest = d.slice(Math.floor(d.length * 0.95));
   return { fps: one((1000 * d.length) / (r.f.at(-1) - r.f[0])), slowest_5_percent_fps: one(1000 / (slowest.reduce((a, b) => a + b, 0) / slowest.length)), drawing_ms: one(w.reduce((a, b) => a + b, 0) / Math.max(1, w.length)), drawing_ms_slowest_5_percent: one(at(w, 0.95)) };
 }
-const rate = {};
+if (real) {
 const blank = await (await real.newContext({ viewport: { width: 1440, height: 850 } })).newPage();
 await blank.evaluate(() => { window.__raw = requestAnimationFrame.bind(window); window.__work = []; });
 rate["empty page, for comparison"] = await frames(blank, 1500, async () => {});
@@ -58,6 +60,12 @@ for (const [name, options, slower] of [
   await p.locator("#telemetry .who").scrollIntoViewIfNeeded();
   r["zoom in the telemetry chart"] = await frames(p, 500, () => press(p, "Turns 4 and 5"));
   await p.context().close();
+  p = await start(real, options, "#/drivers/ghost/2025-monaco?d=NOR", slower);
+  r["ghost lap"] = await frames(p, 2500, () => press(p, "Start both"));
+  await p.context().close();
+  p = await start(real, options, "#/drivers/pace/2025-abu-dhabi", slower);
+  r["race pace, rows changing places"] = await frames(p, 700, () => press(p, "Plain average"));
+  await p.context().close();
   p = await start(real, options, "", slower);
   r["speed wall turning"] = await frames(p, 2000, async () => {});
   r["track to trace"] = await frames(p, 1200, () => press(p, "Unroll the lap"));
@@ -66,11 +74,12 @@ for (const [name, options, slower] of [
   await p.context().close();
 }
 await real.close();
+}
 
+if (part !== "frames") {
 const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 // Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
-const loading = {};
-await Promise.all([["home", ""], ["replay", "#/replay/2024-sao-paulo"]].map(async ([name, hash]) => {
+await Promise.all([["home", ""], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"]].map(async ([name, hash]) => {
   const ctx = await hidden.newContext(phone), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
   await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 94_000 });
@@ -79,12 +88,30 @@ await Promise.all([["home", ""], ["replay", "#/replay/2024-sao-paulo"]].map(asyn
   await page.goto(URL + hash, { waitUntil: "commit" });
   await page.waitForSelector("h1");
   const title = Date.now() - began;
-  await page.waitForFunction(() => { const c = document.querySelector("canvas"); if (!c || !c.width) return false; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4 * 97) if (d[i] > 200) return true; return false; });
+  await page.waitForFunction(() => { if (document.querySelector(".paces li")) return true; const c = document.querySelector("canvas"); if (!c || !c.width) return false; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4 * 97) if (d[i] > 200) return true; return false; });
   loading[name] = { title_ms: title, circuit_visible_ms: Date.now() - began };
   await ctx.close();
 }));
 
-const behaviour = {};
+/** Every team, driver, step and ghost of a feature in one race: no error, and never a half-filled sentence or number. */
+async function through(page, id) {
+  const ctx = await hidden.newContext({ viewport: { width: 1440, height: 900 } }), p = await ctx.newPage(), bad = [];
+  p.on("console", (m) => m.type() === "error" && bad.push(m.text()));
+  p.on("pageerror", (e) => bad.push(e.message));
+  await p.goto(`${URL}#/${page}/${id}`);
+  await p.waitForSelector(".trust");
+  const seen = await p.evaluate(async () => {
+    const wait = () => new Promise((r) => setTimeout(r, 25)), out = [], set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+    const look = () => out.push(document.querySelector(".said").innerText, document.querySelector(".feature").innerText, document.querySelector(".strip")?.innerText ?? "");
+    look();
+    for (const b of document.querySelectorAll(".rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button")) { b.click(); await wait(); look(); }
+    const picks = document.querySelectorAll(".choose select");
+    for (const s of picks) for (const o of [...s.querySelectorAll("option")]) { set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); await wait(); look(); }
+    return { tried: out.length / 3, odd: out.filter((t) => /undefined|NaN|null|Infinity/.test(t)).slice(0, 3) };
+  });
+  await ctx.close();
+  return bad.length || seen.odd.length || seen.tried < 10 ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
+}
 /** Steps through the three races at both sizes. The words are measured on the page itself, not taken from the map. */
 async function labels() {
   const bad = [];
@@ -114,6 +141,35 @@ async function labels() {
   })));
   return bad.length ? bad.join("; ") : true;
 }
+await Promise.all([
+  async () => {
+    const bad = (await Promise.all(PAGES.flatMap((f) => ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map((id) => through(f, id))))).filter(Boolean);
+    behaviour["feature pages: every team, driver, step and ghost opens without an error or a half-filled number"] = bad.length ? bad.join("; ") : true;
+  },
+  async () => {
+    const p = await start(hidden, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, "#/drivers/ghost/2025-monaco?d=NOR"), at = () => p.locator(".line input").inputValue();
+    await press(p, "Start both");
+    const a = await at();
+    await p.waitForTimeout(2300);
+    const b = await at();
+    await p.locator(".line input").focus();
+    await p.keyboard.press("End");
+    const end = await p.locator(".field .live b").innerText(), say = await p.locator(".said").innerText();
+    behaviour["ghost lap: moves in steps with motion off, works with the keyboard, and ends on the gap in the sentence"] = Number(b) > Number(a) && Math.abs(parseFloat(end) - parseFloat(say.match(/finishes ([0-9.]+) s/)[1])) < 0.006;
+    await p.context().close();
+  },
+  async () => {
+    const p = await start(hidden, { viewport: { width: 1440, height: 900 } }, "#/drivers/pace/2025-abu-dhabi");
+    await p.locator(".paces li button", { hasText: "Albon" }).click();
+    await p.locator(".trust .next a", { hasText: "Teammate comparison" }).click();
+    await p.waitForSelector(".rail");
+    const team = await p.locator('.rail [aria-pressed="true"]').innerText(), hash = await p.evaluate(() => location.hash);
+    await p.locator(".pick button", { hasText: "Monaco" }).click();
+    await p.waitForFunction(() => location.hash.includes("2025-monaco"));
+    behaviour["the chosen race and driver stay when moving between features"] = /ALB/.test(team) && hash.includes("teammates/2025-abu-dhabi");
+    await p.context().close();
+  },
+].map((f) => f()));
 const clockOf = (p) => p.locator(".line input").inputValue();
 await Promise.all([
   async () => {
@@ -177,7 +233,7 @@ await Promise.all([
   },
   async () => {
     const wide = [];
-    for (const width of [320, 390, 768, 1024, 1440]) for (const hash of ["", "#/replay/2025-monaco?lap=20"]) {
+    for (const width of [320, 390, 768, 1024, 1440]) for (const hash of ["", "#/replay/2025-monaco?lap=20", ...PAGES.map((f) => `#/${f}/2025-abu-dhabi`)]) {
       const p = await start(hidden, { viewport: { width, height: 800 } }, hash);
       if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) wide.push(`${width} ${hash || "home"}`);
       await p.context().close();
@@ -187,11 +243,13 @@ await Promise.all([
   },
 ].map((f) => f()));
 await hidden.close();
+}
 
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const sizes = {};
 for (const f of walk("dist")) sizes[f.replaceAll("\\", "/").replace("dist/", "").replace(/-[\w-]{8}\./, ".")] = { kb: Math.round(statSync(f).size / 102.4) / 10, compressed_kb: f.endsWith("woff2") ? undefined : Math.round(gzipSync(readFileSync(f)).length / 102.4) / 10 };
-const out = { frames: rate, loading, behaviour, sizes, total_kb: Math.round(walk("dist").reduce((s, f) => s + statSync(f).size, 0) / 1024) };
-writeFileSync("../results/site_checks.json", JSON.stringify(out, null, 1) + "\n");
+const out = { frames: part === "behaviour" ? before.frames : rate, loading: part === "frames" ? before.loading : loading, behaviour: part === "frames" ? before.behaviour : behaviour, sizes, total_kb: Math.round(walk("dist").reduce((s, f) => s + statSync(f).size, 0) / 1024) };
+writeFileSync(RESULT, JSON.stringify(out, null, 1) + "\n");
 for (const [k, v] of Object.entries(rate)) console.log(k, "\n   ", "fps" in v ? JSON.stringify(v) : Object.entries(v).map(([n, x]) => `${n}: ${x.fps} fps, slowest 5% ${x.slowest_5_percent_fps}, drawing ${x.drawing_ms} ms (${x.drawing_ms_slowest_5_percent})`).join("\n    "));
+console.log(Math.round((Date.now() - began) / 1000), "seconds");
 console.log(JSON.stringify({ loading, behaviour, total_kb: out.total_kb }, null, 1));

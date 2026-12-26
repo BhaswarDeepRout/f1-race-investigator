@@ -1,0 +1,25 @@
+import features from "./features.json";
+
+export const GROUPS = ["incidents", "drivers", "constructors", "races"] as const;
+export type Group = (typeof GROUPS)[number];
+export const PAGES = ["teammates", "pace", "ghost", "strengths"] as const;
+export type Page = (typeof PAGES)[number];
+export type Route = { page: "home"; group: Group | null } | { page: "replay"; race: string; query: URLSearchParams } | { page: "feature"; group: Group; feature: Page; race: string | null; query: URLSearchParams };
+
+export function parse(hash: string): Route {
+  const [path, query = ""] = hash.replace(/^#\/?/, "").split("?"), [page, race, third] = path.split("/");
+  if (page === "replay" && race) return { page: "replay", race, query: new URLSearchParams(query) };
+  const group = GROUPS.find((g) => g === page) ?? null, feature = PAGES.find((p) => p === race && (features[p].path as string) === `${page}/${p}`);
+  if (group && feature) return { page: "feature", group, feature, race: third || null, query: new URLSearchParams(query) };
+  return { page: "home", group };
+}
+export function replayLink(race: string, q: Record<string, string | number> = {}): string {
+  const s = new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])).toString();
+  return `#/replay/${race}${s ? `?${s}` : ""}`;
+}
+/** The link to any finished feature, keeping the race. */
+export function featureLink(id: string, race: string, q: Record<string, string | number> = {}): string {
+  if (id === "replay") return replayLink(race, q);
+  const s = new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])).toString();
+  return `#/${features[id as Page].path}/${race}${s ? `?${s}` : ""}`;
+}

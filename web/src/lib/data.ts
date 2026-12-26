@@ -19,7 +19,29 @@ export type RaceFile = {
 };
 /** One lap: `first` and `speed` are packed speeds, `gaps` the parts without a real speed reading, `splits` the official times at the end of sectors 1 and 2. */
 export type Trace = { lap: number; end: number; time: number; tyre: string; splits: [number, number] | null; speed: string; gaps: [number, number][] };
-export type Traces = { sectors: [number, number]; laps: Record<string, Trace[]> };
+/** `left_out` holds laps that were faster than the driver's best so far, but have too many missing readings to be compared. */
+export type LeftOut = { lap: number; end: number; time: number };
+export type Traces = { sectors: [number, number]; laps: Record<string, Trace[]>; left_out: Record<string, LeftOut[]> };
+export type GhostLap = Trace & { quicker: LeftOut | null; team: string; age: number | null; air: number; track: number; rain: boolean };
+/** Best laps of one race. `quicker` is a faster lap of the same driver that has too many missing readings. */
+export type BestLaps = { id: string; event: string; year: number; sectors: [number, number]; laps: Record<string, GhostLap> };
+/** This race, and the same circuit in the other season. */
+export type Ghosts = { now: BestLaps; then: BestLaps };
+
+export type Mates = {
+  edges: number[]; sectors: [number, number];
+  teams: {
+    team: string; drivers: [string, string]; laps: number; gap?: number; low?: number; high?: number; faster?: [number, number]; sectors?: [number, number, number]; older?: number;
+    corners?: { name: string; gap: number; a: number; b: number }[];
+  }[];
+};
+export type Kind = "slow corners" | "medium corners" | "fast corners" | "straights";
+export type Cars = {
+  sections: { start: number; end: number; kind: Kind; corners: string[]; speed?: number }[]; share: number[]; field_top: number; least: number; removed: Record<string, number>;
+  teams: Record<string, { laps: number; seconds?: number[]; slowest?: (number | null)[]; top?: number; range?: [number, number][] }>;
+};
+export type PaceRow = { code: string; laps: number; raw: number; tyre: number; lap: number; traffic: number; pace: number; low: number; high: number };
+export type Pace = { drivers: PaceRow[]; too_few: Record<string, number>; least: number; used: number; clean: number; near: [number, number]; traffic: [number, number]; wear: Record<string, number> };
 
 export type HomeRace = {
   id: string; event: string; year: number; why: string; teams: Record<string, string>;

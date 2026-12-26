@@ -1,0 +1,625 @@
+[
+ {
+  "n": 1,
+  "name": "Steward agent",
+  "group": "Incidents",
+  "starts_with": "Logistic regression",
+  "checked_against": "Usual outcome for the offence, text only",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 2,
+  "name": "Penalty consistency",
+  "group": "Incidents",
+  "starts_with": "Similar past cases",
+  "checked_against": "Random cases with the same offence",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 3,
+  "name": "Why is this car slow? agent",
+  "group": "Incidents",
+  "starts_with": "Small neural network",
+  "checked_against": "Fixed checklist, decision tree",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 4,
+  "name": "Driver fingerprint",
+  "group": "Drivers",
+  "starts_with": "Small neural network",
+  "checked_against": "LightGBM, guessing the team only",
+  "state": "round 1 done",
+  "passed_its_check": true,
+  "points": {
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "comes with its page",
+   "page": "comes with batch 4",
+   "tests": "done"
+  },
+  "check": "See \"Can one corner tell who is driving?\"",
+  "weakness": "It knows a driver in a familiar car, not a driving style."
+ },
+ {
+  "n": 5,
+  "name": "Teammate comparison",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "Official lap and sector gaps",
+  "state": "round 1 done",
+  "passed_its_check": true,
+  "points": {
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "Which teammate was faster, and where?",
+  "least": "At least 5 laps that both drove on the same lap number, both clean, on the same kind of tyre.",
+  "check": "On three unseen races, the gap at the end of a sector is typically 0.04 s off the official one. Spreading the lap gap evenly over the lap is 0.19 s off. In 22 of 22 sectors with a clear gap, the right teammate is ahead.",
+  "weakness": "Tyre age, traffic and team orders are not taken out, so a gap is not proof of who drives better. True race pace takes out tyres and traffic."
+ },
+ {
+  "n": 6,
+  "name": "True race pace",
+  "group": "Drivers",
+  "starts_with": "Regression",
+  "checked_against": "Plain average lap time",
+  "state": "round 1 done",
+  "passed_its_check": true,
+  "points": {
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "Who was really fastest, without tyres, fuel and traffic?",
+  "least": "At least 10 clean laps for a driver.",
+  "check": "In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost.",
+  "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow."
+ },
+ {
+  "n": 7,
+  "name": "Tyre management",
+  "group": "Drivers",
+  "starts_with": "Regression",
+  "checked_against": "Same tyre-wear line for every driver",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 8,
+  "name": "Racecraft: starts, overtakes, defending",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "30 events checked by hand",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 9,
+  "name": "Pressure and rain",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "The driver's own normal laps",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 10,
+  "name": "Car strengths",
+  "group": "Constructors",
+  "starts_with": "Calculation",
+  "checked_against": "Field average, speed trap order",
+  "state": "round 1 done",
+  "passed_its_check": true,
+  "points": {
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "Where on the track does each car win and lose time?",
+  "least": "At least 10 clean laps from the two cars of a team together.",
+  "check": "In 45 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.64 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.14 s, against 0.22 s when every car is called average.",
+  "weakness": "It measures the car, its drivers and its set-up together. Straights are the weakest part: the first half of a race hardly predicts the second there. In rain the order can be wrong, as in Australia in 2025."
+ },
+ {
+  "n": 11,
+  "name": "Track fit",
+  "group": "Constructors",
+  "starts_with": "Regression",
+  "checked_against": "Last race's result",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 12,
+  "name": "Upgrade tracker",
+  "group": "Constructors",
+  "starts_with": "Change over time",
+  "checked_against": "Normal race-to-race variation",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 13,
+  "name": "Pit crew and strategy",
+  "group": "Constructors",
+  "starts_with": "Calculation",
+  "checked_against": "Field average",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 14,
+  "name": "Reliability",
+  "group": "Constructors",
+  "starts_with": "Counts with ranges",
+  "checked_against": "Field average",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 15,
+  "name": "Driver or car",
+  "group": "Constructors",
+  "starts_with": "Statistical model",
+  "checked_against": "van Kesteren and Bergkamp, 2023",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 16,
+  "name": "Race replay",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Official positions each lap",
+  "state": "round 1 done",
+  "passed_its_check": true,
+  "points": {
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "Who was where at any moment of the race?",
+  "least": "Every car needs positions and official lap times. A car without data for a lap is shown as \"no data\", never guessed.",
+  "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions.",
+  "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late."
+ },
+ {
+  "n": 17,
+  "name": "Tyre-wear forecast",
+  "group": "Races",
+  "starts_with": "LightGBM with a range",
+  "checked_against": "Straight-line trend",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 18,
+  "name": "What if they'd pitted earlier?",
+  "group": "Races",
+  "starts_with": "Simulation",
+  "checked_against": "Real results of races it did not use",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 19,
+  "name": "Ask about a race",
+  "group": "Races",
+  "starts_with": "Matching in the browser",
+  "checked_against": "60 test questions",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 20,
+  "name": "Race report",
+  "group": "Races",
+  "starts_with": "Fixed sentence patterns",
+  "checked_against": "Every number traced to its source",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 21,
+  "name": "Mistake finder",
+  "group": "Incidents",
+  "starts_with": "Rules on telemetry",
+  "checked_against": "60 laps checked by hand",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 22,
+  "name": "Track limits map",
+  "group": "Incidents",
+  "starts_with": "Calculation",
+  "checked_against": "Official deleted lap times",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 23,
+  "name": "Ghost lap",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "Official lap and sector times",
+  "state": "round 1 done",
+  "passed_its_check": true,
+  "points": {
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "If two laps started together, who would be ahead at each point?",
+  "least": "A lap with at most 10% of its speed readings missing. Lap 1 is never used, because it starts from a standstill.",
+  "check": "On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off.",
+  "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons."
+ },
+ {
+  "n": 24,
+  "name": "Perfect lap",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "Official best sectors",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 25,
+  "name": "Find similar laps",
+  "group": "Drivers",
+  "starts_with": "Distance between speed traces",
+  "checked_against": "Random laps at the same circuit",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 26,
+  "name": "Driver progress",
+  "group": "Drivers",
+  "starts_with": "Calculation with ranges",
+  "checked_against": "The same seasons in shuffled order",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 27,
+  "name": "Following another car",
+  "group": "Constructors",
+  "starts_with": "Regression",
+  "checked_against": "The same car's laps in clear air",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 28,
+  "name": "Set-up guess",
+  "group": "Constructors",
+  "starts_with": "Calculation",
+  "checked_against": "Speed trap and slow-corner order",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 29,
+  "name": "Development race",
+  "group": "Constructors",
+  "starts_with": "Change over time",
+  "checked_against": "Normal race-to-race variation",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 30,
+  "name": "Turning points",
+  "group": "Races",
+  "starts_with": "Logistic regression",
+  "checked_against": "The current leader wins",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 31,
+  "name": "Beat the strategist",
+  "group": "Races",
+  "starts_with": "Simulation from feature 18",
+  "checked_against": "The real strategy gives the real result, within its range",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 32,
+  "name": "Overtake chance",
+  "group": "Races",
+  "starts_with": "Logistic regression",
+  "checked_against": "Usual pass rate for that gap and circuit",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 33,
+  "name": "Safety car luck",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Official positions before and after",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 34,
+  "name": "Rain switch point",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Lap times of cars on both tyre types",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ },
+ {
+  "n": 35,
+  "name": "Season what-if",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Real rules must give the official standings exactly",
+  "state": "not started",
+  "points": {
+   "question": "to do",
+   "data": "to do",
+   "baseline": "to do",
+   "unseen": "to do",
+   "explanation": "to do",
+   "page": "to do",
+   "tests": "to do"
+  }
+ }
+]

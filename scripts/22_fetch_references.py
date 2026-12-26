@@ -17,6 +17,7 @@ from f1ri import text as t
 
 REF = g.DATA / "reference"
 EXAMPLES = [(2024, "sao-paulo-grand-prix"), (2025, "abu-dhabi-grand-prix"), (2025, "monaco-grand-prix")]
+UNSEEN = [(r["year"], t.event_key(r["year"], r["event"])) for r in json.loads((g.ROOT / "configs" / "check_races.json").read_text(encoding="utf-8"))["races"]]
 
 
 def get(url):
@@ -59,6 +60,7 @@ if __name__ == "__main__":
     races = laps[laps.session == "Race"].drop_duplicates()
     extra = races[~races.apply(lambda r: (r.year, r.event) in EXAMPLES, axis=1)].groupby("year").sample(1, random_state=3)
     chosen = EXAMPLES + [(int(r.year), r.event) for r in extra.itertuples()]
+    chosen += [r for r in UNSEEN if r not in chosen]
     rounds = {}
     for y in sorted({c[0] for c in chosen}):
         for r in get(f"https://api.jolpi.ca/ergast/f1/{y}.json?limit=40")["MRData"]["RaceTable"]["Races"]:

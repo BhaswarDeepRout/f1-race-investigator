@@ -1,0 +1,297 @@
+[
+ {
+  "n": 1,
+  "name": "Steward agent",
+  "group": "Incidents",
+  "starts_with": "Logistic regression",
+  "checked_against": "Usual outcome for the offence, text only"
+ },
+ {
+  "n": 2,
+  "name": "Penalty consistency",
+  "group": "Incidents",
+  "starts_with": "Similar past cases",
+  "checked_against": "Random cases with the same offence"
+ },
+ {
+  "n": 3,
+  "name": "Why is this car slow? agent",
+  "group": "Incidents",
+  "starts_with": "Small neural network",
+  "checked_against": "Fixed checklist, decision tree"
+ },
+ {
+  "n": 4,
+  "name": "Driver fingerprint",
+  "group": "Drivers",
+  "starts_with": "Small neural network",
+  "checked_against": "LightGBM, guessing the team only"
+ },
+ {
+  "n": 5,
+  "name": "Teammate comparison",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "Official lap and sector gaps",
+  "id": "teammates",
+  "path": "drivers/teammates",
+  "question": "Which teammate was faster, and where?",
+  "least": "At least 5 laps that both drove on the same lap number, both clean, on the same kind of tyre.",
+  "check": "On three unseen races, the gap at the end of a sector is typically {mate} s off the official one. Spreading the lap gap evenly over the lap is {even} s off. In {same} sectors with a clear gap, the right teammate is ahead.",
+  "weakness": "Tyre age, traffic and team orders are not taken out, so a gap is not proof of who drives better. True race pace takes out tyres and traffic.",
+  "related": [
+   "pace",
+   "ghost"
+  ]
+ },
+ {
+  "n": 6,
+  "name": "True race pace",
+  "group": "Drivers",
+  "starts_with": "Regression",
+  "checked_against": "Plain average lap time",
+  "id": "pace",
+  "path": "drivers/pace",
+  "question": "Who was really fastest, without tyres, fuel and traffic?",
+  "least": "At least 10 clean laps for a driver.",
+  "check": "In {races} unseen races, the average lap of a stint that was left out is predicted to {model} s. The plain average lap time is {plain} s off, and {moved} s when it is moved by what the other drivers gained or lost.",
+  "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow.",
+  "related": [
+   "teammates",
+   "strengths"
+  ]
+ },
+ {
+  "n": 7,
+  "name": "Tyre management",
+  "group": "Drivers",
+  "starts_with": "Regression",
+  "checked_against": "Same tyre-wear line for every driver"
+ },
+ {
+  "n": 8,
+  "name": "Racecraft: starts, overtakes, defending",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "30 events checked by hand"
+ },
+ {
+  "n": 9,
+  "name": "Pressure and rain",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "The driver's own normal laps"
+ },
+ {
+  "n": 10,
+  "name": "Car strengths",
+  "group": "Constructors",
+  "starts_with": "Calculation",
+  "checked_against": "Field average, speed trap order",
+  "id": "strengths",
+  "path": "constructors/strengths",
+  "question": "Where on the track does each car win and lose time?",
+  "least": "At least 10 clean laps from the two cars of a team together.",
+  "check": "In {traps} unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of {trap} (1 is the same order, 0 is chance). The first half of a race predicts the second half to {half} s, against {none} s when every car is called average.",
+  "weakness": "It measures the car, its drivers and its set-up together. Straights are the weakest part: the first half of a race hardly predicts the second there. In rain the order can be wrong, as in Australia in 2025.",
+  "related": [
+   "pace",
+   "teammates"
+  ]
+ },
+ {
+  "n": 11,
+  "name": "Track fit",
+  "group": "Constructors",
+  "starts_with": "Regression",
+  "checked_against": "Last race's result"
+ },
+ {
+  "n": 12,
+  "name": "Upgrade tracker",
+  "group": "Constructors",
+  "starts_with": "Change over time",
+  "checked_against": "Normal race-to-race variation"
+ },
+ {
+  "n": 13,
+  "name": "Pit crew and strategy",
+  "group": "Constructors",
+  "starts_with": "Calculation",
+  "checked_against": "Field average"
+ },
+ {
+  "n": 14,
+  "name": "Reliability",
+  "group": "Constructors",
+  "starts_with": "Counts with ranges",
+  "checked_against": "Field average"
+ },
+ {
+  "n": 15,
+  "name": "Driver or car",
+  "group": "Constructors",
+  "starts_with": "Statistical model",
+  "checked_against": "van Kesteren and Bergkamp, 2023"
+ },
+ {
+  "n": 16,
+  "name": "Race replay",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Official positions each lap",
+  "id": "replay",
+  "path": "replay",
+  "question": "Who was where at any moment of the race?",
+  "least": "Every car needs positions and official lap times. A car without data for a lap is shown as \"no data\", never guessed.",
+  "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for {right} of {all} positions.",
+  "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late.",
+  "related": [
+   "ghost",
+   "pace"
+  ]
+ },
+ {
+  "n": 17,
+  "name": "Tyre-wear forecast",
+  "group": "Races",
+  "starts_with": "LightGBM with a range",
+  "checked_against": "Straight-line trend"
+ },
+ {
+  "n": 18,
+  "name": "What if they'd pitted earlier?",
+  "group": "Races",
+  "starts_with": "Simulation",
+  "checked_against": "Real results of races it did not use"
+ },
+ {
+  "n": 19,
+  "name": "Ask about a race",
+  "group": "Races",
+  "starts_with": "Matching in the browser",
+  "checked_against": "60 test questions"
+ },
+ {
+  "n": 20,
+  "name": "Race report",
+  "group": "Races",
+  "starts_with": "Fixed sentence patterns",
+  "checked_against": "Every number traced to its source"
+ },
+ {
+  "n": 21,
+  "name": "Mistake finder",
+  "group": "Incidents",
+  "starts_with": "Rules on telemetry",
+  "checked_against": "60 laps checked by hand"
+ },
+ {
+  "n": 22,
+  "name": "Track limits map",
+  "group": "Incidents",
+  "starts_with": "Calculation",
+  "checked_against": "Official deleted lap times"
+ },
+ {
+  "n": 23,
+  "name": "Ghost lap",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "Official lap and sector times",
+  "id": "ghost",
+  "path": "drivers/ghost",
+  "question": "If two laps started together, who would be ahead at each point?",
+  "least": "A lap with at most 10% of its speed readings missing. Lap 1 is never used, because it starts from a standstill.",
+  "check": "On {laps} unseen laps, the time at the end of sector 2 is typically {ghost} s off the official one when it is kept hidden, about {metres} m on the road. The field's usual lap would be {field} s off.",
+  "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons.",
+  "related": [
+   "teammates",
+   "replay"
+  ]
+ },
+ {
+  "n": 24,
+  "name": "Perfect lap",
+  "group": "Drivers",
+  "starts_with": "Calculation",
+  "checked_against": "Official best sectors"
+ },
+ {
+  "n": 25,
+  "name": "Find similar laps",
+  "group": "Drivers",
+  "starts_with": "Distance between speed traces",
+  "checked_against": "Random laps at the same circuit"
+ },
+ {
+  "n": 26,
+  "name": "Driver progress",
+  "group": "Drivers",
+  "starts_with": "Calculation with ranges",
+  "checked_against": "The same seasons in shuffled order"
+ },
+ {
+  "n": 27,
+  "name": "Following another car",
+  "group": "Constructors",
+  "starts_with": "Regression",
+  "checked_against": "The same car's laps in clear air"
+ },
+ {
+  "n": 28,
+  "name": "Set-up guess",
+  "group": "Constructors",
+  "starts_with": "Calculation",
+  "checked_against": "Speed trap and slow-corner order"
+ },
+ {
+  "n": 29,
+  "name": "Development race",
+  "group": "Constructors",
+  "starts_with": "Change over time",
+  "checked_against": "Normal race-to-race variation"
+ },
+ {
+  "n": 30,
+  "name": "Turning points",
+  "group": "Races",
+  "starts_with": "Logistic regression",
+  "checked_against": "The current leader wins"
+ },
+ {
+  "n": 31,
+  "name": "Beat the strategist",
+  "group": "Races",
+  "starts_with": "Simulation from feature 18",
+  "checked_against": "The real strategy gives the real result, within its range"
+ },
+ {
+  "n": 32,
+  "name": "Overtake chance",
+  "group": "Races",
+  "starts_with": "Logistic regression",
+  "checked_against": "Usual pass rate for that gap and circuit"
+ },
+ {
+  "n": 33,
+  "name": "Safety car luck",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Official positions before and after"
+ },
+ {
+  "n": 34,
+  "name": "Rain switch point",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Lap times of cars on both tyre types"
+ },
+ {
+  "n": 35,
+  "name": "Season what-if",
+  "group": "Races",
+  "starts_with": "Calculation",
+  "checked_against": "Real rules must give the official standings exactly"
+ }
+]

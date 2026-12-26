@@ -105,15 +105,15 @@ out += ["", f"Telemetry added {diff['auc']:.3f} AUC (95% interval {diff['interva
 tc, rc = (json.loads((R / f"{n}.json").read_text(encoding="utf-8")) for n in ("table_checks", "replay_checks"))
 circuits = pd.read_json(R / "circuits.json")
 a = tc["all"]
-replay = {k: v for k, v in rc.items() if k != "corner_times"}
+replay = [[r["published_positions"] for r in group] for group in ([v for k, v in rc.items() if k not in ("corner_times", "unseen_races")], rc["unseen_races"].values())]
 out += ["", "### Shared tables, checked against official data", "", "Every race and sprint from 2018 to 2025. Each mismatch is listed in [table_mismatches.csv](results/table_mismatches.csv).", "",
         "| Compared | Values | Mismatches | Races with one |", "|---|---|---|---|"]
 for name, v in a.items():
     known = sum(v.get("explained", {}).values())
     note = f" (and {known} explained by a penalty or disqualification after the race)" if known else ""
     out.append(f"| {name[0].upper() + name[1:]} | {v['compared']:,} | {v['mismatches']}{note} | {v['sessions_with_mismatch']} of {v['sessions']} |")
-out += ["", f"The replay has the official order at the end of every lap for {sum(v['positions_compared'] - v['positions_wrong'] for v in replay.values()):,} of "
-        f"{sum(v['positions_compared'] for v in replay.values()):,} positions in {len(replay)} races. "
+right = [f"{sum(r['positions'] - r['wrong'] for r in g):,} of {sum(r['positions'] for r in g):,}" for g in replay]
+out += ["", f"The replay has the published order at the end of every lap for {right[0]} positions in the three races of the app, and for {right[1]} in three races that were not used to build it. "
         f"All {len(circuits)} circuit outlines are within {circuits['difference_%'].abs().max():.1f}% of the official length."]
 pre = json.loads((R / "pretrain.json").read_text(encoding="utf-8"))
 out += ["", "### Can a network learn to read telemetry without labels?", "",
@@ -123,6 +123,19 @@ out += ["", "### Can a network learn to read telemetry without labels?", "",
 out += [f"| {n[0].upper() + n[1:]} | " + " | ".join(f"{v['speed'][k]:.1f}" for k in ("network", "straight_line", "middle_of_all_laps")) + " |" for n, v in pre["typical_error"].items()]
 if (R / "fingerprint.json").exists():
     out += fingerprint(json.loads((R / "fingerprint.json").read_text(encoding="utf-8")), pre)
+features, limit = (json.loads((R / f"{n}.json").read_text(encoding="utf-8")) for n in ("features", "missing_limit"))
+races = [json.loads((ROOT / "configs" / f"{n}.json").read_text(encoding="utf-8")) for n in ("replay_races", "check_races")]
+names = {r["id"]: f"{r['event'].replace(' Grand Prix', '')} {r['year']}" for r in races[0] + races[1]["races"]}
+removed = {r: v["every timed lap after lap 1"] for k in ("races it was chosen on", "unseen races") for r, v in limit[k]["races"].items()}
+out += ["", "### The 35 features", "", "All are built to the same standard, in rounds. "
+        "Round 1 is a simple version that is right, checked on races it was not built on, and says what its main weakness is.", "",
+        "| Feature | Group | State | Checked on unseen races | Main weakness |", "|---|---|---|---|---|"]
+order = ["Incidents", "Drivers", "Constructors", "Races"]
+for f in sorted(features, key=lambda f: (f["state"] == "not started", order.index(f["group"]), f["n"])):
+    out.append(f"| {f['name']} | {f['group']} | {f['state'][0].upper() + f['state'][1:]} | {f.get('check', '')} | {f.get('weakness', '')} |")
+out += ["", f"A lap is compared with others only if at most {pct(limit['limit'])} of its speed readings are missing. "
+        "Laps removed by this in each race with full telemetry: "
+        + ", ".join(f"{names[r]} {v['removed']} of {v['laps']:,}" for r, v in removed.items()) + "."]
 p = ROOT / "README.md"
 text = p.read_text(encoding="utf-8")
 p.write_text(re.sub(r"(<!-- results -->\n).*(<!-- /results -->)", lambda m: m[1] + "\n".join(out) + "\n" + m[2], text, flags=re.S), encoding="utf-8")

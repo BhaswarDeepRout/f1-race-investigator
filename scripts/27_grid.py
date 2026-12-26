@@ -21,11 +21,11 @@ for y in range(2021, 2026):
     for d in tel.read_json(str(y), tree, [p for p in tree if p.endswith("/Race/drivers.json")]).values():
         names |= {x["driver"]: f"{x['fn']} {x['ln']}" for x in d["drivers"] if x.get("ln") and x["driver"] not in own["names"]}
 need = {}  # season -> driver -> events shown in the app
-for f in (WEB / "public" / "data" / "races").glob("*.json"):
-    if not f.stem.endswith("-traces"):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        for x in d["drivers"]:
-            need.setdefault(d["year"], {}).setdefault(x["code"], set()).add(t.event_key(d["year"], d["event"]))
+for r in json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8")):
+    race, ghosts = (json.loads((WEB / "public" / "data" / k / f"{r['id']}.json").read_text(encoding="utf-8")) for k in ("races", "ghosts"))
+    for d, codes in ((race, [x["code"] for x in race["drivers"]]), (ghosts["then"], ghosts["then"]["laps"])):
+        for c in codes:
+            need.setdefault(d["year"], {}).setdefault(c, set()).add(t.event_key(d["year"], d["event"]))
 for f in (WEB / "public" / "data" / "circuits").glob("*.json"):
     d = json.loads(f.read_text(encoding="utf-8"))
     need.setdefault(d["year"], {}).setdefault(d["lap"]["driver"], set()).add(t.event_key(d["year"], d["event"]))

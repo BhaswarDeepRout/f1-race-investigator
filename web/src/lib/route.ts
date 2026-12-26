@@ -1,19 +1,13 @@
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
+import { parse, type Route } from "./links";
 
-export const GROUPS = ["incidents", "drivers", "constructors", "races"] as const;
-export type Group = (typeof GROUPS)[number];
-export type Route = { page: "home"; group: Group | null } | { page: "replay"; race: string; query: URLSearchParams };
-
-export function parse(hash: string): Route {
-  const [path, query = ""] = hash.replace(/^#\/?/, "").split("?"), [page, race] = path.split("/");
-  if (page === "replay" && race) return { page: "replay", race, query: new URLSearchParams(query) };
-  return { page: "home", group: GROUPS.find((g) => g === page) ?? null };
-}
+export * from "./links";
+const nameOf = (r: Route) => (r.page === "feature" ? r.feature : r.page);
 let current = location.hash;
 const listeners = new Set<() => void>();
 addEventListener("hashchange", () => {
-  const next = location.hash, samePage = parse(next).page === parse(current).page;
+  const next = location.hash, samePage = nameOf(parse(next)) === nameOf(parse(current));
   const show = () => {
     current = next;
     listeners.forEach((f) => f());
@@ -24,8 +18,4 @@ addEventListener("hashchange", () => {
 });
 export function useRoute(): Route {
   return parse(useSyncExternalStore((f) => (listeners.add(f), () => listeners.delete(f)), () => current));
-}
-export function replayLink(race: string, q: Record<string, string | number> = {}): string {
-  const s = new URLSearchParams(Object.entries(q).map(([k, v]) => [k, String(v)])).toString();
-  return `#/replay/${race}${s ? `?${s}` : ""}`;
 }

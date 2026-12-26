@@ -1,0 +1,8 @@
+{
+ "why": "Never used to build a feature. Written down before any of them was downloaded: the three circuits in the app, in the other one of the two seasons 2024 and 2025. Their laps are also offered as ghosts from another season.",
+ "races": [
+  { "id": "2025-sao-paulo", "year": 2025, "event": "São Paulo Grand Prix", "same_circuit_as": "2024-sao-paulo" },
+  { "id": "2024-abu-dhabi", "year": 2024, "event": "Abu Dhabi Grand Prix", "same_circuit_as": "2025-abu-dhabi" },
+  { "id": "2024-monaco", "year": 2024, "event": "Monaco Grand Prix", "same_circuit_as": "2025-monaco" }
+ ]
+}

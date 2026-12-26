@@ -1,5 +1,20 @@
 {
  "2024-sao-paulo": {
+  "published_positions": {
+   "source": "Jolpica",
+   "positions": 1133,
+   "wrong": 2,
+   "which": [
+    [
+     33,
+     "PER"
+    ],
+    [
+     33,
+     "SAI"
+    ]
+   ]
+  },
   "drivers": 18,
   "laps": 1133,
   "line_crossing_error_s": {
@@ -8,8 +23,17 @@
    "over_1_s": 0
   },
   "positions_compared": 1133,
-  "positions_wrong": 0,
-  "wrong": [],
+  "positions_wrong": 2,
+  "wrong": [
+   [
+    33,
+    "PER"
+   ],
+   [
+    33,
+    "SAI"
+   ]
+  ],
   "metres_from_outline": {
    "median": 0.0,
    "p99": 21.4
@@ -17,6 +41,12 @@
   "laps_without_telemetry": 0
  },
  "2025-abu-dhabi": {
+  "published_positions": {
+   "source": "Jolpica",
+   "positions": 1156,
+   "wrong": 0,
+   "which": []
+  },
   "drivers": 20,
   "laps": 1156,
   "line_crossing_error_s": {
@@ -34,6 +64,12 @@
   "laps_without_telemetry": 0
  },
  "2025-monaco": {
+  "published_positions": {
+   "source": "Jolpica",
+   "positions": 1423,
+   "wrong": 0,
+   "which": []
+  },
   "drivers": 20,
   "laps": 1423,
   "line_crossing_error_s": {
@@ -49,6 +85,121 @@
    "p99": 5.1
   },
   "laps_without_telemetry": 0
+ },
+ "unseen_races": {
+  "2025-sao-paulo": {
+   "published_positions": {
+    "source": "Jolpica",
+    "positions": 1249,
+    "wrong": 2,
+    "which": [
+     [
+      5,
+      "COL"
+     ],
+     [
+      5,
+      "STR"
+     ]
+    ]
+   },
+   "drivers": 19,
+   "laps": 1249,
+   "line_crossing_error_s": {
+    "median": 0.21,
+    "worst": 0.6,
+    "over_1_s": 0
+   },
+   "positions_compared": 1249,
+   "positions_wrong": 2,
+   "wrong": [
+    [
+     5,
+     "COL"
+    ],
+    [
+     5,
+     "STR"
+    ]
+   ],
+   "metres_from_outline": {
+    "median": 0.0,
+    "p99": 21.0
+   },
+   "laps_without_telemetry": 0
+  },
+  "2024-abu-dhabi": {
+   "published_positions": {
+    "source": "Jolpica",
+    "positions": 1033,
+    "wrong": 0,
+    "which": []
+   },
+   "drivers": 19,
+   "laps": 1033,
+   "line_crossing_error_s": {
+    "median": 0.22,
+    "worst": 0.5,
+    "over_1_s": 0
+   },
+   "positions_compared": 1033,
+   "positions_wrong": 0,
+   "wrong": [],
+   "metres_from_outline": {
+    "median": 0.0,
+    "p99": 12.4
+   },
+   "laps_without_telemetry": 0
+  },
+  "2024-monaco": {
+   "published_positions": {
+    "source": "Jolpica",
+    "positions": 1233,
+    "wrong": 3,
+    "which": [
+     [
+      1,
+      "HAM"
+     ],
+     [
+      1,
+      "PIA"
+     ],
+     [
+      1,
+      "SAI"
+     ]
+    ]
+   },
+   "drivers": 16,
+   "laps": 1233,
+   "line_crossing_error_s": {
+    "median": 0.22,
+    "worst": 34.73,
+    "over_1_s": 7
+   },
+   "positions_compared": 1233,
+   "positions_wrong": 3,
+   "wrong": [
+    [
+     1,
+     "HAM"
+    ],
+    [
+     1,
+     "PIA"
+    ],
+    [
+     1,
+     "SAI"
+    ]
+   ],
+   "metres_from_outline": {
+    "median": 0.1,
+    "p99": 31.8
+   },
+   "laps_without_telemetry": 0
+  }
  },
  "corner_times": {
   "rows": 62528,

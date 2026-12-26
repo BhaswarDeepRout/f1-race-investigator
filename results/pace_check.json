@@ -1,0 +1,32 @@
+{
+ "races": 45,
+ "stints": 792,
+ "laps": 18055,
+ "typical_miss_s": {
+  "model": {
+   "value": 0.333,
+   "low": 0.286,
+   "high": 0.388
+  },
+  "plain": {
+   "value": 2.32,
+   "low": 1.674,
+   "high": 3.123
+  },
+  "moved": {
+   "value": 0.464,
+   "low": 0.41,
+   "high": 0.524
+  }
+ },
+ "better_than_plain_s": {
+  "value": 1.987,
+  "low": 1.363,
+  "high": 2.764
+ },
+ "better_than_moved_s": {
+  "value": 0.132,
+  "low": 0.099,
+  "high": 0.164
+ }
+}

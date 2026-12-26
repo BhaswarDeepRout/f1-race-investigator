@@ -3,7 +3,7 @@
 An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one
 milestone at a time. Small models only, all of them running in the visitor's browser.
 
-**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. The shared tables are built and checked. The website has its first two pages, a home page and a race replay, and is not published yet.
+**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. A small network can name the driver from one corner, but mostly in a car it has seen them drive. The first five of 35 features have a working version: race replay, teammate comparison, car strengths, true race pace and ghost lap. The website is not published yet.
 
 Unofficial and non-commercial. Not connected to Formula 1, the FIA or any team.
 
@@ -89,10 +89,10 @@ Every race and sprint from 2018 to 2025. Each mismatch is listed in [table_misma
 | Total pit lane time | 1,929 | 88 | 44 of 109 |
 | Pit stop lap | 1,076 | 11 | 7 of 34 |
 | Pit lane time | 1,059 | 6 | 6 of 34 |
-| Lap time | 13,026 | 0 | 0 of 11 |
-| Position each lap | 13,026 | 0 | 0 of 11 |
+| Lap time | 16,541 | 0 | 0 of 14 |
+| Position each lap | 16,541 | 0 | 0 of 14 |
 
-The replay has the official order at the end of every lap for 3,712 of 3,712 positions in 3 races. All 24 circuit outlines are within 1.9% of the official length.
+The replay has the published order at the end of every lap for 3,710 of 3,712 positions in the three races of the app, and for 3,510 of 3,515 in three races that were not used to build it. All 26 circuit outlines are within 1.9% of the official length.
 
 ### Can a network learn to read telemetry without labels?
 
@@ -145,6 +145,50 @@ The newcomers of 2025: HAM against LEC 24%, SAI against ALB 48%, TSU against VER
 | 2025 | OCO | Alpine | Haas F1 Team | 1,280 | 6% | 31% |
 | 2025 | SAI | Ferrari | Williams | 1,152 | 7% | 21% |
 | 2025 | TSU | Racing Bulls | Red Bull Racing | 1,075 | 34% | 49% |
+
+### The 35 features
+
+All are built to the same standard, in rounds. Round 1 is a simple version that is right, checked on races it was not built on, and says what its main weakness is.
+
+| Feature | Group | State | Checked on unseen races | Main weakness |
+|---|---|---|---|---|
+| Driver fingerprint | Drivers | Round 1 done | See "Can one corner tell who is driving?" | It knows a driver in a familiar car, not a driving style. |
+| Teammate comparison | Drivers | Round 1 done | On three unseen races, the gap at the end of a sector is typically 0.04 s off the official one. Spreading the lap gap evenly over the lap is 0.19 s off. In 22 of 22 sectors with a clear gap, the right teammate is ahead. | Tyre age, traffic and team orders are not taken out, so a gap is not proof of who drives better. True race pace takes out tyres and traffic. |
+| True race pace | Drivers | Round 1 done | In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost. | Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow. |
+| Ghost lap | Drivers | Round 1 done | On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off. | Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons. |
+| Car strengths | Constructors | Round 1 done | In 45 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.64 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.14 s, against 0.22 s when every car is called average. | It measures the car, its drivers and its set-up together. Straights are the weakest part: the first half of a race hardly predicts the second there. In rain the order can be wrong, as in Australia in 2025. |
+| Race replay | Races | Round 1 done | On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions. | Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late. |
+| Steward agent | Incidents | Not started |  |  |
+| Penalty consistency | Incidents | Not started |  |  |
+| Why is this car slow? agent | Incidents | Not started |  |  |
+| Mistake finder | Incidents | Not started |  |  |
+| Track limits map | Incidents | Not started |  |  |
+| Tyre management | Drivers | Not started |  |  |
+| Racecraft: starts, overtakes, defending | Drivers | Not started |  |  |
+| Pressure and rain | Drivers | Not started |  |  |
+| Perfect lap | Drivers | Not started |  |  |
+| Find similar laps | Drivers | Not started |  |  |
+| Driver progress | Drivers | Not started |  |  |
+| Track fit | Constructors | Not started |  |  |
+| Upgrade tracker | Constructors | Not started |  |  |
+| Pit crew and strategy | Constructors | Not started |  |  |
+| Reliability | Constructors | Not started |  |  |
+| Driver or car | Constructors | Not started |  |  |
+| Following another car | Constructors | Not started |  |  |
+| Set-up guess | Constructors | Not started |  |  |
+| Development race | Constructors | Not started |  |  |
+| Tyre-wear forecast | Races | Not started |  |  |
+| What if they'd pitted earlier? | Races | Not started |  |  |
+| Ask about a race | Races | Not started |  |  |
+| Race report | Races | Not started |  |  |
+| Turning points | Races | Not started |  |  |
+| Beat the strategist | Races | Not started |  |  |
+| Overtake chance | Races | Not started |  |  |
+| Safety car luck | Races | Not started |  |  |
+| Rain switch point | Races | Not started |  |  |
+| Season what-if | Races | Not started |  |  |
+
+A lap is compared with others only if at most 10% of its speed readings are missing. Laps removed by this in each race with full telemetry: São Paulo 2024 0 of 1,115, Abu Dhabi 2025 34 of 1,136, Monaco 2025 0 of 1,403, São Paulo 2025 0 of 1,230, Abu Dhabi 2024 0 of 1,014, Monaco 2024 0 of 1,217.
 <!-- /results -->
 
 `penalty` means that the stewards imposed anything on the official list, including a reprimand, warning or fine.
@@ -174,7 +218,8 @@ Then run `02_build_tables.py`, `03_build_incidents.py`, `05_check_seasons.py`, `
 For the telemetry network and the driver fingerprint, run `40_lap_points.py pretrain` and `40_lap_points.py label`, then `41_pretrain.py 1`, `42_corner_windows.py`,
 and `43_fingerprint.py` with `settings`, `score` and `pedals` in that order. Its score also runs only once. `44_who_moved.py` then looks at drivers who changed teams.
 
-The website needs Node 22 or later. Scripts `20` to `31` make and check its data, which is already in `web/public/data`.
+The website needs Node 22 or later. Its data is already in `web/public/data`. To make it again, run `20_fetch_races.py`, once more with `--unseen`,
+then `21` to `24`, `33`, `25` to `32`, and `50` to `53`. `50_race_pace.py` takes `settings` or `check`, and `32_missing_limit.py` runs once more with `--unseen`.
 
 ```powershell
 cd web

@@ -68,3 +68,34 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Fair seasons:** 2024 is learned from 2022 and 2023, and 2025 from 2023 and 2024. New drivers are left out, because nothing was there to learn them from.
 - **Teammates:** the share of corners where the real driver gets a higher chance than the teammate. 50% is chance.
 - **What it does not show:** the car's gearing and sensors give the team away, and set-up differs between teammates. It knows a driver in a familiar car, not a driving style: a newcomer is usually taken for the driver who was already there.
+
+## Laps that can be compared
+
+- **Missing readings:** a lap is offered only if at most 10% of its time has no real speed reading. The limit comes from a test: real patterns of missing readings were copied onto nearly complete laps. Up to 10% missing, nine of ten laps keep their time
+  within 0.2 seconds at every place (`results/missing_limit.json`). If a driver's quicker lap is left out, the page says so.
+- **Stray readings:** a lap with a change of speed that no car can make (more than 300 km/h lost or 200 gained per second) is not offered either.
+
+## Teammate comparison
+
+- **Shared laps:** the same lap number, both laps clean, on the same kind of tyre. At least 5.
+- **Gap:** the middle one of the differences on those laps, with a 95% range from resampling blocks of 5 laps. Sectors use the official times.
+- **Corner:** its part of the lap reaches halfway to the neighbouring corners.
+
+## Car strengths
+
+- **Corner:** 120 m to each side of its slowest point, or halfway to the next corner. Slow is under 120 km/h, medium up to 200, fast above. A numbered bend where the field loses less than 10 km/h belongs to a straight.
+- **Fair comparison:** each clean lap is compared with the middle time of all cars on the same laps of the race, two laps either way, because cars get lighter and the track changes.
+- **Result:** the middle of a team's laps, against the average team. At least 10 laps.
+
+## True race pace
+
+- **Method:** one regression a race on clean laps, with each driver, a smooth effect of the lap number, the kind and age of the tyres, and a car less than 1 or 2 seconds ahead at the start of the lap.
+- **Fuel:** not published. The effect of the lap number holds fuel burnt off and the track changing together.
+- **No effect the wrong way round:** older tyres or a car ahead can never make a car faster. Where laps seem to say so, something else changed, such as the rain, and that effect is set to zero.
+- **Range:** from repeating the regression 200 times on resampled blocks of laps.
+
+## Ghost lap
+
+- **Both laps** start together. The place of each car comes from its own speed, exact at the end of each official sector.
+- **Lead:** the time between both cars at the place that the car behind has reached.
+- **Other season:** the same circuit and layout, with that day's weather and tyres beside it.

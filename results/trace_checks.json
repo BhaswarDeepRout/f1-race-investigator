@@ -18,7 +18,7 @@
   }
  },
  "2025-abu-dhabi": {
-  "laps": 178,
+  "laps": 174,
   "speed_worst_kmh": 0.05,
   "laps_over_0_1_kmh": 0,
   "time_curve_error_s": {
@@ -31,12 +31,12 @@
    "worst": 0.05
   },
   "sector_2_left_out_s": {
-   "typical": 0.126,
-   "laps": 178
+   "typical": 0.108,
+   "laps": 174
   }
  },
  "2025-monaco": {
-  "laps": 266,
+  "laps": 265,
   "speed_worst_kmh": 0.05,
   "laps_over_0_1_kmh": 0,
   "time_curve_error_s": {
@@ -49,8 +49,8 @@
    "worst": 0.058
   },
   "sector_2_left_out_s": {
-   "typical": 0.061,
-   "laps": 266
+   "typical": 0.06,
+   "laps": 265
   }
  }
 }

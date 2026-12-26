@@ -1,0 +1,97 @@
+{
+ "unseen_races": [
+  "2025-sao-paulo",
+  "2024-abu-dhabi",
+  "2024-monaco"
+ ],
+ "teammates": {
+  "lap_pairs": 985,
+  "teams": 23,
+  "typical_miss_one_lap_s": {
+   "value": 0.041,
+   "low": 0.039,
+   "high": 0.043
+  },
+  "typical_miss_even_spread_s": {
+   "value": 0.187,
+   "low": 0.175,
+   "high": 0.201
+  },
+  "better_by_s": {
+   "value": 0.146,
+   "low": 0.134,
+   "high": 0.16
+  },
+  "typical_miss_middle_of_race_s": 0.028,
+  "even_spread_middle_of_race_s": 0.093,
+  "same_teammate_ahead": "22 of 22",
+  "counted_when": "the official gap is at least 0.1 seconds"
+ },
+ "ghost": {
+  "laps": 3019,
+  "typical_miss_s": {
+   "value": 0.034,
+   "low": 0.032,
+   "high": 0.035
+  },
+  "typical_miss_field_lap_s": {
+   "value": 0.147,
+   "low": 0.14,
+   "high": 0.155
+  },
+  "better_by_s": {
+   "value": 0.114,
+   "low": 0.106,
+   "high": 0.121
+  },
+  "nine_of_ten_within_s": 0.07,
+  "typical_miss_m": 2.3,
+  "by_race": {
+   "2024-abu-dhabi": 0.042,
+   "2024-monaco": 0.031,
+   "2025-sao-paulo": 0.029
+  }
+ },
+ "strengths": {
+  "trap_races": 45,
+  "trap_agreement": {
+   "value": 0.637,
+   "low": 0.556,
+   "high": 0.708
+  },
+  "trap_lowest": -0.43,
+  "trap_middle": 0.69,
+  "halves": {
+   "values": 84,
+   "miss_from_first_half_s": {
+    "value": 0.135,
+    "low": 0.108,
+    "high": 0.163
+   },
+   "miss_field_average_s": {
+    "value": 0.224,
+    "low": 0.181,
+    "high": 0.27
+   },
+   "better_by_s": {
+    "value": 0.089,
+    "low": 0.053,
+    "high": 0.13
+   },
+   "by_kind": {
+    "slow corners": [
+     0.167,
+     0.325
+    ],
+    "medium corners": [
+     0.108,
+     0.196
+    ],
+    "straights": [
+     0.13,
+     0.152
+    ]
+   }
+  }
+ }
+}

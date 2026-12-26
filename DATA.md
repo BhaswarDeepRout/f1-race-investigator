@@ -31,6 +31,8 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
 - **Positions lie on one line.** In all six races looked at (2019 to 2025), half of the car positions are within about 0.1 m of one line around the track. So they show where on the lap a car is, but not
   where on the track's width. Speed and position clocks can also be apart: about 0.1 seconds, and almost half a second in the 2019 German race.
 - **Frozen speeds.** Sometimes the source repeats an old speed and then jumps. The rule that finds them is in `docs/how-it-is-worked-out.md`.
+- **Stray speeds.** Now and then one reading is impossible, for example 131, 220 and 86 km/h within half a second under braking. Laps with one are not compared.
+- **Six races have full telemetry here:** the three in the app, and the same circuits in the other of the seasons 2024 and 2025, which are used for checks and as ghosts (`configs/check_races.json`).
 - Fields are the same in every season from 2018 to 2025. A driver has no file for a lap that was not completed, so the lap of a crash is
   sometimes missing.
 - The document repo has no documents for the 2021 Styrian Grand Prix. There are no race control files for the 2018 Australian Grand Prix, and no telemetry for the 2018 Bahrain Grand Prix.

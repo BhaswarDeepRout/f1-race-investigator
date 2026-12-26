@@ -233,3 +233,40 @@ Done after seeing the score:
 **Found after the score, on 2026-12-26** (`scripts/44_who_moved.py`, the saved score is unchanged): when a driver joined a new team in 2025, the winner preferred them to the driver who was already there in only 35.7% of corners (31.6% to 39.8%,
 4,410 corners), below a coin toss. Where both teammates stayed it was 74.8%. The fingerprint therefore knows a driver in a familiar car, not a driving style. It is never called driving style, and it is not used as evidence in "driver or car",
 "driver progress" or any claim about who is better. It also cannot rule out that small differences between a team's two cars help it.
+
+### 2026-12-26, Milestone 5, batch 1: fixed before the checks on unseen races
+
+**Unseen races.** São Paulo 2025, Abu Dhabi 2024 and Monaco 2024 (`configs/check_races.json`): the three circuits in the app, in the other of the two seasons. Chosen before they were downloaded. Checks that need only lap tables or the lap points of
+Milestone 4 use all races of 2024 and 2025 except the three in the app.
+
+**Laps that can be compared.** Used by every feature that compares laps:
+
+1. At most 10% of the lap's time has no real speed reading (holes over 0.6 seconds, frozen readings included). Real patterns of missing readings were copied onto nearly complete laps of the three app races. Up to 10% missing, nine of ten laps keep
+   their time within 0.2 seconds at every place; above that they do not. The first idea, 0.1 seconds, was met by no step, not even under 5%, so it was changed to 0.2 after seeing that. The unseen races were then looked at with the limit fixed, and up to 10% they
+   stay within 0.13 seconds. The limit removes 34 laps at Abu Dhabi 2025, all of Antonelli, and none in the other five races.
+2. No speed change that a car cannot make between two neighbouring points: more than 300 km/h lost or 200 gained per second. These are single stray readings in the source, for example 131, 220 and 86 km/h under braking.
+
+**Race replay.** Question: who was where at any moment? Check: order at the end of every lap on the unseen races, against the positions published by Jolpica.
+
+**Teammate comparison.** Question: which teammate was faster, and where? Same lap number, both laps clean, same kind of tyre, at least 5 such laps. The gap is the middle one of those laps, with a 95% range from resampling blocks of 5 laps. Check: the gap at the
+end of sectors 1 and 2, worked out from telemetry with only the lap times known, against the official sector gaps. It must beat spreading the lap gap evenly over the lap.
+
+**Car strengths.** Question: where does a car win and lose time? A corner reaches 120 m to each side of its slowest point, or halfway to the next corner. It is slow below 120 km/h, medium up to 200 and fast above that. A numbered corner where the field loses less than 10 km/h, and all the
+rest, is a straight. Each clean lap is compared with the middle time of the field on the same laps of the race (two laps either way), and a team needs 10 laps. Checks: the order of top speeds against the official speed trap in the 45 unseen races, and
+whether the first half of a race predicts the second half better than calling every car average.
+
+**True race pace.** Question: how fast was each driver without the effects of tyres, fuel and traffic? One regression a race on clean laps: driver, a smooth effect of the lap number (fuel burnt and the track changing, which cannot be told apart), kind and age of the tyres, and a car
+less than 1 or 2 seconds ahead at the start of the lap. A driver needs 10 clean laps. How smooth, and how strongly small effects are held back, is chosen on 2022 and 2023. Check on the 45 unseen races of 2024 and 2025: a driver's last stint is left out, and its average lap time is
+predicted. It must beat the plain average lap time. A harder comparison is reported too: the plain average moved by what the other drivers gained or lost.
+
+**Ghost lap.** Question: who is ahead at each point if two laps start together? Check on the unseen races: the time at the end of sector 2 when only sector 1 and the lap time are known, against the official time. It must beat the field's usual lap stretched to the same times.
+
+**Ranges for a comparison with a baseline** come from resampling whole races or, with three races, blocks of laps within them.
+
+**Results and changes, 2026-12-26.** All five beat their baseline on the unseen races (`results/compare_checks.json`, `pace_check.json`, `replay_checks.json`).
+
+- **Changed after seeing the app races, before the final check:** the first pace model said that intermediate tyres got 4 seconds faster every 10 laps in the wet race of São Paulo 2024. That was the rain. Tyre age and traffic can no longer make a car faster.
+  The settings were then chosen again on 2022 and 2023. The check on the 45 unseen races had already been run once with the first model. It gave 0.332 seconds, and 0.333 with the new one, so it did not decide anything.
+- **Car strengths is the weakest.** On straights, the first half of a race predicts the second to 0.13 seconds, against 0.15 when every car is called average.
+- **The replay check was too kind.** Cars that crossed the line in the same half second were ordered by the official position itself. They are now ordered by their own lap end. That turns 3,712 of 3,712 right positions in the app into 3,710.
+

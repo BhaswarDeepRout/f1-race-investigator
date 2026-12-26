@@ -25,6 +25,61 @@ export function labelBox(x: number, y: number, wide: number, w: number, before: 
   return tries.find((t) => !taken.some((o) => meet(t.box, o))) ?? null;
 }
 
+/** Fits the outline into a box, with room above and below, and writes its points to `m`. */
+export function layTrack(p: Float64Array, m: Float32Array, w: number, h: number, up: number, low: number, side = 42) {
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let i = 0; i <= N; i++) {
+    x0 = Math.min(x0, p[i * 2]); x1 = Math.max(x1, p[i * 2]);
+    y0 = Math.min(y0, p[i * 2 + 1]); y1 = Math.max(y1, p[i * 2 + 1]);
+  }
+  const S = Math.min((w - 2 * side) / (x1 - x0), (h - up - low) / (y1 - y0)), X = w / 2, Y = up + (h - up - low) / 2;
+  for (let i = 0; i <= N; i++) {
+    m[i * 2] = X + (p[i * 2] - (x0 + x1) / 2) * S;
+    m[i * 2 + 1] = Y + (p[i * 2 + 1] - (y0 + y1) / 2) * S;
+  }
+}
+/** The place of a car that has driven this many laps, and the direction of the track there. */
+export function onTrack(m: Float32Array, laps: number): [number, number, number, number] {
+  const u = (((laps % 1) + 1) % 1) * N, i = Math.min(N - 1, u | 0), f = u - i, j = i * 2;
+  const dx = m[j + 2] - m[j], dy = m[j + 3] - m[j + 1];
+  return [m[j] + dx * f, m[j + 1] + dy * f, dx, dy];
+}
+export function startLine(c: CanvasRenderingContext2D, m: Float32Array) {
+  const l = Math.hypot(m[2] - m[0], m[3] - m[1]) || 1, nx = (-(m[3] - m[1]) / l) * 13, ny = ((m[2] - m[0]) / l) * 13;
+  c.strokeStyle = "#fff";
+  c.lineWidth = 3;
+  c.lineCap = "butt";
+  c.beginPath();
+  c.moveTo(m[0] - nx, m[1] - ny);
+  c.lineTo(m[0] + nx, m[1] + ny);
+  c.stroke();
+}
+/** Corner numbers, on the side with more room. A number without room is left out. */
+export function cornerNumbers(c: CanvasRenderingContext2D, m: Float32Array, corners: Corner[], small: boolean, strong?: (name: string) => boolean) {
+  const far = small ? 17 : 21, need = small ? 14 : 17;
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  const put: [number, number][] = [];
+  for (const q of corners) {
+    const i = Math.min(N - 1, Math.floor(q.at * N)), dx = m[i * 2 + 2] - m[i * 2], dy = m[i * 2 + 3] - m[i * 2 + 1], d = Math.hypot(dx, dy) || 1;
+    const places = [1, -1].map((s) => {
+      const x = m[i * 2] - (dy / d) * far * s, y = m[i * 2 + 1] + (dx / d) * far * s;
+      let room = Infinity;
+      for (let k = 0; k <= N; k++) room = Math.min(room, Math.hypot(m[k * 2] - x, m[k * 2 + 1] - y));
+      return { x, y, room };
+    });
+    const best = places[0].room > places[1].room ? places[0] : places[1];
+    if (best.room < need || put.some(([x, y]) => Math.hypot(x - best.x, y - best.y) < 15)) continue;
+    put.push([best.x, best.y]);
+    const on = strong?.(q.name);
+    type(c, (small ? 12 : 13) + (on ? 3 : 0), on ? 850 : 700);
+    c.fillStyle = on ? "#fff" : "#8d8b91";
+    c.fillText(q.name, best.x, best.y);
+  }
+  c.textAlign = "left";
+  c.textBaseline = "alphabetic";
+}
+
 /** The circuit seen from above with every car on it. The track is drawn once and reused, and so is each car. */
 export class MapView {
   private s: Surface;
@@ -86,17 +141,8 @@ export class MapView {
     this.track.height = this.s.canvas.height;
     const c = this.track.getContext("2d")!, p = this.round;
     c.scale(q, q);
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (let i = 0; i <= N; i++) {
-      x0 = Math.min(x0, p[i * 2]); x1 = Math.max(x1, p[i * 2]);
-      y0 = Math.min(y0, p[i * 2 + 1]); y1 = Math.max(y1, p[i * 2 + 1]);
-    }
-    const low = w < 520 ? 96 : 126, up = (w < 520 ? 88 : 92) + (this.status === "red flag" ? 38 : 0);
-    const S = Math.min((w - 84) / (x1 - x0), (h - up - low) / (y1 - y0)), X = w / 2, Y = up + (h - up - low) / 2, m = this.xy;
-    for (let i = 0; i <= N; i++) {
-      m[i * 2] = X + (p[i * 2] - (x0 + x1) / 2) * S;
-      m[i * 2 + 1] = Y + (p[i * 2 + 1] - (y0 + y1) / 2) * S;
-    }
+    const m = this.xy, low = w < 520 ? 96 : 126, up = (w < 520 ? 88 : 92) + (this.status === "red flag" ? 38 : 0);
+    layTrack(p, m, w, h, up, low);
     c.lineJoin = c.lineCap = "round";
     c.beginPath();
     c.moveTo(m[0], m[1]);
@@ -106,44 +152,12 @@ export class MapView {
       c.lineWidth = wide;
       c.stroke();
     }
-    const l = Math.hypot(m[2] - m[0], m[3] - m[1]) || 1, nx = (-(m[3] - m[1]) / l) * 13, ny = ((m[2] - m[0]) / l) * 13;
-    c.strokeStyle = "#fff";
-    c.lineWidth = 3;
-    c.lineCap = "butt";
-    c.beginPath();
-    c.moveTo(m[0] - nx, m[1] - ny);
-    c.lineTo(m[0] + nx, m[1] + ny);
-    c.stroke();
-    this.numbers(c, w < 520);
+    startLine(c, m);
+    cornerNumbers(c, m, this.corners, w < 520);
   }
 
-  /** Corner numbers, on the side with more room. A number without room is left out. */
-  private numbers(c: CanvasRenderingContext2D, small: boolean) {
-    const m = this.xy, far = small ? 17 : 21, need = small ? 14 : 17;
-    type(c, small ? 12 : 13, 700);
-    c.fillStyle = "#8d8b91";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    const put: [number, number][] = [];
-    for (const q of this.corners) {
-      const i = Math.min(N - 1, Math.floor(q.at * N)), dx = m[i * 2 + 2] - m[i * 2], dy = m[i * 2 + 3] - m[i * 2 + 1], d = Math.hypot(dx, dy) || 1;
-      const places = [1, -1].map((s) => {
-        const x = m[i * 2] - (dy / d) * far * s, y = m[i * 2 + 1] + (dx / d) * far * s;
-        let room = Infinity;
-        for (let k = 0; k <= N; k++) room = Math.min(room, Math.hypot(m[k * 2] - x, m[k * 2 + 1] - y));
-        return { x, y, room };
-      });
-      const best = places[0].room > places[1].room ? places[0] : places[1];
-      if (best.room < need || put.some(([x, y]) => Math.hypot(x - best.x, y - best.y) < 15)) continue;
-      put.push([best.x, best.y]);
-      c.fillText(q.name, best.x, best.y);
-    }
-  }
-
-  private place(laps: number): [number, number, number, number] {
-    const u = (((laps % 1) + 1) % 1) * N, i = Math.min(N - 1, u | 0), f = u - i, m = this.xy, j = i * 2;
-    const dx = m[j + 2] - m[j], dy = m[j + 3] - m[j + 1];
-    return [m[j] + dx * f, m[j + 1] + dy * f, dx, dy];
+  private place(laps: number) {
+    return onTrack(this.xy, laps);
   }
 
   paint() {

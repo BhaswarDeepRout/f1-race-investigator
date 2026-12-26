@@ -1,0 +1,133 @@
+{
+ "chosen_on": "2022 and 2023, average miss in seconds on left-out last stints",
+ "chosen": {
+  "smooth": 1.0,
+  "hold": 1.0
+ },
+ "tried": [
+  {
+   "smooth": 0.1,
+   "hold": 0.3,
+   "miss": 0.3614
+  },
+  {
+   "smooth": 0.1,
+   "hold": 1.0,
+   "miss": 0.356
+  },
+  {
+   "smooth": 0.1,
+   "hold": 3.0,
+   "miss": 0.3647
+  },
+  {
+   "smooth": 0.1,
+   "hold": 10.0,
+   "miss": 0.4136
+  },
+  {
+   "smooth": 0.3,
+   "hold": 0.3,
+   "miss": 0.3624
+  },
+  {
+   "smooth": 0.3,
+   "hold": 1.0,
+   "miss": 0.3556
+  },
+  {
+   "smooth": 0.3,
+   "hold": 3.0,
+   "miss": 0.3666
+  },
+  {
+   "smooth": 0.3,
+   "hold": 10.0,
+   "miss": 0.4166
+  },
+  {
+   "smooth": 1.0,
+   "hold": 0.3,
+   "miss": 0.3651
+  },
+  {
+   "smooth": 1.0,
+   "hold": 1.0,
+   "miss": 0.3655
+  },
+  {
+   "smooth": 1.0,
+   "hold": 3.0,
+   "miss": 0.3737
+  },
+  {
+   "smooth": 1.0,
+   "hold": 10.0,
+   "miss": 0.4178
+  },
+  {
+   "smooth": 3.0,
+   "hold": 0.3,
+   "miss": 0.3734
+  },
+  {
+   "smooth": 3.0,
+   "hold": 1.0,
+   "miss": 0.3665
+  },
+  {
+   "smooth": 3.0,
+   "hold": 3.0,
+   "miss": 0.3654
+  },
+  {
+   "smooth": 3.0,
+   "hold": 10.0,
+   "miss": 0.402
+  },
+  {
+   "smooth": 10.0,
+   "hold": 0.3,
+   "miss": 0.3762
+  },
+  {
+   "smooth": 10.0,
+   "hold": 1.0,
+   "miss": 0.3696
+  },
+  {
+   "smooth": 10.0,
+   "hold": 3.0,
+   "miss": 0.3653
+  },
+  {
+   "smooth": 10.0,
+   "hold": 10.0,
+   "miss": 0.4152
+  },
+  {
+   "smooth": 30.0,
+   "hold": 0.3,
+   "miss": 0.4056
+  },
+  {
+   "smooth": 30.0,
+   "hold": 1.0,
+   "miss": 0.4024
+  },
+  {
+   "smooth": 30.0,
+   "hold": 3.0,
+   "miss": 0.4042
+  },
+  {
+   "smooth": 30.0,
+   "hold": 10.0,
+   "miss": 0.4515
+  }
+ ],
+ "same_stints": {
+  "plain": 2.665,
+  "moved": 0.564
+ }
+}

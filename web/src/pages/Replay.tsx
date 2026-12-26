@@ -8,6 +8,8 @@ import { keep, recall, useSettings } from "../lib/settings";
 import accuracy from "../lib/accuracy.json";
 import { speedOf } from "../lib/telemetry";
 import { Helmet, lineUp, Outline, RacePicker, RACES, useData } from "../ui/bits";
+import { replaySay } from "../lib/say";
+import { Trust } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry, type Entry } from "../ui/Telemetry";
 import { useWall } from "../ui/useWall";
@@ -50,6 +52,8 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
   const laps = snap.cars.reduce((s, c) => s + c.lap, 0);
   const best = useMemo<Entry[]>(() => (traces ? engine.bestSoFar(traces, snap.clock) : []), [engine, traces, laps]); // eslint-disable-line react-hooks/exhaustive-deps
   const mine = best.find((b) => b.code === picked), others = best.filter((b) => b.code !== picked), other = others.find((b) => b.code === rival) ?? others[0];
+  // Laps that were quicker by now but have too many missing readings to be compared.
+  const hidden = [mine, other].flatMap((e) => (e && traces?.left_out[e.code] ? traces.left_out[e.code].filter((l) => l.end <= snap.clock - BEHIND && l.time < e.trace.time).slice(-1).map((l) => ({ code: e.code, lap: l.lap })) : []));
   const compare = query.has("vs") && !!mine && !!other;
   useEffect(() => {
     if (compare) document.getElementById("telemetry")?.scrollIntoView({ behavior: motion ? "smooth" : "instant", block: "start" });
@@ -67,6 +71,7 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
           <RacePicker chosen={file.id} choose={go} />
         </div>
         <ReplayPanel file={file} circuit={circuit} engine={engine} begin={begin} picked={picked} pick={pick} onSnap={setSnap} />
+        <p className="lead said">{replaySay(snap, picked, last, file.total_laps)}</p>
       </div>
       <div className="strip" style={{ marginTop: "clamp(40px, 5vw, 72px)" }}>
         <div className="in">
@@ -83,13 +88,14 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
             <label className="versus">Compare with
               <select value={other.code} onChange={(e) => setRival(e.target.value)}>{others.map((o) => <option key={o.code} value={o.code}>{last(o.code)}, {lapTime(o.trace.time)}</option>)}</select>
             </label>
+            {hidden.map((h) => <p key={h.code} className="cap">{last(h.code)} was quicker on lap {h.lap}, but that lap has too many missing speed readings to be compared.</p>)}
           </Telemetry>
           <Stand circuit={circuit} entry={mine} name={last(picked)} />
         </>
       ) : (
         <section className="block tel"><div className="in"><h2>Two laps compared</h2><p className="lead">{traces ? "No timed lap yet. Play the race on, and the best laps so far will appear here." : "Loading the laps"}</p></div></section>
       )}
-      <Notes id={file.id as keyof typeof accuracy} />
+      <Trust id="replay" race={file.id} notes={<Notes id={file.id as keyof typeof accuracy} />} />
     </>
   );
 }
@@ -114,8 +120,7 @@ function Stand({ circuit, entry, name }: { circuit: Circuit; entry: Entry; name:
 
 function Notes({ id }: { id: keyof typeof accuracy }) {
   return (
-    <section className="block">
-      <div className="in notes">
+    <>
         <details>
           <summary>What the words mean</summary>
           <div><dl>
@@ -137,7 +142,6 @@ function Notes({ id }: { id: keyof typeof accuracy }) {
             <p>The time between two laps is exact at the end of each official sector. In between, it is typically {accuracy[id]} seconds off in this race.</p>
           </div>
         </details>
-      </div>
-    </section>
+    </>
   );
 }

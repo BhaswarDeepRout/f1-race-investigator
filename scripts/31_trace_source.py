@@ -21,8 +21,13 @@ RACES = g.ROOT / "web" / "public" / "data" / "races"
 OUT = g.DATA / "shared" / "trace-source"
 OUT.mkdir(exist_ok=True)
 laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
-for race in json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8")):
-    saved = json.loads((RACES / f"{race['id']}-traces.json").read_text(encoding="utf-8"))
+app = json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8"))
+for race in app + json.loads((g.ROOT / "configs" / "check_races.json").read_text(encoding="utf-8"))["races"]:
+    if race in app:
+        saved = json.loads((RACES / f"{race['id']}-traces.json").read_text(encoding="utf-8"))
+    else:  # the ghosts from the other season
+        saved = json.loads((RACES.parent / "ghosts" / f"{race['same_circuit_as']}.json").read_text(encoding="utf-8"))["then"]
+        saved["laps"] = {c: [x] for c, x in saved["laps"].items()}
     official = json.loads((RACES.parent / "circuits" / f"{race['id']}.json").read_text(encoding="utf-8"))["length"]
     mine = laps[(laps.year == race["year"]) & (laps.event == t.event_key(race["year"], race["event"])) & (laps.session == "Race")].set_index(["drv", "lap"])
     line = np.load(g.DATA / "circuits" / f"{race['id']}.npy")

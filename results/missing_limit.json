@@ -1,0 +1,181 @@
+{
+ "limit": 0.1,
+ "races it was chosen on": {
+  "highest_step_within": 0.1,
+  "allowed_error_s": 0.2,
+  "steps": [
+   {
+    "missing": "0% to 5%",
+    "laps": 277,
+    "middle_s": 0.03,
+    "nine_of_ten_within_s": 0.114
+   },
+   {
+    "missing": "5% to 10%",
+    "laps": 862,
+    "middle_s": 0.069,
+    "nine_of_ten_within_s": 0.171
+   },
+   {
+    "missing": "10% to 15%",
+    "laps": 95,
+    "middle_s": 0.109,
+    "nine_of_ten_within_s": 0.217
+   },
+   {
+    "missing": "15% to 20%",
+    "laps": 190,
+    "middle_s": 0.149,
+    "nine_of_ten_within_s": 0.335
+   },
+   {
+    "missing": "20% to 25%",
+    "laps": 182,
+    "middle_s": 0.18,
+    "nine_of_ten_within_s": 0.344
+   },
+   {
+    "missing": "25% to 30%",
+    "laps": 178,
+    "middle_s": 0.183,
+    "nine_of_ten_within_s": 0.353
+   },
+   {
+    "missing": "30% to 35%",
+    "laps": 16,
+    "middle_s": 0.168,
+    "nine_of_ten_within_s": 0.336
+   }
+  ],
+  "races": {
+   "2024-sao-paulo": {
+    "every timed lap after lap 1": {
+     "laps": 1115,
+     "removed": 0
+    },
+    "clean laps": {
+     "laps": 768,
+     "removed": 0
+    },
+    "best laps": {
+     "laps": 18,
+     "removed": 0
+    },
+    "best_laps_removed": {},
+    "laps_that_received_holes": 569,
+    "patterns_copied": 199
+   },
+   "2025-abu-dhabi": {
+    "every timed lap after lap 1": {
+     "laps": 1136,
+     "removed": 34
+    },
+    "clean laps": {
+     "laps": 1082,
+     "removed": 33
+    },
+    "best laps": {
+     "laps": 20,
+     "removed": 0
+    },
+    "best_laps_removed": {},
+    "laps_that_received_holes": 200,
+    "patterns_copied": 882
+   },
+   "2025-monaco": {
+    "every timed lap after lap 1": {
+     "laps": 1403,
+     "removed": 0
+    },
+    "clean laps": {
+     "laps": 1176,
+     "removed": 0
+    },
+    "best laps": {
+     "laps": 20,
+     "removed": 0
+    },
+    "best_laps_removed": {},
+    "laps_that_received_holes": 194,
+    "patterns_copied": 982
+   }
+  }
+ },
+ "unseen races": {
+  "highest_step_within": 0.15,
+  "allowed_error_s": 0.2,
+  "steps": [
+   {
+    "missing": "0% to 5%",
+    "laps": 397,
+    "middle_s": 0.032,
+    "nine_of_ten_within_s": 0.116
+   },
+   {
+    "missing": "5% to 10%",
+    "laps": 384,
+    "middle_s": 0.051,
+    "nine_of_ten_within_s": 0.125
+   },
+   {
+    "missing": "10% to 15%",
+    "laps": 19,
+    "middle_s": 0.054,
+    "nine_of_ten_within_s": 0.149
+   }
+  ],
+  "races": {
+   "2025-sao-paulo": {
+    "every timed lap after lap 1": {
+     "laps": 1230,
+     "removed": 0
+    },
+    "clean laps": {
+     "laps": 1032,
+     "removed": 0
+    },
+    "best laps": {
+     "laps": 19,
+     "removed": 0
+    },
+    "best_laps_removed": {},
+    "laps_that_received_holes": 251,
+    "patterns_copied": 781
+   },
+   "2024-abu-dhabi": {
+    "every timed lap after lap 1": {
+     "laps": 1014,
+     "removed": 0
+    },
+    "clean laps": {
+     "laps": 883,
+     "removed": 0
+    },
+    "best laps": {
+     "laps": 19,
+     "removed": 0
+    },
+    "best_laps_removed": {},
+    "laps_that_received_holes": 599,
+    "patterns_copied": 284
+   },
+   "2024-monaco": {
+    "every timed lap after lap 1": {
+     "laps": 1217,
+     "removed": 0
+    },
+    "clean laps": {
+     "laps": 1155,
+     "removed": 0
+    },
+    "best laps": {
+     "laps": 16,
+     "removed": 0
+    },
+    "best_laps_removed": {},
+    "laps_that_received_holes": 878,
+    "patterns_copied": 277
+   }
+  }
+ }
+}

@@ -91,6 +91,11 @@
    }
   },
   "drivers": {
+   "ALB": {
+    "name": "Alexander Albon",
+    "last": "Albon",
+    "number": 23
+   },
    "ALO": {
     "name": "Fernando Alonso",
     "last": "Alonso",
@@ -110,6 +115,11 @@
     "name": "Franco Colapinto",
     "last": "Colapinto",
     "number": 43
+   },
+   "DOO": {
+    "name": "Jack Doohan",
+    "last": "Doohan",
+    "number": 61
    },
    "GAS": {
     "name": "Pierre Gasly",
@@ -136,6 +146,11 @@
     "last": "Leclerc",
     "number": 16
    },
+   "MAG": {
+    "name": "Kevin Magnussen",
+    "last": "Magnussen",
+    "number": 20
+   },
    "NOR": {
     "name": "Lando Norris",
     "last": "Norris",
@@ -156,6 +171,11 @@
     "last": "Piastri",
     "number": 81
    },
+   "RIC": {
+    "name": "Daniel Ricciardo",
+    "last": "Ricciardo",
+    "number": 3
+   },
    "RUS": {
     "name": "George Russell",
     "last": "Russell",
@@ -165,6 +185,16 @@
     "name": "Carlos Sainz",
     "last": "Sainz",
     "number": 55
+   },
+   "SAR": {
+    "name": "Logan Sargeant",
+    "last": "Sargeant",
+    "number": 2
+   },
+   "STR": {
+    "name": "Lance Stroll",
+    "last": "Stroll",
+    "number": 18
    },
    "TSU": {
     "name": "Yuki Tsunoda",

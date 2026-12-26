@@ -7,10 +7,11 @@ import { Home } from "./pages/Home";
 import { Moves, Still } from "./ui/bits";
 
 const Replay = lazy(() => import("./pages/Replay"));
+const FEATURES = { teammates: lazy(() => import("./pages/Teammates")), strengths: lazy(() => import("./pages/Strengths")), pace: lazy(() => import("./pages/Pace")), ghost: lazy(() => import("./pages/Ghost")) };
 
 function App() {
   const route = useRoute(), { motion, setMotion } = useSettings();
-  const here = route.page === "replay" ? "races" : route.group;
+  const here = route.page === "replay" ? "races" : route.group, One = route.page === "feature" ? FEATURES[route.feature] : null;
   return (
     <>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to the content</a>
@@ -24,7 +25,10 @@ function App() {
         </div>
       </nav>
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
-        {route.page === "home" ? <Home group={route.group} /> : <Suspense fallback={<div className="wait">Loading the replay</div>}><Replay key={route.race} race={route.race} query={route.query} /></Suspense>}
+        {route.page === "home" ? <Home group={route.group} />
+          : <Suspense fallback={<div className="wait">Loading</div>}>
+            {route.page === "replay" ? <Replay key={route.race} race={route.race} query={route.query} /> : One && <One key={`${route.feature} ${route.race}`} race={route.race} query={route.query} />}
+          </Suspense>}
       </main>
       <footer className="foot">
         <div className="in">

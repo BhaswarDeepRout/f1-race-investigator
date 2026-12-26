@@ -1,4 +1,7 @@
-"""Fetch every lap of telemetry for the races in configs/replay_races.json, or with --check those in configs/frozen_check.json, and save one compact file per race."""
+"""Fetch every lap of telemetry for the races in configs/replay_races.json, and save one compact file per race.
+
+With --check: the races in configs/frozen_check.json. With --unseen: those in configs/check_races.json.
+"""
 
 import json
 import sys
@@ -34,7 +37,7 @@ def job(race):
 
 
 if __name__ == "__main__":
-    name = "frozen_check" if "--check" in sys.argv else "replay_races"
+    name = "frozen_check" if "--check" in sys.argv else "check_races" if "--unseen" in sys.argv else "replay_races"
     races = json.loads((g.ROOT / "configs" / f"{name}.json").read_text(encoding="utf-8"))
     races = races["races"] if isinstance(races, dict) else races
     g.check_disk(0.5)

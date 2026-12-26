@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from f1ri import circuit as C
+from f1ri import laps as L
 from f1ri import replay as R
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -82,7 +83,7 @@ def test_packed_speeds_keep_hard_braking():
 
 def test_first_lap_is_never_a_best_lap():
     laps = pd.DataFrame(dict(lap=[1, 2, 3, 4], finished=True, time=[70.0, 95.0, 96.0, 90.0]))
-    assert R.best_laps(laps) == [2, 4]
+    assert R.best_laps(laps) == ([2, 4], [])
 
 
 def lap_with(speed, rpm=None, throttle=100.0, brake=0.0):
@@ -119,7 +120,7 @@ def test_repeated_messages_are_found_but_steady_speeds_are_kept():
 def test_every_driver_and_team_in_the_app_has_an_entry():
     grid = json.loads((ROOT / "web" / "src" / "lib" / "grid.json").read_text(encoding="utf-8"))
     data = ROOT / "web" / "public" / "data"
-    seen = [(d["year"], x["code"], x["team"], int(x["number"])) for f in (data / "races").glob("*.json") if "traces" not in f.name
+    seen = [(d["year"], x["code"], x["team"], int(x["number"])) for f in (data / "races" / f"{r['id']}.json" for r in L.races("replay_races"))
             for d in [json.loads(f.read_text(encoding="utf-8"))] for x in d["drivers"]]
     seen += [(d["year"], d["lap"]["driver"], d["lap"]["team"], None) for f in FILES for d in [json.loads(f.read_text(encoding="utf-8"))]]
     assert len(seen) > 80

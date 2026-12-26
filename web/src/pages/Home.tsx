@@ -4,7 +4,8 @@ import type { Calendar, Circuit, HomeRace, RaceFile, Traces } from "../lib/data"
 import { day, lapTime } from "../lib/format";
 import { personOf, teamOf } from "../lib/grid";
 import { Replay as Engine, BEHIND } from "../lib/replay";
-import { replayLink, type Group } from "../lib/route";
+import features from "../lib/features.json";
+import { featureLink, replayLink, type Group } from "../lib/route";
 import { keep, recall, useSettings } from "../lib/settings";
 import { read, Surface, type } from "../lib/surface";
 import { Track } from "../lib/track";
@@ -150,6 +151,12 @@ function useDrawing(draw: (c: CanvasRenderingContext2D, w: number, h: number) =>
   return canvas;
 }
 
+/** The finished features of a group, for the chosen race. */
+function More({ group, race }: { group: string; race: string }) {
+  const list = Object.values(features).filter((f) => f.group === group && f.path !== "replay");
+  return list.length ? <p className="more">{list.map((f) => <a key={f.n} href={featureLink(f.path.split("/")[1], race)}>{f.name}</a>)}</p> : null;
+}
+
 function Four({ race }: { race: HomeRace }) {
   const people = useMemo(() => lineUp(race.year, race.teams), [race]);
   const { pair, stops, climb, id, year } = race, last = (c: string) => personOf(year, c).last;
@@ -163,6 +170,7 @@ function Four({ race }: { race: HomeRace }) {
         <p>Where was {last(pair[0].code)} {(pair[1].time - pair[0].time).toFixed(1)} seconds faster than {last(pair[1].code)} in the same car?</p>
         <Pair race={race} />
         <div className="cta"><a className="b" href={replayLink(id, { lap: "end", d: pair[0].code, vs: pair[1].code })}>Compare them</a></div>
+        <More group="Drivers" race={id} />
       </article>
       <article id="constructors" tabIndex={-1}>
         <h2>Constructors</h2>
@@ -177,6 +185,7 @@ function Four({ race }: { race: HomeRace }) {
         </ol>
         <p>Seconds in the pit lane, entry to exit. Bars start at {from}.</p>
         <div className="cta"><a className="b" href={replayLink(id, { t: Math.max(0, Math.round(best.at - 10)), d: best.code })}>Watch {last(best.code)}'s stop</a></div>
+        <More group="Constructors" race={id} />
       </article>
       <article id="races" tabIndex={-1}>
         <div className="vs"><Helmet who={people.get(climb.code)!} number /></div>
