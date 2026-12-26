@@ -1,0 +1,733 @@
+{
+"labelled_by": "the AI assistant (Claude), not a person",
+"date": "2026-12-27",
+"how": "From drawings of speed, sideways position and time lost along the lap, against the middle of the driver's own good laps. Driver, race and any verdict were hidden. The labels were saved before the finder was written.",
+"meaning": {
+"yes": "In one place the car suddenly loses clearly more time than anywhere else on the lap, with an unusual speed there: a lower slowest speed, a late or long braking, or a slow way out of the corner. The turn is where it begins.",
+"unsure": "One place stands out, but the speed there could also be traffic, a change of tyres or a normal lap.",
+"no": "No single place stands out: the time is lost bit by bit, on a straight, or not at all."
+},
+"seen_while_labelling": "The sideways position is flat on every lap. The source gives positions on one line, so running wide cannot be seen. Only the speed can hint at it.",
+"labels": [
+{
+"number": 1,
+"race": "2024-monaco",
+"drv": "SAI",
+"lap": 73,
+"label": "no",
+"turn": null
+},
+{
+"number": 2,
+"race": "2025-sao-paulo",
+"drv": "LAW",
+"lap": 23,
+"label": "no",
+"turn": null
+},
+{
+"number": 3,
+"race": "2024-abu-dhabi",
+"drv": "PIA",
+"lap": 20,
+"label": "no",
+"turn": null
+},
+{
+"number": 4,
+"race": "2024-sao-paulo",
+"drv": "SAI",
+"lap": 22,
+"label": "yes",
+"turn": "4"
+},
+{
+"number": 5,
+"race": "2025-sao-paulo",
+"drv": "HUL",
+"lap": 44,
+"label": "no",
+"turn": null
+},
+{
+"number": 6,
+"race": "2025-sao-paulo",
+"drv": "STR",
+"lap": 33,
+"label": "no",
+"turn": null
+},
+{
+"number": 7,
+"race": "2024-sao-paulo",
+"drv": "ZHO",
+"lap": 58,
+"label": "yes",
+"turn": "2"
+},
+{
+"number": 8,
+"race": "2024-sao-paulo",
+"drv": "ZHO",
+"lap": 13,
+"label": "no",
+"turn": null
+},
+{
+"number": 9,
+"race": "2024-abu-dhabi",
+"drv": "HAM",
+"lap": 53,
+"label": "no",
+"turn": null
+},
+{
+"number": 10,
+"race": "2024-abu-dhabi",
+"drv": "ALB",
+"lap": 31,
+"label": "no",
+"turn": null
+},
+{
+"number": 11,
+"race": "2025-abu-dhabi",
+"drv": "RUS",
+"lap": 36,
+"label": "no",
+"turn": null
+},
+{
+"number": 12,
+"race": "2024-abu-dhabi",
+"drv": "ALO",
+"lap": 42,
+"label": "no",
+"turn": null
+},
+{
+"number": 13,
+"race": "2025-sao-paulo",
+"drv": "STR",
+"lap": 26,
+"label": "no",
+"turn": null
+},
+{
+"number": 14,
+"race": "2024-monaco",
+"drv": "TSU",
+"lap": 63,
+"label": "yes",
+"turn": "1"
+},
+{
+"number": 15,
+"race": "2025-abu-dhabi",
+"drv": "ALO",
+"lap": 28,
+"label": "no",
+"turn": null
+},
+{
+"number": 16,
+"race": "2024-abu-dhabi",
+"drv": "TSU",
+"lap": 20,
+"label": "no",
+"turn": null
+},
+{
+"number": 17,
+"race": "2025-monaco",
+"drv": "RUS",
+"lap": 35,
+"label": "no",
+"turn": null
+},
+{
+"number": 18,
+"race": "2025-monaco",
+"drv": "LEC",
+"lap": 5,
+"label": "no",
+"turn": null
+},
+{
+"number": 19,
+"race": "2024-abu-dhabi",
+"drv": "MAG",
+"lap": 57,
+"label": "no",
+"turn": null
+},
+{
+"number": 20,
+"race": "2024-abu-dhabi",
+"drv": "ZHO",
+"lap": 50,
+"label": "unsure",
+"turn": "9"
+},
+{
+"number": 21,
+"race": "2025-abu-dhabi",
+"drv": "ALO",
+"lap": 37,
+"label": "no",
+"turn": null
+},
+{
+"number": 22,
+"race": "2024-monaco",
+"drv": "GAS",
+"lap": 32,
+"label": "no",
+"turn": null
+},
+{
+"number": 23,
+"race": "2024-abu-dhabi",
+"drv": "MAG",
+"lap": 54,
+"label": "no",
+"turn": null
+},
+{
+"number": 24,
+"race": "2025-sao-paulo",
+"drv": "HUL",
+"lap": 55,
+"label": "no",
+"turn": null
+},
+{
+"number": 25,
+"race": "2024-abu-dhabi",
+"drv": "VER",
+"lap": 9,
+"label": "no",
+"turn": null
+},
+{
+"number": 26,
+"race": "2024-abu-dhabi",
+"drv": "NOR",
+"lap": 10,
+"label": "no",
+"turn": null
+},
+{
+"number": 27,
+"race": "2025-monaco",
+"drv": "PIA",
+"lap": 41,
+"label": "no",
+"turn": null
+},
+{
+"number": 28,
+"race": "2024-monaco",
+"drv": "NOR",
+"lap": 34,
+"label": "no",
+"turn": null
+},
+{
+"number": 29,
+"race": "2024-monaco",
+"drv": "ALO",
+"lap": 27,
+"label": "no",
+"turn": null
+},
+{
+"number": 30,
+"race": "2024-sao-paulo",
+"drv": "LEC",
+"lap": 46,
+"label": "yes",
+"turn": "4"
+},
+{
+"number": 31,
+"race": "2025-sao-paulo",
+"drv": "HAM",
+"lap": 28,
+"label": "no",
+"turn": null
+},
+{
+"number": 32,
+"race": "2024-abu-dhabi",
+"drv": "COL",
+"lap": 7,
+"label": "no",
+"turn": null
+},
+{
+"number": 33,
+"race": "2024-abu-dhabi",
+"drv": "DOO",
+"lap": 41,
+"label": "no",
+"turn": null
+},
+{
+"number": 34,
+"race": "2025-sao-paulo",
+"drv": "HUL",
+"lap": 64,
+"label": "no",
+"turn": null
+},
+{
+"number": 35,
+"race": "2025-abu-dhabi",
+"drv": "COL",
+"lap": 54,
+"label": "no",
+"turn": null
+},
+{
+"number": 36,
+"race": "2024-monaco",
+"drv": "ZHO",
+"lap": 72,
+"label": "unsure",
+"turn": "12"
+},
+{
+"number": 37,
+"race": "2024-sao-paulo",
+"drv": "PER",
+"lap": 23,
+"label": "no",
+"turn": null
+},
+{
+"number": 38,
+"race": "2024-abu-dhabi",
+"drv": "PIA",
+"lap": 25,
+"label": "no",
+"turn": null
+},
+{
+"number": 39,
+"race": "2025-sao-paulo",
+"drv": "GAS",
+"lap": 53,
+"label": "no",
+"turn": null
+},
+{
+"number": 40,
+"race": "2024-abu-dhabi",
+"drv": "ALB",
+"lap": 23,
+"label": "no",
+"turn": null
+},
+{
+"number": 41,
+"race": "2025-sao-paulo",
+"drv": "HUL",
+"lap": 68,
+"label": "unsure",
+"turn": "1"
+},
+{
+"number": 42,
+"race": "2024-monaco",
+"drv": "RIC",
+"lap": 11,
+"label": "no",
+"turn": null
+},
+{
+"number": 43,
+"race": "2024-monaco",
+"drv": "VER",
+"lap": 40,
+"label": "no",
+"turn": null
+},
+{
+"number": 44,
+"race": "2024-monaco",
+"drv": "ALO",
+"lap": 57,
+"label": "no",
+"turn": null
+},
+{
+"number": 45,
+"race": "2025-monaco",
+"drv": "PIA",
+"lap": 14,
+"label": "no",
+"turn": null
+},
+{
+"number": 46,
+"race": "2025-sao-paulo",
+"drv": "ALO",
+"lap": 15,
+"label": "no",
+"turn": null
+},
+{
+"number": 47,
+"race": "2024-monaco",
+"drv": "SAI",
+"lap": 72,
+"label": "no",
+"turn": null
+},
+{
+"number": 48,
+"race": "2025-abu-dhabi",
+"drv": "HAD",
+"lap": 13,
+"label": "no",
+"turn": null
+},
+{
+"number": 49,
+"race": "2024-sao-paulo",
+"drv": "PIA",
+"lap": 34,
+"label": "no",
+"turn": null
+},
+{
+"number": 50,
+"race": "2025-sao-paulo",
+"drv": "OCO",
+"lap": 64,
+"label": "no",
+"turn": null
+},
+{
+"number": 51,
+"race": "2025-abu-dhabi",
+"drv": "RUS",
+"lap": 10,
+"label": "no",
+"turn": null
+},
+{
+"number": 52,
+"race": "2024-monaco",
+"drv": "ALO",
+"lap": 66,
+"label": "no",
+"turn": null
+},
+{
+"number": 53,
+"race": "2025-abu-dhabi",
+"drv": "ALB",
+"lap": 56,
+"label": "no",
+"turn": null
+},
+{
+"number": 54,
+"race": "2025-sao-paulo",
+"drv": "COL",
+"lap": 27,
+"label": "no",
+"turn": null
+},
+{
+"number": 55,
+"race": "2024-abu-dhabi",
+"drv": "BOT",
+"lap": 23,
+"label": "no",
+"turn": null
+},
+{
+"number": 56,
+"race": "2025-sao-paulo",
+"drv": "COL",
+"lap": 60,
+"label": "no",
+"turn": null
+},
+{
+"number": 57,
+"race": "2024-monaco",
+"drv": "SAR",
+"lap": 41,
+"label": "yes",
+"turn": "8"
+},
+{
+"number": 58,
+"race": "2025-monaco",
+"drv": "NOR",
+"lap": 42,
+"label": "no",
+"turn": null
+},
+{
+"number": 59,
+"race": "2024-abu-dhabi",
+"drv": "HAM",
+"lap": 56,
+"label": "no",
+"turn": null
+},
+{
+"number": 60,
+"race": "2025-monaco",
+"drv": "BOR",
+"lap": 13,
+"label": "no",
+"turn": null
+},
+{
+"number": 61,
+"race": "2024-monaco",
+"drv": "ZHO",
+"lap": 63,
+"label": "no",
+"turn": null
+},
+{
+"number": 62,
+"race": "2025-abu-dhabi",
+"drv": "HUL",
+"lap": 20,
+"label": "no",
+"turn": null
+},
+{
+"number": 63,
+"race": "2025-sao-paulo",
+"drv": "HUL",
+"lap": 22,
+"label": "no",
+"turn": null
+},
+{
+"number": 64,
+"race": "2024-sao-paulo",
+"drv": "BEA",
+"lap": 7,
+"label": "no",
+"turn": null
+},
+{
+"number": 65,
+"race": "2024-sao-paulo",
+"drv": "VER",
+"lap": 23,
+"label": "no",
+"turn": null
+},
+{
+"number": 66,
+"race": "2024-abu-dhabi",
+"drv": "BOT",
+"lap": 24,
+"label": "unsure",
+"turn": "9"
+},
+{
+"number": 67,
+"race": "2024-monaco",
+"drv": "LEC",
+"lap": 30,
+"label": "no",
+"turn": null
+},
+{
+"number": 68,
+"race": "2025-sao-paulo",
+"drv": "HAD",
+"lap": 69,
+"label": "unsure",
+"turn": "1"
+},
+{
+"number": 69,
+"race": "2025-monaco",
+"drv": "LEC",
+"lap": 15,
+"label": "no",
+"turn": null
+},
+{
+"number": 70,
+"race": "2024-abu-dhabi",
+"drv": "PIA",
+"lap": 34,
+"label": "unsure",
+"turn": "2"
+},
+{
+"number": 71,
+"race": "2024-abu-dhabi",
+"drv": "LAW",
+"lap": 49,
+"label": "no",
+"turn": null
+},
+{
+"number": 72,
+"race": "2025-sao-paulo",
+"drv": "TSU",
+"lap": 40,
+"label": "no",
+"turn": null
+},
+{
+"number": 73,
+"race": "2024-sao-paulo",
+"drv": "LEC",
+"lap": 50,
+"label": "no",
+"turn": null
+},
+{
+"number": 74,
+"race": "2024-sao-paulo",
+"drv": "VER",
+"lap": 2,
+"label": "yes",
+"turn": "4"
+},
+{
+"number": 75,
+"race": "2024-monaco",
+"drv": "ALO",
+"lap": 26,
+"label": "no",
+"turn": null
+},
+{
+"number": 76,
+"race": "2025-sao-paulo",
+"drv": "PIA",
+"lap": 42,
+"label": "no",
+"turn": null
+},
+{
+"number": 77,
+"race": "2024-monaco",
+"drv": "LEC",
+"lap": 10,
+"label": "no",
+"turn": null
+},
+{
+"number": 78,
+"race": "2025-monaco",
+"drv": "NOR",
+"lap": 70,
+"label": "no",
+"turn": null
+},
+{
+"number": 79,
+"race": "2024-monaco",
+"drv": "LEC",
+"lap": 8,
+"label": "no",
+"turn": null
+},
+{
+"number": 80,
+"race": "2025-abu-dhabi",
+"drv": "TSU",
+"lap": 50,
+"label": "no",
+"turn": null
+},
+{
+"number": 81,
+"race": "2024-abu-dhabi",
+"drv": "LAW",
+"lap": 48,
+"label": "no",
+"turn": null
+},
+{
+"number": 82,
+"race": "2024-monaco",
+"drv": "SAR",
+"lap": 70,
+"label": "no",
+"turn": null
+},
+{
+"number": 83,
+"race": "2024-monaco",
+"drv": "GAS",
+"lap": 13,
+"label": "no",
+"turn": null
+},
+{
+"number": 84,
+"race": "2025-monaco",
+"drv": "ALB",
+"lap": 76,
+"label": "no",
+"turn": null
+},
+{
+"number": 85,
+"race": "2025-sao-paulo",
+"drv": "ALB",
+"lap": 54,
+"label": "no",
+"turn": null
+},
+{
+"number": 86,
+"race": "2024-monaco",
+"drv": "ALB",
+"lap": 69,
+"label": "no",
+"turn": null
+},
+{
+"number": 87,
+"race": "2025-monaco",
+"drv": "STR",
+"lap": 32,
+"label": "yes",
+"turn": "4"
+},
+{
+"number": 88,
+"race": "2025-sao-paulo",
+"drv": "ALB",
+"lap": 14,
+"label": "no",
+"turn": null
+},
+{
+"number": 89,
+"race": "2025-sao-paulo",
+"drv": "HAM",
+"lap": 35,
+"label": "no",
+"turn": null
+},
+{
+"number": 90,
+"race": "2025-abu-dhabi",
+"drv": "ALO",
+"lap": 12,
+"label": "no",
+"turn": null
+}
+]
+}
