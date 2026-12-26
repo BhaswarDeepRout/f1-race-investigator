@@ -511,3 +511,14 @@ drawing whole races again, so each race counts once.
   In the app, 202 of 656 unexplained laps look most like a fault, and the other 454 only get a list. The older scores in `slow_check.json` belong to another set-up and are quoted nowhere.
 - **Find similar laps.** Only clean laps are offered and searched. The check on unseen races used clean laps already and gives the same figures. For the app's races, Monaco changes most: 181 laps instead of 265, and 0.14 s against 0.19 s for random laps, where it was 0.31 s against 1.15 s with slow laps in between. The closest match has the same lap number for 9 laps there, not 83.
 - **Pressure and rain** begins with "No difference between drivers could be shown", its title promises nothing, and Monaco gets its own warning. **Driver progress** writes every teammate's name.
+
+### 2026-12-27, Milestone 5, batch 5: how the events for racecraft are picked and labelled
+
+**One definition for all** (`src/f1ri/passing.py`). A pass: on a lap with a clear track, a car that began the lap behind another one on the same lap crosses the line in front of it; both finish the lap, and neither was in the pits on it. A clear road: the car ahead began the lap more than 2 seconds earlier. Both are what the race simulation uses. Its code now
+calls the same functions, and its data files are byte for byte the same as before.
+
+**Picked by rule, before racecraft was run on any race.** From the three unseen races with full telemetry (São Paulo 2025, Abu Dhabi 2024, Monaco 2024) together, drawn at random with a fixed seed: 14 pairs of cars whose order at the line changed on a lap without a pit visit by either, 4 whose order changed on a lap with one, and 12 that began a lap less than half a second apart and
+kept their order. 10 more from each race of the app in the same way (5, 1 and 4), reported apart. Lap 1 is left out, because the start is measured against the FIA's grid.
+
+**Labelled from drawings** of the gap between the two cars along three laps, with the facts beside them: pit visits, flags, time lost against each car's own pace, whether they are teammates, and whether a car stopped soon after. Names, race and the feature's verdict are hidden. The label is "overtake" or "no overtake" with a reason. The AI assistant labels them, not a person, and the
+labels are committed before racecraft is run.

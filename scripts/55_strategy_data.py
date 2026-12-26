@@ -15,6 +15,7 @@ from scipy.optimize import minimize
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import gitstore as g
 from f1ri import laps as L
+from f1ri import passing as R
 from f1ri import strategy as S
 from f1ri import text as t
 
@@ -44,16 +45,10 @@ def look_back(job):
     if "over" not in stops:  # before 2022 no reason is known, so only the length decides
         stops = stops.assign(over=(stops.seconds - stops.seconds.median()).where(lambda v: v < 10))
     cost, pairs = S.stop_costs(d, stops, f, states), []
-    for m in range(2, n + 1):
-        if states[m - 1] != "g":
-            continue
-        q = list(d[(d.lap == m) & d.lST.notna()].sort_values("lST").itertuples())
-        for a, c in zip(q, q[1:]):
-            if c.lST - a.lST >= 1 or a.in_lap or a.out_lap or c.in_lap or c.out_lap or not (a.finished and c.finished) or not np.isfinite([a.time, c.time]).all():
-                continue
-            x = S.expected(f, c.drv, m, S.SHORT.get(c.compound, "?"), c.life if np.isfinite(c.life) else 1)
-            if x is not None and c.lST + x < a.sesT + CAUGHT:
-                pairs.append((y, e, a.time - x, c.sesT < a.sesT))
+    for m, a, c in R.followers(d, states):
+        x = S.expected(f, c.drv, m, S.SHORT.get(c.compound, "?"), c.life if np.isfinite(c.life) else 1)
+        if x is not None and c.lST + x < a.sesT + CAUGHT:
+            pairs.append((y, e, a.time - x, R.passed(a, c)))
     return (y, e), S.W.is_dry(d), f, cost, pairs
 
 
@@ -69,6 +64,21 @@ def passing(pairs: pd.DataFrame, event: str) -> list[float]:
     here = (pairs.event == event).to_numpy()
     shift = minimize(lambda w: loss([a + w[0], b], x[here], y[here]) + SHARED * w[0] ** 2 / 2, [0.0], method="Nelder-Mead").x[0] if here.sum() else 0.0
     return [float(a + shift), float(b)]
+
+
+def usual_before(past, y, e):
+    """What earlier seasons say about tyres, traffic, stops and passing, for one race."""
+    old = [r for r in past if r[0][0] < y]
+    dry = [r for r in old if r[1]]
+    kinds = {k: [r[2]["kinds"][s] for r in dry if s in r[2]["kinds"] and "M" in r[2]["kinds"]] for k, s in S.SHORT.items()}
+    base = {k: float(np.median([r[2]["kinds"][s][0] - r[2]["kinds"]["M"][0] for r in dry if s in r[2]["kinds"] and "M" in r[2]["kinds"]])) for k, s in S.SHORT.items() if s in "SMH"}
+    wear = {k: float(np.median([v[1] for v in kinds[k]])) for k in ("SOFT", "MEDIUM", "HARD")}
+    costs = pd.concat([r[3].assign(event=r[0][1]) for r in old])
+    here = costs[costs.event == e]
+    usual_stop = costs.groupby("event")[["into", "out"]].median().median()
+    stop = [float(here[c].median()) if len(here) >= 5 else float(usual_stop[c]) for c in ("into", "out")]
+    pairs = pd.DataFrame([p for r in old for p in r[4]], columns=["year", "event", "edge", "passed"])
+    return dict(base=base, wear=wear, near=[float(np.median([r[2]["near"][i] for r in dry])) for i in (0, 1)], stop=stop, passing=passing(pairs, e))
 
 
 def build(job):
@@ -146,18 +156,7 @@ if __name__ == "__main__":
         for (y, e), d in by.items():
             if y < 2022:
                 continue
-            old = [r for r in past if r[0][0] < y]
-            dry = [r for r in old if r[1]]
-            kinds = {k: [r[2]["kinds"][s] for r in dry if s in r[2]["kinds"] and "M" in r[2]["kinds"]] for k, s in S.SHORT.items()}
-            medium = [r[2]["kinds"]["M"][0] for r in dry if "M" in r[2]["kinds"]]
-            base = {k: float(np.median([r[2]["kinds"][s][0] - r[2]["kinds"]["M"][0] for r in dry if s in r[2]["kinds"] and "M" in r[2]["kinds"]])) for k, s in S.SHORT.items() if s in "SMH"}
-            wear = {k: float(np.median([v[1] for v in kinds[k]])) for k in ("SOFT", "MEDIUM", "HARD")}
-            costs = pd.concat([r[3].assign(event=r[0][1]) for r in old])
-            here = costs[costs.event == e]
-            usual_stop = costs.groupby("event")[["into", "out"]].median().median()
-            stop = [float(here[c].median()) if len(here) >= 5 else float(usual_stop[c]) for c in ("into", "out")]
-            pairs = pd.DataFrame([p for r in old for p in r[4]], columns=["year", "event", "edge", "passed"])
-            usual = dict(base=base, wear=wear, near=[float(np.median([r[2]["near"][i] for r in dry])) for i in (0, 1)], stop=stop, passing=passing(pairs, e))
+            usual = usual_before(past, y, e)
             name = names.get((y, e), f"{y}-{e.replace('-grand-prix', '')}")
             jobs.append(((y, e), name, d, stops[(stops.year == y) & (stops.event == e)], good.get((y, e), normal.iloc[:0]), usual, rules.get(name)))
             if name in rules:
