@@ -1,5 +1,6 @@
 """Perfect lap: a driver's own best sectors of one session put together, from official sector times. A best case, not a lap that anyone drove."""
 
+import json
 import re
 
 import numpy as np
@@ -36,12 +37,21 @@ def session_laps(year: int, session: str, events: list[str] | None = None) -> pd
     g.fetch(str(year), list(paths.values()))
     out = []
     for p, b in g.read_many(str(year), paths):
-        d = pd.DataFrame(__import__("json").loads(b))[["lap", "time", *SECTORS, "compound", "drv", "dNum", "team", "del"]]
+        d = pd.DataFrame(json.loads(b))[["lap", "time", *SECTORS, "compound", "drv", "dNum", "team", "del", "pin", "pout"]]
         out.append(d.assign(event=t.event_key(year, p.split("/")[0]), year=year))
     d = pd.concat(out, ignore_index=True)
     for c in ("lap", "time", *SECTORS, "dNum"):
         d[c] = pd.to_numeric(d[c], errors="coerce")
-    return d.rename(columns={"del": "deleted"})
+    d["in_lap"], d["out_lap"] = (pd.to_numeric(d[c], errors="coerce").notna() for c in ("pin", "pout"))
+    return on_track(d.rename(columns={"del": "deleted"}))
+
+
+def on_track(d: pd.DataFrame) -> pd.DataFrame:
+    """Without sectors driven through the pit lane, which can be shorter than the track, as at Silverstone: the last one into the pits and the first one out of them."""
+    d = d.copy()
+    d.loc[d.in_lap.astype(bool), "s3"] = np.nan
+    d.loc[d.out_lap.astype(bool), "s1"] = np.nan
+    return d
 
 
 def best(laps: pd.DataFrame) -> dict | None:
@@ -52,4 +62,5 @@ def best(laps: pd.DataFrame) -> dict | None:
     at = [laps[s].idxmin() for s in SECTORS]
     real = whole.loc[whole.time.idxmin()]
     parts = [float(laps.at[i, s]) for i, s in zip(at, SECTORS)]
-    return dict(sectors=parts, laps=[int(laps.at[i, "lap"]) for i in at], perfect=float(np.round(sum(parts), 3)), real=float(real.time), real_lap=int(real.lap), real_sectors=[float(real[s]) for s in SECTORS])
+    return dict(sectors=parts, laps=[int(laps.at[i, "lap"]) for i in at], perfect=float(np.round(sum(parts), 3)), real=float(real.time),
+                real_lap=int(real.lap), real_sectors=[float(real[s]) for s in SECTORS])

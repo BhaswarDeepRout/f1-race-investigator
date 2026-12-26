@@ -1,0 +1,65 @@
+{
+ "sessions": 36,
+ "values": 2097,
+ "same": 2073,
+ "share": 0.98856,
+ "lists_not_readable": [],
+ "without_a_time": 2,
+ "wrong_in": {
+  "bahrain-grand-prix Race": 2,
+  "british-grand-prix Race": 9,
+  "canadian-grand-prix Race": 11,
+  "german-grand-prix Race": 1,
+  "hungarian-grand-prix Race": 1
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "Qualifying": {
+    "drivers": 20,
+    "in_the_classification": 20,
+    "same_best_lap": 20,
+    "middle_gain_s": 0.167,
+    "already_perfect": 6
+   },
+   "Race": {
+    "drivers": 18,
+    "in_the_classification": 15,
+    "same_best_lap": 15,
+    "middle_gain_s": 0.128,
+    "already_perfect": 1
+   }
+  },
+  "2025-abu-dhabi": {
+   "Qualifying": {
+    "drivers": 20,
+    "in_the_classification": 0,
+    "same_best_lap": 0,
+    "middle_gain_s": 0.034,
+    "already_perfect": 6
+   },
+   "Race": {
+    "drivers": 20,
+    "in_the_classification": 0,
+    "same_best_lap": 0,
+    "middle_gain_s": 0.428,
+    "already_perfect": 0
+   }
+  },
+  "2025-monaco": {
+   "Qualifying": {
+    "drivers": 20,
+    "in_the_classification": 20,
+    "same_best_lap": 20,
+    "middle_gain_s": 0.033,
+    "already_perfect": 6
+   },
+   "Race": {
+    "drivers": 20,
+    "in_the_classification": 18,
+    "same_best_lap": 18,
+    "middle_gain_s": 0.099,
+    "already_perfect": 3
+   }
+  }
+ }
+}

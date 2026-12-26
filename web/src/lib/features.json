@@ -59,6 +59,26 @@
    "2025-monaco": "The timing data explains 386 of 763 slow laps. On the other 377, the network names a cause on 2 and says \"not enough evidence\" on 375. On its own, without being told the facts, it named a cause on 115 of the 386 explained laps and was right in 94% of these. It named 4 of 203 laps in traffic, none of them rightly."
   }
  },
+ "fingerprint": {
+  "n": 4,
+  "name": "Driver fingerprint",
+  "group": "Drivers",
+  "path": "drivers/fingerprint",
+  "question": "Can one corner of telemetry tell who is driving?",
+  "related": [
+   "teammates",
+   "similar"
+  ],
+  "state": "passed",
+  "least": "A driver with at least five race weekends in the two seasons before, and a corner without missing readings. Newcomers get no answer.",
+  "check": "On 49,828 corners of 2024 and 2025, each season learned from the two before it, the network names the right driver in 48.8%. LightGBM on hand-made features reaches 25.8%, guessing the team and tossing a coin 32.2%, and guessing a driver 5 to 6%. Between two teammates it prefers the right one in 73%. This is the saved score of the first and only run.",
+  "weakness": "It knows a driver in a familiar car, not a driving style. When a driver joins a new team, it mostly picks the teammate who was already there. Small differences between the two cars of a team may also help it.",
+  "here": {
+   "2024-sao-paulo": "It names the right driver in 36% of 1,241 corners, against 13% for LightGBM and 5% by guessing. Between teammates it prefers the right one in 74%.",
+   "2025-abu-dhabi": "It names the right driver in 49% of 770 corners, against 29% for LightGBM and 6% by guessing. Between teammates it prefers the right one in 68%.",
+   "2025-monaco": "It names the right driver in 52% of 705 corners, against 26% for LightGBM and 6% by guessing. Between teammates it prefers the right one in 70%."
+  }
+ },
  "teammates": {
   "n": 5,
   "name": "Teammate comparison",
@@ -116,6 +136,26 @@
   "here": {
    "2025-abu-dhabi": "The season so far predicts a driver's wear here to 0.15 s for 10 laps, against 0.16 s for one line for everybody.",
    "2025-monaco": "The season so far predicts a driver's wear here to 0.43 s for 10 laps, against 0.43 s for one line for everybody."
+  }
+ },
+ "pressure": {
+  "n": 9,
+  "name": "Pressure and rain",
+  "group": "Drivers",
+  "path": "drivers/pressure",
+  "question": "Does a driver gain or lose time with a car close behind, in the last laps, or in the rain?",
+  "related": [
+   "pace",
+   "teammates"
+  ],
+  "state": "did not beat its baseline",
+  "least": "Three such laps and five others in a race, or five shared laps on tyres for the wet. A season figure needs five races, or three for rain.",
+  "check": "No difference between drivers could be shown. With a car less than a second behind, the average driver lost 0.10 s a lap in 48 unseen races. But a driver's own earlier figure misses the next race by 0.223 s, against 0.228 s for assuming no change, which could be chance (95% range of the gain −0.007 to +0.017 s). For the last 10 laps it is 0.260 s against 0.258 s. Only 6 wet races could be checked, too few to tell.",
+  "weakness": "A car is often followed closely because it is already slow, and the last laps are often driven to save the car. So a loss of time here has many possible reasons besides pressure.",
+  "here": {
+   "2024-sao-paulo": "With a car close behind, 16 drivers lost 0.13 s a lap on average. A driver's earlier figure misses this by 0.15 s, no change by 0.17 s. For the last 10 laps it is 0.27 s and 0.24 s, and in the rain 0.50 s and 0.48 s.",
+   "2025-abu-dhabi": "With a car close behind, 18 drivers lost 0.23 s a lap on average. A driver's earlier figure misses this by 0.17 s, no change by 0.26 s. For the last 10 laps it is 0.19 s and 0.21 s. It did not rain.",
+   "2025-monaco": "With a car close behind, 19 drivers lost 0.51 s a lap on average. A driver's earlier figure misses this by 0.55 s, no change by 0.63 s. For the last 10 laps it is 0.81 s and 0.83 s. It did not rain."
   }
  },
  "strengths": {
@@ -275,6 +315,66 @@
    "2024-sao-paulo": "Sector 2 is 0.03 s off on 768 laps, against 0.15 s for the field's usual lap.",
    "2025-abu-dhabi": "Sector 2 is 0.07 s off on 1,047 laps, against 0.28 s for the field's usual lap.",
    "2025-monaco": "Sector 2 is 0.04 s off on 1,175 laps, against 0.15 s for the field's usual lap."
+  }
+ },
+ "perfect": {
+  "n": 24,
+  "name": "Perfect lap",
+  "group": "Drivers",
+  "path": "drivers/perfect",
+  "question": "How fast would a driver's own best sectors be together?",
+  "related": [
+   "ghost",
+   "teammates"
+  ],
+  "state": "passed",
+  "least": "One whole lap and at least one official time in each of the three sectors, all from one session.",
+  "check": "The FIA's lists of best sector times for 2018 were compared with ours: 2,082 of 2,097 values agree to the thousandth (99.3%). The first try gave 98.9%, just under the 99% asked for beforehand. The pit lane at Silverstone is shorter than the track, and sectors that end there are now left out. Most of the rest are the last laps in Canada, where the flag was shown too early and the FIA did not count them.",
+  "weakness": "It is a best case, not a lap that was certainly possible. A quick sector can cost tyre grip for the next one, and a tow or a drying track helps on one lap only.",
+  "here": {
+   "2024-sao-paulo": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 15 of 15 in the race.",
+   "2025-abu-dhabi": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 20 of 20 in the race.",
+   "2025-monaco": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 18 of 18 in the race."
+  }
+ },
+ "similar": {
+  "n": 25,
+  "name": "Find similar laps",
+  "group": "Drivers",
+  "path": "drivers/similar",
+  "question": "Which laps by other drivers look most like this one?",
+  "related": [
+   "ghost",
+   "fingerprint"
+  ],
+  "state": "passed",
+  "least": "Two laps with at most 10% missing readings and all three sector times, and at least 20 laps by other teams on the same kind of tyre to choose from.",
+  "check": "In 45 unseen races, the five closest laps lose their time in the same sectors: they are 0.15 s apart in how the time splits over the sectors, against 0.24 s for random laps of the same race and 0.19 s for laps with the same lap time. The closest laps were nearer than random ones in 45 of 45 races. Sector times are not read by the distance.",
+  "weakness": "Alike in speed does not mean driven alike. The pedals agree only a little better than on random laps: they differ on 12.9% of the lap, against 14.1%.",
+  "here": {
+   "2024-sao-paulo": "For the 324 laps offered here, the closest ones are 0.13 s apart in how the time splits over the sectors, against 0.18 s for random laps and 0.15 s for laps with the same lap time.",
+   "2025-abu-dhabi": "For the 173 laps offered here, the closest ones are 0.16 s apart in how the time splits over the sectors, against 0.27 s for random laps and 0.21 s for laps with the same lap time.",
+   "2025-monaco": "For the 265 laps offered here, the closest ones are 0.31 s apart in how the time splits over the sectors, against 1.15 s for random laps and 0.41 s for laps with the same lap time."
+  }
+ },
+ "progress": {
+  "n": 26,
+  "name": "Driver progress",
+  "group": "Drivers",
+  "path": "drivers/progress",
+  "question": "Has a driver moved closer to or further ahead of the teammate over the seasons?",
+  "related": [
+   "teammates",
+   "pace"
+  ],
+  "state": "did not beat its baseline",
+  "least": "At least five races in a season in which both teammates have ten usable laps. A season figure counts each race once.",
+  "check": "No progress could be shown. For 30 seasons of 17 drivers in 2024 and 2025, a line through the earlier seasons misses the gap to the teammate by 0.24% of the lap time. The same seasons in shuffled order miss by 0.27%, and the difference could be chance (95% range −0.04 to +0.11). The plain average of the earlier seasons misses by only 0.19%.",
+  "weakness": "The teammate changes too. A gap that shrinks can mean a quicker driver, a slower teammate or simply another teammate, and this data cannot tell which.",
+  "here": {
+   "2024-sao-paulo": "For 8 pairs of teammates, the season so far misses the gap in this race by 0.46% of the lap time, against 0.53% for calling them level.",
+   "2025-abu-dhabi": "For 10 pairs of teammates, the season so far misses the gap in this race by 0.21% of the lap time, against 0.31% for calling them level.",
+   "2025-monaco": "For 9 pairs of teammates, the season so far misses the gap in this race by 0.55% of the lap time, against 0.67% for calling them level."
   }
  },
  "strategist": {

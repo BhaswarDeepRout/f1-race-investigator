@@ -480,3 +480,14 @@ drawing whole races again, so each race counts once.
 - **Check, for each of the three:** the figure in each race of 2024 and 2025 is predicted in three ways: the driver's own normal laps (no change), the field's average change in earlier seasons, and the driver's own change in earlier seasons, pulled towards the field as if there were 10 average races more (chosen beforehand, not tried out). The driver's own change counts as shown
   only if it beats both others with a 95% range over races above zero. Otherwise the page says that no difference between drivers could be shown.
 - **App races:** the same figures for that race alone.
+
+### 2026-12-27, Milestone 5, batch 4: results
+
+- **Driver fingerprint:** the saved score stands: 48.8%, against 25.8% for LightGBM. From the same saved answers, 36% at São Paulo 2024, 49% at Abu Dhabi 2025 and 52% at Monaco 2025. Nothing was trained, scored or chosen again.
+- **Find similar laps:** the 5 closest laps are 0.154 s apart in the balance of their sectors, against 0.240 s for random laps and 0.190 s for laps with the same lap time. Better than random by 0.086 s (0.077 to 0.096), in all 45 unseen races. The pedals differ on 12.9% of the lap, against 14.1%, which is a small gain. For the app's races, the figure uses
+  exactly the laps that the page offers. It was first run on all their clean laps, with the same conclusion.
+- **Perfect lap:** the first comparison with the FIA's 2018 lists agreed in 98.86% of 2,097 values, just under the 99% asked for (`results/perfect_check_first.json`). Nine of the 24 differences were last sectors at Silverstone that ended in the pit lane, which is shorter there. This was a real mistake in the feature, so sectors driven through
+  the pit lane no longer count, and 99.28% agree. Eleven of the other 15 are the last laps in Canada, where the flag was shown too early and the FIA did not count them. The correction came after seeing the result, on the same lists. In the app's weekends, every best lap in the FIA's classification agrees.
+- **Driver progress:** no progress could be shown. The real order of the seasons misses the next one by 0.236% of the lap time, shuffled orders by 0.271%, and the 95% range of the difference is −0.037 to 0.114. The plain average of the earlier seasons is closer than either, 0.186%.
+- **Pressure and rain:** no difference between drivers could be shown for any of the three. With a car close behind, the field lost 0.10 s a lap (0.07 to 0.13) in 48 unseen races. A driver's own earlier figure beats the field's average a little (0.009 s, range above zero), but not the assumption of no change (0.005 s, −0.007 to 0.017), and both were asked for.
+  For the last 10 laps nothing helps. Rain has only 6 unseen races, too few to tell.

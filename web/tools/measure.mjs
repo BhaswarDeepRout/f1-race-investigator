@@ -9,7 +9,8 @@ const URL = "http://127.0.0.1:4173/f1-race-investigator/";
 const SIMULATED = JSON.parse(readFileSync("src/lib/simulated.json", "utf8"));
 const part = process.argv[2] ?? "all", RESULT = "../results/site_checks.json", before = JSON.parse(readFileSync(RESULT, "utf8"));
 const rate = {}, loading = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost", "drivers/tyres", "races/forecast", "constructors/pits", "races/what-if", "races/strategist",
-  "incidents/stewards", "incidents/consistency", "incidents/slow", "incidents/mistakes", "incidents/limits"], began = Date.now();
+  "incidents/stewards", "incidents/consistency", "incidents/slow", "incidents/mistakes", "incidents/limits",
+  "drivers/fingerprint", "drivers/similar", "drivers/perfect", "drivers/progress", "drivers/pressure"], began = Date.now();
 const real = part === "behaviour" ? null : await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
 const press = (page, name) => page.getByRole("button", { name, exact: typeof name === "string" }).first().click();
 
@@ -82,7 +83,8 @@ if (part !== "frames") {
 const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 // Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
 const LOADS = [["home", ""], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
-  ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"]];
+  ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"],
+  ["fingerprint", "#/drivers/fingerprint/2025-monaco"], ["similar laps", "#/drivers/similar/2025-monaco"], ["perfect lap", "#/drivers/perfect/2025-monaco"], ["progress", "#/drivers/progress/2025-monaco"], ["pressure", "#/drivers/pressure/2025-monaco"]];
 const one = async ([name, hash]) => {
   const ctx = await hidden.newContext(phone), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
@@ -109,7 +111,7 @@ async function through(page, id) {
     const wait = () => new Promise((r) => setTimeout(r, 25)), out = [], set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
     const look = () => out.push(document.querySelector(".said").innerText, document.querySelector(".feature").innerText, document.querySelector(".strip")?.innerText ?? "");
     look();
-    for (const b of document.querySelectorAll(".split > .rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button, .sets li button, .list button, .checks button")) { b.click(); await wait(); look(); }
+    for (const b of document.querySelectorAll(".split > .rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button, .sets li button, .list button, .checks button, .alike button, .left-over button, .chase .choose .zoom button, .close-laps button")) { b.click(); await wait(); look(); }
     const picks = document.querySelectorAll(".chase select");
     for (const s of picks) for (const o of [...s.querySelectorAll("option")]) { set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); await wait(); look(); }
     // Every fifth lap of a slider, and every kind of tyre.
@@ -202,6 +204,19 @@ await Promise.all([
     const opened = await w.locator('.checks [aria-pressed="true"]').count(), told = Number((await w.locator(".strip .in > div").nth(2).locator("b").innerText()));
     behaviour["why is this car slow: a visitor can open a check, and the agent opens as many as it says and stops"] = own === 5 && opened - 4 === told ? true : `${own} ${opened} ${told}`;
     await w.context().close();
+    // The driver pages keep the driver, and a newcomer gets no answer from the fingerprint.
+    const f = await (await hidden.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage(), wrong = [];
+    f.on("pageerror", (e) => wrong.push(e.message));
+    await f.goto(`${URL}#/drivers/fingerprint/2025-monaco?d=ANT`);
+    await f.waitForSelector(".causes");
+    const newcomer = await f.locator(".page").innerText();
+    await f.locator(".trust .next a", { hasText: "Find similar laps" }).click();
+    await f.waitForSelector(".alike button");
+    const kept = await f.locator(".who .versus select").first().inputValue(), before = await f.locator(".tel h2").innerText();
+    await f.locator(".alike button").nth(3).click();
+    const after = await f.locator(".tel h2").innerText();
+    behaviour["driver pages: a newcomer gets no answer, the driver stays, and another match changes the chart"] = !wrong.length && /has no answer for Antonelli/.test(newcomer) && kept === "ANT" && before !== after ? true : JSON.stringify([wrong, kept, before, after]);
+    await f.context().close();
     behaviour["a car that cannot be simulated gets no place, and the page leads to one that can"] = shut.length ? shut.join("; ") : true;
     const p = await start(hidden, { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, "#/drivers/ghost/2025-monaco?d=NOR"), at = () => p.locator(".line input").inputValue();
     await press(p, "Start both");

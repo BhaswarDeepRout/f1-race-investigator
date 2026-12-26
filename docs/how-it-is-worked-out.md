@@ -144,3 +144,11 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
   The recipes of the artificial faults are in `src/f1ri/faults.py`.
 - **Possible mistake:** one corner, from 200 m before it to 350 m after it, loses at least 0.45 s, 1.8 times as much as any corner that is not next to it, and 4 times the driver's usual spread there. The car is at least 8 km/h slower, and does not brake more than 20 m early.
 - **Track limits:** every lap time that race control deleted, once, without those it gave back.
+
+## Driver pages
+
+- **Fingerprint:** the saved answers of the network trained from scratch, the average of three runs, for up to six laps a driver. It reads 64 places of 8 metres: 320 m before a corner to 192 m after it.
+- **Similar laps:** from each lap, the middle of all laps within 3 laps of it on the same kind of tyre is taken out. The distance is the root mean square of the difference in speed, every 8 metres. Only laps of other teams, dry with dry and wet with wet.
+- **Perfect lap:** the best official time of each sector in one session, added up. Sectors that end or begin in the pit lane are left out, because the pit lane can be shorter than the track.
+- **Driver progress:** the difference in true race pace to the teammate, in percent of the lap time. A race counts once. A season's figure is the middle of its races, and its range comes from drawing whole races again.
+- **Pressure:** what true race pace leaves over on laps that began with a car less than a second behind, or on the last 10 laps, against the same driver's other laps of the race. **Rain:** the gap to the teammate on shared laps on tyres for the wet, minus their usual gap in dry races of the season.

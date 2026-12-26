@@ -468,6 +468,67 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .checks [aria-pressed="true"] { background: var(--red3); }
 .checks [aria-pressed="true"] span { color: #fff; }
 
+/* Drivers, batch 4 */
+.pad { padding: 22px 26px 0; }
+.shape { position: relative; margin-bottom: 2px; }
+.shape > span { position: absolute; left: 12px; top: 8px; font-size: 14px; font-weight: 700; color: #cfccce; }
+.corner .shape svg { height: 150px; }
+.named li i::after { display: none; }
+.turn-at { position: relative; }
+.turn-at span:nth-child(2) { position: absolute; transform: translateX(-50%); }
+.named .nm { display: flex; align-items: center; gap: 10px; }
+.named .hm { width: 32px; height: 28px; }
+.alike { padding: 14px 0 0; }
+.alike li { border-top: 1px solid var(--line); }
+.alike button, .alike .usual { width: 100%; min-height: 56px; display: grid; grid-template-columns: 18px 40px 128px 22px minmax(0, 1fr) 74px; gap: 12px; align-items: center; padding: 6px 12px; transition: background-color 0.15s; }
+.alike button:hover, .left-over button:hover:not(:disabled) { background: var(--panel2); }
+.alike button[aria-pressed="true"], .left-over button[aria-pressed="true"] { background: var(--red); }
+.alike button:focus-visible, .left-over button:focus-visible { outline-offset: -3px; }
+.alike .hm { width: 40px; height: 36px; }
+.alike .n, .left-over .n { font-weight: 700; color: var(--quiet); text-align: right; }
+.alike small { display: block; font-size: 14px; color: #cfccce; }
+.alike button > b, .alike .usual > b, .left-over button > b:last-child { text-align: right; font-weight: 800; font-stretch: 85%; white-space: nowrap; }
+.alike .axis i, .left-over .axis i { background: #ff3b2e; }
+.alike .usual { color: #cfccce; }
+.alike .usual .axis i { background: #6a6972; }
+.alike [aria-pressed="true"] :is(.n, small), .left-over [aria-pressed="true"] :is(.n, small) { color: #fff; }
+.alike [aria-pressed="true"] .axis i, .left-over [aria-pressed="true"] .axis i { background: #fff; }
+.feature .tel { border-top: 0; padding-bottom: 0; }
+.feature .tel .in { padding-inline: 0; max-width: none; }
+.parts { padding-top: 22px; display: grid; gap: 10px; align-content: start; }
+.parts li { background: var(--panel2); border-left: 8px solid; padding: 14px 20px 16px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 16px; }
+.parts span { font-weight: 700; }
+.parts b { font-size: 38px; font-stretch: 72%; font-weight: 850; line-height: 1; }
+.parts small { grid-column: 1 / -1; font-size: 14px; color: #cfccce; }
+.left-over { columns: 2; column-gap: 26px; padding: 8px 26px 0; }
+.left-over li { break-inside: avoid; }
+.left-over button { width: 100%; height: 40px; display: grid; grid-template-columns: 24px 30px 44px 74px minmax(0, 1fr) 72px 70px; gap: 10px; align-items: center; padding: 0 10px; }
+.left-over .hm { width: 30px; height: 26px; }
+.left-over small { font-size: 14px; color: #cfccce; text-align: right; }
+.plot { position: relative; margin-top: 4px; }
+.plot svg { display: block; width: 100%; height: 330px; background: #17171a; }
+.plot > span { position: absolute; left: 14px; font-size: 14px; font-weight: 700; color: #cfccce; }
+.plot .up { top: 10px; }
+.plot .down { bottom: 10px; }
+.plot > i { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #f7f5f4; }
+.plot > i.this-year { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--red-hover); border: 3px solid #fff; }
+.seasons ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 2px 0 12px; }
+.seasons li { text-align: center; padding: 10px 4px; background: var(--panel2); }
+.seasons li.this-year { background: var(--red); }
+.seasons li b { display: block; font-size: 22px; font-stretch: 75%; font-weight: 850; line-height: 1.1; }
+.seasons li span { display: block; font-size: 14px; overflow-wrap: anywhere; }
+.seasons li small { font-size: 14px; font-weight: 700; }
+.changes { padding-top: 26px; }
+.changes > div { padding: 12px 18px 14px; background: var(--panel2); margin-bottom: 10px; }
+.changes > .me { background: var(--red4); }
+.changes h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; font-stretch: 80%; margin-bottom: 8px; }
+.changes .hm { width: 40px; height: 36px; }
+.changes div > p { display: grid; grid-template-columns: 74px minmax(0, 1fr) 62px; gap: 12px; align-items: center; min-height: 32px; font-weight: 650; }
+.changes .axis { background: linear-gradient(#a3a1a6, #a3a1a6) no-repeat center / 1px 100%; }
+.changes b { text-align: right; font-weight: 800; }
+.ends-of { display: flex; justify-content: space-between; padding: 0 92px 8px 104px; font-size: 14px; font-weight: 650; color: #cfccce; }
+.close-laps { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
+
 /* Words */
 .notes summary { padding: 16px 0; min-height: 52px; font-weight: 700; cursor: pointer; }
 .notes summary::marker { color: #ff4a38; }
@@ -483,6 +544,7 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 
 @media (max-width: 1240px) { .bar .swap { display: none; } }
 @media (max-width: 1100px) {
+  .left-over { columns: 1; }
   .checks { grid-template-columns: 1fr 1fr; }
   .diagnose { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: 250px minmax(0, 1fr); }
@@ -494,6 +556,19 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 @media (max-width: 1180px) { .strip .mark { display: none; } }
 @media (max-width: 900px) { .strip .hm { display: none; } }
 @media (max-width: 720px) {
+  .pad { padding: 18px 16px 0; }
+  .alike { padding: 10px 0 0; }
+  .alike button, .alike .usual { grid-template-columns: 18px 34px minmax(0, 1fr) 22px 74px; gap: 10px; }
+  .alike .hm { width: 34px; height: 30px; }
+  .alike .axis { display: none; }
+  .left-over { columns: 1; padding: 8px 0 0; }
+  .left-over button { grid-template-columns: 22px 28px 40px minmax(0, 1fr) 66px 62px; gap: 8px; }
+  .left-over :is(.plate, .plate-gap) { display: none; }
+  .seasons ol { font-size: 14px; }
+  .seasons li b { font-size: 17px; }
+  .seasons li span { font-size: 12px; }
+  .seasons li small { font-size: 12px; }
+  .ends-of { padding: 0 80px 8px 88px; }
   .split:has(> .list) { grid-template-columns: minmax(0, 1fr); }
   .list { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; }
   .list li { flex: none; }

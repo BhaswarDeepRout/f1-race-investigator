@@ -1,0 +1,37 @@
+{
+ "drivers": 17,
+ "seasons_predicted": 30,
+ "miss_percent": {
+  "order": 0.2363,
+  "shuffled": 0.2705,
+  "average": 0.1855
+ },
+ "better_than_shuffled": {
+  "value": 0.0342,
+  "low": -0.037,
+  "high": 0.1136
+ },
+ "average_better_than_line": {
+  "value": 0.0507,
+  "low": -0.0445,
+  "high": 0.1404
+ },
+ "driver_seasons": 163,
+ "app_races": {
+  "2024-sao-paulo": {
+   "pairs": 8,
+   "miss_season": 0.457,
+   "miss_level": 0.533
+  },
+  "2025-abu-dhabi": {
+   "pairs": 10,
+   "miss_season": 0.206,
+   "miss_level": 0.309
+  },
+  "2025-monaco": {
+   "pairs": 9,
+   "miss_season": 0.553,
+   "miss_level": 0.667
+  }
+ }
+}

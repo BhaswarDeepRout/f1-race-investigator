@@ -7,6 +7,7 @@ from . import windows as W
 
 AROUND = 3  # laps on either side in which the field shows what the track and the weather allowed
 NEAREST = 5
+LEAST = 20  # laps to choose from
 WET = ("INTERMEDIATE", "WET")
 
 
@@ -49,3 +50,29 @@ def distances(v: np.ndarray) -> np.ndarray:
 def nearest(d: np.ndarray, ok: np.ndarray, n: int = NEAREST) -> np.ndarray:
     """The n closest allowed laps of every lap, closest first."""
     return np.where(ok, d, np.inf).argsort(1, kind="stable")[:, :n]
+
+
+def race_laps(points: np.ndarray, info: pd.DataFrame) -> tuple[np.ndarray, pd.DataFrame, np.ndarray]:
+    """Laps that may be compared: at most 10% missing readings and all three sector times. Speeds, their rows of `info`, and what each lap's pedals did at every place."""
+    raw = W.unpack(points)
+    ok = (np.isnan(raw[:, :, 0]).mean(1) <= 0.10) & info[["s1", "s2", "s3"]].notna().all(axis=1).to_numpy()
+    u = np.nan_to_num(raw[ok])
+    pedals = np.where(u[:, :, 2] > 0.5, 2, np.where(u[:, :, 1] > 95, 1, 0)).astype(np.int8)
+    return speeds(points[ok]), info[ok].reset_index(drop=True), pedals
+
+
+def judge(v: np.ndarray, info: pd.DataFrame, pedals: np.ndarray, seed: int = 0) -> dict | None:
+    """How alike the matches of one race are in what the distance never reads: each sector against the lap's own average, and the pedals. Beside random laps and laps with the same lap time."""
+    s = without_field(info[["s1", "s2", "s3"]].to_numpy(float), info)
+    ok, balance, total = allowed(info), s - s.mean(1, keepdims=True), s.sum(1)
+    use = np.flatnonzero(ok.sum(1) >= LEAST)
+    if len(use) < 10:
+        return None
+    rng = np.random.default_rng(seed)
+    picks = dict(similar=nearest(distances(without_field(v, info)), ok)[use], same_lap_time=nearest(np.abs(total[:, None] - total[None]), ok)[use],
+                 random=np.stack([rng.choice(np.flatnonzero(ok[a]), NEAREST, False) for a in use]))
+    out = dict(laps=len(use))
+    for k, m in picks.items():
+        out[k] = float(np.abs(balance[use][:, None] - balance[m]).mean())
+        out[f"{k}_pedals"] = float(np.mean([(pedals[a] != pedals[q]).mean() for a, q in zip(use, m)]))
+    return out

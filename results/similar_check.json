@@ -1,0 +1,54 @@
+{
+ "races": 45,
+ "laps": 6677,
+ "sector_balance_s": {
+  "similar": 0.1538,
+  "random": 0.2397,
+  "same_lap_time": 0.1897
+ },
+ "pedals_differ": {
+  "similar": 0.1289,
+  "random": 0.1406,
+  "same_lap_time": 0.1386
+ },
+ "better_than_random_s": {
+  "value": 0.0858,
+  "low": 0.0765,
+  "high": 0.0958
+ },
+ "better_than_same_lap_time_s": {
+  "value": 0.0359,
+  "low": 0.0313,
+  "high": 0.0405
+ },
+ "races_where_better_than_random": 45,
+ "app_races": {
+  "2024-sao-paulo": {
+   "laps": 324,
+   "similar": 0.1284,
+   "similar_pedals": 0.1003,
+   "same_lap_time": 0.1513,
+   "same_lap_time_pedals": 0.1105,
+   "random": 0.1824,
+   "random_pedals": 0.1098
+  },
+  "2025-abu-dhabi": {
+   "laps": 173,
+   "similar": 0.1643,
+   "similar_pedals": 0.1492,
+   "same_lap_time": 0.2105,
+   "same_lap_time_pedals": 0.1583,
+   "random": 0.2722,
+   "random_pedals": 0.1558
+  },
+  "2025-monaco": {
+   "laps": 265,
+   "similar": 0.3139,
+   "similar_pedals": 0.1999,
+   "same_lap_time": 0.4057,
+   "same_lap_time_pedals": 0.2291,
+   "random": 1.147,
+   "random_pedals": 0.2684
+  }
+ }
+}

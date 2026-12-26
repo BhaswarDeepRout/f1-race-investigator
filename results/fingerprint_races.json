@@ -1,0 +1,30 @@
+{
+ "source": "saved answers of Milestone 4, nothing trained or scored again",
+ "score": 0.4882,
+ "app_races": {
+  "2024-sao-paulo": {
+   "corners": 1241,
+   "drivers": 16,
+   "right": 0.355,
+   "lightgbm": 0.126,
+   "chance": 0.048,
+   "against_teammate": 0.739
+  },
+  "2025-abu-dhabi": {
+   "corners": 770,
+   "drivers": 16,
+   "right": 0.488,
+   "lightgbm": 0.292,
+   "chance": 0.062,
+   "against_teammate": 0.678
+  },
+  "2025-monaco": {
+   "corners": 705,
+   "drivers": 16,
+   "right": 0.516,
+   "lightgbm": 0.262,
+   "chance": 0.062,
+   "against_teammate": 0.699
+  }
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "hold": 10,
+ "kinds": {
+  "behind": {
+   "races": 48,
+   "figures": 804,
+   "field_change_s": {
+    "value": 0.1,
+    "low": 0.0712,
+    "high": 0.1316
+   },
+   "miss_s": {
+    "own_laps": 0.2275,
+    "field": 0.2315,
+    "driver": 0.2228
+   },
+   "driver_better_than": {
+    "own_laps": {
+     "value": 0.0047,
+     "low": -0.0072,
+     "high": 0.0166
+    },
+    "field": {
+     "value": 0.0087,
+     "low": 0.0051,
+     "high": 0.0124
+    }
+   },
+   "field_better_than_own_laps": {
+    "value": -0.004,
+    "low": -0.0173,
+    "high": 0.0096
+   },
+   "drivers_differ": false
+  },
+  "last": {
+   "races": 48,
+   "figures": 854,
+   "field_change_s": {
+    "value": 0.0071,
+    "low": 0.0007,
+    "high": 0.0122
+   },
+   "miss_s": {
+    "own_laps": 0.2584,
+    "field": 0.2586,
+    "driver": 0.2598
+   },
+   "driver_better_than": {
+    "own_laps": {
+     "value": -0.0014,
+     "low": -0.0057,
+     "high": 0.0028
+    },
+    "field": {
+     "value": -0.0012,
+     "low": -0.0055,
+     "high": 0.003
+    }
+   },
+   "field_better_than_own_laps": {
+    "value": -0.0002,
+    "low": -0.0005,
+    "high": 0.0001
+   },
+   "drivers_differ": false
+  },
+  "rain": {
+   "races": 6,
+   "figures": 94,
+   "field_change_s": {
+    "value": 0.0,
+    "low": -0.0,
+    "high": 0.0
+   },
+   "miss_s": {
+    "own_laps": 0.448,
+    "field": 0.448,
+    "driver": 0.4544
+   },
+   "driver_better_than": {
+    "own_laps": {
+     "value": -0.0065,
+     "low": -0.0349,
+     "high": 0.0229
+    },
+    "field": {
+     "value": -0.0065,
+     "low": -0.0349,
+     "high": 0.0229
+    }
+   },
+   "field_better_than_own_laps": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "drivers_differ": false
+  }
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "behind": {
+    "drivers": 16,
+    "change_s": 0.127,
+    "miss_s": {
+     "own_laps": 0.17,
+     "field": 0.151,
+     "driver": 0.148
+    }
+   },
+   "last": {
+    "drivers": 15,
+    "change_s": 0.018,
+    "miss_s": {
+     "own_laps": 0.243,
+     "field": 0.242,
+     "driver": 0.274
+    }
+   },
+   "rain": {
+    "drivers": 14,
+    "change_s": 0.0,
+    "miss_s": {
+     "own_laps": 0.485,
+     "field": 0.485,
+     "driver": 0.502
+    }
+   }
+  },
+  "2025-abu-dhabi": {
+   "behind": {
+    "drivers": 18,
+    "change_s": 0.23,
+    "miss_s": {
+     "own_laps": 0.256,
+     "field": 0.172,
+     "driver": 0.174
+    }
+   },
+   "last": {
+    "drivers": 20,
+    "change_s": -0.001,
+    "miss_s": {
+     "own_laps": 0.208,
+     "field": 0.208,
+     "driver": 0.194
+    }
+   },
+   "rain": null
+  },
+  "2025-monaco": {
+   "behind": {
+    "drivers": 19,
+    "change_s": 0.513,
+    "miss_s": {
+     "own_laps": 0.626,
+     "field": 0.557,
+     "driver": 0.552
+    }
+   },
+   "last": {
+    "drivers": 18,
+    "change_s": -0.104,
+    "miss_s": {
+     "own_laps": 0.831,
+     "field": 0.832,
+     "driver": 0.808
+    }
+   },
+   "rain": null
+  }
+ }
+}

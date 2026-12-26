@@ -102,3 +102,21 @@ export type Mistake = { code: string; lap: number; corner: string; at: number; l
 export type Mistakes = { searched: number; step: number; before: number; after: number; laps: Mistake[] };
 export type SlowLap = { code: string; lap: number; loss: number; x: number[]; can: number[]; facts: string[]; out: number[]; where: number[] | null };
 export type Slow = { slow: number; checks: Record<string, number>; causes: string[]; opening: number; laps: SlowLap[] };
+/** One answer: lap, number of the corner, then three times a driver and the chance given to them, and the chance given to the one who really drove. */
+export type Answer = [number, number, string, number, string, number, string, number, number];
+export type CornerTrace = { lap: number; speed: number[]; throttle: number[]; brake: number[] };
+export type Prints = {
+  learned: number[]; drivers: string[]; before: number; step: number; corners: { name: string; at: number; start: number; end: number }[];
+  answers: Record<string, Answer[]>; traces: Record<string, Record<string, CornerTrace>>; new: string[];
+};
+export type Alike = { around: number; laps: Record<string, Record<string, { usual: number; of: number; near: [string, number, number][] }>> };
+export type Best = { code: string; sectors: number[]; laps: number[]; perfect: number; real: number; real_lap: number; real_sectors: number[]; deleted: boolean[] };
+export type Perfect = { sectors: [number, number]; sessions: Record<"Qualifying" | "Race", Best[]> };
+export type Season = { year: number; gap: number; low: number; high: number; races: number; mates: string[] };
+export type Progress = { least: number; used: number; drivers: Record<string, { seasons: Season[]; here: { mate: string; gap_s: number; gap: number; laps: number; before: number | null }[] }> };
+export type PressureKind = "behind" | "last" | "rain";
+export type Change = { here: number | null; laps: number; races: number; season: { change: number; low: number; high: number } | null };
+export type Pressure = {
+  close: number; last: number; such: number; races: number; rainy: number; field: Record<"behind" | "last", { here: number | null; season: number }>;
+  drivers: Record<string, { mate: string | null; kinds: Record<PressureKind, Change>; close: [number, string, number, number][] }>;
+};
