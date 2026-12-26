@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const OUT = join(homedir(), "f1data", "preview", "milestone5-batch1"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
+const OUT = join(homedir(), "f1data", "preview", "milestone5-batch2"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" }), problems = [];
 const sizes = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
@@ -16,7 +16,7 @@ async function open(size, hash, race) {
   page.on("console", (m) => m.type() === "error" && problems.push(`${size} ${hash}: ${m.text()}`));
   page.on("pageerror", (e) => problems.push(`${size} ${hash}: ${e.message}`));
   await page.goto(URL + hash);
-  await page.waitForSelector("canvas, .paces");
+  await page.waitForSelector("canvas, .paces, .feature .stints, .feature .graph");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
   return page;
@@ -100,7 +100,8 @@ for (const [name, id, a, b] of [["norris-piastri", "2024-sao-paulo", "NOR", "PIA
   }
 }]);
 // The feature pages, each on one of the three races, whole page and first screen.
-const FEATURES = [["teammates", "drivers/teammates/2025-abu-dhabi?d=NOR", null], ["strengths", "constructors/strengths/2025-monaco?", "Medium corners"], ["pace", "drivers/pace/2024-sao-paulo", "Take them out one by one"], ["ghost", "drivers/ghost/2025-monaco?d=NOR&vs=then LEC", "Start both"], ["replay-words", "replay/2024-sao-paulo?lap=45&d=OCO", "Play"]];
+const FEATURES = [["teammates", "drivers/teammates/2025-abu-dhabi?d=NOR", null], ["strengths", "constructors/strengths/2025-monaco?", "Medium corners"], ["pace", "drivers/pace/2024-sao-paulo", "Take them out one by one"], ["ghost", "drivers/ghost/2025-monaco?d=NOR&vs=then LEC", "Start both"], ["replay-words", "replay/2024-sao-paulo?lap=45&d=OCO", "Play"],
+  ["tyres", "drivers/tyres/2025-abu-dhabi", "Medium"], ["forecast", "races/forecast/2025-abu-dhabi", "Show what happened"], ["pits", "constructors/pits/2025-monaco", null], ["what-if", "races/what-if/2025-abu-dhabi?d=LEC", null], ["strategist", "races/strategist/2025-abu-dhabi?d=LEC", "Stay out 5 laps"]];
 for (const size of ["desktop", "phone"]) for (const [name, hash, act] of FEATURES) jobs.push([`feature-${size}-${name}`, async () => {
   const p = await open(size, `#/${hash}`);
   await shot(p, `${size}-${name}-1`);

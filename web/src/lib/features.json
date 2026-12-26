@@ -27,6 +27,20 @@
   "check": "In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost.",
   "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow."
  },
+ "tyres": {
+  "n": 7,
+  "name": "Tyre management",
+  "group": "Drivers",
+  "path": "drivers/tyres",
+  "question": "Whose tyres wear faster or slower than the field's?",
+  "least": "A dry race, and stints of at least 6 clean laps over 5 laps of tyre age. In rain the track changes faster than the tyres, so no wear is shown.",
+  "related": [
+   "forecast",
+   "pace"
+  ],
+  "check": "It did not work. In 38 unseen races, a driver's wear so far that season predicted the next race to 0.17 s for 10 laps, no better than the 0.17 s of one line for every driver. So the page shows the field's line, and a driver's own laps beside it.",
+  "weakness": "We could not show that drivers differ in tyre wear. A steeper or flatter stint is what happened that day, not proof of looking after tyres better. Traffic, saving tyres on purpose and set-up all look the same here."
+ },
  "strengths": {
   "n": 10,
   "name": "Car strengths",
@@ -40,6 +54,20 @@
   ],
   "check": "In 42 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.69 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.152 s, against 0.223 s when every car is called average.",
   "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app it is close: the first half of a race predicts the second to 0.186 s, against 0.201 s when every car is called average, and in slow corners it does worse than that. In rain the order can be wrong, as in Australia in 2025."
+ },
+ "pits": {
+  "n": 13,
+  "name": "Pit crew and strategy",
+  "group": "Constructors",
+  "path": "constructors/pits",
+  "question": "Which team loses least time in the pit lane?",
+  "least": "5 normal stops of a team that season. Left out: the first stop after a time penalty, one within 10 seconds of a teammate's, and one more than 10 seconds over the middle stop.",
+  "related": [
+   "what-if",
+   "strengths"
+  ],
+  "check": "In 43 unseen races, a team's stops so far that season predict its next race to 0.43 s, against 0.47 s for calling every team average. The gain is small, but it holds over the races.",
+  "weakness": "The source has the time in the pit lane, from entry to exit, not how long the car stood still. So driving in and out counts too, and most teams are closer together than one stop differs from the next."
  },
  "replay": {
   "n": 16,
@@ -55,6 +83,34 @@
   "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions.",
   "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late."
  },
+ "forecast": {
+  "n": 17,
+  "name": "Tyre-wear forecast",
+  "group": "Races",
+  "path": "races/forecast",
+  "question": "How will the lap time move over the next 10 laps on these tyres?",
+  "least": "A dry race, and 4 clean laps on the same set of tyres.",
+  "related": [
+   "tyres",
+   "what-if"
+  ],
+  "check": "On 230,938 forecasts in 40 unseen races, it is typically 0.44 s off. The straight line through the stint is 0.81 s off, and no change at all 0.48 s. The range held 80% of the real laps, and should hold 80%.",
+  "weakness": "It is only a little better than saying that nothing changes. It cannot foresee a sudden drop in grip, a driver starting to push, or traffic. How it splits the change into tyres and fuel is an estimate, because fuel is not published."
+ },
+ "what-if": {
+  "n": 18,
+  "name": "What if they'd pitted earlier?",
+  "group": "Races",
+  "path": "races/what-if",
+  "question": "Where would a car have finished with another plan?",
+  "least": "A car that reached the flag, in a race on dry-weather tyres only or on wet-weather tyres only. Only legal plans, and no tyre older than anyone drove it that day.",
+  "related": [
+   "strategist",
+   "pits"
+  ],
+  "check": "The real plans were driven again from the lap before each of 883 stops in 40 unseen races. The finishing place is 1.1 places off, and 1.5 when pace is judged only from the laps before the stop. Keeping the order from before the stop is 2.3 places off. The race time is typically 9 s off.",
+  "weakness": "All other cars keep the times they really drove. In a real race they would have reacted, for example by stopping earlier themselves. New tyres are assumed to be there, and in rain the simulation knows nothing about tyre wear."
+ },
  "ghost": {
   "n": 23,
   "name": "Ghost lap",
@@ -68,5 +124,19 @@
   ],
   "check": "On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off.",
   "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons."
+ },
+ "strategist": {
+  "n": 31,
+  "name": "Beat the strategist",
+  "group": "Races",
+  "path": "races/strategist",
+  "question": "Can you do better with only what was known on that lap?",
+  "least": "A race on dry-weather tyres only or on wet-weather tyres only, a car that reached the flag, and enough clean laps to judge the pace: the game starts then.",
+  "related": [
+   "what-if",
+   "forecast"
+  ],
+  "check": "In 40 unseen races, 721 cars drove their real plan in this game. The real finishing place was within the range 91% of the time. The aim was 80%, so the range is a little too wide. The middle of the range is 1.8 places off.",
+  "weakness": "Nobody reacts to you: the other cars keep the times they really drove. A real team also knows its fuel, its tyre sets and its driver's radio, which are not published."
  }
 }

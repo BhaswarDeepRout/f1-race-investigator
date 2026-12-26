@@ -11,7 +11,9 @@ WAIT = 10  # seconds: a teammate who came in less than this earlier may have bee
 REPAIR = 10  # seconds over the middle stop of the race: more than tyres were changed
 ENOUGH = 5  # stops of a race before there is a middle one to compare with
 HOLD = 16  # a team's middle stop is pulled towards the field as if there were this many ordinary stops more; chosen on 2022 and 2023
-PENALTY = re.compile(r"\b(\d+) SECOND (?:TIME|STOP/GO) PENALTY FOR CAR (\d+) ")
+QUICK = -2.5  # seconds under the middle: too quick for a change of tyres, for example a drive-through penalty; no stop of 2022 and 2023 was below -1.9
+PENALTY = re.compile(r"\b(?:\d+ SECOND (?:TIME|STOP/GO)|DRIVE THROUGH) PENALTY FOR CAR (\d+) ")
+DONE = re.compile(r"PENALTY (?:NOT )?SERVED")
 
 
 def penalties(rcm: pd.DataFrame, session: pd.DataFrame) -> dict:
@@ -19,13 +21,13 @@ def penalties(rcm: pd.DataFrame, session: pd.DataFrame) -> dict:
     out = {}
     for r in rcm.itertuples():
         m = PENALTY.search(str(r.msg).upper())
-        if m:
-            out.setdefault(m[2], []).append((r.time - session).total_seconds())
+        if m and not DONE.search(str(r.msg).upper()):
+            out.setdefault(m[1], []).append((r.time - session).total_seconds())
     return out
 
 
 def normal(stops: pd.DataFrame, given: dict) -> pd.DataFrame:
-    """Marks why a stop is not a normal one: a penalty served, a wait behind a teammate, or a repair. `given` is what `penalties` returns."""
+    """Marks why a stop is not a normal one: a penalty served, a wait behind a teammate, a repair, or no real stop at all. `given` is what `penalties` returns."""
     d = stops.sort_values("pit_in").copy()
     why = pd.Series("", index=d.index)
     for number, times in given.items():  # a time penalty is served at the next stop, before the tyres are changed
@@ -40,6 +42,7 @@ def normal(stops: pd.DataFrame, given: dict) -> pd.DataFrame:
     usual = d.seconds[(why == "") & d.seconds.notna()]
     middle = float(usual.median()) if len(usual) >= ENOUGH else np.nan
     why[(why == "") & (d.seconds - middle > REPAIR)] = "repair or other delay"
+    why[(why == "") & (d.seconds - middle < QUICK)] = "too quick for new tyres"
     why[(why == "") & d.seconds.isna()] = "no time"
     usual = d.seconds[why == ""]
     middle = float(usual.median()) if len(usual) >= ENOUGH else np.nan

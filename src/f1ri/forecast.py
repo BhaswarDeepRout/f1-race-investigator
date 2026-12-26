@@ -55,8 +55,9 @@ def rows_of(race: pd.DataFrame, wear: float, fuel: float, future: bool = True) -
                 real = later.get(x[-1] + h) if future else None
                 if future and real is None:
                     continue
-                out.append(dict(drv=c, lap=int(x[-1]), h=h, kind=q.compound.iloc[0], age=age[i], last=last, line=at0 + slope * (x[-1] + h), real=real, slope=float(np.clip(slope, -0.3, 0.3)) * min(1, len(x) / 10), field=field,
-                                near=near[i], wear_before=wear, fuel_before=fuel, two=y[-1] - last))
+                out.append(dict(drv=c, lap=int(x[-1]), h=h, kind=q.compound.iloc[0], age=age[i], last=last, line=at0 + slope * (x[-1] + h), real=real,
+                                slope=float(np.clip(slope, -0.3, 0.3)) * min(1, len(x) / 10), field=field, near=near[i], wear_before=wear, fuel_before=fuel,
+                                two=y[-1] - last))
     return pd.DataFrame(out)
 
 

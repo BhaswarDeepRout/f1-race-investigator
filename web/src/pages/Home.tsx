@@ -196,6 +196,7 @@ function Four({ race }: { race: HomeRace }) {
         <p>How did {last(climb.code)} get from {ordinal(climb.start)} to {ordinal(climb.end)}?</p>
         <Climb race={race} />
         <div className="cta"><a className="b black" href={replayLink(id, { d: climb.code })}>Replay it</a></div>
+        <More group="Races" race={id} />
       </article>
     </div>
   );

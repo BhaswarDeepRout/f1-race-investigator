@@ -9,7 +9,7 @@ const part = process.argv[2] ?? "check", FROM = join(homedir(), "f1data", "strat
 const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" });
 const S = await server.ssrLoadModule("/src/lib/strategy.ts");
 const files = readdirSync(FROM).filter((f) => (part === "tune" ? /^202[23]/ : /^202[45]/).test(f) && !APP.includes(f.replace(".json", ""))).map((f) => JSON.parse(readFileSync(join(FROM, f), "utf8")));
-const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length, round = (v, d = 3) => +v.toFixed(d);
+const mean = (a) => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length), round = (v, d = 3) => +v.toFixed(d);
 
 /** Every normal tyre stop on a clear track of a car that reached the flag: from the lap before it to the end, with everything it really did afterwards. */
 function stopsOf(f) {
@@ -24,7 +24,7 @@ function stopsOf(f) {
       for (const sight of ["whole", n]) {
         const runs = S.many(f, code, plan, n, c.end[n - 1], RUNS, sight), places = runs.map((r) => r.place), key = sight === "whole" ? "whole" : "early", m = real.laps - n;
         // Times are compared after the same number of laps.
-        const times = Array.from({ length: Math.min(RUNS, 60) }, (_, i) => S.drive(f, code, plan, n, c.end[n - 1], real.laps, sight, S.dice(i + 1, f.spread)).end[m - 1]);
+        const times = Array.from({ length: Math.min(RUNS, 60) }, (_, i) => S.drive(f, code, plan, n, c.end[n - 1], real.laps, sight, S.dice(i + 1, f.spread, sight === "whole" ? S.NOISE.whole : S.NOISE.known)).end[m - 1]);
         row[key] = { place: S.quantile(places, 0.5), low: S.quantile(places, 0.1), high: S.quantile(places, 0.9), time: S.quantile(times, 0.5) - real.time, tl: S.quantile(times, 0.1) - real.time, th: S.quantile(times, 0.9) - real.time };
       }
       rows.push(row);
@@ -65,10 +65,16 @@ function report(stops, games) {
 }
 const stops = () => files.flatMap(stopsOf), games = () => files.flatMap(gamesOf);
 if (part === "tune") {
-  for (const [level, lap, wear] of [[0.2, 0.35, 0.35], [0.3, 0.5, 0.5]]) {
-    Object.assign(S.NOISE, { level, lap, wear });
-    const r = report(stops().filter((x) => !x.mixed), games().filter((x) => !x.mixed)), w = r.judged_from_the_whole_race, e = r.judged_before_the_stop;
-    console.log(JSON.stringify({ level, lap, wear }), "stops", r.stops, "| nothing", r.nothing_changes_place_miss.value, "| whole", w.place_miss.value, "in range", w.within_range, "time", w.time_miss_s.value, w.time_lean_s, w.time_within_range, "| early", e.place_miss.value, "in range", e.within_range, "time", e.time_miss_s.value, e.time_lean_s, e.time_within_range, "| game", r.game.place_miss.value, "start", r.game.start_place_miss.value, "in range", r.game.within_range, r.game.range_places);
+  // Whole race known: only the runs from before each stop count. Known lap by lap: the game.
+  for (const [level, lap, wear] of [[0.05, 0.3, 0.1], [0.1, 0.35, 0.2], [0.15, 0.35, 0.25]]) {
+    Object.assign(S.NOISE.whole, { level, lap, wear });
+    const w = report(stops().filter((x) => !x.mixed), []).judged_from_the_whole_race;
+    console.log("whole", JSON.stringify({ level, lap, wear }), "miss", w.place_miss.value, "in range", w.within_range, "places", w.range_places, "time in range", w.time_within_range);
+  }
+  for (const [level, lap, wear] of [[0.2, 0.35, 0.35], [0.25, 0.42, 0.42]]) {
+    Object.assign(S.NOISE.known, { level, lap, wear });
+    const g = report([], games().filter((x) => !x.mixed)).game;
+    console.log("game", JSON.stringify({ level, lap, wear }), "miss", g.place_miss.value, "in range", g.within_range, "places", g.range_places);
   }
 } else {
   const a = stops(), b = games(), one = (m) => report(a.filter((r) => r.mixed === m), b.filter((r) => r.mixed === m));

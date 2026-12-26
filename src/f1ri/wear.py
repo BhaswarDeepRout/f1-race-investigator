@@ -42,7 +42,8 @@ def stint_slopes(race: pd.DataFrame) -> pd.DataFrame:
             slope = float(x @ q.left / (x @ x))
             miss = q.left - q.left.mean() - slope * x
             error = float(np.sqrt((miss @ miss) / max(len(q) - 2, 1) / (x @ x)))
-            rows.append(dict(drv=c, team=q.team.iloc[0], stint=int(stint), kind=kind, laps=len(q), first=int(q.life.min()), last=int(q.life.max()), start=int(q.lap.min()), slope=slope, error=error, field=float(field[kind]),
+            rows.append(dict(drv=c, team=q.team.iloc[0], stint=int(stint), kind=kind, laps=len(q), first=int(q.life.min()), last=int(q.life.max()), start=int(q.lap.min()),
+                             slope=slope, error=error, field=float(field[kind]),
                              level=float(q.own.mean() - field[kind] * q.life.mean() / 10)))
     return pd.DataFrame(rows)
 

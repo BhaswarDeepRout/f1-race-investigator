@@ -50,8 +50,32 @@ def ranged(v, race, rounds=10_000):
     return dict(value=round(float(m.mean()), 3), low=round(float(np.quantile(s, 0.025)), 3), high=round(float(np.quantile(s, 0.975)), 3))
 
 
+def page(race, d):
+    """The stops of one race and each team's middle stop of the season up to and including that race."""
+    k = (race["year"], t.event_key(race["year"], race["event"]))
+    now = d[(d.year == k[0]) & (d.event == k[1])]
+    season, crews, rng = d[(d.year == k[0]) & (d["round"] <= now["round"].iloc[0]) & d.over.notna()], {}, np.random.default_rng(0)
+    for team in sorted(now.team.unique()):
+        v = season.over[season.team == team].to_numpy()
+        again = [S.pulled(rng.choice(v, len(v))) for _ in range(1000)] if len(v) >= S.ENOUGH else None
+        crews[team] = dict(stops=len(v))
+        if again:
+            crews[team] |= dict(over=round(S.pulled(v), 3), plain=round(float(np.median(v)), 3), low=round(float(np.quantile(again, 0.025)), 3), high=round(float(np.quantile(again, 0.975)), 3))
+    began = L.of_race(pd.read_parquet(g.DATA / "shared" / "laps.parquet"), race).lST.min()
+    rows = [dict(code=r.drv, team=r.team, lap=int(r.lap), seconds=None if pd.isna(r.seconds) else round(float(r.seconds), 1), over=None if pd.isna(r.over) else round(float(r.over), 2),
+                 why=r.why_not, at=round(float(r.pit_in - began), 1))
+            for r in now.sort_values("pit_in").itertuples()]
+    out = dict(middle=None if now.middle.isna().all() else round(float(now.middle.iloc[0]), 1), least=S.ENOUGH, crews=crews, stops=rows)
+    (g.ROOT / "web" / "public" / "data" / "races" / f"{race['id']}-pits.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    return race["id"], len(rows), out["middle"], {c: v.get("over") for c, v in crews.items()}
+
+
 if __name__ == "__main__":
     d = build()
+    if sys.argv[1] == "app":
+        for r in L.races("replay_races"):
+            print(*page(r, d))
+        sys.exit()
     if sys.argv[1] == "settings":
         q = d[d.year.isin([2022, 2023])]
         print(q.why_not.replace("", "normal").value_counts().to_string())

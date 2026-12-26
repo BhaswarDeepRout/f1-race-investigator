@@ -307,3 +307,14 @@ pace: in 2022 and 2023 those were off by about five places.
 **Beat the strategist.** Question: can you do better with only what was known on that lap? The same simulation, but pace, tyres, traffic and stops are judged again at every lap from laps up to that one. Check: driving the real plan must give the real result within the range of
 8 out of 10 runs, about 8 out of 10 times. How much runs differ (0.25 seconds in pace, 0.42 a lap, 42% in wear) was chosen for that on 2022 and 2023. A test changes everything after a lap and checks that nothing on the page changes.
 
+**Results, and changes after seeing them, 2026-12-26.**
+
+- **Tyre management failed its check.** Wear so far in the season does not predict the next race at all (link of -0.003 over 669 cases). The page keeps one line for every driver and says that we could not show a difference.
+- **The forecast passed.** LightGBM replaced the ridge regression by the rule (0.441 against 0.460 seconds), and both beat the straight line (0.811). It is only a little better than "no change" (0.482).
+- **Pit lane, changed after looking at the app:** Russell's visit on lap 53 at Monaco 2025 was a drive-through penalty, but had been counted as the quickest stop. A stop more than 2.5 seconds under the middle is no longer counted, and drive-through penalties are read from race
+  control. No stop of 2022 and 2023 was that quick. The check was repeated: 0.432 against 0.472 seconds (before the change 0.436 against 0.470).
+- **"What if", changed after the first unseen check:** its range held 93% of the real places instead of 80%. When the whole race is known, runs should differ less than in the game, so the two now have their own settings, both chosen on 2022 and 2023. A car without
+  luck now also gets past another one once it has had an even chance over several laps. Repeated on the same unseen races, the place is 1.139 off (first 1.258), 1.519 when judged before the stop (1.521), against 2.301 when nothing
+  changes. The ranges hold 88%, 83% and, in the game, 91%.
+- **Races with both dry-weather and wet-weather tyres** were also run: 3.621 places off, worse than nothing changes (2.126). They are not offered.
+

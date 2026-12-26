@@ -37,7 +37,7 @@ export function Feature({ id, race, title, say, children, facts, notes }: {
         <div className="head">
           <div>
             <h1 className="title">{title}</h1>
-            <p className="lead said" aria-live="polite">{say}</p>
+            <p className="lead said" aria-live="polite">{typeof say === "string" ? say.replace(/(\d) (s|laps?|km\/h)\b/g, "$1\u00a0$2") : say}</p>
           </div>
           <RacePicker chosen={at} choose={(r) => { location.hash = featureLink(id, r); }} />
         </div>

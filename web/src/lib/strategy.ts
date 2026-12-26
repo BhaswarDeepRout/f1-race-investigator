@@ -25,16 +25,16 @@ export type Run = { end: number[]; tyre: Kind[]; age: number[]; from: number };
 /** "whole" judges pace from the whole race. "known" uses, on every lap, only laps up to that one. A number fixes the judgement of pace and tyres at that lap. */
 export type Sight = "whole" | "known" | number;
 
-/** How much single runs differ, in seconds. Chosen on 2022 and 2023 so that 8 of 10 real results fall within the range. */
-export const NOISE = { level: 0.25, lap: 0.42, wear: 0.42 };
+/** How much single runs differ, in seconds: less when the whole race is known. Chosen on 2022 and 2023 so that about 8 of 10 real results fall within the range. */
+export const NOISE = { whole: { level: 0.1, lap: 0.35, wear: 0.2 }, known: { level: 0.25, lap: 0.42, wear: 0.42 } };
 const HELD = 0.7, SAFETY = 0.8, RESTART = 1, CHEAPER = { v: 0.72, s: 0.8 } as Record<string, number>;
 
-export function dice(seed: number, spread: number[]): Dice {
+export function dice(seed: number, spread: number[], n = NOISE.known): Dice {
   let s = (seed * 2654435761) >>> 0 || 1;
   const u = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
   for (let i = 0; i < 5; i++) u();
   const normal = () => Math.sqrt(-2 * Math.log(Math.max(u(), 1e-12))) * Math.cos(2 * Math.PI * u());
-  return { level: normal() * NOISE.level, wear: normal() * NOISE.wear, lap: () => normal() * NOISE.lap, stop: () => spread[Math.floor(u() * spread.length)] ?? 0, pass: u };
+  return { level: normal() * n.level, wear: normal() * n.wear, lap: () => normal() * n.lap, stop: () => spread[Math.floor(u() * spread.length)] ?? 0, pass: u };
 }
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / a.length;
 
@@ -64,6 +64,8 @@ export function drive(f: StrategyFile, code: string, plan: Plan, from: number, t
   const stops = new Map(plan.stops.map((s) => [s.lap, s]));
   let kind = plan.start, age = plan.age, t = t0, out: Stop | null = null;
   const run: Run = { end: [], tyre: [], age: [], from };
+  /** Without dice: the chance of still being stuck behind a car, lap after lap. The car gets by when that falls below one half. */
+  const stuck = new Map<number, number>();
   const last = stops.get(from);
   if (last) { kind = last.kind; age = (last.age ?? 1) - 1; out = last; }
   for (let n = from + 1; n <= upto; n++) {
@@ -87,7 +89,8 @@ export function drive(f: StrategyFile, code: string, plan: Plan, from: number, t
           if (inPits[o.i].has(n) || t >= o.now + (state === "s" ? SAFETY : 0.3)) continue;
           if (state === "s") { t = o.now + SAFETY; continue; }
           const edge = Math.min(3, Math.max(-2, o.now - o.was - lap)), chance = state === "v" ? 0 : 1 / (1 + Math.exp(-(f.passing[0] + f.passing[1] * edge)));
-          if ((d ? d.pass() : 0.5) < chance) continue;
+          stuck.set(o.i, (stuck.get(o.i) ?? 1) * (1 - chance));
+          if (d ? d.pass() < chance : stuck.get(o.i)! < 0.5) continue;
           t = o.now + HELD;
           break;
         }
@@ -134,5 +137,5 @@ export function quantile(v: number[], q: number): number {
 }
 /** Many runs of one plan: places and times at the flag. The same seeds give the same luck to every plan, so plans can be compared. */
 export function many(f: StrategyFile, code: string, plan: Plan, from: number, t0: number, runs: number, sight: Sight = "whole") {
-  return Array.from({ length: runs }, (_, i) => finish(f, code, drive(f, code, plan, from, t0, f.total, sight, dice(i + 1, f.spread)).end, from));
+  return Array.from({ length: runs }, (_, i) => finish(f, code, drive(f, code, plan, from, t0, f.total, sight, dice(i + 1, f.spread, sight === "whole" ? NOISE.whole : NOISE.known)).end, from));
 }

@@ -54,6 +54,19 @@ export type HomeRace = {
   climb: { code: string; start: number; end: number; positions: number[] };
 };
 
+export type Stint = { kind: string; first: number; last: number; age: number };
+/** The tyres of a race. `laps` holds lap, kind, age and the seconds lost against new tyres of that kind, without fuel, track and traffic. Only stints when it rained. */
+export type Tyres = {
+  dry: boolean; total: number; stints: Record<string, Stint[]>; wear?: Record<string, number>; used?: Record<string, number>; fuel?: number;
+  laps?: Record<string, [number, string, number, number][]>; own?: Record<string, { kind: string; start: number; laps: number; more: number; low: number; high: number }[]>;
+};
+export type Made = { last: number; kind: string; age: number; change: number[]; line: [number, number] };
+export type Forecast = { dry: boolean; far: number; first: number; fuel?: number; range?: [number, number][]; times?: Record<string, Record<string, number>>; made?: Record<string, Record<string, Made>> };
+export type Pits = {
+  middle: number | null; least: number; crews: Record<string, { stops: number; over?: number; plain?: number; low?: number; high?: number }>;
+  stops: { code: string; team: string; lap: number; seconds: number | null; over: number | null; why: string; at: number }[];
+};
+
 const cache = new Map<string, Promise<unknown>>();
 export function load<T>(path: string): Promise<T> {
   let p = cache.get(path);

@@ -8,8 +8,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri.gitstore import ROOT
 
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
-R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in ("compare_checks", "pace_check", "replay_checks")}
-C, P = R["compare_checks"], R["pace_check"]
+FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check")
+R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
+C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 unseen = [r["published_positions"] for r in R["replay_checks"]["unseen_races"].values()]
 total = sum(r["positions"] for r in unseen)
 NUMBERS = {
@@ -21,8 +22,18 @@ NUMBERS = {
     "pace": dict(races=P["races"], **{k: f"{P['typical_miss_s'][k]['value']:.2f}" for k in ("model", "plain", "moved")}),
     "ghost": dict(laps=f"{C['ghost']['laps']:,}", ghost=f"{C['ghost']['typical_miss_s']['value']:.2f}", metres=round(C["ghost"]["typical_miss_m"]),
                   field=f"{C['ghost']['typical_miss_field_lap_s']['value']:.2f}"),
+    "tyres": dict(wraces=W["races"], wmiss=f"{W['miss_s_for_10_laps']['value']:.2f}", wsame=f"{W['miss_same_line']['value']:.2f}"),
+    "forecast": dict(fcount=f"{F['forecasts']:,}", fraces=F["races"], ftrees=f"{F['miss_s'][F['winner']]['value']:.2f}", fline=f"{F['miss_s']['line']['value']:.2f}",
+                     fsame=f"{F['miss_s']['same']['value']:.2f}",
+                     fin=round(100 * F["within_range"]["value"])),
+    "pits": dict(praces=B["races"], pmiss=f"{B['miss_s']['value']:.2f}", pfield=f"{B['miss_field_average_s']['value']:.2f}"),
+    "what-if": dict(stops=S["stops"], sraces=S["races"], swhole=f"{S['judged_from_the_whole_race']['place_miss']['value']:.1f}", searly=f"{S['judged_before_the_stop']['place_miss']['value']:.1f}",
+                    snothing=f"{S['nothing_changes_place_miss']['value']:.1f}", stime=round(S["judged_from_the_whole_race"]["time_miss_s"]["value"])),
+    "strategist": dict(sraces=S["races"], gcars=S["game"]["cars"], gin=round(100 * S["game"]["within_range"]), gmiss=f"{S['game']['place_miss']['value']:.1f}"),
 }
-BEATS = {"replay": total > 0 and sum(r["wrong"] for r in unseen) / total < 0.01, "teammates": C["teammates"]["better_by_s"]["low"] > 0, "ghost": C["ghost"]["better_by_s"]["low"] > 0,
+BEATS = {"tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
+         "what-if": min(S[k]["better_than_nothing_changes"]["low"] for k in ("judged_from_the_whole_race", "judged_before_the_stop")) > 0, "strategist": S["game"]["within_range"] >= 0.75,
+         "replay": total > 0 and sum(r["wrong"] for r in unseen) / total < 0.01, "teammates": C["teammates"]["better_by_s"]["low"] > 0, "ghost": C["ghost"]["better_by_s"]["low"] > 0,
          "strengths": C["strengths"]["halves"]["better_by_s"]["low"] > 0 and C["strengths"]["trap_agreement"]["low"] > 0,
          "pace": P["better_than_plain_s"]["low"] > 0 and P["better_than_moved_s"]["low"] > 0}
 
@@ -31,7 +42,9 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
     row = {k: f[k] for k in ("n", "name", "group", "starts_with", "checked_against")}
     if "id" in f:
         check, weakness = (f[k].format(**NUMBERS[f["id"]]) for k in ("check", "weakness"))
-        row |= dict(state="round 1 done", passed_its_check=bool(BEATS[f["id"]]), points={p: "done" for p in POINTS} | dict(page="works on a phone; its full animation comes in round 3"),
+        ok = bool(BEATS[f["id"]])
+        row |= dict(state="round 1 done" if ok else "round 1 done, its check failed", passed_its_check=ok,
+                    points={p: "done" for p in POINTS} | dict(page="works on a phone; its full animation comes in round 3"),
                     question=f["question"], least=f["least"], check=check, weakness=weakness)
         app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "least", "related")} | dict(check=check, weakness=weakness)
     elif f["n"] == 4:

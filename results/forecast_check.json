@@ -1,0 +1,78 @@
+{
+ "races": 40,
+ "forecasts": 230938,
+ "miss_s": {
+  "line": {
+   "value": 0.811,
+   "low": 0.747,
+   "high": 0.881
+  },
+  "same": {
+   "value": 0.482,
+   "low": 0.451,
+   "high": 0.516
+  },
+  "simple": {
+   "value": 0.46,
+   "low": 0.429,
+   "high": 0.495
+  },
+  "trees": {
+   "value": 0.441,
+   "low": 0.411,
+   "high": 0.475
+  }
+ },
+ "simple_better_than_line": {
+  "value": 0.351,
+  "low": 0.304,
+  "high": 0.404
+ },
+ "trees_better_than_simple": {
+  "value": 0.019,
+  "low": 0.013,
+  "high": 0.025
+ },
+ "winner": "trees",
+ "winner_better_than_line": {
+  "value": 0.37,
+  "low": 0.323,
+  "high": 0.422
+ },
+ "winner_better_than_no_change": {
+  "value": 0.041,
+  "low": 0.029,
+  "high": 0.054
+ },
+ "within_range": {
+  "value": 0.8,
+  "low": 0.77,
+  "high": 0.828
+ },
+ "by_distance": {
+  "1": {
+   "line": 0.448,
+   "same": 0.359,
+   "simple": 0.344,
+   "trees": 0.327
+  },
+  "3": {
+   "line": 0.632,
+   "same": 0.447,
+   "simple": 0.429,
+   "trees": 0.413
+  },
+  "5": {
+   "line": 0.809,
+   "same": 0.502,
+   "simple": 0.48,
+   "trees": 0.464
+  },
+  "10": {
+   "line": 1.329,
+   "same": 0.622,
+   "simple": 0.6,
+   "trees": 0.568
+  }
+ }
+}

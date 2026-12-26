@@ -7,7 +7,9 @@ import { Home } from "./pages/Home";
 import { Moves, Still } from "./ui/bits";
 
 const Replay = lazy(() => import("./pages/Replay"));
-const FEATURES = { teammates: lazy(() => import("./pages/Teammates")), strengths: lazy(() => import("./pages/Strengths")), pace: lazy(() => import("./pages/Pace")), ghost: lazy(() => import("./pages/Ghost")) };
+const FEATURES = { teammates: lazy(() => import("./pages/Teammates")), strengths: lazy(() => import("./pages/Strengths")), pace: lazy(() => import("./pages/Pace")), ghost: lazy(() => import("./pages/Ghost")),
+  tyres: lazy(() => import("./pages/Tyres")), forecast: lazy(() => import("./pages/Forecast")), pits: lazy(() => import("./pages/Pits")), "what-if": lazy(() => import("./pages/WhatIf")), strategist: lazy(() => import("./pages/Strategist")),
+};
 
 function App() {
   const route = useRoute(), { motion, setMotion } = useSettings();

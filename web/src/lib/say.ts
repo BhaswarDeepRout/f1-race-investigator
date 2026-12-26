@@ -1,4 +1,5 @@
-import type { Cars, Kind, Mates, Pace, PaceRow } from "./data";
+import type { Cars, Forecast, Kind, Mates, Pace, PaceRow, Pits, Tyres } from "./data";
+import type { Compared } from "./plans";
 import { TYRES } from "./format";
 import type { Snapshot } from "./replay";
 
@@ -111,3 +112,48 @@ export function replaySay(s: Snapshot, code: string, last: Name, total: number):
   const flag = s.status === "red flag" ? " The race is stopped." : s.status.includes("safety car") ? ` The ${s.status} is out.` : "";
   return `Lap ${s.lap} of ${total}: ${who} is ${me.state === "pit" ? "in the pit lane, " : ""}${ordinal(me.order)}${near.length ? `, ${list(near)}` : ""}${tyre}, with ${stops}.${flag}`;
 }
+
+const kindWord = (k: string) => TYRES[k].toLowerCase();
+const places = (s: { low: number; mid: number; high: number }) => (s.low === s.high ? ordinal(s.mid) : `${ordinal(s.low)} to ${ordinal(s.high)}, most likely ${ordinal(s.mid)}`);
+/** Clean laps of a kind of tyre before the field's wear on it is shown. */
+export const WEAR_LAPS = 60;
+/** The field's wear, and one driver's stints beside it. A difference is never called a skill. */
+export function tyresSay(t: Tyres, code: string, last: Name): string {
+  if (!t.dry) return "It rained in this race. The track then changes faster than the tyres, so wear cannot be told apart and none is shown. The bars show which tyres everyone used.";
+  const known = Object.keys(t.wear!).filter((k) => t.used![k] >= WEAR_LAPS).sort((a, b) => t.wear![b] - t.wear![a]);
+  const field = `${list(known.map((k, i) => `${i ? "" : "In this race, 10 laps on "}${kindWord(k)} tyres cost ${secs(t.wear![k])}`))} a lap. Burnt fuel and the changing track gave back about ${secs(t.fuel! * 10)} in the same time, which hides much of it.`;
+  const mine = (t.own![code] ?? []).filter((s) => t.used![s.kind] >= WEAR_LAPS);
+  if (!mine.length) return `${field} ${last(code)} has no stint that is long enough to compare.`;
+  const far = [...mine].sort((a, b) => Math.abs(b.more) - Math.abs(a.more))[0], sure = far.low > 0 || far.high < 0;
+  return `${field} ${sure ? `On ${kindWord(far.kind)} tyres from lap ${far.start}, ${last(code)}'s laps rose ${secs(far.more)} ${far.more > 0 ? "more" : "less"} than that in 10 laps.` : `${last(code)}'s stints were within the normal spread around that.`}`;
+}
+/** One forecast in words, split into tyres and fuel. */
+export function forecastSay(f: Forecast, code: string, lap: number, last: Name): string {
+  if (!f.dry) return "It rained in this race. The track then changes faster than the tyres, so there is no forecast.";
+  const m = f.made![code]?.[lap];
+  if (!m) return `There is no forecast for ${last(code)} after lap ${lap}: ${f.first} clean laps on the same tyres are needed, and the last lap must be clean.`;
+  const n = m.change.length, d = m.change[n - 1], [low, high] = f.range![n - 1], fuel = f.fuel! * n, tyres = d - fuel;
+  const way = Math.abs(d) < 0.05 ? "about the same as now" : `about ${secs(d)} ${d > 0 ? "slower" : "faster"} than now`;
+  const split = tyres > 0.05 ? ` The tyres cost about ${secs(tyres)} of that time, and lighter fuel gives back about ${secs(fuel)}.` : "";
+  return `After lap ${lap}, ${last(code)}'s ${kindWord(m.kind)} tyres are ${m.age} laps old. In ${n} laps, the lap time should be ${way} (8 of 10 times between ${signed(d + low)} and ${signed(d + high)} s).${split}`;
+}
+export function pitsSay(p: Pits, last: Name): string {
+  const good = p.stops.filter((s) => s.over !== null), out = p.stops.length - good.length;
+  if (p.middle === null || !good.length) return "There are too few normal stops in this race to compare.";
+  const best = [...good].sort((a, b) => a.over! - b.over!)[0], crews = Object.entries(p.crews).filter(([, c]) => c.over !== undefined).sort((a, b) => a[1].over! - b[1].over!);
+  const season = crews.length > 1 ? ` Over the season up to here, ${crews[0][0]} loses least and ${crews[crews.length - 1][0]} most, ${secs(crews[crews.length - 1][1].over! - crews[0][1].over!)} apart.` : "";
+  return `The middle stop took ${p.middle.toFixed(1)} s from pit entry to pit exit. ${last(best.code)}'s on lap ${best.lap} was the quickest, by ${secs(best.over!, 1)}.${out ? ` ${out} ${out === 1 ? "stop is" : "stops are"} not counted, because of a penalty, a teammate or a delay.` : ""}${season}`;
+}
+/** Never says that a team was wrong: only what the simulation gives. */
+export function whatIfSay(code: string, last: Name, c: Compared, same: boolean): string {
+  const who = last(code), check = `In the race, ${who} was ${ordinal(c.truth)} on the road.`;
+  if (same) return `This is the plan that ${who} really drove. The simulation gives ${places(c.real)}. ${check} Move a stop to see what might have changed.`;
+  const by = c.gain ? (Math.abs(c.gain.mid) < 0.5 ? " The race time stays about the same" : ` The race would take about ${secs(c.gain.mid, 0)} ${c.gain.mid > 0 ? "less" : "more"}`) + ` (8 of 10 times between ${gainWord(c.gain.high)} and ${gainWord(c.gain.low)}).` : "";
+  return `With this plan, ${who} would finish ${places(c.mine)}. The real plan, in the same simulation, gives ${places(c.real)}.${by} ${check}`;
+}
+const gainWord = (v: number) => (Math.abs(v) < 0.5 ? "no change" : `${Math.abs(v).toFixed(0)} s ${v > 0 ? "less" : "more"}`);
+export function strategistSay(who: string, c: Compared): string {
+  const better = c.mine.mid < c.real.mid ? "Your plan does better in the simulation." : c.mine.mid > c.real.mid ? "The real plan does better in the simulation." : "Both plans come out about level.";
+  return `Your plan leads to ${places(c.mine)}. The real plan, in the same simulation, leads to ${places(c.real)}. ${better} In the race, ${who} was ${ordinal(c.truth)} on the road. The team decided without knowing how the race would go on, just like you.`;
+}
+export const STATE: Record<string, string> = { g: "Track clear", y: "Slow lap or yellow flag", v: "Virtual safety car", s: "Safety car", r: "Red flag" };

@@ -3,7 +3,7 @@
 An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one
 milestone at a time. Small models only, all of them running in the visitor's browser.
 
-**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. A small network can name the driver from one corner, but mostly in a car it has seen them drive. The first five of 35 features have a working version: race replay, teammate comparison, car strengths, true race pace and ghost lap. The website is not published yet.
+**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. A small network can name the driver from one corner, but mostly in a car it has seen them drive. Ten of 35 features have a working page: race replay, teammate comparison, car strengths, true race pace, ghost lap, tyre management, tyre-wear forecast, pit crew and strategy, "what if they'd pitted earlier?" and beat the strategist. The website is not published yet.
 
 Unofficial and non-commercial. Not connected to Formula 1, the FIA or any team.
 
@@ -155,15 +155,19 @@ All are built to the same standard, in rounds. Round 1 is a simple version that 
 | Driver fingerprint | Drivers | Round 1 done | See "Can one corner tell who is driving?" | It knows a driver in a familiar car, not a driving style. |
 | Teammate comparison | Drivers | Round 1 done | On three unseen races, the gap at the end of a sector is typically 0.04 s off the official one. Spreading the lap gap evenly over the lap is 0.19 s off. In 22 of 22 sectors with a clear gap, the right teammate is ahead. | Tyre age, traffic and team orders are not taken out of the shared laps, so that gap is not proof of who drives better. The true race pace beside it takes out tyres, fuel and traffic, and the page says when the two disagree. |
 | True race pace | Drivers | Round 1 done | In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost. | Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow. |
+| Tyre management | Drivers | Round 1 done, its check failed | It did not work. In 38 unseen races, a driver's wear so far that season predicted the next race to 0.17 s for 10 laps, no better than the 0.17 s of one line for every driver. So the page shows the field's line, and a driver's own laps beside it. | We could not show that drivers differ in tyre wear. A steeper or flatter stint is what happened that day, not proof of looking after tyres better. Traffic, saving tyres on purpose and set-up all look the same here. |
 | Ghost lap | Drivers | Round 1 done | On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off. | Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons. |
 | Car strengths | Constructors | Round 1 done | In 42 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.69 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.152 s, against 0.223 s when every car is called average. | It measures the car, its drivers and its set-up together. In the three races of the app it is close: the first half of a race predicts the second to 0.186 s, against 0.201 s when every car is called average, and in slow corners it does worse than that. In rain the order can be wrong, as in Australia in 2025. |
+| Pit crew and strategy | Constructors | Round 1 done | In 43 unseen races, a team's stops so far that season predict its next race to 0.43 s, against 0.47 s for calling every team average. The gain is small, but it holds over the races. | The source has the time in the pit lane, from entry to exit, not how long the car stood still. So driving in and out counts too, and most teams are closer together than one stop differs from the next. |
 | Race replay | Races | Round 1 done | On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions. | Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late. |
+| Tyre-wear forecast | Races | Round 1 done | On 230,938 forecasts in 40 unseen races, it is typically 0.44 s off. The straight line through the stint is 0.81 s off, and no change at all 0.48 s. The range held 80% of the real laps, and should hold 80%. | It is only a little better than saying that nothing changes. It cannot foresee a sudden drop in grip, a driver starting to push, or traffic. How it splits the change into tyres and fuel is an estimate, because fuel is not published. |
+| What if they'd pitted earlier? | Races | Round 1 done | The real plans were driven again from the lap before each of 883 stops in 40 unseen races. The finishing place is 1.1 places off, and 1.5 when pace is judged only from the laps before the stop. Keeping the order from before the stop is 2.3 places off. The race time is typically 9 s off. | All other cars keep the times they really drove. In a real race they would have reacted, for example by stopping earlier themselves. New tyres are assumed to be there, and in rain the simulation knows nothing about tyre wear. |
+| Beat the strategist | Races | Round 1 done | In 40 unseen races, 721 cars drove their real plan in this game. The real finishing place was within the range 91% of the time. The aim was 80%, so the range is a little too wide. The middle of the range is 1.8 places off. | Nobody reacts to you: the other cars keep the times they really drove. A real team also knows its fuel, its tyre sets and its driver's radio, which are not published. |
 | Steward agent | Incidents | Not started |  |  |
 | Penalty consistency | Incidents | Not started |  |  |
 | Why is this car slow? agent | Incidents | Not started |  |  |
 | Mistake finder | Incidents | Not started |  |  |
 | Track limits map | Incidents | Not started |  |  |
-| Tyre management | Drivers | Not started |  |  |
 | Racecraft: starts, overtakes, defending | Drivers | Not started |  |  |
 | Pressure and rain | Drivers | Not started |  |  |
 | Perfect lap | Drivers | Not started |  |  |
@@ -171,18 +175,14 @@ All are built to the same standard, in rounds. Round 1 is a simple version that 
 | Driver progress | Drivers | Not started |  |  |
 | Track fit | Constructors | Not started |  |  |
 | Upgrade tracker | Constructors | Not started |  |  |
-| Pit crew and strategy | Constructors | Not started |  |  |
 | Reliability | Constructors | Not started |  |  |
 | Driver or car | Constructors | Not started |  |  |
 | Following another car | Constructors | Not started |  |  |
 | Set-up guess | Constructors | Not started |  |  |
 | Development race | Constructors | Not started |  |  |
-| Tyre-wear forecast | Races | Not started |  |  |
-| What if they'd pitted earlier? | Races | Not started |  |  |
 | Ask about a race | Races | Not started |  |  |
 | Race report | Races | Not started |  |  |
 | Turning points | Races | Not started |  |  |
-| Beat the strategist | Races | Not started |  |  |
 | Overtake chance | Races | Not started |  |  |
 | Safety car luck | Races | Not started |  |  |
 | Rain switch point | Races | Not started |  |  |
@@ -219,7 +219,8 @@ For the telemetry network and the driver fingerprint, run `40_lap_points.py pret
 and `43_fingerprint.py` with `settings`, `score` and `pedals` in that order. Its score also runs only once. `44_who_moved.py` then looks at drivers who changed teams.
 
 The website needs Node 22 or later. Its data is already in `web/public/data`. To make it again, run `20_fetch_races.py`, once more with `--unseen`,
-then `21` to `24`, `33`, `25` to `32`, and `50` to `53`. `50_race_pace.py` takes `settings` or `check`, and `32_missing_limit.py` runs once more with `--unseen`.
+then `21` to `24`, `33`, `25` to `32`, and `50` to `56`, with `53_features.py` last. `50` and `54` take `settings` or `check`, `54` and `56` write the website's files with `app`, `56` first needs `rows`,
+and `32_missing_limit.py` runs once more with `--unseen`. The race simulation is checked with `node tools/check-strategy.mjs check` in `web`.
 
 ```powershell
 cd web

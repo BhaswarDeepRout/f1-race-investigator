@@ -1,0 +1,22 @@
+{
+ "races": 38,
+ "drivers_and_races": 669,
+ "miss_s_for_10_laps": {
+  "value": 0.166,
+  "low": 0.145,
+  "high": 0.188
+ },
+ "miss_same_line": {
+  "value": 0.166,
+  "low": 0.144,
+  "high": 0.189
+ },
+ "better_by": {
+  "value": -0.0,
+  "low": -0.002,
+  "high": 0.002
+ },
+ "link_between_stints_of_one_race": 0.005,
+ "link_over_the_season": -0.003,
+ "pairs_of_stints": 686
+}

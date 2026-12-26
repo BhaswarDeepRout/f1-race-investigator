@@ -1,0 +1,27 @@
+{
+ "races": 43,
+ "team_races": 408,
+ "stops": 1170,
+ "left_out": {
+  "penalty": 46,
+  "behind a teammate": 32,
+  "repair or other delay": 28,
+  "too quick for new tyres": 5
+ },
+ "normal": 1336,
+ "miss_s": {
+  "value": 0.432,
+  "low": 0.368,
+  "high": 0.507
+ },
+ "miss_field_average_s": {
+  "value": 0.472,
+  "low": 0.41,
+  "high": 0.545
+ },
+ "better_by_s": {
+  "value": 0.04,
+  "low": 0.028,
+  "high": 0.052
+ }
+}

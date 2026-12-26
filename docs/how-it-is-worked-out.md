@@ -102,3 +102,32 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Both laps** start together. The place of each car comes from its own speed, exact at the end of each official sector.
 - **Lead:** the time between both cars at the place that the car behind has reached.
 - **Other season:** the same circuit and layout, with that day's weather and tyres beside it.
+
+## Tyre management
+
+- **Dry races only.** In rain the track changes faster than the tyres, so no wear is shown.
+- **Fuel hides wear:** cars get lighter while tyres get older. The effect of fuel and track comes from the whole field in true race pace, and for a driver's own stints from a fit without that driver. It never comes from the stint itself.
+- **Field line:** the wear of each kind of tyre with at least 60 clean laps. **Dots:** a driver's clean laps without fuel, track and traffic.
+- **What we could not show:** that some drivers wear tyres less than others. A driver's wear so far in a season does not predict the next race.
+
+## Tyre-wear forecast
+
+- **Inputs, all known at the end of the lap:** tyre and age, the last laps and their trend, what other cars gained or lost lately, the car ahead, and wear and fuel effect at this circuit in earlier seasons.
+- **Model:** LightGBM, learned from the seasons before the race. A ridge regression is nearly as good. The straight trend of the stint is far behind.
+- **Range:** 8 of 10 laps, from the model's own misses on the season before, which it had not seen either.
+
+## Pit crew and strategy
+
+- **Time in the pit lane,** from entry to exit. How long a car stood still is not in the source.
+- **Normal stops only.** Left out: the first stop after a time or drive-through penalty, a stop within 10 seconds of a teammate's, one more than 10 seconds over the middle stop of the race, and one more than 2.5 seconds under it, which is too quick for new tyres.
+- **A team's figure:** its middle stop of the season so far against the middle of each race, pulled towards the field as if there were 16 ordinary stops more.
+
+## "What if they'd pitted earlier?" and beat the strategist
+
+- **One car is simulated, lap by lap,** on top of the real race: pace, tyre wear, the cost of a stop, the cost of following a car, and the chance of getting past one. All other cars keep their real times.
+- **Passing:** how often a car that was so much faster got by at this circuit in earlier seasons. A stop costs less behind the safety car, and nothing during a red flag.
+- **Range:** 200 runs with different luck in pace, laps, wear, stops and passing. Both plans get the same luck. The best and the worst tenth are left out.
+- **Rules:** a dry race needs two kinds of tyre, and Monaco 2025 needed three sets (`configs/tyre_rules.json`). Tyres changed under a red flag count as a new set. Other plans are refused.
+- **In the game,** pace, tyres, traffic and stops are judged again after every lap, from laps up to that one and from earlier seasons. A test changes the rest of the race and checks that the page stays the same.
+- **Not offered:** races in which both dry-weather and wet-weather tyres were used. The track then decides the pace, and the simulation was worse than assuming that nothing changes.
+

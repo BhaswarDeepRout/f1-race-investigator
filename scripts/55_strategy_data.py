@@ -88,7 +88,8 @@ def build(job):
         return [k * float(c[x].median() if len(c) else 0) + (1 - k) * usual["stop"][i] for i, x in enumerate(("into", "out"))]
 
     def tidy(f, n):
-        return dict(pace={c: round(v, 3) for c, v in f["pace"].items()}, kinds={k: [round(x, 3) for x in v] for k, v in f["kinds"].items()}, near=[round(x, 3) for x in f["near"]], stop=[round(x, 2) for x in stop_cost(n)])
+        return dict(pace={c: round(v, 3) for c, v in f["pace"].items()}, kinds={k: [round(x, 3) for x in v] for k, v in f["kinds"].items()},
+                    near=[round(x, 3) for x in f["near"]], stop=[round(x, 2) for x in stop_cost(n)])
 
     known = []
     for n in range(1, total + 1):
@@ -110,13 +111,17 @@ def build(job):
         for s in mine.itertuples():
             why = over.why_not.get(s.lap, "") if s.kind == "stop" else s.kind
             extra = float(s.seconds - over.middle.get(s.lap, np.nan)) if why else 0.0
-            visits.append(dict(lap=int(s.lap), kind=s.kind, seconds=round(float(s.seconds), 1) if np.isfinite(s.seconds) else None, at=round(float(s.pit_in) - began, 1), why=why, extra=round(extra, 1) if np.isfinite(extra) else 0.0,
+            visits.append(dict(lap=int(s.lap), kind=s.kind, seconds=round(float(s.seconds), 1) if np.isfinite(s.seconds) else None, at=round(float(s.pit_in) - began, 1), why=why,
+                               extra=round(extra, 1) if np.isfinite(extra) else 0.0,
                                over=round(float(over.over[s.lap]), 2) if s.kind == "stop" and s.lap in over.index and np.isfinite(over.over[s.lap]) else None))
-        cars[c] = dict(team=q.team.iloc[-1], end=[round(float(v) - began, 2) for v in q.sesT], tyre="".join(S.SHORT.get(k, "?") for k in q.compound), age=[int(v) if np.isfinite(v) else 1 for v in q.life],
+        cars[c] = dict(team=q.team.iloc[-1], end=[round(float(v) - began, 2) for v in q.sesT], tyre="".join(S.SHORT.get(k, "?") for k in q.compound),
+                       age=[int(v) if np.isfinite(v) else 1 for v in q.life],
                        fresh=[int(v) for v in q.lap[q.new_tyres]], visits=visits)
     w = whole["lap"]
-    out = dict(id=name, year=y, event=e, total=total, dry=dry, mixed=bool(not dry and d.compound.isin(S.W.DRY).any()), rules=rules, states="".join(states), quick=quick, passing=[round(x, 3) for x in usual["passing"]],
-               whole=tidy(whole, None) | dict(lap=[round(v, 3) for v in w], slow=[round(S.slowed(d, whole, n), 2) if states[n - 1] != "g" else 0 for n in range(1, total + 1)], miss=round(whole["miss"], 3)),
+    out = dict(id=name, year=y, event=e, total=total, dry=dry, mixed=bool(not dry and d.compound.isin(S.W.DRY).any()), rules=rules, states="".join(states),
+               quick=quick, passing=[round(x, 3) for x in usual["passing"]],
+               whole=tidy(whole, None) | dict(lap=[round(v, 3) for v in w], slow=[round(S.slowed(d, whole, n), 2) if states[n - 1] != "g" else 0 for n in range(1, total + 1)],
+                                                miss=round(whole["miss"], 3)),
                spread=[round(float(v), 2) for v in sorted(normal.over.dropna())], known=known, cars=cars)
     text = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     (OUT / f"{name}.json").write_text(text, encoding="utf-8", newline="\n")
