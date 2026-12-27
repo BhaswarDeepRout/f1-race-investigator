@@ -11,11 +11,13 @@ POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "test
 FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
          "slow_looks", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check",
          "racecraft_check", "overtake_check", "following_check", "safety_check", "turning_check",
-         "fit_check", "upgrades_check", "development_check", "setup_check", "reliability_check")
+         "fit_check", "upgrades_check", "development_check", "setup_check", "reliability_check",
+         "drivercar_check", "drivercar_dev", "drivercar_compare", "rain_check", "rain_dev", "standings_check", "ask_first", "ask_check", "report_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_looks"))
 FI, SI, PE, PR, PU = (R[n] for n in ("fingerprint", "similar_check", "perfect_check", "progress_check", "pressure_check"))
+DC, RN, SN, A1, AK, RR = (R[n] for n in ("drivercar_check", "rain_check", "standings_check", "ask_first", "ask_check", "report_check"))
 DEV_SETUP = json.loads((ROOT / "results" / "season_settings.json").read_text(encoding="utf-8"))["setup_guess_on_2021_to_2023"]
 TF, UP, DE, SU, RT = (R[f"{n}_check"] for n in ("fit", "upgrades", "development", "setup", "reliability"))
 RA, OV, FO, SA, TU = (R[f"{n}_check"] for n in ("racecraft", "overtake", "following", "safety", "turning"))
@@ -119,11 +121,28 @@ NUMBERS = {
                     tuclear="" if TU["favourite_better_than_leader"]["low"] > 0 else ", so no difference between the two could be shown",
                     **{f"tu{k}": round(100 * TSE[k]) for k in ("said", "happened", "low", "high")}),
 }
+assert R["drivercar_dev"]["gain"]["low"] < 0 and R["drivercar_dev"]["miss"]["says"] >= R["drivercar_dev"]["miss"]["equal"]  # the page says: on 2019 to 2023 no better than "teammates are equal"
+DEV_RAIN = R["rain_dev"]  # 2018 to 2023, from "98_driver_and_rain_checks.py dev"
+NUMBERS |= {
+    "driver-or-car": dict(dcknown=5, dcpairs=DC["pairs"], dcleast=DC["least"], **{f"dc{k}": f"{DC['miss'][v]:.2f}%" for k, v in dict(miss="says", equal="equal", old="old").items()},
+                          dcraces=DC["same_day"]["races"], dcdaymiss=f"{DC['same_day']['miss']:.2f}%", dcdayequal=f"{DC['same_day']['equal']:.2f}%",
+                          dcshare=round(100 * R["drivercar_compare"]["car_share"]), dcpaper=round(100 * R["drivercar_compare"]["paper_car_share"])),
+    "rain-switch": dict(ralaps=5, racars=3, raboth=2, rachanges=RN["changes_measured"], raleast=RN["least"], raright=round(100 * RN["right"]["value"]),
+                        radevchanges=DEV_RAIN["changes_measured"], radev=round(100 * DEV_RAIN["right"]["value"]), radevmost=round(100 * DEV_RAIN["most"]["value"])),
+    "season": dict(serows=SN["rows"], sewrong=SN["wrong"] or "none", sebase=SN["baseline_wrong"]),
+    "ask": dict(askkinds=AK["kinds"], askall=A1["questions"], askright=A1["right"], askcan=A1["can"], askwrong=A1["wrong"], askrefused=A1["refused"], asknone=A1["cannot"],
+                asknoneright=A1["cannot_right"], asknonewrong=A1["cannot_wrong"] or "none", askbase=A1["baseline_right"], asknow=AK["right"], asknowwrong=AK["wrong"] or "none"),
+    "report": dict(reraces=RR["races"], resentences=f"{RR['sentences']:,}", reuntraced=RR["untraced"] or "none", repodium=RR["podium_right"], reroad=RR["road_podium_right"],
+                   releader=f"{RR['leader_right']:,}", relaps=f"{RR['leader_laps']:,}", restops=RR["stops_right"]),
+}
 BEATS = {"fit": min(TF["page_better_than_last"]["low"], TF["page_better_than_average"]["low"]) > 0, "upgrades": UP["shuffled_share"] <= 0.05 and UP["as_many_by_chance"] <= 0.05,
          "development": DE["shuffled_share"] <= 0.05 and DE["as_many_by_chance"] <= 0.05 and DE["better_than_average"]["low"] > 0,
          # The set-up guess has to beat the team's usual guess, and the speed on the straights alone.
          "setup": min(SU["speed_trap"]["order_agrees"]["low"], SU["speed_trap"]["better_than_usual"]["low"], -SU["speed_trap"]["straights_only_better_by"]["high"]) > 0,
          "reliability": RT["better_than_field"]["low"] > 0,
+         "driver-or-car": DC["gain"]["low"] > 0, "rain-switch": RN["gain"]["low"] > 0, "season": SN["wrong"] == 0,
+         "ask": A1["right"] > A1["baseline_right"] and A1["wrong"] + A1["cannot_wrong"] <= 3,
+         "report": RR["untraced"] == 0 and RR["podium_right"] == RR["winner_right"] == RR["races"],
          "tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
          "what-if": min(STOPS[k]["better_than_nothing_changes"]["low"] for k in ("every_stop_judged_from_the_whole_race", "every_stop_judged_before_it", "what_the_page_shows")) > 0,
          "strategist": GAME["within_range"] >= 0.75 and GAME["better_than_nothing_changes"]["low"] > 0,
@@ -259,6 +278,23 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     v = RT["app_races"][i]
     HERE[i]["reliability"] = f"Of {v['starts']} cars that started, {v['stopped'] or 'none'} stopped without a noted collision. "\
                               f"The teams' records gave {v['expected']:.1f}, the average of all teams {v['by_field']:.1f}."
+    v = DC["app"][i]
+    HERE[i]["driver-or-car"] = "It rained, so the pace of this day is not split. The parts come from the dry races before it." if v.get("wet") else \
+        f"From the races before it, the gaps between {v['pairs']} pairs of teammates on this day are missed by {v['miss']:.2f}%, against {v['equal']:.2f}% if teammates were equal." \
+        + (" Some cars drove slowly on purpose here, so these gaps are not normal ones." if i == "2025-monaco" else "")
+    v = RN["app"][i]
+    HERE[i]["rain-switch"] = "There is no switch point in this race, so there is nothing to check." if not v["changes"] else \
+        f"{v['measured']} of {v['changes']} changes of tyres could be checked."
+    w = A1["app"][i]
+    HERE[i]["ask"] = f"Of {w['questions']} test questions about this race, the first run answered {w['right']} right and {w['wrong'] or 'none'} wrong."
+    v = RR["app"][i]
+    HERE[i]["report"] = f"The report's plain facts take {v['sentences']} sentences here. The winner and the podium are right, " \
+                        f"the leader is right on {v['leader_laps'] - len(v['leader_wrong'])} of {v['leader_laps']} laps, " \
+                        f"and the laps of the winner's stops {'are the same as' if v['stops'] else 'differ from'} the published ones."
+    assert v["podium"] and v["winner"]
+    s_ = SN["seasons"][i[:4]]
+    HERE[i]["season"] = f"The page shows the season of {i[:4]}. All {s_['drivers']['rows']} drivers and {s_['teams']['rows']} teams have their official place and total."
+    assert not s_["drivers"]["wrong"] and not s_["teams"]["wrong"]
 
 # What failed, where it was not the comparison with the baseline.
 SHORT = {"turning": "beat its baseline, but its chances are too low"} if TU["better_than_the_place"]["low"] > 0 and not TSE["holds"] and TSE["happened"] > TSE["said"] else {}
@@ -268,7 +304,8 @@ SHORT |= {"development": "found trends, but they do not predict the next race"} 
 SHORT |= {"setup": "did not beat a simpler baseline"} if not BEATS["setup"] else {}
 for k in ("page_better_than_last", "page_better_than_average"):
     assert (TF["without_monaco_2025"][k]["low"] > 0) == (TF[k]["low"] > 0), "the text says that Monaco 2025 does not change this"
-POSITIVES = {"upgrades": UP["reported"], "mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"]}
+POSITIVES = {"upgrades": UP["reported"], "mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"],
+             "driver-or-car": DC["pairs"], "rain-switch": RN["changes_measured"]}
 ARTIFICIAL = {"slow"}  # no real case can be checked, so the check neither passes nor fails
 out, app = [], {}
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):
@@ -293,6 +330,8 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
 shown = dict(what_if={i: v["what_if"] for i, v in S["app_races"].items()}, game={i: v["game"] for i, v in S["app_races"].items()}, forecast=F["app_races"])
 (ROOT / "web" / "src" / "lib" / "chain-scores.json").write_text(
     json.dumps(dict(safety={k: SA["stops"][k]["value"] for k in ("under", "clear")}), indent=1) + "\n", encoding="utf-8", newline="\n")
+(ROOT / "web" / "src" / "lib" / "ask-score.json").write_text(json.dumps({k: A1[k] for k in ("can", "right", "wrong", "refused", "cannot", "cannot_right", "kinds")}
+                                                               | dict(now_right=AK["right"], now_wrong=AK["wrong"]), indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "looks.json").write_text(json.dumps(LOOKS, indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "simulated.json").write_text(json.dumps(shown, indent=1) + "\n", encoding="utf-8", newline="\n")
 for f in app.values():

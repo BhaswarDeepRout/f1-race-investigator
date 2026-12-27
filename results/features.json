@@ -380,17 +380,27 @@
   "n": 15,
   "name": "Driver or car",
   "group": "Constructors",
-  "starts_with": "Statistical model",
-  "checked_against": "van Kesteren and Bergkamp, 2023",
-  "state": "not started",
+  "starts_with": "Statistical model (van Kesteren and Bergkamp, 2023)",
+  "checked_against": "Teammates are equal, gaps to old teammates",
+  "state": "round 1 done, too few cases to tell",
+  "passed_its_check": null,
   "points": {
-   "question": "to do",
-   "data": "to do",
-   "baseline": "to do",
-   "unseen": "to do",
-   "explanation": "to do",
-   "page": "to do",
-   "tests": "to do"
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "How much of the pace is the driver, and how much is the car?",
+  "least": "A dry race, and a driver with at least 5 dry races before it. Only teammates and drivers who changed teams tell the two apart.",
+  "check": "When two known drivers become teammates, the difference of their parts, learned from earlier races only, should predict the gap between them. In 2024 and 2025 there are only 4 such pairs, and 10 are needed to tell. In those, it missed by 0.24% of a lap, against 0.39% for \"teammates are equal\" and 0.15% for the gaps to their old teammates. So the simpler old gaps came closer. On 2019 to 2023, it was no better than \"teammates are equal\". Not part of this check: over 41 unseen dry races, the gaps between all teammates, most of whom had raced together before, were missed by 0.28%, against 0.34% if teammates were equal.",
+  "weakness": "Few drivers change teams, so most drivers are only compared through a chain of teammates. How a driver suits one car cannot be told from how good the car is. It says nothing about who is better in the rain, in qualifying or in a fight.",
+  "in_the_app": {
+   "2024-sao-paulo": "It rained, so the pace of this day is not split. The parts come from the dry races before it.",
+   "2025-abu-dhabi": "From the races before it, the gaps between 10 pairs of teammates on this day are missed by 0.25%, against 0.31% if teammates were equal.",
+   "2025-monaco": "From the races before it, the gaps between 9 pairs of teammates on this day are missed by 0.60%, against 0.67% if teammates were equal. Some cars drove slowly on purpose here, so these gaps are not normal ones."
   }
  },
  {
@@ -479,15 +489,25 @@
   "group": "Races",
   "starts_with": "Matching in the browser",
   "checked_against": "60 test questions",
-  "state": "not started",
+  "state": "round 1 done",
+  "passed_its_check": true,
   "points": {
-   "question": "to do",
-   "data": "to do",
-   "baseline": "to do",
-   "unseen": "to do",
-   "explanation": "to do",
-   "page": "to do",
-   "tests": "to do"
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "What do the pages say about this?",
+  "least": "A question about one of the three races, with words that the page knows. It has 25 kinds of answers. Anything else gets \"I cannot answer that\".",
+  "check": "The AI assistant wrote 60 questions with their answers before the matching was built, and the same assistant then built the matching. On the first run, 39 of the 45 questions with an answer were answered right, 1 wrong, and 5 got \"I cannot answer that\". Of the 15 questions without an answer, 15 were refused and none got a wrong answer. Picking the page whose name and question share most words finds the right page for 12 of 45, and never refuses a question that shares a word.",
+  "weakness": "It matches words and does not understand language. Real visitors will ask in ways that the assistant did not think of when writing the test questions.",
+  "in_the_app": {
+   "2024-sao-paulo": "Of 15 test questions about this race, the first run answered 12 right and none wrong.",
+   "2025-abu-dhabi": "Of 17 test questions about this race, the first run answered 15 right and 1 wrong.",
+   "2025-monaco": "Of 13 test questions about this race, the first run answered 12 right and none wrong."
   }
  },
  {
@@ -495,16 +515,26 @@
   "name": "Race report",
   "group": "Races",
   "starts_with": "Fixed sentence patterns",
-  "checked_against": "Every number traced to its source",
-  "state": "not started",
+  "checked_against": "Every number traced to a result",
+  "state": "round 1 done",
+  "passed_its_check": true,
   "points": {
-   "question": "to do",
-   "data": "to do",
-   "baseline": "to do",
-   "unseen": "to do",
-   "explanation": "to do",
-   "page": "to do",
-   "tests": "to do"
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "What happened in this race?",
+  "least": "The results of the race, the timing data of every lap and the saved results of the other pages.",
+  "check": "Checked on 172 races of 2018 to 2025. Every number, name and lap in 2,156 sentences was read again from its saved result, and none did not match. Compared with results published elsewhere, 172 of 172 podiums are right. The order in which the cars crossed the line, without penalties, gives 158. The leader is right on 3,284 of 3,284 laps, and the laps of the winner's stops are the same in 159 races.",
+  "weakness": "It only tells what the data holds, in the same few sentences for every race. It does not know why something happened, and it cannot tell which moment people will remember.",
+  "in_the_app": {
+   "2024-sao-paulo": "The report's plain facts take 18 sentences here. The winner and the podium are right, the leader is right on 69 of 69 laps, and the laps of the winner's stops are the same as the published ones.",
+   "2025-abu-dhabi": "The report's plain facts take 11 sentences here. The winner and the podium are right, the leader is right on 58 of 58 laps, and the laps of the winner's stops are the same as the published ones.",
+   "2025-monaco": "The report's plain facts take 15 sentences here. The winner and the podium are right, the leader is right on 78 of 78 laps, and the laps of the winner's stops are the same as the published ones."
   }
  },
  {
@@ -864,15 +894,25 @@
   "group": "Races",
   "starts_with": "Calculation",
   "checked_against": "Lap times of cars on both tyre types",
-  "state": "not started",
+  "state": "round 1 done, too few cases to tell",
+  "passed_its_check": null,
   "points": {
-   "question": "to do",
-   "data": "to do",
-   "baseline": "to do",
-   "unseen": "to do",
-   "explanation": "to do",
-   "page": "to do",
-   "tests": "to do"
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "When did the other tyre become quicker, and when could it be known?",
+  "least": "At least 5 laps by 3 cars on each kind of tyre, on a clear road and without flags, around the lap on which most cars had changed. Both kinds together on at least 2 laps.",
+  "check": "Two cars on different tyres on the same lap are left out, and the page says which tyre was quicker. Only 2 changes of tyres in 2024 and 2025 have enough laps for that, and 10 are needed to tell. In those, it was right in 67% of pairs, exactly as often as the tyre that most cars were on. On 2018 to 2023, with 8 changes, it was right in 70% against 58%, a gain that could be chance.",
+  "weakness": "When the track dries, most cars change within a few laps, often behind a safety car. So there are seldom enough laps on both tyres. The three races of the app have no switch point at all.",
+  "in_the_app": {
+   "2024-sao-paulo": "There is no switch point in this race, so there is nothing to check.",
+   "2025-abu-dhabi": "There is no switch point in this race, so there is nothing to check.",
+   "2025-monaco": "There is no switch point in this race, so there is nothing to check."
   }
  },
  {
@@ -880,16 +920,26 @@
   "name": "Season what-if",
   "group": "Races",
   "starts_with": "Calculation",
-  "checked_against": "Real rules must give the official standings exactly",
-  "state": "not started",
+  "checked_against": "Official standings of 2018 to 2025",
+  "state": "round 1 done",
+  "passed_its_check": true,
   "points": {
-   "question": "to do",
-   "data": "to do",
-   "baseline": "to do",
-   "unseen": "to do",
-   "explanation": "to do",
-   "page": "to do",
-   "tests": "to do"
+   "question": "done",
+   "data": "done",
+   "baseline": "done",
+   "unseen": "done",
+   "explanation": "done",
+   "page": "works on a phone; its full animation comes in round 3",
+   "tests": "done"
+  },
+  "question": "Who would have won the championship under other points rules?",
+  "least": "The places of every race and sprint of a season. Seasons 2018 to 2025 are complete.",
+  "check": "With the real rules, all 253 places and totals in the official drivers' and teams' standings of 2018 to 2025 come out exactly, with none wrong. One wrong point would be a fail. Counting only 25 points down to 1 for every race gets 154 of them wrong. The official totals are from the FIA's points documents, which this calculation does not use.",
+  "weakness": "Teams and drivers would have raced differently under other rules. So this shows how the same results would have been counted, not what would have happened.",
+  "in_the_app": {
+   "2024-sao-paulo": "The page shows the season of 2024. All 24 drivers and 10 teams have their official place and total.",
+   "2025-abu-dhabi": "The page shows the season of 2025. All 21 drivers and 10 teams have their official place and total.",
+   "2025-monaco": "The page shows the season of 2025. All 21 drivers and 10 teams have their official place and total."
   }
  }
 ]

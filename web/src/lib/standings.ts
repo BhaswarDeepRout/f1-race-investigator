@@ -1,5 +1,5 @@
 /** Points and standings of a season. The same code runs on the page and in the check against the FIA's documents (scripts/97_check_standings.mjs). */
-export type SeasonRace = { round: number; event: string; name: string; date: string; laps: number; planned: number; cars: [string, string, number | string][]; sprint: [string, string, number | string][]; fastest: string | null };
+export type SeasonRace = { round: number; event: string; name: string; date: string; laps: number; planned: number; cars: [string, string, number | string][]; sprint: [string, string, number | string][]; fastest: string | null; circuit?: string | null };
 export type SeasonFile = {
   year: number; drivers: Record<string, { code: string; name: string }>; teams: Record<string, string>; races: SeasonRace[];
   taken: { team: string; points: number; from: number; why: string }[]; excluded: { team: string; from: number; why: string }[];

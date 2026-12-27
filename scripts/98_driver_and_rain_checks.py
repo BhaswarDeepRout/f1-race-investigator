@@ -1,6 +1,6 @@
 """The checks of driver or car and of the rain switch point. Writes results/drivercar_check.json and results/rain_check.json.
 
-    python scripts/98_driver_and_rain_checks.py dev [name]    the same code on older seasons, printed and not saved
+    python scripts/98_driver_and_rain_checks.py dev [name]    the same code on older seasons, saved as results/<name>_dev.json
     python scripts/98_driver_and_rain_checks.py [name]        on 2024 and 2025
 """
 
@@ -37,8 +37,7 @@ def ranged(v, digits=3):
 
 def write(name, data):
     print(name, json.dumps(data, ensure_ascii=False, indent=1))
-    if not DEV:
-        (g.ROOT / "results" / f"{name}_check.json").write_text(json.dumps(data, indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+    (g.ROOT / "results" / f"{name}_{'dev' if DEV else 'check'}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
 
 
 def drivercar():

@@ -109,7 +109,7 @@ def rain():
             changes.append(row)
         fair = R.fair(q)
         have = {k: dict(laps=int((kinds.values == k).sum()), cars=int(q.drv[kinds.values == k].nunique()), fair=int((fair.kind == k).sum())) for k in ("S", "I", "W") if (kinds.values == k).any()}
-        one = dict(year=int(y), event=e, name=P.title(e), total=int(q.lap.max()), kinds=have, changes=changes, circuit=f"{y}-{e.replace('-grand-prix', '')}" if (str(y), e) in CIRCUITS else None)
+        one = dict(year=int(y), event=e, name=N.place(e), total=int(q.lap.max()), kinds=have, changes=changes, circuit=f"{y}-{e.replace('-grand-prix', '')}" if (str(y), e) in CIRCUITS else None)
         if mine:
             app[mine[0]] = one
         if (kinds != "S").sum() >= 20:
@@ -174,6 +174,8 @@ def spots(sentences, film, files):
             if p:
                 s["at"], s["spots"] = p["at"], [[who, where(who, p["at"])]]
         elif lap and ends and lap <= len(ends) and not s.get("whole_lap"):
+            s["spots"] = [[who, 0]]
+        if not s["spots"] and who in cars:  # no moment of its own: the car it is about, at the line
             s["spots"] = [[who, 0]]
 
 

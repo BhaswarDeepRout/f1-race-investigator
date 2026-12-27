@@ -23,7 +23,7 @@ export type ReportFile = {
 export type Sentence = {
   part: string; pattern: string; facts: { file: string; at: string; how: string; v: string }[]; lap: number | null; who: string | null; page?: string; at: number | null; spots: [string, number][]; kind?: string; whole_lap?: boolean;
 };
-export type Answer = { say: string; page: Page | "replay"; query?: Record<string, string | number>; path: string };
+export type Answer = { say: string; page: Page | "replay"; query?: Record<string, string | number>; path: string; who: string | null };
 
 export const ASK_RACES: Record<string, { year: number; name: string; words: string[] }> = {
   "2024-sao-paulo": { year: 2024, name: "São Paulo 2024", words: ["sao paulo", "brazil", "brasil", "brazilian", "interlagos"] },
@@ -89,7 +89,8 @@ const FILLER = new Set(("a an and are as at be been being both but by can could 
   "drivers driver car cars many lowest number list all any after before between against compare compared comparison difference gap big faster fastest quicker quickest slower slowest quick fast slow better best worst position positions place places information info about f1 formula sunday circuit track grid started start starts starting " +
   "finish finished happen happened happens made make makes set drove drive driven lost lose losing gained gain gains won win use took take takes come came lead led leader leading out behind ahead front next other others two three result results time s re ve ll amount actually again also only due down whole which " +
   "name list up often lucky unlucky reliable unreliable reliability luck back main important moment everyone someone anyone nobody no not everybody person people something anything ago today day weekend here he she him her his us our mine ok okay hi thanks thank know find look looking give got get getting exactly number maximum minimum total " +
-  "average early late earlier later new old used using long short high low close far big small large good bad quite very too so than such still always never sometimes per every each both several few").split(" "));
+  "average early late earlier later new old used using long short high low close far big small large good bad quite very too so than such still always never sometimes per every each both several few " +
+  "stood stand standing pitstop pitstops true virtual score scored scores scoring speed").split(" "));
 const REFUSE: [RegExp, string][] = [
   [/\b(will|going to|gonna|tomorrow|next (race|year|season|week|weekend)|upcoming|predict|prediction|forecast|bet|odds)\b/, "I only know what has happened in the three races of this app, not what will happen."],
   [/^\W*(why|how come)\b|\bwhy\b/, "I can say what happened, but not why. The data does not hold anyone's reasons."],
@@ -109,7 +110,7 @@ export function understand(question: string, open: string): Plan | Refusal {
   const race = findPlace(text, Object.entries(ASK_RACES).map(([id, r]) => [id, r.words])), other = race ? null : findPlace(text, OTHER_RACES.map((w) => [w, [w]]));
   if (other) return no(`This app has no page about that race. I only know ${list(Object.values(ASK_RACES).map((r) => r.name))}.`);
   if (race) text = text.replace(race.said, " ");
-  const id = race?.id ?? (years.length && ASK_RACES[open].year !== years[0] ? Object.keys(ASK_RACES).filter((r) => ASK_RACES[r].year === years[0])[0] : open), year = ASK_RACES[id].year;
+  const id = race?.id ?? (years.length && ASK_RACES[open].year !== years[0] ? Object.keys(ASK_RACES).filter((r) => ASK_RACES[r].year === years[0]).at(-1)! : open), year = ASK_RACES[id].year;
   if (race && years.length && years[0] !== year) return no(`I only know ${ASK_RACES[id].name}, not ${years[0]}.`);
   // teams, then drivers
   const team = findPlace(text, Object.entries(TEAMS).filter(([t]) => t in (grid as unknown as Record<string, { teams: object }>)[year].teams));
@@ -203,21 +204,21 @@ export const nameOfPage = (p: Page | "replay") => (features as Record<string, { 
 
 export function answer(p: Plan, report: ReportFile, file: unknown): Answer {
   const { record: r, cars } = report, where = ASK_RACES[p.race].name, page = PAGE[p.kind], car = cars.find((c) => c.code === p.who), at = `in ${where}`;
-  const done = (say: string, query?: Answer["query"]): Answer => ({ say, page, query, path: p.race });
+  const done = (say: string, query?: Answer["query"], who: string | null = null): Answer => ({ say, page, query, path: p.race, who: who ?? (query?.d as string | undefined) ?? car?.code ?? null });
   const placed = (c: AskCar) => (c.place ? `finished ${ordinal(c.place)}` : c.end === "DSQ" ? `was disqualified (${c.why})` : c.end === "DNS" ? `did not start (${c.why})` : `did not finish (${c.why})`);
   switch (p.kind) {
-    case "winner": return done(`${r.podium[0].name} won ${where}.`);
-    case "podium": return done(`${r.podium[0].name} won ${where}, ahead of ${r.podium[1].name} and ${r.podium[2].name}.`);
+    case "winner": return done(`${r.podium[0].name} won ${where}.`, undefined, r.podium[0].code);
+    case "podium": return done(`${r.podium[0].name} won ${where}, ahead of ${r.podium[1].name} and ${r.podium[2].name}.`, undefined, r.podium[0].code);
     case "place": return done(`${car!.name} ${placed(car!)} ${at}.`);
     case "grid": {
       const c = car ?? cars.find((x) => x.grid === 1)!;
-      return done(`${c.name} ${c.grid === null ? "has no starting place" : c.grid === "pit lane" ? "started from the pit lane" : `started ${ordinal(c.grid as number)}`} ${at}.`);
+      return done(`${c.name} ${c.grid === null ? "has no starting place" : c.grid === "pit lane" ? "started from the pit lane" : `started ${ordinal(c.grid as number)}`} ${at}.`, undefined, c.code);
     }
     case "retired": {
       const out = cars.filter((c) => c.end === "DNF" || (c.place !== null && c.why)), not = cars.filter((c) => c.end === "DNS" || c.end === "DSQ");
       return done(`${out.length ? `${list(out.map((c) => `${c.name} (${c.why})`))} stopped before the end ${at}.` : `Every car that started drove to the end ${at}.`}${not.map((c) => ` ${c.name} ${placed(c)}.`).join("")}`);
     }
-    case "fastest": return done(`${r.fastest!.name} drove the fastest lap ${at}: ${r.fastest!.time}, on lap ${r.fastest!.lap}.`);
+    case "fastest": return done(`${r.fastest!.name} drove the fastest lap ${at}: ${r.fastest!.time}, on lap ${r.fastest!.lap}.`, undefined, r.fastest!.code);
     case "laps": return done(`${where} had ${r.laps} laps.${r.laps < r.planned ? ` ${r.planned} were planned.` : ""}`);
     case "flags": {
       const said = r.slowed.map((s) => `${s.kind === "red flag" ? "a red flag" : `a ${s.kind}`} ${s.first === s.last ? `on lap ${s.first}` : `from lap ${s.first} to lap ${s.last}`}`);
@@ -248,7 +249,7 @@ export function answer(p: Plan, report: ReportFile, file: unknown): Answer {
       const d = file as Turning, marked = new Set(d.turns.map(([l, c]) => `${l}${c}`)), all = d.points.filter((x) => marked.has(`${x.lap}${x.code}`)).sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before));
       if (!all.length) return done(`No lap ${at} moved the chances to win enough to be called a turning point.`);
       const rest = [...new Set(all.map((x) => x.lap))].filter((l) => l !== all[0].lap).sort((a, b) => a - b);
-      return done(`The largest swing came on lap ${all[0].lap}. ${turningSay(d, all[0].lap, lastOf)}${rest.length ? ` There were also turning points on ${rest.length === 1 ? "" : "laps "}${list(rest.map((l) => (rest.length === 1 ? `lap ${l}` : `${l}`)))}.` : ""}`, { lap: all[0].lap });
+      return done(`The largest swing came on lap ${all[0].lap}. ${turningSay(d, all[0].lap, lastOf)}${rest.length ? ` ${rest.length === 1 ? `There was also a turning point on lap ${rest[0]}` : `There were also turning points on laps ${list(rest.map(String))}`}.` : ""}`, { lap: all[0].lap }, all[0].code);
     }
     case "limits": return done(limitsSay(file as Limits, null, lastOf));
     case "change": return done(changeSay(file as Upgrades, p.who!), { t: p.who! });

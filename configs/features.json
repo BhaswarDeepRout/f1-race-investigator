@@ -332,7 +332,7 @@
   "path": "races/report",
   "question": "What happened in this race?",
   "least": "The results of the race, the timing data of every lap and the saved results of the other pages.",
-  "check": "Checked on {reraces} races of 2018 to 2025. Every number, name and lap in {resentences} sentences was read again from its saved result, and {reuntraced} did not match. Compared with results published elsewhere, {repodium} of {reraces} podiums are right. The order in which the cars crossed the line, without penalties, gives {reroad}. The leader is right on {releader}% of {relaps} laps, and the laps of the winner's stops are the same in {restops} races.",
+  "check": "Checked on {reraces} races of 2018 to 2025. Every number, name and lap in {resentences} sentences was read again from its saved result, and {reuntraced} did not match. Compared with results published elsewhere, {repodium} of {reraces} podiums are right. The order in which the cars crossed the line, without penalties, gives {reroad}. The leader is right on {releader} of {relaps} laps, and the laps of the winner's stops are the same in {restops} races.",
   "weakness": "It only tells what the data holds, in the same few sentences for every race. It does not know why something happened, and it cannot tell which moment people will remember.",
   "related": [
    "replay",

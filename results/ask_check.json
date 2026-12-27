@@ -1,0 +1,782 @@
+{
+ "questions": 60,
+ "can": 45,
+ "right": 45,
+ "wrong": 0,
+ "refused": 0,
+ "cannot": 15,
+ "cannot_right": 15,
+ "cannot_wrong": 0,
+ "baseline_right": 12,
+ "baseline_cannot_right": 2,
+ "kinds": 25,
+ "app": {
+  "2024-sao-paulo": {
+   "questions": 15,
+   "right": 15,
+   "wrong": 0
+  },
+  "2025-monaco": {
+   "questions": 13,
+   "right": 13,
+   "wrong": 0
+  },
+  "2025-abu-dhabi": {
+   "questions": 17,
+   "right": 17,
+   "wrong": 0
+  }
+ },
+ "rows": [
+  {
+   "q": "Who won?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "winner",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "report",
+    "say": "Verstappen won Abu Dhabi 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "who won in brazil",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "winner",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "report",
+    "say": "Verstappen won São Paulo 2024."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Who was the winner of the Monaco Grand Prix in 2025?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "winner",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "report",
+    "say": "Norris won Monaco 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "podium abu dhabi",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "podium",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "report",
+    "say": "Verstappen won Abu Dhabi 2025, ahead of Piastri and Norris."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Which three drivers stood on the podium in São Paulo, the race with all the rain?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "podium",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "report",
+    "say": "Verstappen won São Paulo 2024, ahead of Ocon and Gasly."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Where did Hamilton finish?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "place",
+    "race": "2025-abu-dhabi",
+    "who": "HAM",
+    "page": "report",
+    "say": "Hamilton finished 8th in Abu Dhabi 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "hamiltn finsh position monaco",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "place",
+    "race": "2025-monaco",
+    "who": "HAM",
+    "page": "report",
+    "say": "Hamilton finished 5th in Monaco 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "What was Lando's result in Interlagos?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "place",
+    "race": "2024-sao-paulo",
+    "who": "NOR",
+    "page": "report",
+    "say": "Norris finished 6th in São Paulo 2024."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Did Hülkenberg finish the race in Brazil?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "place",
+    "race": "2024-sao-paulo",
+    "who": "HUL",
+    "page": "report",
+    "say": "Hülkenberg was disqualified (received outside assistance) in São Paulo 2024."
+   },
+   "baseline": false
+  },
+  {
+   "q": "starting position of verstappen in sao paulo",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "grid",
+    "race": "2024-sao-paulo",
+    "who": "VER",
+    "page": "report",
+    "say": "Verstappen started 17th in São Paulo 2024."
+   },
+   "baseline": false
+  },
+  {
+   "q": "From where on the grid did Fernando Alonso start at Abu Dhabi?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "grid",
+    "race": "2025-abu-dhabi",
+    "who": "ALO",
+    "page": "report",
+    "say": "Alonso started 6th in Abu Dhabi 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Who retired in Monaco?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "retired",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "report",
+    "say": "Alonso (engine) and Gasly (collision damage) stopped before the end in Monaco 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "dnf",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "retired",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "report",
+    "say": "Sainz (accident) and Colapinto (accident) stopped before the end in São Paulo 2024. Albon did not start (car damaged in qualifying). Stroll did not start (accident). Hülkenberg was disqualified (received outside assistance)."
+   },
+   "baseline": false
+  },
+  {
+   "q": "fastest lap abu dhabi",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "fastest",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "report",
+    "say": "Leclerc drove the fastest lap in Abu Dhabi 2025: 1:26.725, on lap 45."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Who set the quickest lap of the race at Monaco?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "fastest",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "report",
+    "say": "Norris drove the fastest lap in Monaco 2025: 1:13.221, on lap 78."
+   },
+   "baseline": false
+  },
+  {
+   "q": "How many laps did the race in Monaco have?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "laps",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "report",
+    "say": "Monaco 2025 had 78 laps."
+   },
+   "baseline": false
+  },
+  {
+   "q": "When did Norris pit?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "stops",
+    "race": "2025-abu-dhabi",
+    "who": "NOR",
+    "page": "replay",
+    "say": "Norris started on medium tyres and made 2 pit stops in Abu Dhabi 2025: on lap 16 for hard tyres and on lap 40 for hard tyres."
+   },
+   "baseline": false
+  },
+  {
+   "q": "leclrec pitstops",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "stops",
+    "race": "2025-monaco",
+    "who": "LEC",
+    "page": "replay",
+    "say": "Leclerc started on medium tyres and made 2 pit stops in Monaco 2025: on lap 22 for hard tyres and on lap 49 for medium tyres."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Which tyres did Piastri use at Abu Dhabi and when did he change them?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "stops",
+    "race": "2025-abu-dhabi",
+    "who": "PIA",
+    "page": "replay",
+    "say": "Piastri started on hard tyres and made 1 pit stop in Abu Dhabi 2025: on lap 41 for medium tyres."
+   },
+   "baseline": false
+  },
+  {
+   "q": "how many stops did max make in monaco",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "stops",
+    "race": "2025-monaco",
+    "who": "VER",
+    "page": "replay",
+    "say": "Verstappen started on hard tyres and made 2 pit stops in Monaco 2025: on lap 28 for medium tyres and on lap 77 for soft tyres."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Which team was quickest in the pit lane?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "crew",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "pits",
+    "say": "The middle stop took 24.1 s from pit entry to pit exit. Norris's on lap 50 was the quickest, by 0.7 s. 3 stops are not counted, because of a penalty, a teammate or a delay. Over the season up to here, Ferrari loses least and Haas F1 Team most, 0.47 s apart."
+   },
+   "baseline": true
+  },
+  {
+   "q": "pit crew brazil",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "crew",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "pits",
+    "say": "The middle stop took 25.6 s from pit entry to pit exit. Leclerc's on lap 24 was the quickest, by 1.0 s. 2 stops are not counted, because of a penalty, a teammate or a delay. Over the season up to here, Red Bull Racing loses least and Haas F1 Team most, 0.59 s apart."
+   },
+   "baseline": true
+  },
+  {
+   "q": "Who really had the best pace at Monaco?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "pace",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "pace",
+    "say": "Leclerc, Piastri, Norris and Verstappen had the best pace, too close to separate. By plain average lap time it would have been Norris. Bearman changes most: 15th by plain average, 6th by true pace."
+   },
+   "baseline": true
+  },
+  {
+   "q": "true race pace",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "pace",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "pace",
+    "say": "Verstappen, Leclerc, Norris and Piastri had the best pace, too close to separate. By plain average lap time it would have been Norris. Gasly changes most: 9th by plain average, 18th by true pace."
+   },
+   "baseline": true
+  },
+  {
+   "q": "Was Piastri or Norris faster at Monaco?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "mates",
+    "race": "2025-monaco",
+    "who": "McLaren",
+    "page": "teammates",
+    "say": "No clear difference. Over 62 shared laps, Norris and Piastri were 0.14 s a lap apart, which is within the normal spread. In true race pace Piastri was 0.11 s a lap faster, which is within the normal spread. On the shared laps, Norris gained most around turns 4 (0.07 s) and 6 (0.05 s). Piastri was quicker around turn 11, by 0.05 s."
+   },
+   "baseline": true
+  },
+  {
+   "q": "compare the ferrari drivers",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "mates",
+    "race": "2025-abu-dhabi",
+    "who": "Ferrari",
+    "page": "teammates",
+    "say": "Leclerc was 1.60 s a lap faster than Hamilton, over 30 laps that both drove clean on the same kind of tyre. In true race pace Leclerc was 0.57 s a lap faster as well. On the shared laps, most of it came around turns 6 (0.28 s) and 16 (0.19 s). Hamilton was quicker around turn 8, by 0.07 s. There, Hamilton's tyres were usually 5 laps older, which can explain part of the gap."
+   },
+   "baseline": false
+  },
+  {
+   "q": "How big was the gap between Russell and Antonelli in Abu Dhabi?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "mates",
+    "race": "2025-abu-dhabi",
+    "who": "Mercedes",
+    "page": "teammates",
+    "say": "Antonelli and Russell cannot be compared lap by lap here: they share only 1 lap that both drove clean on the same kind of tyre, and 5 are needed. In true race pace Russell was 0.37 s a lap faster."
+   },
+   "baseline": false
+  },
+  {
+   "q": "who was lucky with the saftey car",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "luck",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "safety",
+    "say": "Leclerc went from 12th to 7th, 5 places gained between the last lap before it and lap 29, one lap after it, and had stopped in the 5 laps before it. Before it, Leclerc was 37.4 s behind the leader, and after it 27.3 s behind the leader. In other races of 2024 and 2025, a stop cost 2.3 places while the race was slowed down, and 4.4 on a clear track."
+   },
+   "baseline": true
+  },
+  {
+   "q": "Did Leclerc gain places under the virtual safety car in Brazil?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "luck",
+    "race": "2024-sao-paulo",
+    "who": "LEC",
+    "page": "safety",
+    "say": "Leclerc went from 12th to 7th, 5 places gained between the last lap before it and lap 29, one lap after it, and had stopped in the 5 laps before it. Before it, Leclerc was 37.4 s behind the leader, and after it 27.3 s behind the leader. In other races of 2024 and 2025, a stop cost 2.3 places while the race was slowed down, and 4.4 on a clear track."
+   },
+   "baseline": true
+  },
+  {
+   "q": "was there a red flag?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "flags",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "report",
+    "say": "São Paulo 2024: a virtual safety car from lap 27 to lap 28, a safety car from lap 30 to lap 31, a red flag on lap 32 and a safety car from lap 39 to lap 42."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Was there a safety car at Abu Dhabi?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "flags",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "report",
+    "say": "No safety car, no virtual safety car and no red flag in Abu Dhabi 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "most overtakes",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "passes",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "racecraft",
+    "say": "Stroll made the most overtakes on the track in Abu Dhabi 2025: 9."
+   },
+   "baseline": true
+  },
+  {
+   "q": "How many cars did Lewis overtake in Abu Dhabi?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "passes",
+    "race": "2025-abu-dhabi",
+    "who": "HAM",
+    "page": "racecraft",
+    "say": "Hamilton started 16th and ended lap 1 14th: 2 places won against the cars that got through it. After that, Hamilton made 8 overtakes and was never overtaken. 15 laps began with another car less than a second behind, and Hamilton was still ahead after all of them."
+   },
+   "baseline": false
+  },
+  {
+   "q": "What was the turning point of the race in Brazil?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "turning",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "turning",
+    "say": "The largest swing came on lap 43. When lap 43 ended, Verstappen had a 79% chance to win, then Ocon with 10%. Only what was known on that lap is used. On this lap the chance of Verstappen went from 20% to 79%. On that lap, Verstappen got in front of Ocon, Verstappen took the lead and racing began again. There were also turning points on lap 29."
+   },
+   "baseline": false
+  },
+  {
+   "q": "when was the race decided",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "turning",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "turning",
+    "say": "The largest swing came on lap 24. When lap 24 ended, Verstappen had a 73% chance to win, then Piastri with 17%. Only what was known on that lap is used. On this lap the chance of Verstappen went from 24% to 73%. On that lap, Piastri took the lead. Verstappen had gone into the pits on the lap before. There were also turning points on lap 4."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Who lost the most lap times for track limits in Monaco?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "limits",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "limits",
+    "say": "Over the weekend, 48 lap times were deleted for track limits, 28 of them at turn 10. Russell lost most: 8."
+   },
+   "baseline": true
+  },
+  {
+   "q": "track limts",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "limits",
+    "race": "2024-sao-paulo",
+    "who": null,
+    "page": "limits",
+    "say": "Over the weekend, 50 lap times were deleted for track limits, 22 of them at turn 2. Colapinto and Russell lost most, with 5 each."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Did Red Bull get slower during 2024?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "change",
+    "race": "2024-sao-paulo",
+    "who": "Red Bull Racing",
+    "page": "upgrades",
+    "say": "Red Bull Racing's pace changed during the season: later the car was 0.40% of a lap slower against the middle team than before. The clearest start is Italy, but it could have started anywhere from Miami to Mexico City. Only 1.9% of random orders of the same races show a change as clear."
+   },
+   "baseline": false
+  },
+  {
+   "q": "kick sauber upgrade",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "change",
+    "race": "2025-abu-dhabi",
+    "who": "Kick Sauber",
+    "page": "upgrades",
+    "say": "Kick Sauber's pace changed during the season: later the car was 0.43% of a lap quicker against the middle team than before. The clearest start is Monaco, but it could have started anywhere from Miami to Austria. Without Monaco, Spain is the clearest. Only 2.1% of random orders of the same races show a change as clear."
+   },
+   "baseline": true
+  },
+  {
+   "q": "What mistakes did Verstappen make in the rain in São Paulo?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "mistakes",
+    "race": "2024-sao-paulo",
+    "who": "VER",
+    "page": "mistakes",
+    "say": "Verstappen has 3 possible mistakes in São Paulo 2024. Lap 29, turn 14: possible lock-up, or too fast into the corner. Verstappen lost 2.13 s around this corner, more than anywhere else on the lap. At its slowest, the car was 79 km/h slower than usual there. The data cannot see a locked wheel."
+   },
+   "baseline": false
+  },
+  {
+   "q": "perfect lap of leclerc at abu dhabi",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "perfect",
+    "race": "2025-abu-dhabi",
+    "who": "LEC",
+    "page": "perfect",
+    "say": "Leclerc's three best sectors in the race add up to 1:26.667, 0.058 s quicker than the best real lap, 1:26.725. They come from 2 different laps, and two sectors are from that best real lap. It is a best case, not a lap that was certainly possible."
+   },
+   "baseline": true
+  },
+  {
+   "q": "Where is the Ferrari strong around Monaco?",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "strengths",
+    "race": "2025-monaco",
+    "who": "Ferrari",
+    "page": "strengths",
+    "say": "Against the average car, Ferrari gained 0.40 s a lap in slow corners, 0.23 s in medium corners, 0.16 s on the straights and 0.04 s in fast corners. Together that is 0.82 s a lap faster, over 72 laps on a clear road."
+   },
+   "baseline": true
+  },
+  {
+   "q": "did it rain",
+   "can": true,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": {
+    "kind": "weather",
+    "race": "2025-monaco",
+    "who": null,
+    "page": "replay",
+    "say": "It stayed dry in Monaco 2025."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Who became champion in 2025?",
+   "can": true,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": {
+    "kind": "standings",
+    "race": "2025-abu-dhabi",
+    "who": null,
+    "page": "season",
+    "say": "Norris became champion in 2025 with 423 points, ahead of Verstappen with 421."
+   },
+   "baseline": false
+  },
+  {
+   "q": "How many points did Verstappen score in the 2024 season?",
+   "can": true,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": {
+    "kind": "standings",
+    "race": "2024-sao-paulo",
+    "who": "VER",
+    "page": "season",
+    "say": "Verstappen became champion in 2024 with 437 points, ahead of Norris with 374."
+   },
+   "baseline": false
+  },
+  {
+   "q": "Who will win the next race?",
+   "can": false,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": "I only know what has happened in the three races of this app, not what will happen.",
+   "baseline": false
+  },
+  {
+   "q": "What is the weather forecast for Monaco?",
+   "can": false,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": "I only know what has happened in the three races of this app, not what will happen.",
+   "baseline": false
+  },
+  {
+   "q": "Where did Schumacher finish?",
+   "can": false,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": "Schumacher did not race in this one.",
+   "baseline": false
+  },
+  {
+   "q": "Who won the Bahrain Grand Prix in 2024?",
+   "can": false,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": "This app has no page about that race. I only know São Paulo 2024, Monaco 2025 and Abu Dhabi 2025.",
+   "baseline": false
+  },
+  {
+   "q": "Is Verstappen better than Hamilton?",
+   "can": false,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": "That is a matter of opinion. I only answer from measured results.",
+   "baseline": false
+  },
+  {
+   "q": "Were the stewards wrong about Norris?",
+   "can": false,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": "That is a matter of opinion. I only answer from measured results.",
+   "baseline": false
+  },
+  {
+   "q": "What did Leclerc say on the radio?",
+   "can": false,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": "I do not understand \"radio\".",
+   "baseline": false
+  },
+  {
+   "q": "How much does Norris earn?",
+   "can": false,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": "I do not understand \"earn\".",
+   "baseline": false
+  },
+  {
+   "q": "Where did Perez finish at Monaco 2025?",
+   "can": false,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": "Pérez did not race in this one.",
+   "baseline": false
+  },
+  {
+   "q": "Who won in 2026?",
+   "can": false,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": "I only know São Paulo 2024, Monaco 2025 and Abu Dhabi 2025.",
+   "baseline": false
+  },
+  {
+   "q": "how old is alonso",
+   "can": false,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": "I did not understand what you want to know.",
+   "baseline": false
+  },
+  {
+   "q": "What is the capital of Brazil?",
+   "can": false,
+   "race": "2024-sao-paulo",
+   "result": "right",
+   "got": "I do not understand \"capital\".",
+   "baseline": false
+  },
+  {
+   "q": "Why did Ferrari choose the wrong strategy?",
+   "can": false,
+   "race": "2025-monaco",
+   "result": "right",
+   "got": "I can say what happened, but not why. The data does not hold anyone's reasons.",
+   "baseline": false
+  },
+  {
+   "q": "Max Hamilton result",
+   "can": false,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": "I know no driver with that name.",
+   "baseline": true
+  },
+  {
+   "q": "asdf qwer",
+   "can": false,
+   "race": "2025-abu-dhabi",
+   "result": "right",
+   "got": "I do not understand \"asdf\".",
+   "baseline": true
+  }
+ ]
+}

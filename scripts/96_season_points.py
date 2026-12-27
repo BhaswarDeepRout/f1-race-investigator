@@ -23,6 +23,12 @@ def rows(cars, year, rnd):
     return [[c["driverId"], team.get(c["constructorId"], c["constructorId"]), F.place(c) or c["position"]] for c in cars]
 
 
+def outline(year, event):
+    """The circuit as it was that year, where the app has its outline."""
+    name = f"{year}-{event.replace('-grand-prix', '')}"
+    return name if (g.ROOT / "web" / "public" / "data" / "circuits" / f"{name}.json").exists() else None
+
+
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_suffix(".part")
@@ -34,7 +40,7 @@ for y in F.YEARS:
     races, codes = F.season(y), {d: c for (year, d), c in F.codes().items() if year == y}
     out = [dict(round=r["round"], event=r["event"], name=N.place(r["event"]), date=r["date"], laps=r["laps"], planned=r["planned"],
                 cars=rows(r["race"], y, r["round"]), sprint=rows(r["sprint"], y, r["round"]),
-                fastest=r["fastest"][0]["driverId"] if r["fastest"] else None) for r in races]
+                fastest=r["fastest"][0]["driverId"] if r["fastest"] else None, circuit=outline(y, r["event"])) for r in races]
     drivers = {c[0]: dict(code=codes.get(c[0]) or c[0][:3].upper(), name=LAST.get(codes.get(c[0]), c[0].split("-")[-1].capitalize())) for r in out for c in r["cars"] + r["sprint"]}
     teams = {c[1]: F.NAMES[c[1]] for r in out for c in r["cars"]}
     write(g.ROOT / "web" / "public" / "data" / "seasons" / f"{y}.json", dict(year=y, drivers=drivers, teams=teams, races=out, taken=TAKEN.get(y, []), excluded=OUT.get(y, [])))

@@ -1,0 +1,11 @@
+{
+ "can": 45,
+ "right": 39,
+ "wrong": 1,
+ "refused": 5,
+ "cannot": 15,
+ "cannot_right": 15,
+ "kinds": 25,
+ "now_right": 45,
+ "now_wrong": 0
+}

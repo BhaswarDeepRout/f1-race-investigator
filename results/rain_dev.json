@@ -1,0 +1,497 @@
+{
+ "races": 14,
+ "changes": 19,
+ "races_measured": 6,
+ "changes_measured": 8,
+ "least": 10,
+ "pairs": 364,
+ "right": {
+  "value": 0.701,
+  "low": 0.521,
+  "high": 0.859
+ },
+ "most": {
+  "value": 0.576,
+  "low": 0.379,
+  "high": 0.77
+ },
+ "driver_left_in": {
+  "value": 0.686,
+  "low": 0.475,
+  "high": 0.897
+ },
+ "gain": {
+  "value": 0.125,
+  "low": -0.138,
+  "high": 0.365
+ },
+ "with_switch_point": 5,
+ "each": [
+  {
+   "race": "2018 german-grand-prix",
+   "changes": 0,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2019 german-grand-prix",
+   "changes": 4,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2020 hungarian-grand-prix",
+   "changes": 1,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2020 turkish-grand-prix",
+   "changes": 1,
+   "measured": 1,
+   "pairs": 102,
+   "right": 0.775,
+   "most": 0.873,
+   "driver_left_in": 0.765
+  },
+  {
+   "race": "2021 emilia-romagna-grand-prix",
+   "changes": 1,
+   "measured": 1,
+   "pairs": 59,
+   "right": 0.763,
+   "most": 0.237,
+   "driver_left_in": 0.458
+  },
+  {
+   "race": "2021 hungarian-grand-prix",
+   "changes": 1,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2021 russian-grand-prix",
+   "changes": 1,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2021 turkish-grand-prix",
+   "changes": 0,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2022 emilia-romagna-grand-prix",
+   "changes": 1,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2022 japanese-grand-prix",
+   "changes": 2,
+   "measured": 1,
+   "pairs": 14,
+   "right": 1.0,
+   "most": 0.857,
+   "driver_left_in": 1.0
+  },
+  {
+   "race": "2022 monaco-grand-prix",
+   "changes": 2,
+   "measured": 2,
+   "pairs": 78,
+   "right": 0.628,
+   "most": 0.423,
+   "driver_left_in": 0.615
+  },
+  {
+   "race": "2022 singapore-grand-prix",
+   "changes": 1,
+   "measured": 1,
+   "pairs": 18,
+   "right": 0.278,
+   "most": 0.722,
+   "driver_left_in": 0.278
+  },
+  {
+   "race": "2023 dutch-grand-prix",
+   "changes": 3,
+   "measured": 2,
+   "pairs": 93,
+   "right": 0.763,
+   "most": 0.344,
+   "driver_left_in": 1.0
+  },
+  {
+   "race": "2023 monaco-grand-prix",
+   "changes": 1,
+   "measured": 0,
+   "pairs": 0
+  }
+ ],
+ "list": [
+  {
+   "race": "2019 german-grand-prix",
+   "at": 4,
+   "old": "W",
+   "new": "I",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 4,
+    "new": 73,
+    "old_cars": 3,
+    "new_cars": 17,
+    "both": 2,
+    "ok": false
+   }
+  },
+  {
+   "race": "2019 german-grand-prix",
+   "at": 27,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 91,
+    "new": 3,
+    "old_cars": 17,
+    "new_cars": 2,
+    "both": 3,
+    "ok": false
+   }
+  },
+  {
+   "race": "2019 german-grand-prix",
+   "at": 29,
+   "old": "S",
+   "new": "I",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 3,
+    "new": 88,
+    "old_cars": 2,
+    "new_cars": 16,
+    "both": 3,
+    "ok": false
+   }
+  },
+  {
+   "race": "2019 german-grand-prix",
+   "at": 47,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 12,
+    "new": 54,
+    "old_cars": 10,
+    "new_cars": 14,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2020 hungarian-grand-prix",
+   "at": 4,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 2,
+    "new": 61,
+    "old_cars": 2,
+    "new_cars": 14,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2020 turkish-grand-prix",
+   "at": 9,
+   "old": "W",
+   "new": "I",
+   "point": 9.0,
+   "low": 8.0,
+   "high": 11.0,
+   "known": 9,
+   "why_not": null,
+   "laps": {
+    "old": 64,
+    "new": 42,
+    "old_cars": 17,
+    "new_cars": 16,
+    "both": 10,
+    "ok": true
+   }
+  },
+  {
+   "race": "2021 emilia-romagna-grand-prix",
+   "at": 28,
+   "old": "I",
+   "new": "S",
+   "point": 25.0,
+   "low": 24.0,
+   "high": 25.0,
+   "known": 25,
+   "why_not": null,
+   "laps": {
+    "old": 76,
+    "new": 22,
+    "old_cars": 16,
+    "new_cars": 12,
+    "both": 4,
+    "ok": true
+   }
+  },
+  {
+   "race": "2021 hungarian-grand-prix",
+   "at": 4,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 0,
+    "new": 24,
+    "old_cars": 0,
+    "new_cars": 7,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2021 russian-grand-prix",
+   "at": 50,
+   "old": "S",
+   "new": "I",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 56,
+    "new": 25,
+    "old_cars": 14,
+    "new_cars": 15,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2022 emilia-romagna-grand-prix",
+   "at": 19,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 68,
+    "new": 57,
+    "old_cars": 14,
+    "new_cars": 12,
+    "both": 1,
+    "ok": false
+   }
+  },
+  {
+   "race": "2022 japanese-grand-prix",
+   "at": 3,
+   "old": "I",
+   "new": "W",
+   "point": 11.0,
+   "low": 11.0,
+   "high": 11.0,
+   "known": null,
+   "why_not": "never quicker",
+   "laps": {
+    "old": 26,
+    "new": 13,
+    "old_cars": 13,
+    "new_cars": 10,
+    "both": 3,
+    "ok": true
+   }
+  },
+  {
+   "race": "2022 japanese-grand-prix",
+   "at": 8,
+   "old": "W",
+   "new": "I",
+   "point": 5.0,
+   "low": 5.0,
+   "high": 7.0,
+   "known": 7,
+   "why_not": "quicker before both were seen",
+   "laps": {
+    "old": 13,
+    "new": 71,
+    "old_cars": 10,
+    "new_cars": 17,
+    "both": 3,
+    "ok": true
+   }
+  },
+  {
+   "race": "2022 monaco-grand-prix",
+   "at": 19,
+   "old": "W",
+   "new": "I",
+   "point": 13.0,
+   "low": 11.0,
+   "high": 17.0,
+   "known": 14,
+   "why_not": "range too wide",
+   "laps": {
+    "old": 62,
+    "new": 16,
+    "old_cars": 12,
+    "new_cars": 8,
+    "both": 6,
+    "ok": true
+   }
+  },
+  {
+   "race": "2022 monaco-grand-prix",
+   "at": 22,
+   "old": "I",
+   "new": "S",
+   "point": 22.0,
+   "low": 22.0,
+   "high": 23.0,
+   "known": 23,
+   "why_not": null,
+   "laps": {
+    "old": 13,
+    "new": 37,
+    "old_cars": 8,
+    "new_cars": 16,
+    "both": 6,
+    "ok": true
+   }
+  },
+  {
+   "race": "2022 singapore-grand-prix",
+   "at": 35,
+   "old": "I",
+   "new": "S",
+   "point": 32.0,
+   "low": 29.0,
+   "high": 34.0,
+   "known": 34,
+   "why_not": null,
+   "laps": {
+    "old": 25,
+    "new": 31,
+    "old_cars": 11,
+    "new_cars": 12,
+    "both": 3,
+    "ok": true
+   }
+  },
+  {
+   "race": "2023 dutch-grand-prix",
+   "at": 3,
+   "old": "S",
+   "new": "I",
+   "point": 12.0,
+   "low": 12.0,
+   "high": 12.0,
+   "known": 3,
+   "why_not": "only for a while",
+   "laps": {
+    "old": 19,
+    "new": 59,
+    "old_cars": 8,
+    "new_cars": 15,
+    "both": 6,
+    "ok": true
+   }
+  },
+  {
+   "race": "2023 dutch-grand-prix",
+   "at": 11,
+   "old": "I",
+   "new": "S",
+   "point": 9.0,
+   "low": 8.0,
+   "high": 9.0,
+   "known": 9,
+   "why_not": null,
+   "laps": {
+    "old": 59,
+    "new": 60,
+    "old_cars": 15,
+    "new_cars": 18,
+    "both": 6,
+    "ok": true
+   }
+  },
+  {
+   "race": "2023 dutch-grand-prix",
+   "at": 61,
+   "old": "S",
+   "new": "I",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 80,
+    "new": 9,
+    "old_cars": 17,
+    "new_cars": 7,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2023 monaco-grand-prix",
+   "at": 55,
+   "old": "S",
+   "new": "I",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 64,
+    "new": 7,
+    "old_cars": 16,
+    "new_cars": 4,
+    "both": 0,
+    "ok": false
+   }
+  }
+ ],
+ "app": {}
+}

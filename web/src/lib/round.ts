@@ -61,7 +61,7 @@ export function switchSay(r: Wet): string {
 }
 
 // --- Season what-if ---
-export const TABLE_NAME = { real: "25 points for a win", 2003: "10 points for a win, first eight score (2003 to 2009)", 1991: "10 points for a win, first six score (1991 to 2002)", wins: "Most wins first" } as const;
+export const TABLE_NAME = { real: "The real points", 2003: "As in 2003 to 2009", 1991: "As in 1991 to 2002", wins: "Most wins first" } as const;
 export function seasonSay(s: SeasonFile, rules: Rules): string {
   const now = standings(s, rules, "drivers"), was = standings(s, realRules(s.year), "drivers"), name = (r: Row) => s.drivers[r.id].name, wins = rules.table === "wins";
   const count = (r: Row) => (wins ? `${r.places[0]} ${r.places[0] === 1 ? "win" : "wins"}` : `${r.points} points`);

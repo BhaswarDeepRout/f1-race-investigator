@@ -1,0 +1,493 @@
+{
+ "races": 172,
+ "not_in_timing": [
+  "2018 australian-grand-prix"
+ ],
+ "sentences": 2156,
+ "slots": 6453,
+ "untraced": 0,
+ "winner_right": 172,
+ "podium_right": 172,
+ "road_winner_right": 170,
+ "road_podium_right": 158,
+ "grid_right": 172,
+ "leader_races": 54,
+ "leader_laps": 3284,
+ "leader_right": 3284,
+ "stops_right": 159,
+ "differs": [
+  {
+   "race": "2018 bahrain-grand-prix",
+   "app": null,
+   "sentences": 11,
+   "slots": 34,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    17
+   ],
+   "stops_published": [
+    18
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2018 belgian-grand-prix",
+   "app": null,
+   "sentences": 7,
+   "slots": 27,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    22
+   ],
+   "stops_published": [
+    1,
+    22
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2020 austrian-grand-prix",
+   "app": null,
+   "sentences": 9,
+   "slots": 39,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": false,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    26
+   ],
+   "stops_published": [
+    26,
+    56
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2020 tuscan-grand-prix",
+   "app": null,
+   "sentences": 17,
+   "slots": 51,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    8,
+    32,
+    44,
+    45
+   ],
+   "stops_published": [
+    7,
+    8,
+    32,
+    44,
+    45
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2021 portuguese-grand-prix",
+   "app": null,
+   "sentences": 12,
+   "slots": 35,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    37
+   ],
+   "stops_published": [
+    2,
+    3,
+    37
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2021 azerbaijan-grand-prix",
+   "app": null,
+   "sentences": 18,
+   "slots": 55,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    13,
+    48
+   ],
+   "stops_published": [
+    13,
+    47,
+    48
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2021 belgian-grand-prix",
+   "app": null,
+   "sentences": 4,
+   "slots": 8,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    3
+   ],
+   "stops_published": [],
+   "out_wrong": []
+  },
+  {
+   "race": "2021 sao-paulo-grand-prix",
+   "app": null,
+   "sentences": 17,
+   "slots": 50,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    26,
+    43
+   ],
+   "stops_published": [
+    7,
+    8,
+    26,
+    43
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2022 french-grand-prix",
+   "app": null,
+   "sentences": 12,
+   "slots": 43,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": true,
+   "stops_told": [
+    16
+   ],
+   "stops_published": [
+    16
+   ],
+   "out_wrong": [
+    "ZHO"
+   ]
+  },
+  {
+   "race": "2023 austrian-grand-prix",
+   "app": null,
+   "sentences": 14,
+   "slots": 38,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 0,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    24,
+    49,
+    69
+   ],
+   "stops_published": [
+    2,
+    24,
+    49,
+    69
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2023 sao-paulo-grand-prix",
+   "app": null,
+   "sentences": 16,
+   "slots": 47,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 71,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    2,
+    27,
+    56
+   ],
+   "stops_published": [
+    1,
+    2,
+    27,
+    56
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2024 australian-grand-prix",
+   "app": null,
+   "sentences": 12,
+   "slots": 36,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 58,
+   "leader_wrong": [],
+   "stops": true,
+   "stops_told": [
+    16,
+    41
+   ],
+   "stops_published": [
+    16,
+    41
+   ],
+   "out_wrong": [
+    "RUS"
+   ]
+  },
+  {
+   "race": "2024 austrian-grand-prix",
+   "app": null,
+   "sentences": 13,
+   "slots": 38,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 71,
+   "leader_wrong": [],
+   "stops": true,
+   "stops_told": [
+    22,
+    46
+   ],
+   "stops_published": [
+    22,
+    46
+   ],
+   "out_wrong": [
+    "NOR"
+   ]
+  },
+  {
+   "race": "2024 qatar-grand-prix",
+   "app": null,
+   "sentences": 9,
+   "slots": 33,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 57,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    35
+   ],
+   "stops_published": [
+    35,
+    36,
+    37
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2025 australian-grand-prix",
+   "app": null,
+   "sentences": 16,
+   "slots": 53,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 57,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    34,
+    44
+   ],
+   "stops_published": [
+    2,
+    3,
+    4,
+    34,
+    44
+   ],
+   "out_wrong": []
+  },
+  {
+   "race": "2025 canadian-grand-prix",
+   "app": null,
+   "sentences": 12,
+   "slots": 37,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 70,
+   "leader_wrong": [],
+   "stops": false,
+   "stops_told": [
+    13,
+    42,
+    69
+   ],
+   "stops_published": [
+    13,
+    42,
+    67,
+    68,
+    69
+   ],
+   "out_wrong": [
+    "NOR"
+   ]
+  }
+ ],
+ "app": {
+  "2024-sao-paulo": {
+   "race": "2024 sao-paulo-grand-prix",
+   "app": "2024-sao-paulo",
+   "sentences": 18,
+   "slots": 49,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 69,
+   "leader_wrong": [],
+   "stops": true,
+   "stops_told": [
+    32
+   ],
+   "stops_published": [
+    32
+   ],
+   "out_wrong": []
+  },
+  "2025-monaco": {
+   "race": "2025 monaco-grand-prix",
+   "app": "2025-monaco",
+   "sentences": 15,
+   "slots": 45,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 78,
+   "leader_wrong": [],
+   "stops": true,
+   "stops_told": [
+    19,
+    50
+   ],
+   "stops_published": [
+    19,
+    50
+   ],
+   "out_wrong": []
+  },
+  "2025-abu-dhabi": {
+   "race": "2025 abu-dhabi-grand-prix",
+   "app": "2025-abu-dhabi",
+   "sentences": 11,
+   "slots": 26,
+   "untraced": [],
+   "winner": true,
+   "podium": true,
+   "road_winner": true,
+   "road_podium": true,
+   "grid": true,
+   "leader_laps": 58,
+   "leader_wrong": [],
+   "stops": true,
+   "stops_told": [
+    23
+   ],
+   "stops_published": [
+    23
+   ],
+   "out_wrong": []
+  }
+ }
+}

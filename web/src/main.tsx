@@ -13,6 +13,7 @@ const FEATURES = { teammates: lazy(() => import("./pages/Teammates")), strengths
   fingerprint: lazy(() => import("./pages/Fingerprint")), similar: lazy(() => import("./pages/SimilarLaps")), perfect: lazy(() => import("./pages/PerfectLap")), progress: lazy(() => import("./pages/DriverProgress")), pressure: lazy(() => import("./pages/PressureRain")),
   racecraft: lazy(() => import("./pages/RacecraftPage")), overtake: lazy(() => import("./pages/OvertakeChance")), following: lazy(() => import("./pages/FollowingCar")), safety: lazy(() => import("./pages/SafetyCarLuck")), turning: lazy(() => import("./pages/TurningPoints")),
   fit: lazy(() => import("./pages/TrackFit")), upgrades: lazy(() => import("./pages/UpgradeTracker")), development: lazy(() => import("./pages/DevelopmentRace")), setup: lazy(() => import("./pages/SetupGuess")), reliability: lazy(() => import("./pages/ReliabilityPage")),
+  "driver-or-car": lazy(() => import("./pages/DriverOrCar")), "rain-switch": lazy(() => import("./pages/RainSwitch")), season: lazy(() => import("./pages/SeasonWhatIf")), ask: lazy(() => import("./pages/AskRace")), report: lazy(() => import("./pages/RaceReport")),
 };
 
 function App() {
@@ -39,7 +40,7 @@ function App() {
       <footer className="foot">
         <div className="in">
           <p>Unofficial and non-commercial. Not connected to Formula 1, the FIA or any team. Helmets, cars and team plates are original artwork, not real designs.</p>
-          <p>Data: <a href="https://github.com/TracingInsights">TracingInsights</a>, under the MIT and Apache 2.0 licences. Typeface: Archivo, under the SIL Open Font License. Code: <a href="https://github.com/BhaswarDeepRout/f1-race-investigator">GitHub</a>.</p>
+          <p>Data: <a href="https://github.com/TracingInsights">TracingInsights</a>, under the MIT and Apache 2.0 licences. Results of seasons: <a href="https://github.com/f1db/f1db">F1DB</a>, under CC BY 4.0. Typeface: Archivo, under the SIL Open Font License. Code: <a href="https://github.com/BhaswarDeepRout/f1-race-investigator">GitHub</a>.</p>
         </div>
       </footer>
     </>

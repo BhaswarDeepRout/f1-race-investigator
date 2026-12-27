@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import features from "../lib/features.json";
 import type { Circuit, HomeRace, Pace } from "../lib/data";
 import { personOf } from "../lib/grid";
@@ -28,12 +28,19 @@ export function useShown(race: string | null): Shown | null {
 export function Feature({ id, race, title, say, children, facts, notes, warn }: {
   id: Page; race: string | null; title: string; say: ReactNode; warn?: string; children: ReactNode; facts?: { value: ReactNode; label: string; mark?: ReactNode }[]; notes?: ReactNode;
 }) {
-  const at = start(race), f = features[id];
+  const at = start(race), f = features[id], page = useRef<HTMLDivElement>(null), chosen = useRef("");
+  useEffect(() => {
+    // On a phone a row of buttons can be wider than the screen: bring the chosen one into view when the choice changes.
+    const on = [...page.current!.querySelectorAll<HTMLElement>('.zoom button[aria-pressed="true"]')], now = on.map((b) => b.textContent).join("|");
+    if (now === chosen.current) return;
+    chosen.current = now;
+    for (const b of on) { const row = b.parentElement!; if (row.scrollWidth > row.clientWidth) row.scrollLeft += b.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - b.offsetWidth) / 2; }
+  });
   useEffect(() => { keep("race", at); }, [at]);
   useEffect(() => { document.title = `${f.name} | Race Investigator`; }, [f]);
   return (
     <>
-      <div className="in page feature">
+      <div className="in page feature" ref={page}>
         <div className="head">
           <div>
             <h1 className="title">{title}</h1>
