@@ -50,10 +50,8 @@ export function progressSay(d: Progress, code: string, year: number, last: Name)
   const known = now ? `In the middle race of ${year}, ${who} was ${side(now.gap)} than ${list(now.mates.map(last))}${now.low < 0 && now.high > 0 ? ", but the range includes level" : ""}.` : `In ${year}, ${who} has too few races with a teammate to compare.`;
   if (!then.length) return `${known} There is no earlier season to compare with.`;
   const old = then[then.length - 1];
-  const before = `In ${old.year}, against ${list(old.mates.map(last))}, it was ${side(old.gap)}.`, c = q.change;
-  if (!c) return `${known} ${before}`;
-  const changed = c.low < 0 && c.high > 0 ? "no change can be shown, because the range includes level" : `${who} became ${side(c.value)} against the other drivers`;
-  return `${known} ${before} Counting how strong each teammate was, ${changed} from ${c.since} to ${year}.`;
+  const before = `In ${old.year}, against ${list(old.mates.map(last))}, it was ${side(old.gap)}.`;
+  return `${known} ${before} This does not show progress: when we assume that no driver ever changes, we foretell the next season about as well.`;
 }
 
 // --- Pressure and rain ---

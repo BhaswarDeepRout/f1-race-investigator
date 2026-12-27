@@ -1,0 +1,138 @@
+{
+ "settings": {
+  "base": 0.2,
+  "drift": 0.1,
+  "noise": 0.5
+ },
+ "still": "the same model with drift 0",
+ "pairs": 17,
+ "seasons_predicted": 30,
+ "miss_percent": {
+  "order": 0.1168,
+  "still": 0.1275,
+  "shuffled": 0.1469,
+  "average": 0.1748
+ },
+ "better_than": {
+  "still": {
+   "value": 0.0107,
+   "low": -0.018,
+   "high": 0.041
+  },
+  "shuffled": {
+   "value": 0.03,
+   "low": 0.0027,
+   "high": 0.0581
+  },
+  "average": {
+   "value": 0.0579,
+   "low": -0.012,
+   "high": 0.1357
+  }
+ },
+ "still_better_than_average": {
+  "value": 0.0472,
+  "low": -0.0189,
+  "high": 0.1151
+ },
+ "first_version": {
+  "miss_percent": {
+   "order": 0.2664,
+   "shuffled": 0.272,
+   "average": 0.1748
+  },
+  "better_than_shuffled": {
+   "value": 0.0056,
+   "low": -0.0603,
+   "high": 0.0702
+  }
+ },
+ "without_monaco_2025": {
+  "pairs": 17,
+  "seasons_predicted": 30,
+  "miss_percent": {
+   "order": 0.1149,
+   "still": 0.1256,
+   "shuffled": 0.1449,
+   "average": 0.1724
+  },
+  "better_than": {
+   "still": {
+    "value": 0.0107,
+    "low": -0.0181,
+    "high": 0.0409
+   },
+   "shuffled": {
+    "value": 0.03,
+    "low": 0.0024,
+    "high": 0.0581
+   },
+   "average": {
+    "value": 0.0575,
+    "low": -0.0123,
+    "high": 0.1356
+   }
+  },
+  "still_better_than_average": {
+   "value": 0.0468,
+   "low": -0.0194,
+   "high": 0.1146
+  },
+  "first_version": {
+   "miss_percent": {
+    "order": 0.2643,
+    "shuffled": 0.2716,
+    "average": 0.1724
+   },
+   "better_than_shuffled": {
+    "value": 0.0073,
+    "low": -0.0568,
+    "high": 0.071
+   }
+  }
+ },
+ "on_2020_to_2023": {
+  "pairs": 17,
+  "seasons_predicted": 40,
+  "miss_percent": {
+   "order": 0.1751,
+   "still": 0.1908,
+   "shuffled": 0.205,
+   "average": 0.2416
+  },
+  "better_than": {
+   "still": {
+    "value": 0.0157,
+    "low": -0.0182,
+    "high": 0.0549
+   },
+   "shuffled": {
+    "value": 0.0299,
+    "low": -0.0042,
+    "high": 0.0693
+   },
+   "average": {
+    "value": 0.0664,
+    "low": -0.0024,
+    "high": 0.1409
+   }
+  },
+  "still_better_than_average": {
+   "value": 0.0507,
+   "low": 0.0024,
+   "high": 0.102
+  },
+  "first_version": {
+   "miss_percent": {
+    "order": 0.3516,
+    "shuffled": 0.3688,
+    "average": 0.2416
+   },
+   "better_than_shuffled": {
+    "value": 0.0172,
+    "low": -0.0578,
+    "high": 0.1032
+   }
+  }
+ }
+}

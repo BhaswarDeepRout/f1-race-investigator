@@ -76,9 +76,6 @@ def perfect(race, y, e):
     return {k: len(v) for k, v in out.items()}
 
 
-DRAWS = 400
-
-
 def expected(v, r, weight):
     """The gap to this season's teammates that the levels `v` say."""
     w = np.array([weight[r.drv, m] for m in r.mates], float)
@@ -87,15 +84,12 @@ def expected(v, r, weight):
 
 
 def progress(race, y, e):
-    """Two things from the model that was checked: each season as the seasons before it say, and the change of a driver's level, with a range from drawing whole races again."""
+    """Each season's gap to the teammate, and what the seasons before it say if no driver ever changes. A level that moves did not beat that, so the page uses the simpler one (drift 0)."""
     pace = pd.read_parquet(g.DATA / "shared" / "form_pace.parquet")
     pace = pace[pace.year <= y]
     use = json.loads((g.ROOT / "results" / "round2_drivers_choice.json").read_text(encoding="utf-8"))["progress"]
-    use, p, years = {k: use[k] for k in ("base", "drift", "noise")}, B.gaps(pace), sorted(int(v) for v in pace.year.unique())
-    path, before = V.paths(p, years, **use), {t: V.paths(p, [v for v in years if v < t], **use) for t in years[1:]}
-    rng, by, drawn = np.random.default_rng(0), {t: [q for _, q in v.groupby("event")] for t, v in pace[pace.drv < pace.mate].groupby("year")}, []
-    for _ in range(DRAWS):
-        drawn.append(V.paths(B.gaps(pd.concat([v[k] for v in by.values() for k in rng.integers(len(v), size=len(v))])), years, **use))
+    use, p, years = dict(base=use["base"], drift=0.0, noise=use["noise"]), B.gaps(pace), sorted(int(v) for v in pace.year.unique())
+    before = {t: V.paths(p, [v for v in years if v < t], **use) for t in years[1:]}
     weight = pace.groupby(["year", "drv", "mate"]).size()
     s, now, out = F.seasons(pace), pace[(pace.year == y) & (pace.event == e)], {}
     day = pace.date[(pace.year == y) & (pace.event == e)].iloc[0]
@@ -105,12 +99,7 @@ def progress(race, y, e):
         here = [dict(mate=r.mate, gap_s=r.gap_s, gap=r.gap, laps=r.laps, before=earlier.get(r.mate)) for r in now[now.drv == c].itertuples()]
         shown = [dict(year=int(r.year), gap=r.gap, low=r.low, high=r.high, races=int(r.races), mates=r.mates,
                       said=expected(before[r.year], r, weight[r.year]) if r.year in before and (own.year < r.year).sum() >= 3 else None) for r in own.itertuples()]
-        change = None
-        if len(own) >= 2 and own.year.iloc[-1] == y:
-            a, b = (years.index(int(v)) for v in (own.year.iloc[0], own.year.iloc[-1]))
-            v = [d[c][b] - d[c][a] for d in drawn if c in d]
-            change = dict(since=years[a], value=path[c][b] - path[c][a], low=float(np.quantile(v, 0.025)), high=float(np.quantile(v, 0.975)))
-        out[c] = dict(seasons=shown, change=change, here=here)
+        out[c] = dict(seasons=shown, here=here)
     write(race, "progress", dict(least=F.RACES, used=F.USED, drivers=out))
     return len(out)
 

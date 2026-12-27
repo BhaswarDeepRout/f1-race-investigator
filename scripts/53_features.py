@@ -13,7 +13,7 @@ FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecas
          "racecraft_check", "overtake_check", "following_check", "safety_check", "turning_check",
          "fit_check", "upgrades_check", "development_check", "setup_check", "reliability_check",
         
-         "steward_check_2", "consistency_check_2", "mistake_check_2", "slow_check_2", "wear_check_2", "pressure_check_2", "progress_check_2",
+         "steward_check_2", "consistency_check_2", "mistake_check_2", "slow_check_2", "wear_check_2", "pressure_check_2", "progress_check_2", "progress_check_3",
          "drivercar_check", "drivercar_dev", "drivercar_compare", "rain_check", "rain_dev", "standings_check", "ask_first", "ask_check", "ask_outside", "report_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
@@ -22,6 +22,7 @@ FI, SI, PE, PR, PU = (R[n] for n in ("fingerprint", "similar_check", "perfect_ch
 DC, RN, SN, A1, AK, AO, RR = (R[n] for n in ("drivercar_check", "rain_check", "standings_check", "ask_first", "ask_check", "ask_outside", "report_check"))
 # Round 2, built after round 1 had been scored on the same seasons.
 ST2, CO2, MI2, SL2, W2, PU2, PR2 = (R[f"{n}_check_2"] for n in ("steward", "consistency", "mistake", "slow", "wear", "pressure", "progress"))
+PR3 = R["progress_check_3"]  # with "no driver ever changes", and each pair of teammates counted once
 DEV_SETUP = json.loads((ROOT / "results" / "season_settings.json").read_text(encoding="utf-8"))["setup_guess_on_2021_to_2023"]
 TF, UP, DE, SU, RT = (R[f"{n}_check"] for n in ("fit", "upgrades", "development", "setup", "reliability"))
 RA, OV, FO, SA, TU = (R[f"{n}_check"] for n in ("racecraft", "overtake", "following", "safety", "turning"))
@@ -110,9 +111,10 @@ NUMBERS = {
     "similar": dict(siraces=SI["races"], sinear=f"{SI['sector_balance_s']['similar']:.2f}", sirandom=f"{SI['sector_balance_s']['random']:.2f}", sitime=f"{SI['sector_balance_s']['same_lap_time']:.2f}",
                     siwins=SI["races_where_better_than_random"], sipedal=f"{100 * SI['pedals_differ']['similar']:.1f}", sirandpedal=f"{100 * SI['pedals_differ']['random']:.1f}"),
     "perfect": dict(pesame=f"{PE['same']:,}", pevalues=f"{PE['values']:,}", peshare=f"{100 * PE['share']:.1f}", pefirst=f"{100 * R['perfect_check_first']['share']:.1f}"),
-    "progress": dict(prseasons=PR2["seasons_predicted"], prdrivers=PR2["drivers"], prorder=f"{PR2['miss_percent']['order']:.2f}", prshuffled=f"{PR2['miss_percent']['shuffled']:.3f}",
-                     praverage=f"{PR2['miss_percent']['average']:.2f}", prexact=f"{PR2['miss_percent']['order']:.3f}", prlow=f"{PR2['better_than_shuffled']['low']:.3f}",
-                     prhigh=f"{PR2['better_than_shuffled']['high']:.3f}", profirst=f"{PR['miss_percent']['order']:.2f}", profirstshuffled=f"{PR['miss_percent']['shuffled']:.2f}"),
+    "progress": dict(prseasons=PR3["seasons_predicted"], prpairs=PR3["pairs"], **{f"pr{k}": f"{v:.3f}" for k, v in PR3["miss_percent"].items()},
+                     prgain=f"{PR3['better_than']['still']['value']:.3f}",
+                     prlow=plus(PR3["better_than"]["still"]["low"], 3), prhigh=f"{PR3['better_than']['still']['high']:.3f}",
+                     profirst=f"{PR['miss_percent']['order']:.2f}", profirstshuffled=f"{PR['miss_percent']['shuffled']:.2f}"),
     "pressure": dict(pbfield=f"{PU['kinds']['behind']['field_change_s']['value']:.2f}", pbraces=PU2["kinds"]["behind"]["races"], prraces=PU2["kinds"]["rain"]["races"],
                      **{f"p{k[0]}{n}": f"{PU2['kinds'][k]['miss_s'][v]:.3f}" for k in ("behind", "last") for n, v in dict(driver="driver", own="own_laps", all="field").items()},
                      pblow=plus(PU2["kinds"]["behind"]["driver_better_than"]["own_laps"]["low"], 3), pbhigh=plus(PU2["kinds"]["behind"]["driver_better_than"]["own_laps"]["high"], 3)),
@@ -164,7 +166,7 @@ BEATS = {"fit": min(TF["page_better_than_last"]["low"], TF["page_better_than_ave
          "slow": SL["gains"]["tree minus rule"]["low"] > 0,
          "fingerprint": FI["differences_in_driver_right"][f"{FI['winner']} minus LightGBM on hand-made features"]["100%"]["low"] > 0 and FI["more_than_the_team"][FI["winner"]]["low"] > 0,
          "similar": SI["better_than_random_s"]["low"] > 0, "perfect": PE["share"] >= 0.99, 
-         "progress": min(PR2["better_than_shuffled"]["low"], PR2["better_than_average"]["low"], PR2["without_monaco_2025"]["better_than_shuffled"]["low"]) > 0,
+         "progress": min(v["low"] for q in (PR3, PR3["without_monaco_2025"]) for v in q["better_than"].values()) > 0,
          "pressure": any(v["drivers_differ"] for v in PU2["kinds"].values()),
          "racecraft": RA["unseen"]["agree"] >= RA["needed"], "overtake": OV["better_than_usual_rate"]["low"] > 0 and SEV["holds"], "following": FO["close"]["better_than_no_loss"]["low"] > 0,
          "safety": SA["share"] >= 0.99, "turning": TU["better_than_the_place"]["low"] > 0 and TSE["holds"],
@@ -316,7 +318,7 @@ ENOUGH = 10  # real positive cases that a check needs before it can pass or fail
 SHORT |= {"fit": "beat the last race, but not the season average"} if TF["page_better_than_last"]["low"] > 0 and not BEATS["fit"] else {}
 SHORT |= {"development": "found trends, but they do not predict the next race"} if DE["shuffled_share"] <= 0.05 and not BEATS["development"] else {}
 SHORT |= {"ask": "passed its own questions, failed outside ones"} if A1["right"] > A1["baseline_right"] and A1["wrong"] + A1["cannot_wrong"] <= 3 < AO["wrong"] else {}
-SHORT |= {"setup": "did not beat a simpler baseline"} if not BEATS["setup"] else {}
+SHORT |= {k: "did not beat a simpler baseline" for k in ("setup", "progress") if not BEATS[k]}
 for k in ("page_better_than_last", "page_better_than_average"):
     assert (TF["without_monaco_2025"][k]["low"] > 0) == (TF[k]["low"] > 0), "the text says that Monaco 2025 does not change this"
 POSITIVES = {"upgrades": UP["reported"], "mistakes": MI2["labelled_by_eye"]["unseen"]["mistakes"] + MI2["usable_in_2024_and_2025"], "stewards": ST["all"]["penalties"],

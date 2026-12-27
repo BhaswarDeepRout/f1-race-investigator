@@ -61,18 +61,28 @@ def test_levels_are_pulled_to_zero_and_a_new_name_counts_as_average():
     assert V.guess(out, pd.DataFrame(dict(driver=["new"], car=["x"]))) == pytest.approx(0)
 
 
+def test_two_teammates_are_one_case():
+    sys.path.insert(0, str(g.ROOT / "scripts"))
+    R = importlib.import_module("111_round2_drivers")
+    pace = pd.DataFrame([dict(year=2024, drv=a, mate=b, gap=s) for a, b, n in (("A", "B", 6), ("C", "D", 9), ("C", "E", 2)) for a, b, s in ((a, b, 0.1), (b, a, -0.1)) for _ in range(n)])
+    rows = pd.DataFrame([dict(drv=c, year=2024, order=o) for c, o in (("A", 0.2), ("B", 0.2), ("C", 0.4), ("D", 0.6))])
+    out = R.pairs_once(rows, pace).order
+    assert out.to_dict() == {"A B": pytest.approx(0.2), "C D": pytest.approx(0.5)}
+    same = read(RESULTS / "pairs_once.json")["rain"]  # rain lists both teammates too, but its ranges draw whole races
+    assert same["pairs_with_the_same_figure_twice"] * 2 == same["rows"] and same["as_before"] == same["each_pair_once"]
+
+
 @pytest.mark.parametrize("race", APP)
 def test_the_progress_page_shows_what_was_checked(race):
     d, year = read(WEB / f"{race}-progress.json")["drivers"], int(race[:4])
     for q in d.values():
         assert all((x["said"] is not None) == (i >= 3) for i, x in enumerate(q["seasons"]))
-        if c := q["change"]:
-            assert c["since"] == q["seasons"][0]["year"] and q["seasons"][-1]["year"] == year and c["low"] <= c["high"]
+        assert "change" not in q  # no driver's change is claimed
     if not (g.DATA / "shared" / "form_pace.parquet").exists():
         pytest.skip("needs the pace tables on this computer")
     sys.path.insert(0, str(g.ROOT / "scripts"))
     R, F = importlib.import_module("111_round2_drivers"), importlib.import_module("f1ri.form")
-    pace, use = pd.read_parquet(g.DATA / "shared" / "form_pace.parquet"), read(RESULTS / "progress_check_2.json")["settings"]
+    pace, use = pd.read_parquet(g.DATA / "shared" / "form_pace.parquet"), read(RESULTS / "progress_check_3.json")["settings"] | dict(drift=0.0)
     miss = R.progress_ahead(F.seasons(pace), pace, [year], **use).set_index("drv").order
     for code, q in d.items():
         now = next((x for x in q["seasons"] if x["year"] == year), None)
@@ -149,12 +159,12 @@ def test_what_the_app_says_follows_the_second_check():
     f = {x["n"]: x for x in read(RESULTS / "features.json")}
     two = {k: read(RESULTS / f"{k}_check_2.json") for k in ("steward", "consistency", "mistake", "slow", "wear", "pressure", "progress")}
     name = {x["id"]: x["n"] for x in read(g.ROOT / "configs" / "features.json") if "id" in x}
-    ok = dict(progress=min(two["progress"][k]["low"] for k in ("better_than_shuffled", "better_than_average")) > 0,
+    ok = dict(progress=min(v["low"] for v in read(RESULTS / "progress_check_3.json")["better_than"].values()) > 0,  # also against "no driver ever changes"
               stewards=two["steward"]["model_better_by"]["low"] > 0, consistency=two["consistency"]["better_by"]["low"] > 0, tyres=two["wear"]["better_by"]["low"] > 0,
               pressure=any(v["drivers_differ"] for v in two["pressure"]["kinds"].values()))
     for k, v in ok.items():
         assert f[name[k]]["passed_its_check"] == v and f[name[k]]["state"].startswith("round 2 tried")
-    assert ok == dict(stewards=False, consistency=False, tyres=False, pressure=False, progress=True)
+    assert ok == dict(stewards=False, consistency=False, tyres=False, pressure=False, progress=False)
     for k in ("mistakes", "slow"):  # no real case in an unseen season, so neither passed nor failed
         assert f[name[k]]["passed_its_check"] is None and two[dict(mistakes="mistake", slow="slow")[k]]["usable_in_2024_and_2025"] == 0
 

@@ -4,6 +4,8 @@
     python scripts/111_round2_drivers.py rain     gaps between teammates in qualifying, dry and wet
     python scripts/111_round2_drivers.py choose   reads nothing after 2023. Writes results/round2_drivers_choice.json
     python scripts/111_round2_drivers.py check    2024 and 2025 with those choices. Writes results/wear_check_2.json, pressure_check_2.json and progress_check_2.json
+    python scripts/111_round2_drivers.py still    the check of driver progress again, with "no driver ever changes" and each pair once. Writes results/progress_check_3.json
+    python scripts/111_round2_drivers.py pairs    the ranges of pressure and rain with each pair counted once. Writes results/pairs_once.json
 """
 
 import json
@@ -197,6 +199,50 @@ def progress_ahead(s, pace, years, base, drift, noise, least=3):
     return pd.DataFrame(rows)
 
 
+def pairs_once(rows, pace):
+    """One figure for each pair of teammates. Their gap is the same number with the other sign, so two teammates are one case. A driver with several teammates goes with the one of most races."""
+    most = pace.groupby(["year", "drv", "mate"]).size().rename("n").reset_index().sort_values(["n", "mate"]).groupby(["year", "drv"]).mate.last()
+    pair, use = [" ".join(sorted((d, most[y, d]))) for d, y in zip(rows.drv, rows.year)], [c for c in ("order", "still", "shuffled", "average") if c in rows]
+    return rows.assign(pair=pair).groupby(["pair", "year"])[use].mean().groupby("pair").mean()
+
+
+def still():
+    """Added after the check of round 2: the same model in which no driver ever gets better or worse, and each pair counted once."""
+    b, pace = json.loads((RESULTS / CHOICE).read_text(encoding="utf-8"))["progress"], pd.read_parquet(KEEP / "form_pace.parquet")
+    assert pace.year.max() <= 2025, "2026 is locked"
+
+    def score(p, years):
+        s = F.seasons(p)
+        d = progress_ahead(s, p, years, b["base"], b["drift"], b["noise"])
+        d["still"] = progress_ahead(s, p, years, b["base"], 0.0, b["noise"]).order
+        one, first = pairs_once(d, p), pairs_once(F.ahead(s, years), p)
+        return dict(pairs=len(one), seasons_predicted=len(d), miss_percent={k: round(float(one[k].mean()), 4) for k in one},
+                    better_than={k: ranged(one[k] - one.order) for k in ("still", "shuffled", "average")}, still_better_than_average=ranged(one.average - one.still),
+                    first_version=dict(miss_percent={k: round(float(first[k].mean()), 4) for k in first}, better_than_shuffled=ranged(first.shuffled - first.order)))
+
+    normal = pace[(pace.year != N.SLOWED[0]) | (pace.event != N.SLOWED[1])]
+    write("progress_check_3.json", dict(settings={k: b[k] for k in ("base", "drift", "noise")}, still="the same model with drift 0",
+                                        **score(pace, (2024, 2025)), without_monaco_2025=score(normal, (2024, 2025)),
+                                        on_2020_to_2023=score(pace[pace.year <= LAST_SEEN], (2020, 2021, 2022, 2023))))
+
+
+def pairs():
+    """The other feature that lists both teammates with the same figure: rain. Its ranges draw whole races again, so the two rows of a pair always come together. This shows it."""
+    c, pick, out = changes(), json.loads((RESULTS / CHOICE).read_text(encoding="utf-8"))["pressure"], {}
+    for k in KINDS:
+        q, b = c[c.kind == k].reset_index(drop=True), pick[k]
+        r = change_ahead(q, (2024, 2025), b["spread"], b["one"], b["noise"])
+        now = pd.concat([v for _, v in q[q.year.isin((2024, 2025))].groupby(["date", "year", "event"])], ignore_index=True)
+        assert len(now) == len(r) and (now.event == r.event).all()
+        r["pair"], r["change"] = [" ".join(sorted(x)) for x in zip(now.drv, now.team if k != "rain" else now.mate)], now.change
+        r = r[~of_app(r)]
+        two = r.groupby(["year", "event", "pair"]).change.agg(["size", "sum"])
+        one = r.groupby(["year", "event", "pair"])[["own_laps", "field", "driver"]].mean().reset_index()
+        out[k] = dict(rows=len(r), pairs_with_the_same_figure_twice=int(((two["size"] == 2) & (two["sum"].abs() < 0.02)).sum()), races=len(by_race(r, r.field)),
+                      as_before={n: ranged(by_race(r, r[n] - r.driver)) for n in ("own_laps", "field")}, each_pair_once={n: ranged(by_race(one, one[n] - one.driver)) for n in ("own_laps", "field")})
+    write("pairs_once.json", out)
+
+
 def progress_try(a):
     s, pace, years, base, drift, noise = a
     by = progress_ahead(s, pace, years, base, drift, noise).groupby("drv")[["order", "shuffled", "average"]].mean()
@@ -295,4 +341,4 @@ if __name__ == "__main__":
     if what == "choose":
         choose(sys.argv[2:] or ("tyres", "pressure", "progress"))
     else:
-        dict(old=old, rain=rain, check=check)[what]()
+        dict(old=old, rain=rain, check=check, still=still, pairs=pairs)[what]()

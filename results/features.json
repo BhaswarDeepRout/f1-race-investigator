@@ -677,9 +677,9 @@
   "name": "Driver progress",
   "group": "Drivers",
   "starts_with": "Calculation with ranges",
-  "checked_against": "The same seasons in shuffled order, and their plain average",
-  "state": "round 2 tried, passed",
-  "passed_its_check": true,
+  "checked_against": "No driver ever changes, the same seasons in shuffled order, and their plain average",
+  "state": "round 2 tried, its check failed",
+  "passed_its_check": false,
   "points": {
    "question": "done",
    "data": "done",
@@ -691,8 +691,8 @@
   },
   "question": "Has a driver moved closer to or further ahead of the teammate over the seasons?",
   "least": "At least five races in a season in which both teammates have ten usable laps. A season figure counts each race once.",
-  "check": "It passes, at the second try. For 30 seasons of 17 drivers in 2024 and 2025, the seasons before foretell the gap to the teammate, and count how strong each teammate was. They miss by 0.115% of the lap time, about a tenth of a second. The same seasons in shuffled order miss by 0.145%, so the order matters (95% range of the gain 0.004 to 0.057). The plain average of the earlier seasons misses by 0.19%. The first version, a straight line that ignored the teammate's strength, missed by 0.24% against 0.27% shuffled and did not pass. The second one was built on 2018 to 2023, but after that result, so 2026 will be its first clean test.",
-  "weakness": "It shows that levels change over the years, not why. A car that suits one of two teammates better looks like a quicker driver. The range for a single driver is wide, and drivers who never changed teams are hard to compare with others.",
+  "check": "No progress could be shown. For 30 driver seasons in 2024 and 2025, the seasons before foretell the gap to the teammate, and count how strong each teammate was. With levels that move from season to season they miss by 0.117% of the lap time. The same model in which no driver ever changes misses by 0.128%. That gain of 0.011 can be chance (95% range −0.018 to 0.041, 17 pairs of teammates, each counted once). So what helps is counting how strong each teammate was. This page uses the simpler version, without change. The seasons in shuffled order miss by 0.147%, and the plain average of the earlier seasons by 0.175%. At first we compared only with those two and called it passed. That was wrong. The first version of round 1, a straight line, missed by 0.24% against 0.27% shuffled.",
+  "weakness": "It cannot show that a driver got better or worse. It shows the gap to each teammate, and the teammate changes too. A car that suits one of two teammates better looks like a quicker driver. Drivers who never changed teams are hard to compare with others.",
   "in_the_app": {
    "2024-sao-paulo": "For 8 pairs of teammates, the season so far misses the gap in this race by 0.46% of the lap time, against 0.53% for calling them level.",
    "2025-abu-dhabi": "For 10 pairs of teammates, the season so far misses the gap in this race by 0.21% of the lap time, against 0.31% for calling them level.",

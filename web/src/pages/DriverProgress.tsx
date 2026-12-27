@@ -32,16 +32,17 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
   return (
     <Feature id="progress" race={race.id} title={TITLE} say={progressSay(data, code, year, last)} warn={slowed(race.id)}
       facts={[{ value: now ? `${now.gap < 0 ? "−" : "+"}${Math.abs(now.gap).toFixed(2)}%` : "–", label: `${year}, against the teammate. Minus is quicker` }, { value: here ? secs(here.gap_s) : "–", label: here ? `A lap ${here.gap < 0 ? "quicker" : "slower"} than ${last(here.mate)} in this race` : "Too few laps to compare in this race" },
-        d.change ? { value: pct(d.change.value), label: `Change of ${last(code)}'s own level since ${d.change.since}, 95% range ${pct(d.change.low)} to ${pct(d.change.high)}` } : { value: d.seasons.length, label: `Seasons with at least ${data.least} races to compare` }]}
+        now && now.said !== null ? { value: pct(now.said), label: `What the earlier seasons say about ${year}, if no driver ever changed` } : { value: d.seasons.length, label: `Seasons with at least ${data.least} races to compare` }]}
       notes={<details>
         <summary>Every season as a table, and how it is worked out</summary>
         <div>
           <table>
-            <thead><tr><th scope="col">Season</th><th scope="col">Against</th><th scope="col">Middle race</th><th scope="col">95% range</th><th scope="col">Races</th><th scope="col">Foretold</th></tr></thead>
+            <thead><tr><th scope="col">Season</th><th scope="col">Against</th><th scope="col">Middle race</th><th scope="col">95% range</th><th scope="col">Races</th><th scope="col">If nobody changed</th></tr></thead>
             <tbody>{d.seasons.map((s) => <tr key={s.year}><th scope="row">{s.year}</th><td>{s.mates.map(last).join(", ")}</td><td>{side(s.gap)}</td><td>{s.low.toFixed(2)} to {s.high.toFixed(2)}</td><td>{s.races}</td><td>{s.said === null ? "–" : side(s.said)}</td></tr>)}</tbody>
           </table>
           <p>Each race gives one figure: the difference in true race pace to the teammate, with tyres, fuel, track and traffic taken out, in percent of the lap time. Both need at least {data.used} usable laps. The range comes from drawing whole races again.</p>
-          <p>The teammate changes too. So all pairs of teammates since 2018 are solved at once: who beat whom, and by how much, says how strong each driver was. A driver's level may move a little from season to season, so later seasons count more. This gives the change of a driver's own level, and what the earlier seasons foretold for the next one.</p>
+          <p>The teammate changes too. So all pairs of teammates since 2018 are solved at once: who beat whom, and by how much, says how strong each driver was. Each driver keeps one level for all seasons. From that comes what the earlier seasons say about the next one.</p>
+          <p>We also tried levels that move from season to season. They were not clearly better, so this page uses the simpler version and claims no progress.</p>
           <p>It needs drivers who change teams, because they link the teammates. It cannot see when a car suits one of the two better.</p>
         </div>
       </details>}>
@@ -62,7 +63,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
             </div>
             <ol>{d.seasons.map((s) => <li key={s.year} className={s.year === year ? "this-year" : undefined}><b>{s.year}</b><span className="long">{s.mates.map(last).join(", ")}</span><span className="short">{s.mates.join(" ")}</span><small>{s.gap < 0 ? "−" : "+"}{Math.abs(s.gap).toFixed(2)}<u>%</u></small></li>)}</ol>
           </> : <p className="none">Not enough races with a teammate in any season up to {year}.</p>}
-          <p className="cap">Each dot is the middle race of a season, and the grey line its 95% range. {d.seasons.some((s) => s.said !== null) && "A ring is what the seasons before it foretold. "}Below are the teammates and the gap in percent of the lap time.</p>
+          <p className="cap">Each dot is the middle race of a season, and the grey line its 95% range. {d.seasons.some((s) => s.said !== null) && "A ring is what the seasons before it say, if no driver ever changed. "}Below are the teammates and the gap in percent of the lap time.</p>
         </div>
         <div className="field pad">
           <h3 className="sub">{here ? `${LAPS} laps at this race's pace` : "No comparison in this race"}</h3>

@@ -1,0 +1,89 @@
+{
+ "behind": {
+  "rows": 751,
+  "pairs_with_the_same_figure_twice": 0,
+  "races": 45,
+  "as_before": {
+   "own_laps": {
+    "value": 0.0035,
+    "low": -0.0076,
+    "high": 0.0144
+   },
+   "field": {
+    "value": 0.0095,
+    "low": 0.0051,
+    "high": 0.0138
+   }
+  },
+  "each_pair_once": {
+   "own_laps": {
+    "value": 0.0035,
+    "low": -0.0076,
+    "high": 0.0144
+   },
+   "field": {
+    "value": 0.0095,
+    "low": 0.0051,
+    "high": 0.0138
+   }
+  }
+ },
+ "last": {
+  "rows": 801,
+  "pairs_with_the_same_figure_twice": 0,
+  "races": 45,
+  "as_before": {
+   "own_laps": {
+    "value": 0.0015,
+    "low": -0.0019,
+    "high": 0.0049
+   },
+   "field": {
+    "value": 0.0017,
+    "low": -0.0017,
+    "high": 0.0051
+   }
+  },
+  "each_pair_once": {
+   "own_laps": {
+    "value": 0.0015,
+    "low": -0.0019,
+    "high": 0.0049
+   },
+   "field": {
+    "value": 0.0017,
+    "low": -0.0017,
+    "high": 0.0051
+   }
+  }
+ },
+ "rain": {
+  "rows": 112,
+  "pairs_with_the_same_figure_twice": 56,
+  "races": 7,
+  "as_before": {
+   "own_laps": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "field": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "each_pair_once": {
+   "own_laps": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "field": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ }
+}
