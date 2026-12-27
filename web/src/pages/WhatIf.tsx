@@ -92,7 +92,7 @@ function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; qu
           <span>Your plan ahead</span><span className="low">Real plan ahead</span>
           <input type="range" min={from} max={f.total} value={at} aria-label="Lap to look at" aria-valuetext={`After lap ${at}`} onChange={(e) => look(Number(e.target.value))} />
         </div>
-        <p className="cap" style={{ paddingBottom: 8 }}>The middle of the 200 pairs of runs, lap {from} to {f.total}, up to {top.toFixed(0)} s apart. Move along it to see the two cars on the track.</p></div>
+        <p className="cap pad" style={{ paddingTop: 8, paddingBottom: 14 }}>The middle of the 200 pairs of runs, lap {from} to {f.total}, up to {top.toFixed(0)} s apart. Move along it to see the two cars on the track.</p></div>
       </div>
     </Feature>
   );

@@ -84,7 +84,7 @@ function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; qu
             {v.forced && <p>The rules of this race leave only a stop now.</p>}
           </>}
         </div>
-        <p className="cap" style={{ paddingBottom: 8 }}>{over ? "The race is over, so the real plan can be shown." : `Box means at the end of the next lap. Staying out stops early when a flag comes out.${wear.length ? ` So far, 10 laps cost about ${list(wear.map((w) => `${w.cost.toFixed(1)} s on ${TYRES[w.kind].toLowerCase()}`))} tyres.` : ""}`}</p></div>
+        <p className="cap pad" style={{ paddingTop: 8, paddingBottom: 14 }}>{over ? "The race is over, so the real plan can be shown." : `Box means at the end of the next lap. Staying out stops early when a flag comes out.${wear.length ? ` So far, 10 laps cost about ${list(wear.map((w) => `${w.cost.toFixed(1)} s on ${TYRES[w.kind].toLowerCase()}`))} tyres.` : ""}`}</p></div>
       </div>
     </Feature>
   );

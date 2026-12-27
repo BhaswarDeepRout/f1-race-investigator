@@ -59,18 +59,21 @@ def place(main, year):
     return main / "locked" / str(year)
 
 
-def prepare(main, year):
-    """Earlier seasons are taken as they are frozen. Nothing of the tested season is copied, except for the rehearsal most of the saved telemetry points."""
-    to, copied = place(main, year), 0
+def wanted(main, year):
+    """The files of earlier seasons that the test takes as they are."""
     want = [f for y in range(2018, year) for f in sorted((main / "points" / str(y)).glob("*.npz"))]
-    want += [main / "models" / f"corners-{y}.{e}" for y in (year - 2, year - 1) for e in ("npz", "parquet")] + [main / "shared" / "wear_2019_2021.parquet"]
-    want += [f for y in range(2018, 2023) for f in sorted((main / "shared" / "slow").glob(f"{y}-*.npz"))] + [f for y in range(2018,
-        2023) for f in sorted((main / "shared" / "slow" / "ages").glob(f"{y}-*.npy"))]
-    want += [main / "models" / "pretrain-1.pt"]
-    want += [main / "reference" / f"results-{y}.json" for y in range(2018, year if year > 2025 else year + 1)]
-    want += [f for f in sorted((main / "pairs").glob("*.npz")) if int(f.name[:4]) < year]
+    want += [main / "models" / f"corners-{y}.{e}" for y in (year - 2, year - 1) for e in ("npz", "parquet")] + [main / "models" / "pretrain-1.pt", main / "shared" / "wear_2019_2021.parquet"]
+    want += [f for y in range(2018, 2023) for f in sorted((main / "shared" / "slow").glob(f"{y}-*.npz"))]
+    want += [f for y in range(2018, 2023) for f in sorted((main / "shared" / "slow" / "ages").glob(f"{y}-*.npy"))]
+    want += [main / "reference" / f"results-{y}.json" for y in range(2018, min(year, 2026))]
+    return want + [f for f in sorted((main / "pairs").glob("*.npz")) if int(f.name[:4]) < year]
+
+
+def prepare(main, year):
+    """Earlier seasons are taken as they are frozen. Nothing of the tested season is copied, except for the rehearsal most of its saved telemetry points and its race results."""
+    to, copied, want = place(main, year), 0, wanted(main, year)
     if year <= 2025:
-        want += [f for f in sorted((main / "points" / str(year)).glob("*.npz")) if f.stem not in AGAIN]
+        want += [main / "reference" / f"results-{year}.json"] + [f for f in sorted((main / "points" / str(year)).glob("*.npz")) if f.stem not in AGAIN]
     for f in want:
         new = to / f.relative_to(main)
         if not new.exists():

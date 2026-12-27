@@ -108,7 +108,7 @@ def _missing(repo: str, ids: list[str]) -> list[str]:
 
 def fetch(repo: str, ids: list[str]) -> int:
     """Fetch blobs in one batch. Returns how many were missing."""
-    need = _missing(repo, sorted(set(ids)))
+    need = _missing(repo, sorted(set(ids))) if ids else []
     if need:
         git(
             repo, "-c", "fetch.negotiationAlgorithm=noop", "fetch", "-q", "origin", "--no-tags",
