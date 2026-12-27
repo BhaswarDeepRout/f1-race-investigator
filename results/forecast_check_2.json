@@ -1,0 +1,64 @@
+{
+ "races": 40,
+ "forecasts": 230938,
+ "miss_s": {
+  "no_tyres": {
+   "value": 0.448,
+   "low": 0.415,
+   "high": 0.483
+  },
+  "trees": {
+   "value": 0.441,
+   "low": 0.411,
+   "high": 0.475
+  },
+  "same": {
+   "value": 0.482,
+   "low": 0.451,
+   "high": 0.516
+  },
+  "line": {
+   "value": 0.811,
+   "low": 0.747,
+   "high": 0.881
+  }
+ },
+ "better_than": {
+  "same": {
+   "value": 0.034,
+   "low": 0.022,
+   "high": 0.046
+  },
+  "line": {
+   "value": 0.363,
+   "low": 0.319,
+   "high": 0.414
+  }
+ },
+ "with_tyres_better_by": {
+  "value": 0.006,
+  "low": -0.007,
+  "high": 0.024
+ },
+ "within_range": {
+  "value": 0.799,
+  "low": 0.762,
+  "high": 0.831
+ },
+ "app_races": {
+  "2025-abu-dhabi": {
+   "forecasts": 6923,
+   "miss_s": 0.43,
+   "line_s": 0.69,
+   "no_change_s": 0.45,
+   "within_range": 0.84
+  },
+  "2025-monaco": {
+   "forecasts": 7758,
+   "miss_s": 1.02,
+   "line_s": 1.55,
+   "no_change_s": 1.1,
+   "within_range": 0.48
+  }
+ }
+}

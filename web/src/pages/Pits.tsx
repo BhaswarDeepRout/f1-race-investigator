@@ -26,16 +26,16 @@ function Page({ race, people, data, tyres }: Shown & { data: File; tyres: Tyres 
       facts={[
         { value: data.middle === null ? "–" : `${data.middle.toFixed(1)} s`, label: "Middle stop, pit entry to exit" },
         { value: String(good.length), label: `Normal stops, ${odd.length} left out` },
-        { value: me?.over === undefined ? "too few" : `${signed(me.over)} s`, label: `${team}, season so far` },
+        { value: me?.over === undefined ? "too few" : `${signed(me.over)} s`, label: `${team}, season before this race` },
         { value: String(mine.length), label: `Stops of ${team} here`, mark: <span className="mark"><Outline id={race.id} /></span> },
       ]}
       notes={<details>
         <summary>How this is worked out</summary>
         <div>
           <p>The time runs from the pit entry line to the pit exit line, so driving through the lane is in it. The source does not say how long a car stood still. Each stop is compared with the middle normal stop of the same race, because pit lanes differ in length.</p>
-          <p>A team's figure is its middle stop of the season up to this race, pulled towards the field as if there were 16 ordinary stops more, so that a few lucky stops do not count as skill. At least {data.least} stops are needed. The thin line is the 95% range.</p>
+          <p>A team's figure is its middle stop of the season before this race, without the stops of the race itself, pulled towards the field as if there were 16 ordinary stops more, so that a few lucky stops do not count as skill. At least {data.least} stops are needed. The thin line is the 95% range.</p>
           <table>
-            <thead><tr><th scope="col">Team</th><th scope="col">Season so far, s against the middle</th><th scope="col">95% range</th><th scope="col">Stops</th></tr></thead>
+            <thead><tr><th scope="col">Team</th><th scope="col">Season before this race, s against the middle</th><th scope="col">95% range</th><th scope="col">Stops</th></tr></thead>
             <tbody>{crews.map(([n, c]) => <tr key={n}><th scope="row">{n}</th><td>{c.over === undefined ? "too few" : signed(c.over)}</td><td>{c.over === undefined ? "–" : `${signed(c.low!)} to ${signed(c.high!)}`}</td><td>{c.stops}</td></tr>)}</tbody>
           </table>
         </div>
@@ -52,7 +52,7 @@ function Page({ race, people, data, tyres }: Shown & { data: File; tyres: Tyres 
           {odd.length > 0 && <p className="cap">Not counted: {odd.map((s) => `${last(s.code)} on lap ${s.lap}${s.seconds ? `, ${s.seconds.toFixed(1)} s` : ""} (${WHY[s.why] ?? s.why})`).join("; ")}.</p>}
         </div>
         <div className="bars season">
-          <h2 className="sub">The season so far</h2>
+          <h2 className="sub">The season before this race</h2>
           <p className="cap">Against the middle stop of each race. Left loses less time.</p>
           <ol style={{ height: crews.length * 42 }}>
             {crews.map(([name, c], i) => <li key={name} style={{ transform: `translateY(${i * 100}%)` }}><button aria-pressed={name === team} onClick={() => pick(name)} aria-label={`${name}: ${c.over === undefined ? "too few stops" : `${secs(c.over)} ${c.over < 0 ? "less" : "more"} than the middle, from ${c.stops} stops`}`}>

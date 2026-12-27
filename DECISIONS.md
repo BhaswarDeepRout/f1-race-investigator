@@ -1023,3 +1023,30 @@ Features 18 and 31 are added below when their run is done. 16, 19, 20, 24 and 35
 
 - *Teammates:* the first run of the look had left the app's three races in. They are taken out and the look is repeated with the same setting.
 - *Car strengths:* the look says that "every team is average" (0.080 s) beats the split (0.131 s), after the split had won clearly on 122 older races. For 2024 and 2025 only six laps of each car and the 40 fastest laps of a race are saved, so a car is compared with hardly any others on the same lap. The test of that: 2018 to 2023, thinned to the same mix. With all their saved laps the split is 0.140 s off and "average" 0.258 s. Thinned, the same method gives 0.184 against 0.107, the same false defeat. So this check cannot tell. The figures stay in `results/round2_part3_look.json`, the feature does not get "passed" back, and the page keeps its present way. A real check needs all laps of more races of 2024 and 2025, which is a large download.
+
+### 2026-12-27, round 2, part 3: the one look at 2024 and 2025
+
+Unseen races without the three of the app. Everything is in `results/round2_part3_look.json` (and `forecast_check_2.json` for the forecast without tyres). All of it was made after the older results of these two years were known.
+
+| Feature | What the look gave | The page now uses | "Passed" |
+|---|---|---|---|
+| 4 Fingerprint | Mixing in hand-made features gains nothing (47.90% wrong against 47.92%). The average of three networks beats those features by 26 points (24 to 27) | The average of three networks, as before. Its own score is 52.1%, not 48.8% | back |
+| 5 Teammates | 0.045 s against 0.205 s (gain 0.14 to 0.19), 24 pairs | As before | back |
+| 6 Race pace | 0.333 s. Without tyres 0.431, without fuel and track 1.238, without traffic 0.354, moved 0.464. All clearly worse, 45 races | As before | back |
+| 8 Racecraft | By the cars' own speed, right on 86% of changes. "Every change without a pit stop" is as good or better (−0.017 to 0.000) | That simpler count: a pass of a car that was failing counts too. Yellow flags and teammates who moved over stay out, since a speed cannot show them | no |
+| 10 Strengths | The check cannot tell (see above) | As before | no |
+| 13 Pit crew | Last season's stops do not clearly help (−0.006 to 0.016). This season alone beats the field (0.029 to 0.053), 42 races | This season alone, and now only stops before the race, as in the check | back |
+| 16 Replay | Half of the moments within 4 to 6 m of the place by the car's own speed, nine of ten within 14 m. One speed all lap: 61 to 139 m | As before | back |
+| 17 Wear forecast | Knowing the tyres does not clearly help (−0.007 to 0.024) | The forecast without the kind, age and earlier wear of the tyres: 0.448 s, last laps 0.482 s | no: it does not beat itself without tyres |
+| 18 What if | 0.88 places, without tyres 1.07 (gain 0.07 to 0.32), nothing changes 2.28, 40 races | As before | back |
+| 20 Race report | The leader is the same on 197 of 197 laps, but so is the leader of the lap before: no lead changed on them | As before | no: too few cases |
+| 22 Track limits | 99.2% of listed laps found (98.6 to 99.8). 1.24 wrong laps a weekend against 1.71 for the messages as they are (gain 0.20 to 0.76). The named turn stands out by speed on 5% of 94 laps, chance is 7% | As before | no: nothing confirms the turn |
+| 23 Ghost lap | 0.030 s against 0.163 s, 45 races | As before | back |
+| 24 Perfect lap | Best sectors 0.03 s off by the car's own speed, nine of ten within 0.08 s | As before | back |
+| 25 Similar laps | 0.154 s, same lap time 0.190, random 0.240, 45 races | As before | kept |
+| 27 Following | 0.177 s, no loss 0.351, pace of the car ahead 0.371. A learned part of that pace is not clearly worse (−0.01 to 0.12), but it is not simpler either | As before | back |
+| 31 Strategist | 1.02 places, without tyres 1.40 (gain 0.23 to 0.54), places kept 2.22, 40 races | As before | back |
+| 32 Overtake chance | 0.237, usual rate 0.312, best single measurement 0.296 (gain 0.04 to 0.08), 45 races | As before | back |
+| 33 Safety car luck | An own figure for a virtual safety car does not clearly help (−0.02 to 0.21). One figure beats "as on a clear track" (0.16 to 1.42), 18 races. By the cars' own speed 33 of 35 places are the same: 94%, and 95% was asked for | One figure for all, as before | no |
+
+19 stays not passed, 35 keeps "passed". For the replay, the way the published positions were processed is not known, so the check against the speed sensor is good evidence and not proof.

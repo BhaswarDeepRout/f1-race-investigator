@@ -141,7 +141,7 @@ export function pitsSay(p: Pits, last: Name): string {
   const good = p.stops.filter((s) => s.over !== null), out = p.stops.length - good.length;
   if (p.middle === null || !good.length) return "There are too few normal stops in this race to compare.";
   const best = [...good].sort((a, b) => a.over! - b.over!)[0], crews = Object.entries(p.crews).filter(([, c]) => c.over !== undefined).sort((a, b) => a[1].over! - b[1].over!);
-  const season = crews.length > 1 ? ` Over the season up to here, ${crews[0][0]} loses least and ${crews[crews.length - 1][0]} most, ${secs(crews[crews.length - 1][1].over! - crews[0][1].over!)} apart.` : "";
+  const season = crews.length > 1 ? ` Over the season before this race, ${crews[0][0]} lost least and ${crews[crews.length - 1][0]} most, ${secs(crews[crews.length - 1][1].over! - crews[0][1].over!)} apart.` : "";
   return `The middle stop took ${p.middle.toFixed(1)} s from pit entry to pit exit. ${last(best.code)}'s on lap ${best.lap} was the quickest, by ${secs(best.over!, 1)}.${out ? ` ${out} ${out === 1 ? "stop is" : "stops are"} not counted, because of a penalty, a teammate or a delay.` : ""}${season}`;
 }
 /** Why there is no place for a changed plan of this car. Says what the simulation gives for the plan that was really driven, so that a reader can judge it. */

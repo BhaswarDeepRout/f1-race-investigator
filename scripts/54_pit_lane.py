@@ -51,10 +51,10 @@ def ranged(v, race, rounds=10_000):
 
 
 def page(race, d):
-    """The stops of one race and each team's middle stop of the season up to and including that race."""
+    """The stops of one race and each team's middle stop of the season before that race, which is what the check scores."""
     k = (race["year"], t.event_key(race["year"], race["event"]))
     now = d[(d.year == k[0]) & (d.event == k[1])]
-    season, crews, rng = d[(d.year == k[0]) & (d["round"] <= now["round"].iloc[0]) & d.over.notna()], {}, np.random.default_rng(0)
+    season, crews, rng = d[(d.year == k[0]) & (d["round"] < now["round"].iloc[0]) & d.over.notna()], {}, np.random.default_rng(0)
     for team in sorted(now.team.unique()):
         v = season.over[season.team == team].to_numpy()
         again = [S.pulled(rng.choice(v, len(v))) for _ in range(1000)] if len(v) >= S.ENOUGH else None

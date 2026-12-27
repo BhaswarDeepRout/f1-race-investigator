@@ -43,17 +43,26 @@ def one_rows(a):
     return F.rows_of(d.reset_index(drop=True), wear, fuel, future).assign(year=k[0], event=k[1])
 
 
-def table(r):
-    """The inputs of the simple model and the plain values behind them, for the trees."""
-    return pd.DataFrame(np.column_stack([F.inputs(r), r.h, r.age, r.slope, r.field, r.near, r.wear_before, r.fuel_before, r.kind == "SOFT", r.kind == "HARD", r.lap]).astype(float))
+TYRE_COLUMNS = [F.INPUTS.index(c) for c in ("h_soft", "h_medium", "h_hard", "h_wear_before", "h_age")] + [len(F.INPUTS) + i for i in (1, 5, 7, 8)]
+
+
+def table(r, tyres=True):
+    """The inputs of the simple model and the plain values behind them, for the trees.
+
+    The page leaves out the kind, age and earlier wear of the tyres since round 2: they did not help on unseen races.
+    """
+    x = pd.DataFrame(np.column_stack([F.inputs(r), r.h, r.age, r.slope, r.field, r.near, r.wear_before, r.fuel_before, r.kind == "SOFT", r.kind == "HARD", r.lap]).astype(float))
+    return x if tyres else x.drop(columns=TYRE_COLUMNS)
 
 
 def learn(r):
-    return dict(simple=F.fit_simple(r), trees=lgb.LGBMRegressor(**TREES).fit(table(r), r.real - r["last"]))
+    trees, plain = (lgb.LGBMRegressor(**TREES).fit(table(r, tyres), r.real - r["last"]) for tyres in (True, False))
+    return dict(simple=F.fit_simple(r), trees=trees, no_tyres=plain)
 
 
 def guess(m, r):
-    return dict(simple=F.guess_simple(m["simple"], r), trees=r["last"].to_numpy(float) + m["trees"].predict(table(r)), line=r.line.to_numpy(float), same=r["last"].to_numpy(float))
+    return dict(simple=F.guess_simple(m["simple"], r), trees=r["last"].to_numpy(float) + m["trees"].predict(table(r)), no_tyres=r["last"].to_numpy(float) + m["no_tyres"].predict(table(r, False)),
+                line=r.line.to_numpy(float), same=r["last"].to_numpy(float))
 
 
 def width(miss, h):
@@ -121,9 +130,9 @@ def page(race, d, wear, rows, past):
         usual, fuel = F.known_before(past, *k)
         r = F.rows_of(d, usual, fuel, future=False)
         before = rows[rows.year < k[0]]
-        r["by"] = guess(learn(before), r)["trees"]
+        r["by"] = guess(learn(before), r)["no_tyres"]
         last = before[before.year == k[0] - 1]
-        spare = guess(learn(before[before.year < k[0] - 1]), last)["trees"]
+        spare = guess(learn(before[before.year < k[0] - 1]), last)["no_tyres"]
         good = d[d.clean & d.time.notna()].sort_values(["drv", "lap"])
         wide = width(last.real.to_numpy(float) - spare, last.h)
         made = {}
@@ -189,7 +198,7 @@ if __name__ == "__main__":
         last = before[before.year == y - 1]
         older = learn(before[before.year < y - 1])
         spare = guess(older, last)
-        bounds[y] = {k: width(last.real.to_numpy(float) - spare[k], last.h) for k in ("simple", "trees")}
+        bounds[y] = {k: width(last.real.to_numpy(float) - spare[k], last.h) for k in ("simple", "trees", "no_tyres")}
         parts.append(test.assign(**{f"by_{k}": v for k, v in guess(m, test).items()}))
     d = pd.concat(parts)
     of_app = np.array([k in app for k in zip(d.year, d.event)])
@@ -207,6 +216,15 @@ if __name__ == "__main__":
         own[ids[y, e]] = dict(forecasts=len(q), miss_s=round(float(late.abs().mean()), 2),
                               line_s=round(float((q.by_line - q.real).abs().mean()), 2), no_change_s=round(float((q.by_same - q.real).abs().mean()), 2),
                               within_range=round(float(((late >= lo) & (late <= hi)).mean()), 2))
+    plain, extra, late = d.real - d.by_no_tyres, (d.by_no_tyres - d.real).abs(), shown.real - shown.by_no_tyres
+    inside = pd.Series([bounds[y]["no_tyres"][h][0] <= v <= bounds[y]["no_tyres"][h][1] for y, h, v in zip(d.year, d.h, plain)], index=d.index)
+    held = pd.Series([bounds[y]["no_tyres"][h][0] <= v <= bounds[y]["no_tyres"][h][1] for y, h, v in zip(shown.year, shown.h, late)], index=shown.index)
+    write("forecast_check_2.json", dict(races=len(set(race)), forecasts=len(d), miss_s=dict(no_tyres=ranged(extra, race), **{k: ranged(miss[k], race) for k in ("trees", "same", "line")}),
+                                        better_than={k: ranged(miss[k] - extra, race) for k in ("same", "line")}, with_tyres_better_by=ranged(extra - miss["trees"], race),
+                                        within_range=ranged(inside, race),
+                                        app_races={ids[k]: dict(forecasts=len(q), miss_s=round(float(late[q.index].abs().mean()), 2), line_s=round(float((q.by_line - q.real).abs().mean()), 2),
+                                                                no_change_s=round(float((q.by_same - q.real).abs().mean()), 2), within_range=round(float(held[q.index].mean()), 2))
+                                                   for k, q in shown.reset_index(drop=False).set_index("index").groupby(["year", "event"])}))
     write("forecast_check.json", dict(app_races=own, races=len(set(race)), forecasts=len(d), miss_s={k: ranged(v, race) for k, v in miss.items()},
                                       simple_better_than_line=ranged(miss["line"] - miss["simple"], race), trees_better_than_simple=gain,
                                       winner=winner, winner_better_than_line=ranged(miss["line"] - miss[winner], race),
