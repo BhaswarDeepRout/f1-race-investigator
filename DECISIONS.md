@@ -595,3 +595,44 @@ The project's owner read the pages and found six faults. **All of these changes 
 - **A swing that is mostly undone is not a turning point.** If at least half of it is gone within two laps, such as around a pit stop, it is left out, and so is the way back. This list is made after the race and may know the next two laps; the page says so. The chances and the facts of each lap still use nothing later. On the unseen races 110 of 269 swings are left out, at São Paulo 0 of 5, at Abu Dhabi 6 of 9, at Monaco 4 of 15.
 - **Stops on the lap before** are named when the lead changes because of them.
 - **Left for round 2:** the chances of a favourite are too low. Comparing pace on equal tyres was tried by the owner on 2021 to 2023 and did not help.
+
+### 2026-12-27, Milestone 5, batch 6: fixed before the checks on unseen races
+
+Seasons 2018 to 2023 were used to build and choose. **Unseen: the races of 2024 and 2025 without the app's three**, which are reported alone. There are only ten teams and about 24 races a season, so **every 95% range comes from drawing whole races again**, never laps. No 2026 data is read, and none of its car presentation documents.
+
+**What the features share.** A team's race pace is the average of its cars' true race pace in percent of the lap time (tyres, tyre age, fuel and traffic taken out), minus that of the middle team. Below zero is quicker. Races with rain are left out, because rain shuffles the order. The kind of a circuit is three shares of the lap time: at full throttle, in slow corners, in fast corners.
+
+| Feature | What the page uses | What it is checked against | Why the two are independent |
+| --- | --- | --- | --- |
+| Track fit | race lap times of earlier races of the season; speed and throttle of the latest earlier race at the circuit | race pace in the race itself | another race, later in time |
+| Upgrade tracker | race lap times | the FIA's qualifying times | another session, another document |
+| Development race | race lap times | the FIA's qualifying times; the next race | another session; another race |
+| Set-up guess | speeds from telemetry on clear race laps | the FIA's speed trap in qualifying; official sector times in qualifying | another session and another instrument. The page never reads them. The set-up is the same, because cars may hardly be changed after qualifying |
+| Reliability | published results of this season so far and the one before | who stopped in the race itself; laps counted by us from the timing feed | another race, later in time; another source |
+
+**Track fit.** Question: which team will this circuit suit? A team's average of the season so far, in which a race 4 races ago counts half, plus a small regression on the kind of circuit, pulled towards "circuits change nothing". At least 3 dry races.
+
+- **Baselines:** last race's result, and the team's average of the season so far. **Check:** the average miss over teams must be smaller than both, each with a range above zero. The regression on the circuit stays only if it beats the same average without it, with a range above zero. Otherwise the page uses the average alone and says that the kind of circuit could not be shown to matter.
+- **On 2019 to 2023** 16 settings were tried. The best missed by 0.282% of a lap, against 0.353% for the last race and 0.289% for the average. The circuit added 0.001%. Adding a team's result at the same circuit a year earlier gained 0.003% at best, in the best of five settings, so it was left out.
+
+**Upgrade tracker.** Question: did a team's pace change, and when? The kind of circuit is taken out first, team by team. Then every way to split a team's dry races into "before" and "after" is tried, with at least 4 races on each side and 12 in all, and the clearest one is compared with 2,000 random orders of the same races. A change is reported if at most 4% of them show one as clear. The limit is 5%; 4% leaves room for the error of the measurement.
+
+- **Baseline:** normal variation between races, which is what the random orders show. **Check:** the share of teams with a change in random orders must be 5% or less, and more changes must be found in the real order than in 95% of the random ones. Beside it: how many of the changes go the same way in qualifying. With fewer than 10 changes that count is too small to tell.
+- **On 2021 to 2023** it reported 7 changes for 30 teams and seasons, against 1.2 by chance.
+- **Declared parts** come from the FIA's car presentation documents of 2024 and 2025: team, date, short name of the part and a link. No other text is kept or shown. **The page says "pace changed after", never that a part caused it.** Also reported: the change over three races after a weekend with at least 3 different new parts, against weekends without any.
+
+**Development race.** Question: who got quicker against the others over the season? The same pace without the kind of circuit, as a line through the season's dry races. It is reported if at most 4% of random orders have one as steep. The order of teams after each race is that of their recent average.
+
+- **Baseline:** normal variation between races. **Check:** the same two tests with random orders. And the recent average must predict the next race better than the average of the whole season so far, with a range above zero, because only then does recent form say something. Beside it: the direction in qualifying.
+- **On 2021 to 2023** it reported 8 of 30, against 1.2 by chance.
+
+**Set-up guess.** Question: did a team lean towards straight-line speed or towards grip in corners? Speed on the straights minus speed in slow and fast corners, both against the middle team and divided by their usual spread of 2018 to 2023 (3.3 and 3.7 km/h). Only laps on a clear road, at least 4 a team, in dry races. **It is always called a guess:** engines and the car itself make the same difference as a set-up.
+
+- **Check:** the order of the teams must agree with the order at the FIA's qualifying speed trap, with a range above zero (rank correlation, one figure a race). **Baselines:** no connection, and the order given by the team's usual guess so far. The same is reported for the slow corners: the time lost in the sector with the least full throttle against the sector with the most.
+- **On 2021 to 2023** the agreement was 0.28 (0.20 to 0.37) at the speed trap and 0.41 (0.32 to 0.48) for slow corners. The usual guess gave 0.12 and 0.34.
+
+**Reliability.** Question: how often do a team's cars stop? The published results name a cause up to 2023. For 2024 and 2025 they only say "Retired". So a stop is **mechanical only if the source names a part of the car**, a **crash** if the source names one or the race director noted a collision with this car within the last lap or two, and otherwise **"stopped, reason unknown"**. A car that did not start is not counted.
+
+- **The share** is of starts that ended early without a noted incident, this season so far and the one before, pulled towards the average of all teams as if there were 100 starts more. The two cars of a team end a race slightly alike (0.07), so they count for a little less than two.
+- **Baseline:** the average of all teams. **Check:** the log loss for every car of the next race must be lower than the baseline's, with a range above zero. If not, the page says that teams could not be told apart. Beside it: laps in the published results against our own count from the timing feed.
+- **Known before:** on 2021 to 2023 the gain was 0.001 (−0.002 to +0.004), so this check is expected to fail. The race director's notes find only 21 of the 152 crashes that are named up to 2023. So many of the stops with an unknown reason are crashes, and the share says "stopped", not "broke down".

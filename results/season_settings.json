@@ -1,0 +1,189 @@
+{
+ "chosen_on": "2019 to 2023",
+ "track_fit": {
+  "tried": [
+   {
+    "half": 2.0,
+    "pull": 3.0,
+    "fit": 0.2883,
+    "recent": 0.2853,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 2.0,
+    "pull": 10.0,
+    "fit": 0.2836,
+    "recent": 0.2853,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 2.0,
+    "pull": 30.0,
+    "fit": 0.2841,
+    "recent": 0.2853,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 2.0,
+    "pull": 100.0,
+    "fit": 0.2849,
+    "recent": 0.2853,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 4.0,
+    "pull": 3.0,
+    "fit": 0.2905,
+    "recent": 0.2825,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 4.0,
+    "pull": 10.0,
+    "fit": 0.2835,
+    "recent": 0.2825,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 4.0,
+    "pull": 30.0,
+    "fit": 0.2818,
+    "recent": 0.2825,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 4.0,
+    "pull": 100.0,
+    "fit": 0.2821,
+    "recent": 0.2825,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 8.0,
+    "pull": 3.0,
+    "fit": 0.2962,
+    "recent": 0.2844,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 8.0,
+    "pull": 10.0,
+    "fit": 0.2876,
+    "recent": 0.2844,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 8.0,
+    "pull": 30.0,
+    "fit": 0.2849,
+    "recent": 0.2844,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 8.0,
+    "pull": 100.0,
+    "fit": 0.2844,
+    "recent": 0.2844,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 100.0,
+    "pull": 3.0,
+    "fit": 0.3044,
+    "recent": 0.2886,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 100.0,
+    "pull": 10.0,
+    "fit": 0.2945,
+    "recent": 0.2886,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 100.0,
+    "pull": 30.0,
+    "fit": 0.2904,
+    "recent": 0.2886,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   },
+   {
+    "half": 100.0,
+    "pull": 100.0,
+    "fit": 0.289,
+    "recent": 0.2886,
+    "average": 0.2891,
+    "last": 0.3533,
+    "races": 79
+   }
+  ],
+  "used": {
+   "half": 4.0,
+   "pull": 30.0
+  }
+ },
+ "spread_kmh": {
+  "straight": 3.276,
+  "corner": 3.734
+ },
+ "reliability": {
+  "tried": [
+   {
+    "hold": 10,
+    "log_loss": 0.39903
+   },
+   {
+    "hold": 30,
+    "log_loss": 0.397
+   },
+   {
+    "hold": 100,
+    "log_loss": 0.39597
+   },
+   {
+    "hold": 300,
+    "log_loss": 0.39644
+   },
+   {
+    "hold": 1000,
+    "log_loss": 0.39707
+   },
+   {
+    "hold": 1000000.0,
+    "log_loss": 0.3975
+   }
+  ],
+  "used": 100,
+  "two_cars_alike": 0.07
+ }
+}

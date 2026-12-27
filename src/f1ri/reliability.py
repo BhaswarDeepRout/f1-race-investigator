@@ -1,0 +1,49 @@
+"""Reliability: how often a team's cars stopped before the end, counted by what a source says about it. Never a guess at a cause.
+
+The published results name a cause up to 2023. For 2024 and 2025 they only say "Retired", so a stop of those years is "reason unknown", unless the race director noted an incident.
+"""
+
+from scipy.stats import beta
+
+MECHANICAL = {
+    "battery", "brakes", "cooling system", "differential", "driveshaft", "electrical", "electronics", "engine", "exhaust", "front wing", "fuel leak", "fuel pressure", "fuel pump", "gearbox",
+    "hydraulics", "mechanical", "oil leak", "overheating", "power loss", "power unit", "radiator", "rear wing", "steering", "suspension", "transmission", "turbo", "tyre", "undertray", "vibrations",
+    "water leak", "water pressure", "water pump", "wheel", "wheel nut",
+}
+CRASH = {"accident", "collision", "collision damage", "damage", "debris", "spun off"}
+OTHER = {"illness", "out of fuel", "puncture"}  # named, but neither a part of the car that failed nor a crash
+ENDS = ("finished", "mechanical", "crash", "other", "unknown", "did not start")
+
+# One team under another name in the season before.
+SAME = {"AlphaTauri": "RB", "Racing Bulls": "RB", "Toro Rosso": "RB", "Alfa Romeo": "Sauber", "Alfa Romeo Racing": "Sauber", "Kick Sauber": "Sauber", "Racing Point": "Aston Martin",
+        "Force India": "Aston Martin", "Renault": "Alpine"}
+HOLD = 100  # starts: how strongly a team's share is pulled towards the field's. Chosen on 2019 to 2023
+PAIR = 0.07  # how alike the two cars of a team end the same race, measured on 2019 to 2023
+
+
+def kind(status: str, place: str, noted: bool) -> str:
+    """How a car's race ended, as far as a source says. `noted`: the race director's messages noted a collision, or a car forced off, with this car when it stopped."""
+    s = status.strip().lower()
+    if place == "W" or s in ("did not start", "withdrew", "did not qualify", "did not prequalify"):
+        return "did not start"
+    if s in MECHANICAL:
+        return "mechanical"
+    if s in CRASH:
+        return "crash"
+    if s in OTHER:
+        return "other"
+    if s.startswith("+") or s in ("finished", "lapped", "disqualified"):
+        return "finished"
+    return "crash" if noted else "unknown"
+
+
+def unexplained(end: str, noted: bool) -> bool:
+    """The car stopped and the race director noted no incident with it. The same rule for every season, because the published causes end with 2023."""
+    return end in ("mechanical", "crash", "other", "unknown") and not noted
+
+
+def share(k: int, n: int, prior: float, hold: float = HOLD, pair: float = PAIR) -> tuple[float, float, float]:
+    """A share pulled towards the field's, as if there were `hold` starts more, with its 95% range. Two cars of a team in one race count as less than two if they tend to end alike."""
+    few = 1 + max(0.0, pair)
+    a, b = k / few + hold * prior, (n - k) / few + hold * (1 - prior)
+    return float(a / (a + b)), float(beta.ppf(0.025, a, b)), float(beta.ppf(0.975, a, b))
