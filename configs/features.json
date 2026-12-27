@@ -174,14 +174,34 @@
   "name": "Track fit",
   "group": "Constructors",
   "starts_with": "Regression",
-  "checked_against": "Last race's result"
+  "checked_against": "Last race's result",
+  "id": "fit",
+  "path": "constructors/fit",
+  "question": "Which team will this circuit suit?",
+  "least": "Three dry races of the season before this one, and an older race at the circuit. For the check, a dry race.",
+  "check": "On {firaces} unseen dry races, the expected pace misses a team's race pace by {fipage}% of a lap, against {filast}% for last race's result and {fiaverage}% for the average of the season so far. It clearly beats the last race{fiavg}. The kind of circuit, which was the idea of this page, {ficircuit}.",
+  "weakness": "Ten teams and some 20 races a season are too few to learn what each car likes. So the page shows how the circuits differ, but the expected order is mostly the order of the season so far.",
+  "related": [
+   "development",
+   "strengths"
+  ]
  },
  {
   "n": 12,
   "name": "Upgrade tracker",
   "group": "Constructors",
   "starts_with": "Change over time",
-  "checked_against": "Normal race-to-race variation"
+  "checked_against": "Normal race-to-race variation",
+  "id": "upgrades",
+  "path": "constructors/upgrades",
+  "question": "Did a team's pace change, and after which race?",
+  "least": "Twelve dry races of a season, with four on each side of a change.",
+  "check": "In 2024 and 2025, ten teams each, {upfound} of {upteams} team seasons have a change that stands out. With the same races in random order it would be {upchance}. A team is wrongly named in {upshare}% of random orders, and the limit is 5%. {upsame} of the {upfound} go the same way in qualifying, but that is too few to tell. After weekends with three or more kinds of new part, pace against the others changed by {upbig}% over three races, and after weekends without any by {upnone}%: no difference could be shown.",
+  "weakness": "It says after which race pace changed, not why. The others change too, a gain spread over many races looks like a step or like nothing, and the race it names can be one or two off.",
+  "related": [
+   "development",
+   "fit"
+  ]
  },
  {
   "n": 13,
@@ -205,7 +225,17 @@
   "name": "Reliability",
   "group": "Constructors",
   "starts_with": "Counts with ranges",
-  "checked_against": "Field average"
+  "checked_against": "Field average",
+  "id": "reliability",
+  "path": "constructors/reliability",
+  "question": "How often do a team's cars stop before the end?",
+  "least": "One race of this season or the one before. A cause is only given if a source names it.",
+  "check": "For {rtstarts} starts in {rtraces} unseen races, a team's own record predicts who stops no better than the average of all teams (log loss {rtteam} against {rtfield}, 95% range of the gain {rtlow} to {rthigh}). Our own count of laps agrees with the published one for {rtsame} of {rtall} cars.",
+  "weakness": "The results of 2024 and 2025 give no cause, and the race director's messages name only few crashes. So \"stopped, reason unknown\" holds crashes and failures together, and no team can be called more reliable than another.",
+  "related": [
+   "replay",
+   "pits"
+  ]
  },
  {
   "n": 15,
@@ -403,14 +433,34 @@
   "name": "Set-up guess",
   "group": "Constructors",
   "starts_with": "Calculation",
-  "checked_against": "Speed trap and slow-corner order"
+  "checked_against": "Speed trap and slow-corner order",
+  "id": "setup",
+  "path": "constructors/setup",
+  "question": "Did a team lean towards straight-line speed or grip in corners?",
+  "least": "Four laps on a clear road by a team, in a dry race.",
+  "check": "The order of the guess agrees with the official speed trap in qualifying, which the page never uses, with a rank correlation of {sutrap} in {suraces} unseen races (95% range {sulow} to {suhigh}; 1 is the same order, 0 is chance). A team's usual guess reaches {suusual}. For the twistiest sector of the lap it is {suslow}.",
+  "weakness": "The agreement is weak: it is right about the direction more often than chance, not about each team. Engine, drag and grip of the car itself look the same as a set-up.",
+  "related": [
+   "strengths",
+   "fit"
+  ]
  },
  {
   "n": 29,
   "name": "Development race",
   "group": "Constructors",
   "starts_with": "Change over time",
-  "checked_against": "Normal race-to-race variation"
+  "checked_against": "Normal race-to-race variation",
+  "id": "development",
+  "path": "constructors/development",
+  "question": "Who got quicker against the others over a season?",
+  "least": "Twelve dry races of a season.",
+  "check": "In 2024 and 2025, ten teams each, {defound} of {deteams} team seasons have a clear trend. With the same races in random order it would be {dechance}, and a team is wrongly named in {deshare}% of random orders (limit 5%). But recent form does not predict the next race better than the average of the season so far: it misses by {derecent}% of a lap against {deaverage}% on {deraces} unseen races (95% range of the gain {delow} to {dehigh}).",
+  "weakness": "Most teams move less over a season than from one race to the next, so the order after each race is mostly noise. Everything is against the middle team, which changes too.",
+  "related": [
+   "upgrades",
+   "fit"
+  ]
  },
  {
   "n": 30,

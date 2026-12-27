@@ -636,3 +636,27 @@ Seasons 2018 to 2023 were used to build and choose. **Unseen: the races of 2024 
 - **The share** is of starts that ended early without a noted incident, this season so far and the one before, pulled towards the average of all teams as if there were 100 starts more. The two cars of a team end a race slightly alike (0.07), so they count for a little less than two.
 - **Baseline:** the average of all teams. **Check:** the log loss for every car of the next race must be lower than the baseline's, with a range above zero. If not, the page says that teams could not be told apart. Beside it: laps in the published results against our own count from the timing feed.
 - **Known before:** on 2021 to 2023 the gain was 0.001 (−0.002 to +0.004), so this check is expected to fail. The race director's notes find only 21 of the 152 crashes that are named up to 2023. So many of the stops with an unknown reason are crashes, and the share says "stopped", not "broke down".
+
+### 2026-12-27, Milestone 5, batch 6: results, and what was changed after the first checks
+
+All on 2024 and 2025. "Unseen" leaves out the three races of the app, which are reported alone. Scores are of exactly what each page runs.
+
+| Feature | Unseen races | Baseline | Result |
+| --- | --- | --- | --- |
+| Track fit | misses a team's pace by 0.261% of a lap in 35 dry races | last race 0.343%, season so far 0.266% | beats the last race (gain 0.083, 0.053 to 0.113), not the season so far (0.005, −0.001 to 0.012): **fails** |
+| Upgrade tracker | 4 of 20 team seasons have a change | 0.8 by chance; wrongly named in 3.8% of random orders | holds the 5% limit, but 4 cases are **too few to tell** |
+| Development race | 3 of 20 team seasons have a trend; recent form misses the next race by 0.261% | 0.8 by chance, 3.9%; season so far 0.266% | trends hold the limit, recent form does not beat the average: **fails** |
+| Set-up guess | order agrees with the speed trap at 0.31 (0.23 to 0.40) in 42 races | usual guess 0.02 | holds, but the agreement is weak |
+| Reliability | log loss 0.308 for 894 starts in 45 races | average of all teams 0.310 | gain 0.002 (−0.003 to 0.006): **fails**, as expected |
+
+- **The kind of circuit made the forecast worse** by 0.005% (0.001 to 0.010). By the rule written before, the page uses the recent average without it, and says so.
+- **Upgrades use whole seasons,** so the app's races are in them. Without these races there are 5 changes instead of 4, and 2 trends instead of 3. All 4 changes and all 3 trends go the same way in qualifying, which is too few to tell. After weekends with at least 3 different new parts, pace changed by −0.04% over three races, and after weekends without any by −0.02%; the difference is −0.02% (−0.11 to 0.07).
+- **Slow corners:** the set-up guess agrees at 0.33 (0.21 to 0.44), but this is not clearly better than the team's usual guess (gain 0.10, −0.02 to 0.23).
+
+**Changed after a check had been run:**
+
+- **The speed trap was read from another source.** The first check of the set-up guess gave 0.03 (−0.12 to 0.18) on the unseen races, against 0.28 on 2021 to 2023. The cause was in the check and not in the guess: in our copy of the FIA's qualifying documents, the speed trap table of 18 races of 2024 and of Canada 2023 holds speeds from other measuring points. At Abu Dhabi 2024 one car had its speed at the first intermediate point, another at the finish line. The rule for a wrong table is that fewer than 80% of its speeds match the timing feed within 1 km/h, and it does not look at the guess. In the other 161 races, all 2,805 speeds match. So the
+  speed trap now comes from the timing feed, for every race and season. On 2021 to 2023 the agreement is then 0.30 (0.22 to 0.38). The page still never reads it. The first result is kept in `results/setup_check_first.json`, the comparison in `results/season_sources.json`.
+- **The guess itself was not changed.** The new source made the result better, so it deserves suspicion: it was chosen after the first result had been seen.
+- **A team with two names.** RB is called Racing Bulls in the presentation documents, so its parts of 2024 were not counted. The difference after big weekends was −0.006% and is −0.019% now. Neither shows anything.
+- **Disqualified cars** were counted as having finished. They now have their own name and are still not stops. The score did not change.

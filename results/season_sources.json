@@ -1,0 +1,36 @@
+{
+ "speed_trap": {
+  "races": 161,
+  "not_readable": [
+   "2023/canadian-grand-prix",
+   "2024/abu-dhabi-grand-prix",
+   "2024/austrian-grand-prix",
+   "2024/azerbaijan-grand-prix",
+   "2024/belgian-grand-prix",
+   "2024/british-grand-prix",
+   "2024/canadian-grand-prix",
+   "2024/dutch-grand-prix",
+   "2024/emilia-romagna-grand-prix",
+   "2024/hungarian-grand-prix",
+   "2024/las-vegas-grand-prix",
+   "2024/mexico-city-grand-prix",
+   "2024/miami-grand-prix",
+   "2024/monaco-grand-prix",
+   "2024/qatar-grand-prix",
+   "2024/sao-paulo-grand-prix",
+   "2024/singapore-grand-prix",
+   "2024/spanish-grand-prix",
+   "2024/united-states-grand-prix"
+  ],
+  "same": 2805,
+  "all": 2805
+ },
+ "lap_times": {
+  "races": 166,
+  "not_readable": [
+   "2023/canadian-grand-prix"
+  ],
+  "same": 3240,
+  "all": 3244
+ }
+}

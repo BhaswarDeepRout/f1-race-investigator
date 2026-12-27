@@ -76,8 +76,12 @@ def fit():
 
     q = d[unseen(d)]
     r = per_race(q, m)
-    write("fit", dict(races=len(r), forecasts=len(q), **one(q), better_than_last=ranged(r.miss_last - r.miss_fit), better_than_average=ranged(r.miss_average - r.miss_fit),
-                      circuit_helps=ranged(r.miss_recent - r.miss_fit, 4), app_races={k: one(x) if len(x) else None for k, (y, e) in APP.items() for x in [d[(d.year == y) & (d.event == e)]]}))
+    helps = ranged(r.miss_recent - r.miss_fit, 4)
+    page = r.miss_fit if helps["low"] > 0 else r.miss_recent  # the page uses the circuit only if it helped
+    write("fit", dict(races=len(r), forecasts=len(q), **one(q), page="fit" if helps["low"] > 0 else "recent",
+                      page_better_than_last=ranged(r.miss_last - page), page_better_than_average=ranged(r.miss_average - page, 4),
+                      better_than_last=ranged(r.miss_last - r.miss_fit), better_than_average=ranged(r.miss_average - r.miss_fit),
+                      circuit_helps=helps, app_races={k: one(x) if len(x) else None for k, (y, e) in APP.items() for x in [d[(d.year == y) & (d.event == e)]]}))
 
 
 # --- Upgrade tracker and development race ---
@@ -148,7 +152,7 @@ def big_packages(done):
             m = m.sort_values("date")
             v = m.v.to_numpy(float)
             for i in range(3, len(m) - 2):
-                said = parts.get(f"{y}/{m.event.iloc[i]}", {}).get("teams", {}).get(team)
+                said = parts.get(f"{y}/{m.event.iloc[i]}", {}).get("teams", {}).get({"RB": "Racing Bulls"}.get(team, team))
                 if said is not None and (len(set(said)) >= 3 or not said):
                     out.append(dict(year=y, event=m.event.iloc[i], big=bool(said), change=v[i : i + 3].mean() - v[i - 3 : i].mean()))
     d = pd.DataFrame(out)

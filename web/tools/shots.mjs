@@ -4,7 +4,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const OUT = join(homedir(), "f1data", "preview", "milestone5-batch5"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
+const OUT = join(homedir(), "f1data", "preview", "milestone5-batch6"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" }), problems = [];
 const sizes = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
@@ -16,7 +16,7 @@ async function open(size, hash, race) {
   page.on("console", (m) => m.type() === "error" && problems.push(`${size} ${hash}: ${m.text()}`));
   page.on("pageerror", (e) => problems.push(`${size} ${hash}: ${e.message}`));
   await page.goto(URL + hash);
-  await page.waitForSelector("canvas, .paces, .feature .stints, .feature .graph");
+  await page.waitForSelector("canvas, .paces, .feature .stints, .feature .graph, .feature .morph");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
   return page;
@@ -100,7 +100,8 @@ for (const [name, id, a, b] of [["norris-piastri", "2024-sao-paulo", "NOR", "PIA
   }
 }]);
 // The feature pages, each on one of the three races, whole page and first screen.
-const FEATURES = [["racecraft", "drivers/racecraft/2025-abu-dhabi?d=HAM", null], ["overtake", "races/overtake/2025-abu-dhabi?d=HAM", null], ["following", "constructors/following/2025-abu-dhabi", null], ["safety", "races/safety/2024-sao-paulo?d=VER", "Before"], ["turning", "races/turning/2024-sao-paulo", null],
+const FEATURES = [["fit", "constructors/fit/2025-monaco", "In the race"], ["upgrades", "constructors/upgrades/2024-sao-paulo?t=Mercedes", null], ["development", "constructors/development/2024-sao-paulo?t=Red Bull Racing", "Play the season"], ["setup", "constructors/setup/2025-abu-dhabi", "Usual this season"], ["reliability", "constructors/reliability/2025-monaco?t=Aston Martin", null],
+  ["racecraft", "drivers/racecraft/2025-abu-dhabi?d=HAM", null], ["overtake", "races/overtake/2025-abu-dhabi?d=HAM", null], ["following", "constructors/following/2025-abu-dhabi", null], ["safety", "races/safety/2024-sao-paulo?d=VER", "Before"], ["turning", "races/turning/2024-sao-paulo", null],
   ["fingerprint", "drivers/fingerprint/2025-abu-dhabi?d=NOR", null], ["similar", "drivers/similar/2025-abu-dhabi?d=LEC", null], ["perfect", "drivers/perfect/2025-monaco?d=PIA", "Race"], ["progress", "drivers/progress/2025-abu-dhabi?d=HAM", null], ["pressure", "drivers/pressure/2025-monaco?d=ALO", "The last 10 laps"],
   ["stewards", "incidents/stewards/2024-sao-paulo", "Penalty"], ["consistency", "incidents/consistency/2025-monaco", null], ["slow", "incidents/slow/2025-abu-dhabi?d=NOR&lap=18", "Find out step by step"], ["mistakes", "incidents/mistakes/2024-sao-paulo", null], ["limits", "incidents/limits/2025-monaco", "Turn 1"],
   ["teammates", "drivers/teammates/2025-abu-dhabi?d=NOR", null], ["strengths", "constructors/strengths/2025-monaco?", "Medium corners"], ["pace", "drivers/pace/2024-sao-paulo", "Take them out one by one"], ["ghost", "drivers/ghost/2025-monaco?d=NOR&vs=then LEC", "Start both"], ["replay-words", "replay/2024-sao-paulo?lap=45&d=OCO", "Play"],

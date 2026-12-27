@@ -1,0 +1,56 @@
+{
+ "races": 35,
+ "miss_percent": {
+  "recent": 0.261,
+  "average": 0.266
+ },
+ "better_than_average": {
+  "value": 0.0052,
+  "low": -0.0011,
+  "high": 0.0118
+ },
+ "teams": 20,
+ "reported": 3,
+ "by_chance": 0.8,
+ "shuffled_share": 0.039,
+ "as_many_by_chance": 0.048,
+ "same_way_in_qualifying": 3,
+ "without_the_app_races": 2,
+ "found": [
+  {
+   "year": 2024,
+   "team": "Aston Martin",
+   "event": null,
+   "percent": 0.43,
+   "qualifying": 0.38,
+   "p": 0.017
+  },
+  {
+   "year": 2024,
+   "team": "Red Bull Racing",
+   "event": null,
+   "percent": 0.72,
+   "qualifying": 0.4,
+   "p": 0.0005
+  },
+  {
+   "year": 2025,
+   "team": "Kick Sauber",
+   "event": null,
+   "percent": -0.5,
+   "qualifying": -0.25,
+   "p": 0.022
+  }
+ ],
+ "app_races": {
+  "2024-sao-paulo": null,
+  "2025-abu-dhabi": {
+   "recent": 0.231,
+   "average": 0.212
+  },
+  "2025-monaco": {
+   "recent": 0.594,
+   "average": 0.585
+  }
+ }
+}

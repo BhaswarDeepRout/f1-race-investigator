@@ -103,6 +103,22 @@ def fia_qualifying(laps, names):
     return pd.DataFrame(times), pd.DataFrame(trap)
 
 
+def compare(times, read, best):
+    """The FIA's documents against the timing feed. A document that was not read well in our source is left out; the speed trap comes from the feed, which has it for every race."""
+    keys = ["year", "event", "drv"]
+    speed, lap = read.merge(best[[*keys, "kmh"]], on=keys, suffixes=("", "_feed")), times.groupby(keys).time.min().reset_index().merge(best[[*keys, "time"]], on=keys, suffixes=("", "_feed"))
+    speed["same"], lap["same"] = (speed.kmh - speed.kmh_feed).abs() <= 1, (lap.time - lap.time_feed).abs() <= 1
+    good = [d.groupby(["year", "event"]).same.mean() for d in (speed, lap)]
+    bad = [sorted(f"{y}/{e}" for y, e in x[x < 0.8].index) for x in good]
+    out = {}
+    for name, d, races, lost in (("speed_trap", speed, good[0], bad[0]), ("lap_times", lap, good[1], bad[1])):
+        ok = d[[f"{y}/{e}" not in lost for y, e in zip(d.year, d.event)]]
+        out[name] = dict(races=len(races), not_readable=lost, same=int(ok.same.sum()), all=len(ok))
+    (g.ROOT / "results" / "season_sources.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print({k: {a: b for a, b in v.items() if a != "not_readable"} | dict(not_readable=len(v["not_readable"])) for k, v in out.items()})
+    return times[[f"{y}/{e}" not in bad[1] for y, e in zip(times.year, times.event)]].reset_index(drop=True), best[[*keys, "team", "kmh"]].dropna().reset_index(drop=True)
+
+
 def cars(laps):
     """Every car of every race with what a source says about its end. Results from Jolpica, notes of contact from the race director's messages."""
     notes = pd.read_parquet(g.DATA / "tables" / "rcm.parquet")
@@ -141,14 +157,16 @@ def family_names():
 
 
 def sectors(y):
-    """Official sector times of each car's best lap in qualifying, from the timing feed."""
+    """From the timing feed of qualifying: official sector times of each car's best lap, and its best lap time and highest speed at the speed trap."""
     tree, out = g.tree(str(y)), []
     where = {t.event_key(y, p.split("/")[0]): p for p in tree if p.endswith("/Qualifying/session_laptimes.json")}
     raw = tel.read_json(str(y), tree, list(where.values()))
     for e, p in where.items():
-        d = pd.DataFrame({k: raw[p][k] for k in ("drv", "team", "time", "s1", "s2", "s3")})
-        d[["time", "s1", "s2", "s3"]] = d[["time", "s1", "s2", "s3"]].apply(pd.to_numeric, errors="coerce")
-        d = d.dropna()
+        d = pd.DataFrame({k: raw[p][k] for k in ("drv", "team", "time", "s1", "s2", "s3", "vst")})
+        d[["time", "s1", "s2", "s3", "vst"]] = d[["time", "s1", "s2", "s3", "vst"]].apply(pd.to_numeric, errors="coerce")
+        top = d.groupby("drv").vst.max()
+        d = d.dropna(subset=["time", "s1", "s2", "s3"])
+        d["kmh"] = d.drv.map(top)
         out.append(d.loc[d.groupby("drv").time.idxmin()].assign(year=y, event=e))
     return pd.concat(out)
 
@@ -167,7 +185,8 @@ if __name__ == "__main__":
         best = pd.concat(ex.map(sectors, range(2018, 2026)), ignore_index=True)
     circuits, telemetry = pd.DataFrame([c for c, _ in seen if c]), pd.DataFrame([r for _, x in seen for r in x])
     best = best[[k in date for k in zip(best.year, best.event)]].reset_index(drop=True)
-    times, trap = fia_qualifying(laps, family_names())
+    times, read = fia_qualifying(laps, family_names())
+    times, trap = compare(times, read, best)
     for name, d in dict(pace=pace, circuits=circuits, telemetry=telemetry, qualifying=times, trap=trap, sectors=best, cars=cars(laps)).items():
         d["date"] = [date.get(k) or own for k, own in zip(zip(d.year, d.event), d.get("date", [None] * len(d)))]
         assert d.date.notna().all(), name

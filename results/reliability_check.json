@@ -1,0 +1,50 @@
+{
+ "races": 45,
+ "starts": 894,
+ "stops": 82,
+ "log_loss": {
+  "team": 0.308,
+  "field": 0.3097
+ },
+ "better_than_field": {
+  "value": 0.0016,
+  "low": -0.0029,
+  "high": 0.0059
+ },
+ "ends": {
+  "finished": 846,
+  "unknown": 86,
+  "crash": 12,
+  "disqualified": 8,
+  "did not start": 6
+ },
+ "laps_agree": {
+  "same": 947,
+  "all": 952
+ },
+ "notes_and_causes": {
+  "noted": 22,
+  "of_them_crash": 21,
+  "crashes": 152
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "expected": 1.7,
+   "by_field": 1.7,
+   "stopped": 2,
+   "starts": 18
+  },
+  "2025-abu-dhabi": {
+   "expected": 1.8,
+   "by_field": 1.8,
+   "stopped": 0,
+   "starts": 20
+  },
+  "2025-monaco": {
+   "expected": 1.8,
+   "by_field": 1.8,
+   "stopped": 2,
+   "starts": 20
+  }
+ }
+}

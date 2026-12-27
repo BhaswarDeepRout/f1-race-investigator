@@ -12,7 +12,7 @@ MECHANICAL = {
 }
 CRASH = {"accident", "collision", "collision damage", "damage", "debris", "spun off"}
 OTHER = {"illness", "out of fuel", "puncture"}  # named, but neither a part of the car that failed nor a crash
-ENDS = ("finished", "mechanical", "crash", "other", "unknown", "did not start")
+ENDS = ("finished", "mechanical", "crash", "other", "unknown", "disqualified", "did not start")
 
 # One team under another name in the season before.
 SAME = {"AlphaTauri": "RB", "Racing Bulls": "RB", "Toro Rosso": "RB", "Alfa Romeo": "Sauber", "Alfa Romeo Racing": "Sauber", "Kick Sauber": "Sauber", "Racing Point": "Aston Martin",
@@ -32,7 +32,9 @@ def kind(status: str, place: str, noted: bool) -> str:
         return "crash"
     if s in OTHER:
         return "other"
-    if s.startswith("+") or s in ("finished", "lapped", "disqualified"):
+    if s == "disqualified":
+        return "disqualified"  # not a stop: the car did not fail and did not crash
+    if s.startswith("+") or s in ("finished", "lapped"):
         return "finished"
     return "crash" if noted else "unknown"
 

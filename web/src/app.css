@@ -747,3 +747,50 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { :root:not([data-motion="on"]) * { transition: none !important; animation: none !important; } }
 :root[data-motion="off"] * { transition: none !important; animation: none !important; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+
+/* Batch 6: how teams change from race to race */
+.morph { display: block; width: 100%; height: 400px; }
+.where { font-weight: 700; color: #fff; }
+.speeds.three { grid-template-columns: repeat(3, 1fr); }
+.year { margin-top: 18px; }
+.year .up { z-index: 1; }
+.drawn { position: absolute; inset: 0; animation: draw 1.6s cubic-bezier(0.4, 0, 0.4, 1) both; }
+.drawn.waits { animation: draw-waits 2.8s cubic-bezier(0.4, 0, 0.4, 1) both; }
+.drawn svg { background: none; }
+.drawn i { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; }
+@keyframes draw { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
+@keyframes draw-waits { from { clip-path: inset(-10px 100% -10px 0); } 38%, 62% { clip-path: inset(-10px var(--at) -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
+.year > em { position: absolute; bottom: 0; width: 10px; height: 10px; margin-left: -5px; background: #f7f5f4; }
+.days button { position: absolute; top: 0; height: 100%; transform: translateX(-50%); }
+.days button:hover { background: rgba(255, 255, 255, 0.06); }
+.picked { margin: 14px 0 0; padding: 12px 16px; background: var(--panel2); font-weight: 600; }
+.picked.with-steps { display: flex; align-items: center; gap: 8px; }
+.picked.with-steps span { margin-left: 8px; }
+.step { width: 44px; height: 44px; flex: none; font-size: 24px; font-weight: 700; line-height: 1; text-align: center; background: #2c2c32; }
+.step:disabled { opacity: 0.35; }
+.stage .gapline.lap-slider { margin: 6px 0 0; }
+.step:hover:enabled { background: var(--red); }
+.bars > .who { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0; padding: 0; }
+.lean .ends { display: flex; justify-content: space-between; margin: 16px 66px 6px 10px; font-size: 14px; font-weight: 700; color: #cfccce; }
+.lean li button { grid-template-columns: 1fr 52px; }
+.scale { position: relative; height: 100%; background: linear-gradient(#5c5b63, #5c5b63) no-repeat center / 1px 100%, linear-gradient(#36363d, #36363d) no-repeat center / 100% 2px; }
+.scale > span { position: absolute; top: 8px; transform: translateX(-50%); transition: left 0.9s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.shares button { width: 100%; height: 40px; display: grid; grid-template-columns: 74px 1fr 48px; gap: 14px; align-items: center; padding: 0 12px 0 10px; }
+.shares button:hover { background: var(--panel2); }
+.shares button[aria-pressed="true"] { background: var(--red); }
+.shares button:focus-visible { outline-offset: -3px; }
+.shares b { text-align: right; font-weight: 800; font-stretch: 85%; font-size: 17px; }
+.range { position: relative; height: 100%; }
+.range i { position: absolute; top: 17px; height: 6px; background: #6a6972; }
+.range em { position: absolute; top: 13px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; }
+.range u { position: absolute; top: 6px; bottom: 6px; width: 1px; background: #cfccce; }
+.shares [aria-pressed="true"] .range i { background: #fff; opacity: 0.6; }
+.bars .far li button { grid-template-columns: 26px 46px 1fr 62px; }
+.far .axis i { transition: width 1.6s cubic-bezier(0.3, 0.5, 0.4, 1); }
+.bars .cta { margin-top: 18px; }
+@media (max-width: 720px) {
+  .morph { height: 220px; }
+  .speeds.three { grid-template-columns: repeat(3, 1fr); }
+  .speeds.three div { padding: 10px; }
+  .drawn i { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+}

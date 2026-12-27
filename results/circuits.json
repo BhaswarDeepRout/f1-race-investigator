@@ -336,5 +336,31 @@
   ],
   "worst_corner_m":1.5,
   "difference_%":-1.92
+ },
+ {
+  "id":"2024-mexico-city",
+  "laps":40,
+  "outline_m":4245,
+  "official_m":4304,
+  "official_from":2023,
+  "corners":17,
+  "corners_left_out":[
+
+  ],
+  "worst_corner_m":0.3,
+  "difference_%":-1.37
+ },
+ {
+  "id":"2025-emilia-romagna",
+  "laps":40,
+  "outline_m":4868,
+  "official_m":4909,
+  "official_from":2025,
+  "corners":19,
+  "corners_left_out":[
+
+  ],
+  "worst_corner_m":3.7,
+  "difference_%":-0.84
  }
 ]

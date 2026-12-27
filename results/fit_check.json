@@ -1,0 +1,73 @@
+{
+ "races": 35,
+ "forecasts": 348,
+ "miss_percent": {
+  "fit": 0.266,
+  "recent": 0.261,
+  "average": 0.266,
+  "last": 0.343
+ },
+ "places_off": {
+  "fit": 1.27,
+  "recent": 1.25,
+  "average": 1.31,
+  "last": 1.48
+ },
+ "page": "recent",
+ "page_better_than_last": {
+  "value": 0.083,
+  "low": 0.053,
+  "high": 0.113
+ },
+ "page_better_than_average": {
+  "value": 0.0052,
+  "low": -0.0011,
+  "high": 0.0118
+ },
+ "better_than_last": {
+  "value": 0.077,
+  "low": 0.046,
+  "high": 0.109
+ },
+ "better_than_average": {
+  "value": 0.0,
+  "low": -0.007,
+  "high": 0.007
+ },
+ "circuit_helps": {
+  "value": -0.0052,
+  "low": -0.0095,
+  "high": -0.001
+ },
+ "app_races": {
+  "2024-sao-paulo": null,
+  "2025-abu-dhabi": {
+   "miss_percent": {
+    "fit": 0.234,
+    "recent": 0.231,
+    "average": 0.212,
+    "last": 0.384
+   },
+   "places_off": {
+    "fit": 1.6,
+    "recent": 1.6,
+    "average": 1.4,
+    "last": 2.2
+   }
+  },
+  "2025-monaco": {
+   "miss_percent": {
+    "fit": 0.616,
+    "recent": 0.594,
+    "average": 0.585,
+    "last": 0.563
+   },
+   "places_off": {
+    "fit": 1.8,
+    "recent": 1.8,
+    "average": 1.8,
+    "last": 1.8
+   }
+  }
+ }
+}

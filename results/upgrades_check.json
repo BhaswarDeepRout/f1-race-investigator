@@ -1,0 +1,63 @@
+{
+ "teams": 20,
+ "reported": 4,
+ "by_chance": 0.8,
+ "shuffled_share": 0.0382,
+ "as_many_by_chance": 0.004,
+ "same_way_in_qualifying": 4,
+ "without_the_app_races": 5,
+ "found": [
+  {
+   "year": 2024,
+   "team": "Aston Martin",
+   "event": "miami-grand-prix",
+   "percent": 0.4,
+   "qualifying": 0.31,
+   "p": 0.003
+  },
+  {
+   "year": 2024,
+   "team": "Mercedes",
+   "event": "emilia-romagna-grand-prix",
+   "percent": -0.37,
+   "qualifying": -0.23,
+   "p": 0.007
+  },
+  {
+   "year": 2024,
+   "team": "Red Bull Racing",
+   "event": "italian-grand-prix",
+   "percent": 0.4,
+   "qualifying": 0.19,
+   "p": 0.019
+  },
+  {
+   "year": 2025,
+   "team": "Kick Sauber",
+   "event": "monaco-grand-prix",
+   "percent": -0.43,
+   "qualifying": -0.27,
+   "p": 0.0205
+  }
+ ],
+ "declared": {
+  "races": 21,
+  "big": 88,
+  "none": 124,
+  "change": {
+   "value": -0.036,
+   "low": -0.123,
+   "high": 0.062
+  },
+  "without": {
+   "value": -0.016,
+   "low": -0.106,
+   "high": 0.064
+  },
+  "difference": {
+   "value": -0.019,
+   "low": -0.111,
+   "high": 0.071
+  }
+ }
+}

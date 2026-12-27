@@ -90,11 +90,15 @@ def addresses(year, event, title):
             f"{base}/sites/default/files/decision-document/{urllib.parse.quote(plain)}.pdf"]
 
 
-def find_links():
+def needed():
     x, need = cases(), set()
     for _, year, key in app():
         near = similar_of(x, year, key)
         need |= set(x[x.weekend == f"{year} {key}"].doc_path.dropna()) | {p for q in near.values() for p in q.doc_path.dropna()}
+    return need
+
+
+def find_links(need):
     known = json.loads(LINKS.read_text(encoding="utf-8")) if LINKS.exists() else {}
     need -= set(known)
     tree = g.tree("DDocs")
@@ -103,7 +107,7 @@ def find_links():
     titles = {d["f"].replace("\\", "/"): d["t"] for _, b in g.read_many("DDocs", lists) for d in json.loads(b)}
 
     def one(path):
-        pdf = path.replace("extracted/", "documents/").replace(".json", ".pdf")
+        pdf = path.replace("extracted/", "documents/").rsplit(".", 1)[0] + ".pdf"
         year, event = path.split("/")[1:3]
         title = titles.get(pdf)
         words = " ".join(w.capitalize() for w in event.split("-"))
@@ -192,7 +196,7 @@ def slow_and_mistakes(race):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["links"]:
-        find_links()
+        find_links(needed())
         sys.exit()
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet", columns=["year", "event", "drv", "dNum"]).drop_duplicates()
     numbers = {k: {int(a): b for a, b in zip(q.dNum, q.drv)} for k, q in laps.groupby(["year", "event"])}

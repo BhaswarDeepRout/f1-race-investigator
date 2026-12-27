@@ -1,0 +1,71 @@
+{
+ "speed_trap": {
+  "races": 36,
+  "order_agrees": {
+   "value": 0.03,
+   "low": -0.12,
+   "high": 0.18
+  },
+  "races_with_usual": 29,
+  "usual_order_agrees": {
+   "value": -0.13,
+   "low": -0.29,
+   "high": 0.03
+  },
+  "better_than_usual": {
+   "value": 0.1,
+   "low": -0.05,
+   "high": 0.25
+  },
+  "change_races": 29,
+  "change_agrees": {
+   "value": -0.06,
+   "low": -0.19,
+   "high": 0.07
+  },
+  "app_races": {
+   "2024-sao-paulo": null,
+   "2025-abu-dhabi": null,
+   "2025-monaco": {
+    "order": 0.29,
+    "change": -0.61
+   }
+  }
+ },
+ "slow_corners": {
+  "races": 42,
+  "order_agrees": {
+   "value": 0.33,
+   "low": 0.21,
+   "high": 0.44
+  },
+  "races_with_usual": 34,
+  "usual_order_agrees": {
+   "value": 0.23,
+   "low": 0.09,
+   "high": 0.36
+  },
+  "better_than_usual": {
+   "value": 0.1,
+   "low": -0.02,
+   "high": 0.23
+  },
+  "change_races": 34,
+  "change_agrees": {
+   "value": 0.17,
+   "low": 0.06,
+   "high": 0.28
+  },
+  "app_races": {
+   "2024-sao-paulo": null,
+   "2025-abu-dhabi": {
+    "order": 0.6,
+    "change": 0.52
+   },
+   "2025-monaco": {
+    "order": 0.32,
+    "change": 0.0
+   }
+  }
+ }
+}

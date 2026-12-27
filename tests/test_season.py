@@ -29,12 +29,14 @@ def page(race, name):
 
 def season(levels, year=2023):
     """Team -> one level a race, as a table."""
-    return pd.DataFrame([dict(year=year, event=f"r{i}", date=f"{year}-{i + 1:02d}-01", team=t, v=float(x)) for t, v in levels.items() for i, x in enumerate(v)]).sort_values(["date", "team"], ignore_index=True)
+    return pd.DataFrame([dict(year=year, event=f"r{i}", date=f"{year}-{i + 1:02d}-01", team=t, v=float(x)) for t, v in levels.items() for i, x in enumerate(v)]
+                        ).sort_values(["date", "team"], ignore_index=True)
 
 
 def circuits(n, year=2023, seed=0):
     rng = np.random.default_rng(seed)
-    return pd.DataFrame([dict(year=y, event=f"r{i}", date=f"{y}-{i + 1:02d}-01", full=rng.normal(0.6, 0.1), slow=rng.normal(0.2, 0.05), fast=rng.normal(0.1, 0.03)) for y in (year - 1, year) for i in range(n)])
+    return pd.DataFrame([dict(year=y, event=f"r{i}", date=f"{y}-{i + 1:02d}-01", full=rng.normal(0.6, 0.1), slow=rng.normal(0.2, 0.05), fast=rng.normal(0.1, 0.03))
+                         for y in (year - 1, year) for i in range(n)])
 
 
 # --- Pace against the others ---
@@ -150,15 +152,16 @@ def test_the_set_up_page_never_reads_a_speed_trap_or_a_sector_time():
 
 @pytest.mark.parametrize("status, place, noted, end", [
     ("Finished", "1", False, "finished"), ("+2 Laps", "15", True, "finished"), ("Lapped", "12", False, "finished"), ("Engine", "R", False, "mechanical"), ("Power Unit", "R", False, "mechanical"),
-    ("Collision", "R", False, "crash"), ("Retired", "R", False, "unknown"), ("Retired", "R", True, "crash"), ("Did not start", "W", False, "did not start"), ("Driveshaft", "W", False, "did not start"),
-    ("Puncture", "R", False, "other"), ("Disqualified", "D", False, "finished"), ("Something new", "R", False, "unknown")])
+    ("Collision", "R", False, "crash"), ("Retired", "R", False, "unknown"), ("Retired", "R", True, "crash"), ("Did not start", "W", False, "did not start"),
+    ("Driveshaft", "W", False, "did not start"),
+    ("Puncture", "R", False, "other"), ("Disqualified", "D", False, "disqualified"), ("Something new", "R", False, "unknown")])
 def test_a_cause_is_only_named_when_a_source_names_it(status, place, noted, end):
     assert Y.kind(status, place, noted) == end
 
 
 def test_no_stop_of_2024_or_2025_is_called_mechanical():
     for r in APP:
-        assert {c["end"] for c in page(r, "reliability")["cars"]} <= {"finished", "unknown", "crash", "did not start"}
+        assert {c["end"] for c in page(r, "reliability")["cars"]} <= {"finished", "unknown", "crash", "disqualified", "did not start"}
     assert "mechanical" not in read("reliability_check")["ends"]
 
 
@@ -172,7 +175,8 @@ def test_a_share_is_pulled_to_the_field_and_its_range_holds_it():
 # --- Declared parts ---
 
 def test_only_short_names_of_parts_are_read():
-    text = "## Oracle Red Bull Racing\n| No. | Updated component | Primary reason | Description |\n|---|---|---|---|\n| 1 | Floor fence | Performance | A long text of the team about air. |\n\nMoneyGram Haas F1 Team\n\nNo updates submitted for this event.\n"
+    text = "## Oracle Red Bull Racing\n| No. | Updated component | Primary reason | Description |\n|---|---|---|---|\n| 1 | Floor fence | Performance | A long text of the team about air. |\n"
+    text += "\nMoneyGram Haas F1 Team\n\nNo updates submitted for this event.\n"
     assert Q.declared(text) == {"Red Bull Racing": ["Floor Fences"], "Haas F1 Team": []}
 
 

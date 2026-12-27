@@ -1,4 +1,4 @@
-"""Draw the circuit of every race on the calendar, every replay race and every race used only for checks, from that weekend's own position data, and save it for the website."""
+"""Draw the circuit of every race on the calendar, every replay race, the race before each of them and every race used only for checks, from that weekend's own position data, for the website."""
 
 import json
 import re
@@ -18,6 +18,7 @@ from f1ri import text as t
 
 OUT = g.ROOT / "web" / "public" / "data"
 KEEP = g.DATA / "circuits"
+BEFORE = [(2024, "Mexico City Grand Prix"), (2025, "Emilia Romagna Grand Prix")]  # the race before a replay race, where no other list has it
 LAPS, SAMPLES = 40, 300  # laps used for one outline; points of the speed trace
 laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
 fia = json.loads((g.DATA / "reference" / "fia.json").read_text(encoding="utf-8"))
@@ -79,7 +80,7 @@ if __name__ == "__main__":
     calendar = json.loads((g.ROOT / "configs" / "calendar.json").read_text(encoding="utf-8"))
     races = json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8"))
     unseen = json.loads((g.ROOT / "configs" / "check_races.json").read_text(encoding="utf-8"))["races"]
-    jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races + unseen])
+    jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races + unseen] + BEFORE)
     assert max(y for y, _ in jobs) <= 2025, "2026 is locked"
     (OUT / "circuits").mkdir(parents=True, exist_ok=True)
     KEEP.mkdir(exist_ok=True)
