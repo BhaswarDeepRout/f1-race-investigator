@@ -258,153 +258,153 @@
   }
  },
  "loading": {
-  "home": {
-   "title_ms": 2291,
-   "circuit_visible_ms": 2399
-  },
   "car strengths": {
-   "title_ms": 1978,
-   "circuit_visible_ms": 2720
+   "title_ms": 2851,
+   "circuit_visible_ms": 3813
   },
   "teammates": {
-   "title_ms": 2024,
-   "circuit_visible_ms": 2764
+   "title_ms": 2481,
+   "circuit_visible_ms": 4117
+  },
+  "home": {
+   "title_ms": 3937,
+   "circuit_visible_ms": 4609
   },
   "replay": {
-   "title_ms": 1965,
-   "circuit_visible_ms": 3941
+   "title_ms": 2392,
+   "circuit_visible_ms": 5327
   },
   "race pace": {
-   "title_ms": 1965,
-   "circuit_visible_ms": 2092
-  },
-  "tyres": {
-   "title_ms": 1812,
-   "circuit_visible_ms": 2065
+   "title_ms": 2524,
+   "circuit_visible_ms": 3112
   },
   "ghost lap": {
-   "title_ms": 1835,
-   "circuit_visible_ms": 2476
+   "title_ms": 2446,
+   "circuit_visible_ms": 3458
   },
   "forecast": {
-   "title_ms": 1709,
-   "circuit_visible_ms": 2290
+   "title_ms": 2354,
+   "circuit_visible_ms": 2841
+  },
+  "tyres": {
+   "title_ms": 4031,
+   "circuit_visible_ms": 4190
   },
   "pit lane": {
-   "title_ms": 1878,
-   "circuit_visible_ms": 2096
-  },
-  "what if": {
-   "title_ms": 1895,
-   "circuit_visible_ms": 2420
+   "title_ms": 2500,
+   "circuit_visible_ms": 2757
   },
   "strategist": {
-   "title_ms": 1733,
-   "circuit_visible_ms": 2275
+   "title_ms": 2477,
+   "circuit_visible_ms": 3191
   },
   "steward agent": {
-   "title_ms": 1827,
-   "circuit_visible_ms": 2630
+   "title_ms": 2067,
+   "circuit_visible_ms": 3321
+  },
+  "what if": {
+   "title_ms": 4572,
+   "circuit_visible_ms": 5014
   },
   "consistency": {
-   "title_ms": 1929,
-   "circuit_visible_ms": 2524
+   "title_ms": 2486,
+   "circuit_visible_ms": 3361
   },
   "why slow": {
-   "title_ms": 1733,
-   "circuit_visible_ms": 2803
-  },
-  "mistakes": {
-   "title_ms": 1850,
-   "circuit_visible_ms": 2900
+   "title_ms": 2519,
+   "circuit_visible_ms": 3527
   },
   "track limits": {
-   "title_ms": 1793,
-   "circuit_visible_ms": 2344
+   "title_ms": 2045,
+   "circuit_visible_ms": 3392
+  },
+  "mistakes": {
+   "title_ms": 2112,
+   "circuit_visible_ms": 3957
   },
   "fingerprint": {
-   "title_ms": 1704,
-   "circuit_visible_ms": 2525
+   "title_ms": 2059,
+   "circuit_visible_ms": 3352
   },
   "perfect lap": {
-   "title_ms": 1793,
-   "circuit_visible_ms": 2546
-  },
-  "progress": {
-   "title_ms": 1740,
-   "circuit_visible_ms": 2457
+   "title_ms": 2301,
+   "circuit_visible_ms": 3402
   },
   "similar laps": {
-   "title_ms": 1787,
-   "circuit_visible_ms": 3747
+   "title_ms": 2306,
+   "circuit_visible_ms": 4754
+  },
+  "progress": {
+   "title_ms": 2777,
+   "circuit_visible_ms": 3456
   },
   "pressure": {
-   "title_ms": 1747,
-   "circuit_visible_ms": 2521
+   "title_ms": 3802,
+   "circuit_visible_ms": 3984
   },
   "racecraft": {
-   "title_ms": 1769,
-   "circuit_visible_ms": 2439
-  },
-  "following": {
-   "title_ms": 1746,
-   "circuit_visible_ms": 2239
+   "title_ms": 2046,
+   "circuit_visible_ms": 3496
   },
   "overtake chance": {
-   "title_ms": 1739,
-   "circuit_visible_ms": 2616
+   "title_ms": 2016,
+   "circuit_visible_ms": 3661
+  },
+  "following": {
+   "title_ms": 2590,
+   "circuit_visible_ms": 3733
   },
   "safety car luck": {
-   "title_ms": 1790,
-   "circuit_visible_ms": 2358
-  },
-  "turning points": {
-   "title_ms": 1774,
-   "circuit_visible_ms": 2471
+   "title_ms": 2460,
+   "circuit_visible_ms": 3903
   },
   "track fit": {
-   "title_ms": 1904,
-   "circuit_visible_ms": 2080
+   "title_ms": 2110,
+   "circuit_visible_ms": 2574
+  },
+  "turning points": {
+   "title_ms": 2291,
+   "circuit_visible_ms": 3422
   },
   "upgrade tracker": {
-   "title_ms": 1801,
-   "circuit_visible_ms": 2608
+   "title_ms": 2094,
+   "circuit_visible_ms": 3984
   },
   "development race": {
-   "title_ms": 1818,
-   "circuit_visible_ms": 2337
+   "title_ms": 2093,
+   "circuit_visible_ms": 3239
   },
   "set-up guess": {
-   "title_ms": 1717,
-   "circuit_visible_ms": 2271
+   "title_ms": 2416,
+   "circuit_visible_ms": 4051
   },
   "reliability": {
-   "title_ms": 1708,
-   "circuit_visible_ms": 2047
+   "title_ms": 2616,
+   "circuit_visible_ms": 3927
   },
   "driver or car": {
-   "title_ms": 1617,
-   "circuit_visible_ms": 2530
+   "title_ms": 4516,
+   "circuit_visible_ms": 4840
   },
   "rain switch point": {
-   "title_ms": 1695,
-   "circuit_visible_ms": 2630
-  },
-  "ask": {
-   "title_ms": 1753,
-   "circuit_visible_ms": 2196
+   "title_ms": 3534,
+   "circuit_visible_ms": 4943
   },
   "season what-if": {
-   "title_ms": 1746,
-   "circuit_visible_ms": 2640
+   "title_ms": 3429,
+   "circuit_visible_ms": 5619
+  },
+  "ask": {
+   "title_ms": 4948,
+   "circuit_visible_ms": 5294
   },
   "race report": {
-   "title_ms": 2119,
-   "circuit_visible_ms": 2413
+   "title_ms": 3678,
+   "circuit_visible_ms": 4679
   }
  },
  "behaviour": {
-  "what if: milliseconds until the answer changes, on a processor 4 times slower": 620,
+  "what if: milliseconds until the answer changes, on a processor 4 times slower": 1776,
   "the chosen race and driver stay when moving between features": true,
   "steward agent: no outcome before the visitor has decided, then every step and the real one": true,
   "why is this car slow: a visitor can open a check, and the questions open as many as it says and stop": true,
@@ -425,12 +425,12 @@
    "kb": 90.4
   },
   "assets/ask.js": {
-   "kb": 52.5,
-   "compressed_kb": 17.9
+   "kb": 61,
+   "compressed_kb": 20.1
   },
   "assets/AskRace.js": {
-   "kb": 7.4,
-   "compressed_kb": 3.2
+   "kb": 7.7,
+   "compressed_kb": 3.3
   },
   "assets/cases.js": {
    "kb": 11.4,
@@ -476,13 +476,13 @@
    "kb": 8.5,
    "compressed_kb": 3.6
   },
-  "assets/index.css": {
-   "kb": 51.7,
-   "compressed_kb": 11.7
-  },
   "assets/index.js": {
-   "kb": 356.5,
-   "compressed_kb": 115.7
+   "kb": 356.8,
+   "compressed_kb": 115.8
+  },
+  "assets/index.css": {
+   "kb": 52.1,
+   "compressed_kb": 11.8
   },
   "assets/Mistakes.js": {
    "kb": 5,
@@ -510,7 +510,7 @@
   },
   "assets/PressureRain.js": {
    "kb": 4.6,
-   "compressed_kb": 2.2
+   "compressed_kb": 2.1
   },
   "assets/RacecraftPage.js": {
    "kb": 4.9,
@@ -577,7 +577,7 @@
    "compressed_kb": 0.5
   },
   "assets/Strategist.js": {
-   "kb": 6.9,
+   "kb": 6.8,
    "compressed_kb": 3
   },
   "assets/Strengths.js": {
@@ -1085,5 +1085,5 @@
    "compressed_kb": 0.5
   }
  },
- "total_kb": 6275
+ "total_kb": 6284
 }
