@@ -97,8 +97,14 @@ def choose_development():
     years = miss.index.get_level_values(0)
     k = [i for i, x in enumerate(LEVELS) if x["half"] == A.ALWAYS]
     (still, own_still), (level, own_level), (trend, own_trend) = (best_without(miss[c], years) for c in (k, list(range(len(LEVELS))), list(miss)))
-    return dict(setting=LEVELS[level], nothing_develops=LEVELS[still], miss=rounded(miss[level].mean()), miss_nothing_develops=rounded(miss[still].mean()), gain=ranged(own_still - own_level),
-                with_a_trend=dict(setting=(LEVELS + TRENDS)[trend], miss=rounded(miss[trend].mean()), gain_on_none=ranged(own_level - own_trend)))
+    return dict(
+        setting=LEVELS[level],
+        nothing_develops=LEVELS[still],
+        miss=rounded(miss[level].mean()),
+        miss_nothing_develops=rounded(miss[still].mean()),
+        gain=ranged(own_still - own_level),
+        with_a_trend=dict(setting=(LEVELS + TRENDS)[trend], miss=rounded(miss[trend].mean()), gain_on_none=ranged(own_level - own_trend)),
+    )
 
 
 def choose_fit():
@@ -106,21 +112,34 @@ def choose_fit():
     d = A.all_races(*paces(), range(2019, 2024), [plain] + [plain | x for x in CIRCUIT])
     miss, one = A.misses(d), d[d.setting == 0]
     best, own = best_without(miss[list(range(1, len(CIRCUIT) + 1))], miss.index.get_level_values(0))
-    return dict(setting=plain | CIRCUIT[best - 1], without_circuit=plain, miss=rounded(miss[best].mean()), miss_without_circuit=rounded(miss[0].mean()), gain=ranged(miss[0].reindex(own.index) - own),
-                tried=[x | dict(miss=rounded(miss[i + 1].mean())) for i, x in enumerate(CIRCUIT)], average=rounded(A.misses(one, "average")[0].mean()), last=rounded(A.misses(one, "last")[0].mean()))
+    return dict(
+        setting=plain | CIRCUIT[best - 1],
+        without_circuit=plain,
+        miss=rounded(miss[best].mean()),
+        miss_without_circuit=rounded(miss[0].mean()),
+        gain=ranged(miss[0].reindex(own.index) - own),
+        tried=[x | dict(miss=rounded(miss[i + 1].mean())) for i, x in enumerate(CIRCUIT)],
+        average=rounded(A.misses(one, "average")[0].mean()),
+        last=rounded(A.misses(one, "last")[0].mean()),
+    )
 
 
 def forecast_check(name, settings):
     """Misses of each race with each of the settings, and of the season average and the last race."""
+
     def one(slowed):
         d = A.all_races(*paces(slowed), YEARS, list(settings.values()))
         m, first = A.misses(d).rename(columns=dict(enumerate(settings))), d[d.setting == 0]
         return m.assign(average=A.misses(first, "average")[0], last=A.misses(first, "last")[0])
 
     m, less = one(True), one(False)
+
     def figures(m):
         return dict(races=len(m), miss_percent={k: rounded(v, 3) for k, v in m.mean().items()}, **{f"better_than_{k}": ranged(m[k] - m[name]) for k in m if k != name})
-    return m, figures(unseen(m)) | dict(without_monaco_2025=figures(unseen(less)), app_races={k: {a: rounded(b, 3) for a, b in m.loc[key].items()} if key in m.index else None for k, key in APP.items()})
+
+    return m, figures(unseen(m)) | dict(
+        without_monaco_2025=figures(unseen(less)), app_races={k: {a: rounded(b, 3) for a, b in m.loc[key].items()} if key in m.index else None for k, key in APP.items()}
+    )
 
 
 def check_development():
@@ -136,6 +155,7 @@ def check_fit():
 
 
 # --- Turning points -----------------------------------------------------------------------------------------------------------------
+
 
 def given(last):
     """The chances that the model gave in each season from 2020 on, learned from the seasons before it."""
@@ -167,21 +187,32 @@ def turning_figures(d):
         said = q[k].mean()
         return dict(laps=len(q), races=len(r), said=rounded(said, 3), happened=rounded(q.won.mean(), 3), low=rounded(low, 3), high=rounded(high, 3), holds=bool(low <= said <= high))
 
-    return loss, dict(races=len(loss), log_loss=dict(corrected=rounded(loss.new.mean()), as_it_was=rounded(loss.p.mean()), place_only=rounded(loss.place_only.mean())), correction_helps=ranged(loss.p - loss.new), better_than_the_place=ranged(loss.place_only - loss.new), as_it_was_better_than_the_place=ranged(loss.place_only - loss.p),
-                      seventy=dict(corrected=seventy("new"), as_it_was=seventy("p")))
+    return loss, dict(
+        races=len(loss),
+        log_loss=dict(corrected=rounded(loss.new.mean()), as_it_was=rounded(loss.p.mean()), place_only=rounded(loss.place_only.mean())),
+        correction_helps=ranged(loss.p - loss.new),
+        better_than_the_place=ranged(loss.place_only - loss.new),
+        as_it_was_better_than_the_place=ranged(loss.place_only - loss.p),
+        seventy=dict(corrected=seventy("new"), as_it_was=seventy("p")),
+    )
 
 
 def choose_turning():
     d = corrected(given(2023), (2021, 2022, 2023))
-    return dict(setting="one power for all chances of a lap, learned from the earlier seasons", power={int(y): rounded(v, 3) for y, v in d.groupby("year").power.first().items()}, **turning_figures(d)[1])
+    return dict(
+        setting="one power for all chances of a lap, learned from the earlier seasons", power={int(y): rounded(v, 3) for y, v in d.groupby("year").power.first().items()}, **turning_figures(d)[1]
+    )
 
 
 def check_turning():
     d = corrected(given(LAST), YEARS)
     out = turning_figures(d[[k not in OF_APP for k in zip(d.year, d.event)]])[1]
     app = turning_figures(d)[0]
-    return dict(power={int(y): rounded(v, 3) for y, v in d.groupby("year").power.first().items()}) | out | dict(
-        app_races={k: dict(corrected=rounded(app.new[key], 3), as_it_was=rounded(app.p[key], 3)) if key in app.index else None for k, key in APP.items()})
+    return (
+        dict(power={int(y): rounded(v, 3) for y, v in d.groupby("year").power.first().items()})
+        | out
+        | dict(app_races={k: dict(corrected=rounded(app.new[key], 3), as_it_was=rounded(app.p[key], 3)) if key in app.index else None for k, key in APP.items()})
+    )
 
 
 # --- Reliability --------------------------------------------------------------------------------------------------------------------
@@ -228,9 +259,15 @@ def choose_reliability():
     back, hold = names[best]
     known = cars[cars.end.isin(("mechanical", "crash", "other"))]
     other = known[known.end != known.reason]
-    return dict(setting=dict(seasons_before=back, hold=hold), log_loss=rounded(m[best].mean(), 5), field=rounded(m[str(("field", back))].mean(), 5), gain=ranged(m[str(("field", back))].reindex(own.index) - own),
-                reasons_compared=dict(stops=len(known), same=int((known.end == known.reason).sum()),
-                                      different=[dict(year=int(r.year), event=r.event, drv=r.drv, published=r.status, f1db=r.why) for r in other.itertuples()]))
+    return dict(
+        setting=dict(seasons_before=back, hold=hold),
+        log_loss=rounded(m[best].mean(), 5),
+        field=rounded(m[str(("field", back))].mean(), 5),
+        gain=ranged(m[str(("field", back))].reindex(own.index) - own),
+        reasons_compared=dict(
+            stops=len(known), same=int((known.end == known.reason).sum()), different=[dict(year=int(r.year), event=r.event, drv=r.drv, published=r.status, f1db=r.why) for r in other.itertuples()]
+        ),
+    )
 
 
 def check_reliability():
@@ -239,10 +276,19 @@ def check_reliability():
     m, said = failure_losses(cars, YEARS, [(s["seasons_before"], s["hold"])])
     team, field, now = str((s["seasons_before"], s["hold"])), str(("field", s["seasons_before"])), every[every.year.isin(YEARS)]
     q, app = unseen(m), said.set_index(["year", "event"])
-    return dict(races=len(q), starts=int(unseen(app).starts.sum()), failures=int(unseen(app).failed.sum()), log_loss=dict(team=rounded(q[team].mean()), field=rounded(q[field].mean())),
-                better_than_field=ranged(q[field] - q[team]), ends={k: int(v) for k, v in now.reason.value_counts().items()},
-                not_sorted=sorted({w for w, r in zip(now.why, now.reason) if r == "unknown"}),
-                app_races={k: dict(expected=rounded(app.team[key], 1), by_field=rounded(app.field[key], 1), failed=int(app.failed[key]), starts=int(app.starts[key])) if key in app.index else None for k, key in APP.items()})
+    return dict(
+        races=len(q),
+        starts=int(unseen(app).starts.sum()),
+        failures=int(unseen(app).failed.sum()),
+        log_loss=dict(team=rounded(q[team].mean()), field=rounded(q[field].mean())),
+        better_than_field=ranged(q[field] - q[team]),
+        ends={k: int(v) for k, v in now.reason.value_counts().items()},
+        not_sorted=sorted({w for w, r in zip(now.why, now.reason) if r == "unknown"}),
+        app_races={
+            k: dict(expected=rounded(app.team[key], 1), by_field=rounded(app.field[key], 1), failed=int(app.failed[key]), starts=int(app.starts[key])) if key in app.index else None
+            for k, key in APP.items()
+        },
+    )
 
 
 # --- Driver or car ------------------------------------------------------------------------------------------------------------------
@@ -273,24 +319,44 @@ def choose_drivercar():
     best, own = best_without(miss.set_axis([str(k) for k in MIX], axis=1), z.year.to_numpy())
     q, s = MIX[[str(k) for k in MIX].index(best)]
     own = own.sort_index()
-    return dict(setting=dict(qualifying=q, believed=s), pairs=len(z), miss=dict(new=rounded(own.mean(), 3), round_1=rounded((z.real - z.says).abs().mean(), 3), old_gaps=rounded((z.real - z.old).abs().mean(), 3), equal=rounded(z.real.abs().mean(), 3)),
-                gain_on_equal=ranged(z.real.abs() - own, 3), gain_on_old_gaps=ranged((z.real - z.old).abs() - own, 3),
-                each=[dict(a=r.a, b=r.b, year=int(r.year), team=r.team, races=int(r.races), real=rounded(r.real, 3), miss=rounded(m, 3), says=rounded(r.says, 3), quali=rounded(r.quali, 3), old=rounded(r.old, 3)) for r, m in zip(z.itertuples(), own)])
+    return dict(
+        setting=dict(qualifying=q, believed=s),
+        pairs=len(z),
+        miss=dict(new=rounded(own.mean(), 3), round_1=rounded((z.real - z.says).abs().mean(), 3), old_gaps=rounded((z.real - z.old).abs().mean(), 3), equal=rounded(z.real.abs().mean(), 3)),
+        gain_on_equal=ranged(z.real.abs() - own, 3),
+        gain_on_old_gaps=ranged((z.real - z.old).abs() - own, 3),
+        each=[
+            dict(
+                a=r.a, b=r.b, year=int(r.year), team=r.team, races=int(r.races), real=rounded(r.real, 3), miss=rounded(m, 3), says=rounded(r.says, 3), quali=rounded(r.quali, 3), old=rounded(r.old, 3)
+            )
+            for r, m in zip(z.itertuples(), own)
+        ],
+    )
 
 
 def check_drivercar():
     """All pairs since 2019: up to 2023 with the setting chosen without the season, later ones with the setting that was fixed before."""
     s = settled("drivercar")
+
     def one(less=()):
         z = pairs(YEARS, less)
-        now = pd.DataFrame(dict(a=z.a, b=z.b, year=z.year, team=z.team, races=z.races, real=z.real, new=(z.real - mixed(z, s["setting"]["qualifying"], s["setting"]["believed"])).abs(), says=z.says, old=z.old))
+        now = pd.DataFrame(
+            dict(a=z.a, b=z.b, year=z.year, team=z.team, races=z.races, real=z.real, new=(z.real - mixed(z, s["setting"]["qualifying"], s["setting"]["believed"])).abs(), says=z.says, old=z.old)
+        )
         then = pd.DataFrame(s["each"]).rename(columns=dict(miss="new"))
         both = pd.concat([then, now], ignore_index=True) if MODE == "check" else now
 
         def figures(d):
-            return dict(pairs=len(d), miss=dict(new=rounded(d.new.mean(), 3), round_1=rounded((d.real - d.says).abs().mean(), 3), old_gaps=rounded((d.real - d.old).abs().mean(), 3), equal=rounded(d.real.abs().mean(), 3)),
-                        gain_on_equal=ranged(d.real.abs() - d.new, 3), gain_on_old_gaps=ranged((d.real - d.old).abs() - d.new, 3), gain_on_round_1=ranged((d.real - d.says).abs() - d.new, 3))
+            return dict(
+                pairs=len(d),
+                miss=dict(new=rounded(d.new.mean(), 3), round_1=rounded((d.real - d.says).abs().mean(), 3), old_gaps=rounded((d.real - d.old).abs().mean(), 3), equal=rounded(d.real.abs().mean(), 3)),
+                gain_on_equal=ranged(d.real.abs() - d.new, 3),
+                gain_on_old_gaps=ranged((d.real - d.old).abs() - d.new, 3),
+                gain_on_round_1=ranged((d.real - d.says).abs() - d.new, 3),
+            )
+
         return figures(both) | dict(only_these_seasons=figures(now))
+
     out = one()
     return out | dict(without_monaco_2025=one((f"{N.SLOWED[0]} {N.SLOWED[1]}",)))
 
@@ -325,7 +391,14 @@ def choose_setup():
     d, spread = leans()
     m = pd.DataFrame({w: agreement(d, w * d.straight - (1 - w) * d.corner, "official") for w in (0, *WEIGHTS, 1)})
     best, own = best_without(m[list(WEIGHTS)], m.index.get_level_values(0), smallest=False)
-    return dict(setting=dict(straights=best), spread=spread, races=len(m), agrees={str(k): rounded(v, 3) for k, v in m.mean().items()}, gain_on_straights=ranged(own - m[1].reindex(own.index), 3), gain_on_corners=ranged(own - m[0].reindex(own.index), 3))
+    return dict(
+        setting=dict(straights=best),
+        spread=spread,
+        races=len(m),
+        agrees={str(k): rounded(v, 3) for k, v in m.mean().items()},
+        gain_on_straights=ranged(own - m[1].reindex(own.index), 3),
+        gain_on_corners=ranged(own - m[0].reindex(own.index), 3),
+    )
 
 
 def check_setup():
@@ -336,8 +409,13 @@ def check_setup():
     for truth in ("official", "v_trap", "v_slow"):
         m = pd.DataFrame(dict(lean=agreement(d, w * d.straight - (1 - w) * d.corner, truth), straights=agreement(d, d.straight, truth), corners=agreement(d, -d.corner, truth)))
         q = unseen(m)
-        out[truth] = dict(races=len(q), agrees={k: ranged(v, 2) for k, v in q.items()}, better_than_straights=ranged(q.lean - q.straights, 3), better_than_corners=ranged(q.lean - q.corners, 3),
-                          app_races={k: {a: rounded(b, 2) for a, b in m.loc[key].items()} if key in m.index else None for k, key in APP.items()})
+        out[truth] = dict(
+            races=len(q),
+            agrees={k: ranged(v, 2) for k, v in q.items()},
+            better_than_straights=ranged(q.lean - q.straights, 3),
+            better_than_corners=ranged(q.lean - q.corners, 3),
+            app_races={k: {a: rounded(b, 2) for a, b in m.loc[key].items()} if key in m.index else None for k, key in APP.items()},
+        )
     n = unseen(pd.DataFrame(dict(lean=agreement(d, w * d.straight - (1 - w) * d.corner, "official"), straights=agreement(d, d.straight, "official"))))
     return out | dict(without_monaco_2025=dict(better_than_straights=ranged(normal(n).lean - normal(n).straights, 3)))
 
@@ -384,21 +462,52 @@ def steps(years, ways, less=False):
                 other = N.orders(len(v), 500, 100 + y)
                 q = seen[seen.team == team].sort_values("date")
                 x, at = q.v.to_numpy(float), int((q.date < m.date.iloc[int(k)]).sum())
-                out.append(dict(year=int(y), team=team, way=str(way), p=float((1 + (usual >= c - 1e-9).sum()) / 2001), shuffled=float((clear_step(v[other], w[other])[0] > np.quantile(usual, 1 - N.SURE)).mean()),
-                                event=m.event.iloc[int(k)], size=float(size), quali=float(x[at:].mean() - x[:at].mean()) if 0 < at < len(x) else np.nan, found=explains(x, at), middle=explains(x, len(x) // 2)))
+                out.append(
+                    dict(
+                        year=int(y),
+                        team=team,
+                        way=str(way),
+                        p=float((1 + (usual >= c - 1e-9).sum()) / 2001),
+                        shuffled=float((clear_step(v[other], w[other])[0] > np.quantile(usual, 1 - N.SURE)).mean()),
+                        event=m.event.iloc[int(k)],
+                        size=float(size),
+                        quali=float(x[at:].mean() - x[:at].mean()) if 0 < at < len(x) else np.nan,
+                        found=explains(x, at),
+                        middle=explains(x, len(x) // 2),
+                    )
+                )
     d = pd.DataFrame(out)
     return d.assign(reported=d.p <= N.SURE)
 
 
 def step_figures(d):
     r = d[d.reported]
-    return dict(team_seasons=len(d), reported=len(r), shuffled_share=rounded(d.shuffled.mean()), same_way_in_qualifying=int((np.sign(r["size"]) == np.sign(r.quali)).sum()),
-                explains_qualifying=dict(found=rounded(r.found.mean(), 3), middle=rounded(r.middle.mean(), 3)), better_than_middle=ranged((r.found - r.middle).dropna(), 3) if len(r) else None)
+    return dict(
+        team_seasons=len(d),
+        reported=len(r),
+        shuffled_share=rounded(d.shuffled.mean()),
+        same_way_in_qualifying=int((np.sign(r["size"]) == np.sign(r.quali)).sum()),
+        explains_qualifying=dict(found=rounded(r.found.mean(), 3), middle=rounded(r.middle.mean(), 3)),
+        better_than_middle=ranged((r.found - r.middle).dropna(), 3) if len(r) else None,
+    )
 
 
 def listed(d):
-    return [dict(year=int(r.year), team=r.team, event=r.event, p=rounded(r.p), size=rounded(r.size_, 3), quali=rounded(r.quali, 3), found=rounded(r.found, 3), middle=rounded(r.middle, 3), shuffled=rounded(r.shuffled), reported=bool(r.reported))
-            for r in d.rename(columns={"size": "size_"}).itertuples()]
+    return [
+        dict(
+            year=int(r.year),
+            team=r.team,
+            event=r.event,
+            p=rounded(r.p),
+            size=rounded(r.size_, 3),
+            quali=rounded(r.quali, 3),
+            found=rounded(r.found, 3),
+            middle=rounded(r.middle, 3),
+            shuffled=rounded(r.shuffled),
+            reported=bool(r.reported),
+        )
+        for r in d.rename(columns={"size": "size_"}).itertuples()
+    ]
 
 
 def choose_upgrades():
@@ -422,10 +531,12 @@ def check_upgrades():
     """Cases of all seasons since 2018: older ones with the way chosen without their season, later ones with the way fixed before."""
     s = settled("upgrades")
     way = (s["setting"]["circuit_out"], s["setting"]["by_laps"])
+
     def one(less=False):
         now = steps(YEARS, [way], less)
         every = pd.concat([pd.DataFrame(s["each"]), now], ignore_index=True) if MODE == "check" else now
         return now, step_figures(every) | dict(only_these_seasons=step_figures(now))
+
     now, out = one()
     return dict(least=LEAST) | out | dict(enough=out["reported"] >= LEAST, found=listed(now[now.reported]), without_monaco_2025=one(True)[1])
 
@@ -446,13 +557,31 @@ def measured(races, ways):
     for (y, e), q in races.items():
         for way in ways:
             r = R.held_out(q, clear=way[0], behind=way[1])
-            out.append(dict(year=int(y), event=e, way=str(way), changes=int(r["at"].nunique()) if len(r) else 0, pairs=len(r), right=float((r.says == r.real).mean()) if len(r) else np.nan, most=float((r.most == r.real).mean()) if len(r) else np.nan))
+            out.append(
+                dict(
+                    year=int(y),
+                    event=e,
+                    way=str(way),
+                    changes=int(r["at"].nunique()) if len(r) else 0,
+                    pairs=len(r),
+                    right=float((r.says == r.real).mean()) if len(r) else np.nan,
+                    most=float((r.most == r.real).mean()) if len(r) else np.nan,
+                )
+            )
     return pd.DataFrame(out)
 
 
 def rain_figures(d):
     m = d[d.pairs > 0]
-    return dict(races=len(d), races_measured=len(m), changes_measured=int(m.changes.sum()), pairs=int(m.pairs.sum()), right=ranged(m.right, 3) if len(m) else None, most=ranged(m.most, 3) if len(m) else None, better_than_most=ranged(m.right - m.most, 3) if len(m) else None)
+    return dict(
+        races=len(d),
+        races_measured=len(m),
+        changes_measured=int(m.changes.sum()),
+        pairs=int(m.pairs.sum()),
+        right=ranged(m.right, 3) if len(m) else None,
+        most=ranged(m.most, 3) if len(m) else None,
+        better_than_most=ranged(m.right - m.most, 3) if len(m) else None,
+    )
 
 
 def choose_rain():
@@ -465,7 +594,12 @@ def choose_rain():
 
     own = pd.concat([d[(d.year == y) & (d.way == str(pick(d[d.year != y])))] for y in sorted(set(d.year))])
     best = pick(d)
-    return dict(setting=dict(clear=best[0], behind=best[1]), tried=tried, **rain_figures(own), each=[{k: (rounded(v, 3) if isinstance(v, float) and v == v else None if v != v else v) for k, v in r.items()} for r in own.to_dict("records")])
+    return dict(
+        setting=dict(clear=best[0], behind=best[1]),
+        tried=tried,
+        **rain_figures(own),
+        each=[{k: (rounded(v, 3) if isinstance(v, float) and v == v else None if v != v else v) for k, v in r.items()} for r in own.to_dict("records")],
+    )
 
 
 def check_rain():
@@ -474,7 +608,15 @@ def check_rain():
     then = pd.DataFrame(s["each"]).assign(right=lambda d: d.right.astype(float), most=lambda d: d.most.astype(float))
     every = pd.concat([then, now], ignore_index=True) if MODE == "check" else now
     out = rain_figures(every)
-    return dict(least=LEAST) | out | dict(enough=out["changes_measured"] >= LEAST, only_these_seasons=rain_figures(now), each=[{k: (None if v != v else rounded(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in now.to_dict("records")])
+    return (
+        dict(least=LEAST)
+        | out
+        | dict(
+            enough=out["changes_measured"] >= LEAST,
+            only_these_seasons=rain_figures(now),
+            each=[{k: (None if v != v else rounded(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in now.to_dict("records")],
+        )
+    )
 
 
 NAMES = ("development", "fit", "turning", "reliability", "drivercar", "setup", "upgrades", "rain")

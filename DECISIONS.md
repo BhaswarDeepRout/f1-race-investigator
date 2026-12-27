@@ -872,3 +872,25 @@ Everything is in `results/round2_part2_choices.json`, made by `scripts/120_round
 | Rain switch point | Laps from one second behind another car count, with an error 1.5 times as large | 8 changes in 6 races. Right for 0.68 of the pairs against 0.62 for "the tyre of most cars": 0.058 (-0.131 to 0.258) | With 10 changes or more it is judged. If it is not better, the page shows the tyre of most cars |
 
 Two things were tried that the plan did not name. For the winning chances, a correction of the favourite alone did worse than one power, so it was dropped. For turning points, a second power for the early part of a race did worse too.
+
+### 2026-12-27, round 2, part 2: the results
+
+2024 and 2025 were read once, with the settings of commit "Choose the changes of round 2, part 2, on 2018 to 2023". The app's three races are left out. Files: `results/<name>_check_2.json`; the results of round 1 stay in `results/<name>_check.json`.
+
+| Feature | Round 1 | Round 2 | State |
+|---|---|---|---|
+| Track fit | Missed by 0.26% of the lap time, the season average by 0.27% | The circuit makes it worse: 0.256% with it, 0.254% without (-0.0017, -0.0030 to -0.0004). Without it, the forecast beats the last race (0.343%) and the season average (0.266%), but that is recent form and not track fit | Did not beat a simpler baseline |
+| Upgrade tracker | 4 changes, too few | 11 changes in 79 team seasons since 2018, all the same way in qualifying, and 4.1% in shuffled races. The race found takes away 20% of the differences in qualifying, the middle of the season 15%: 0.048 (-0.025 to 0.124) | Changes are real, but their race is not found better than by taking the middle |
+| Reliability | Stops without a reason, 0.3080 against 0.3097 | Failures only, by F1DB's reasons: 0.1526 against 0.1542 for the field's share: 0.0016 (-0.0008 to 0.0039) | Did not beat a simpler baseline |
+| Driver or car | 4 pairs, too few, and worse than old gaps | 23 pairs since 2019: misses by 0.209%, "teammates are equal" by 0.274% (gain 0.064, 0.018 to 0.112), old gaps by 0.489% (gain 0.280, 0.129 to 0.441). Only 4 of the pairs are from 2024 and 2025, and there old gaps missed by less (0.151% against 0.230%) | Beats its baselines |
+| Set-up guess | 0.31 agreement, the straights alone 0.41 | The lean against official times: 0.46, straights alone 0.41, corners alone 0.15. In 2024 and 2025 the gain on the straights is 0.047 (0.008 to 0.082); see below | Did not beat a simpler baseline |
+| Development race | Recent form 0.261% against 0.266%, could be chance | Next race: 0.254% against 0.264% if nothing develops: 0.0096 (0.0038 to 0.0155), and 0.266% for the season average: 0.0117 (0.0029 to 0.0207). The gain is about a twenty-fifth of the miss | Beats its baselines |
+| Turning points | Where 70% was said, 83% won | The correction does not help: -0.0013 (-0.0325 to 0.0230), and still 83% won where 71% was said. The older seasons did not show the error, so it could not be learned from them. The chances stay as they were | Beats its baseline, but its chances are too low |
+| Rain switch point | 2 changes, too few | 10 changes in 8 races since 2018: right for 76% of the pairs against 64% for "the tyre of most cars": 0.121 (-0.068 to 0.320) | Did not beat a simpler baseline |
+
+**Asked after the results were seen** (`scripts/121_round2_doubts.py`, `results/round2_part2_doubts.json`):
+
+- Set-up guess. By the rule written before, the lean would stay, because it beat both speeds in 2024 and 2025. It did not in the 118 races before that. Over all 160 races the gain on the straights is 0.013 (-0.004 to 0.028), so it can be chance. The rule was too easy, and the stricter answer counts: the page becomes a comparison of the two speeds.
+- Driver or car. Old gaps believed in full are an easy opponent. Believed in part (a tenth, chosen without the season), they miss by 0.268%. The new version still beats them: 0.058 (0.015 to 0.100). Without any one driver the gain on "equal" stays at 0.035 or more.
+
+In the four words that F1DB uses and our list does not sort (chassis, handling, pit stop issue, withdrew), the reason stays "unknown". The list was not changed after the look.

@@ -1,0 +1,64 @@
+{
+ "power": {
+  "2024": 1.146,
+  "2025": 1.079
+ },
+ "races": 45,
+ "log_loss": {
+  "corrected": 0.7349,
+  "as_it_was": 0.7336,
+  "place_only": 0.8263
+ },
+ "correction_helps": {
+  "value": -0.0013,
+  "low": -0.0325,
+  "high": 0.023,
+  "cases": 45
+ },
+ "better_than_the_place": {
+  "value": 0.0914,
+  "low": -0.0085,
+  "high": 0.1804,
+  "cases": 45
+ },
+ "as_it_was_better_than_the_place": {
+  "value": 0.0927,
+  "low": 0.0149,
+  "high": 0.169,
+  "cases": 45
+ },
+ "seventy": {
+  "corrected": {
+   "laps": 587,
+   "races": 44,
+   "said": 0.706,
+   "happened": 0.825,
+   "low": 0.708,
+   "high": 0.92,
+   "holds": false
+  },
+  "as_it_was": {
+   "laps": 639,
+   "races": 45,
+   "said": 0.707,
+   "happened": 0.825,
+   "low": 0.71,
+   "high": 0.923,
+   "holds": false
+  }
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "corrected": 2.012,
+   "as_it_was": 1.862
+  },
+  "2025-abu-dhabi": {
+   "corrected": 0.46,
+   "as_it_was": 0.503
+  },
+  "2025-monaco": {
+   "corrected": 0.843,
+   "as_it_was": 0.873
+  }
+ }
+}

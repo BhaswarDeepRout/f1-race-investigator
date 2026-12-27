@@ -1,0 +1,97 @@
+{
+ "least": 10,
+ "races": 19,
+ "races_measured": 8,
+ "changes_measured": 10,
+ "pairs": 918,
+ "right": {
+  "value": 0.76,
+  "low": 0.593,
+  "high": 0.91,
+  "cases": 8
+ },
+ "most": {
+  "value": 0.639,
+  "low": 0.487,
+  "high": 0.798,
+  "cases": 8
+ },
+ "better_than_most": {
+  "value": 0.121,
+  "low": -0.068,
+  "high": 0.32,
+  "cases": 8
+ },
+ "enough": true,
+ "only_these_seasons": {
+  "races": 5,
+  "races_measured": 2,
+  "changes_measured": 2,
+  "pairs": 172,
+  "right": {
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0,
+   "cases": 2
+  },
+  "most": {
+   "value": 0.692,
+   "low": 0.385,
+   "high": 1.0,
+   "cases": 2
+  },
+  "better_than_most": {
+   "value": 0.308,
+   "low": 0.0,
+   "high": 0.615,
+   "cases": 2
+  }
+ },
+ "each": [
+  {
+   "year": 2024,
+   "event": "british-grand-prix",
+   "way": "(1.0, 1.5)",
+   "changes": 1,
+   "pairs": 159,
+   "right": 1.0,
+   "most": 1.0
+  },
+  {
+   "year": 2024,
+   "event": "canadian-grand-prix",
+   "way": "(1.0, 1.5)",
+   "changes": 1,
+   "pairs": 13,
+   "right": 1.0,
+   "most": 0.385
+  },
+  {
+   "year": 2025,
+   "event": "australian-grand-prix",
+   "way": "(1.0, 1.5)",
+   "changes": 0,
+   "pairs": 0,
+   "right": null,
+   "most": null
+  },
+  {
+   "year": 2025,
+   "event": "belgian-grand-prix",
+   "way": "(1.0, 1.5)",
+   "changes": 0,
+   "pairs": 0,
+   "right": null,
+   "most": null
+  },
+  {
+   "year": 2025,
+   "event": "british-grand-prix",
+   "way": "(1.0, 1.5)",
+   "changes": 0,
+   "pairs": 0,
+   "right": null,
+   "most": null
+  }
+ ]
+}

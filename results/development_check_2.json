@@ -1,0 +1,69 @@
+{
+ "races": 35,
+ "miss_percent": {
+  "development": 0.254,
+  "nothing_develops": 0.264,
+  "average": 0.266,
+  "last": 0.343
+ },
+ "better_than_nothing_develops": {
+  "value": 0.0096,
+  "low": 0.0038,
+  "high": 0.0155,
+  "cases": 35
+ },
+ "better_than_average": {
+  "value": 0.0117,
+  "low": 0.0029,
+  "high": 0.0207,
+  "cases": 35
+ },
+ "better_than_last": {
+  "value": 0.089,
+  "low": 0.057,
+  "high": 0.1207,
+  "cases": 35
+ },
+ "without_monaco_2025": {
+  "races": 35,
+  "miss_percent": {
+   "development": 0.258,
+   "nothing_develops": 0.266,
+   "average": 0.267,
+   "last": 0.338
+  },
+  "better_than_nothing_develops": {
+   "value": 0.0079,
+   "low": 0.0026,
+   "high": 0.0137,
+   "cases": 35
+  },
+  "better_than_average": {
+   "value": 0.0095,
+   "low": 0.0012,
+   "high": 0.0179,
+   "cases": 35
+  },
+  "better_than_last": {
+   "value": 0.0801,
+   "low": 0.0496,
+   "high": 0.111,
+   "cases": 35
+  }
+ },
+ "app_races": {
+  "2024-sao-paulo": null,
+  "2025-abu-dhabi": {
+   "development": 0.21,
+   "nothing_develops": 0.207,
+   "average": 0.212,
+   "last": 0.384
+  },
+  "2025-monaco": {
+   "development": 0.598,
+   "nothing_develops": 0.592,
+   "average": 0.585,
+   "last": 0.563
+  }
+ }
+}

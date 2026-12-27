@@ -1,0 +1,108 @@
+{
+ "pairs": 23,
+ "miss": {
+  "new": 0.209,
+  "round_1": 0.252,
+  "old_gaps": 0.489,
+  "equal": 0.274
+ },
+ "gain_on_equal": {
+  "value": 0.064,
+  "low": 0.018,
+  "high": 0.112,
+  "cases": 23
+ },
+ "gain_on_old_gaps": {
+  "value": 0.28,
+  "low": 0.129,
+  "high": 0.441,
+  "cases": 23
+ },
+ "gain_on_round_1": {
+  "value": 0.043,
+  "low": -0.023,
+  "high": 0.103,
+  "cases": 23
+ },
+ "only_these_seasons": {
+  "pairs": 4,
+  "miss": {
+   "new": 0.23,
+   "round_1": 0.242,
+   "old_gaps": 0.151,
+   "equal": 0.394
+  },
+  "gain_on_equal": {
+   "value": 0.164,
+   "low": 0.063,
+   "high": 0.274,
+   "cases": 4
+  },
+  "gain_on_old_gaps": {
+   "value": -0.079,
+   "low": -0.417,
+   "high": 0.159,
+   "cases": 4
+  },
+  "gain_on_round_1": {
+   "value": 0.012,
+   "low": -0.275,
+   "high": 0.194,
+   "cases": 4
+  }
+ },
+ "without_monaco_2025": {
+  "pairs": 23,
+  "miss": {
+   "new": 0.209,
+   "round_1": 0.252,
+   "old_gaps": 0.489,
+   "equal": 0.274
+  },
+  "gain_on_equal": {
+   "value": 0.064,
+   "low": 0.018,
+   "high": 0.112,
+   "cases": 23
+  },
+  "gain_on_old_gaps": {
+   "value": 0.28,
+   "low": 0.129,
+   "high": 0.441,
+   "cases": 23
+  },
+  "gain_on_round_1": {
+   "value": 0.043,
+   "low": -0.023,
+   "high": 0.103,
+   "cases": 23
+  },
+  "only_these_seasons": {
+   "pairs": 4,
+   "miss": {
+    "new": 0.23,
+    "round_1": 0.242,
+    "old_gaps": 0.151,
+    "equal": 0.394
+   },
+   "gain_on_equal": {
+    "value": 0.164,
+    "low": 0.063,
+    "high": 0.274,
+    "cases": 4
+   },
+   "gain_on_old_gaps": {
+    "value": -0.079,
+    "low": -0.417,
+    "high": 0.159,
+    "cases": 4
+   },
+   "gain_on_round_1": {
+    "value": 0.012,
+    "low": -0.275,
+    "high": 0.194,
+    "cases": 4
+   }
+  }
+ }
+}

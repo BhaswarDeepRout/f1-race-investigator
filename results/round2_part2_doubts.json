@@ -1,0 +1,50 @@
+{
+ "setup": {
+  "races": 160,
+  "better_than_straights": {
+   "value": 0.013,
+   "low": -0.004,
+   "high": 0.028,
+   "cases": 160
+  },
+  "better_than_corners": {
+   "value": 0.322,
+   "low": 0.258,
+   "high": 0.383,
+   "cases": 160
+  },
+  "by_season": {
+   "2018": 0.007,
+   "2019": 0.011,
+   "2020": -0.013,
+   "2021": 0.018,
+   "2022": -0.023,
+   "2023": 0.001,
+   "2024": 0.073,
+   "2025": 0.018
+  },
+  "seasons_ahead": 6
+ },
+ "drivercar": {
+  "pairs": 23,
+  "believed": "old 0.1",
+  "miss": {
+   "new": 0.209,
+   "old_gaps_in_part": 0.268,
+   "equal": 0.274
+  },
+  "gain_on_old_gaps_in_part": {
+   "value": 0.058,
+   "low": 0.015,
+   "high": 0.1,
+   "cases": 23
+  },
+  "gain_on_equal": {
+   "value": 0.064,
+   "low": 0.018,
+   "high": 0.115,
+   "cases": 23
+  },
+  "smallest_gain_on_equal_without_one_driver": 0.035
+ }
+}

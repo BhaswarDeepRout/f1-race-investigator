@@ -1,0 +1,116 @@
+{
+ "least": 10,
+ "team_seasons": 79,
+ "reported": 11,
+ "shuffled_share": 0.0406,
+ "same_way_in_qualifying": 11,
+ "explains_qualifying": {
+  "found": 0.195,
+  "middle": 0.147
+ },
+ "better_than_middle": {
+  "value": 0.048,
+  "low": -0.025,
+  "high": 0.124,
+  "cases": 11
+ },
+ "only_these_seasons": {
+  "team_seasons": 20,
+  "reported": 4,
+  "shuffled_share": 0.0391,
+  "same_way_in_qualifying": 4,
+  "explains_qualifying": {
+   "found": 0.259,
+   "middle": 0.143
+  },
+  "better_than_middle": {
+   "value": 0.115,
+   "low": -0.025,
+   "high": 0.231,
+   "cases": 4
+  }
+ },
+ "enough": true,
+ "found": [
+  {
+   "year": 2024,
+   "team": "Aston Martin",
+   "event": "miami-grand-prix",
+   "p": 0.003,
+   "size": 0.404,
+   "quali": 0.308,
+   "found": 0.336,
+   "middle": 0.102,
+   "shuffled": 0.052,
+   "reported": true
+  },
+  {
+   "year": 2024,
+   "team": "Mercedes",
+   "event": "emilia-romagna-grand-prix",
+   "p": 0.007,
+   "size": -0.371,
+   "quali": -0.234,
+   "found": 0.182,
+   "middle": 0.073,
+   "shuffled": 0.048,
+   "reported": true
+  },
+  {
+   "year": 2024,
+   "team": "Red Bull Racing",
+   "event": "italian-grand-prix",
+   "p": 0.019,
+   "size": 0.401,
+   "quali": 0.192,
+   "found": 0.16,
+   "middle": 0.269,
+   "shuffled": 0.05,
+   "reported": true
+  },
+  {
+   "year": 2025,
+   "team": "Kick Sauber",
+   "event": "monaco-grand-prix",
+   "p": 0.0205,
+   "size": -0.425,
+   "quali": -0.266,
+   "found": 0.357,
+   "middle": 0.129,
+   "shuffled": 0.046,
+   "reported": true
+  }
+ ],
+ "without_monaco_2025": {
+  "team_seasons": 79,
+  "reported": 12,
+  "shuffled_share": 0.0409,
+  "same_way_in_qualifying": 12,
+  "explains_qualifying": {
+   "found": 0.214,
+   "middle": 0.138
+  },
+  "better_than_middle": {
+   "value": 0.076,
+   "low": -0.006,
+   "high": 0.164,
+   "cases": 12
+  },
+  "only_these_seasons": {
+   "team_seasons": 20,
+   "reported": 5,
+   "shuffled_share": 0.0404,
+   "same_way_in_qualifying": 5,
+   "explains_qualifying": {
+    "found": 0.291,
+    "middle": 0.122
+   },
+   "better_than_middle": {
+    "value": 0.169,
+    "low": 0.029,
+    "high": 0.291,
+    "cases": 5
+   }
+  }
+ }
+}

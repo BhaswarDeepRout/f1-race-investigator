@@ -1,0 +1,50 @@
+{
+ "races": 45,
+ "starts": 894,
+ "failures": 30,
+ "log_loss": {
+  "team": 0.1526,
+  "field": 0.1542
+ },
+ "better_than_field": {
+  "value": 0.0016,
+  "low": -0.0008,
+  "high": 0.0039,
+  "cases": 45
+ },
+ "ends": {
+  "finished": 846,
+  "crash": 60,
+  "mechanical": 31,
+  "disqualified": 8,
+  "did not start": 6,
+  "unknown": 4,
+  "other": 3
+ },
+ "not_sorted": [
+  "Chassis",
+  "Handling",
+  "Pit stop issue",
+  "Withdrew"
+ ],
+ "app_races": {
+  "2024-sao-paulo": {
+   "expected": 1.2,
+   "by_field": 1.2,
+   "failed": 0,
+   "starts": 18
+  },
+  "2025-abu-dhabi": {
+   "expected": 0.9,
+   "by_field": 0.9,
+   "failed": 0,
+   "starts": 20
+  },
+  "2025-monaco": {
+   "expected": 1.0,
+   "by_field": 1.0,
+   "failed": 1,
+   "starts": 20
+  }
+ }
+}

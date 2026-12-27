@@ -1,0 +1,81 @@
+{
+ "races": 35,
+ "miss_percent": {
+  "fit": 0.256,
+  "without_circuit": 0.254,
+  "average": 0.266,
+  "last": 0.343
+ },
+ "better_than_without_circuit": {
+  "value": -0.0017,
+  "low": -0.003,
+  "high": -0.0004,
+  "cases": 35
+ },
+ "better_than_average": {
+  "value": 0.0101,
+  "low": 0.001,
+  "high": 0.0191,
+  "cases": 35
+ },
+ "better_than_last": {
+  "value": 0.0874,
+  "low": 0.0547,
+  "high": 0.1191,
+  "cases": 35
+ },
+ "without_monaco_2025": {
+  "races": 35,
+  "miss_percent": {
+   "fit": 0.259,
+   "without_circuit": 0.258,
+   "average": 0.267,
+   "last": 0.338
+  },
+  "better_than_without_circuit": {
+   "value": -0.0013,
+   "low": -0.0027,
+   "high": 0.0002,
+   "cases": 35
+  },
+  "better_than_average": {
+   "value": 0.0082,
+   "low": -0.0003,
+   "high": 0.017,
+   "cases": 35
+  },
+  "better_than_last": {
+   "value": 0.0788,
+   "low": 0.0481,
+   "high": 0.1097,
+   "cases": 35
+  }
+ },
+ "app_races": {
+  "2024-sao-paulo": null,
+  "2025-abu-dhabi": {
+   "fit": 0.211,
+   "without_circuit": 0.21,
+   "average": 0.212,
+   "last": 0.384
+  },
+  "2025-monaco": {
+   "fit": 0.604,
+   "without_circuit": 0.598,
+   "average": 0.585,
+   "last": 0.563
+  }
+ },
+ "page_better_than_last": {
+  "value": 0.089,
+  "low": 0.057,
+  "high": 0.1207,
+  "cases": 35
+ },
+ "page_better_than_average": {
+  "value": 0.0117,
+  "low": 0.0029,
+  "high": 0.0207,
+  "cases": 35
+ }
+}
