@@ -1,0 +1,706 @@
+{
+ "following": {
+  "seasons": [
+   2019,
+   2023
+  ],
+  "cases": 100,
+  "miss": {
+   "air": 0.2312,
+   "pace ahead": 0.4421,
+   "pace ahead in part": 0.295,
+   "both": 0.2315,
+   "no loss": 0.4586
+  },
+  "page_now": "air",
+  "best": "air",
+  "best_better_than": {
+   "no loss": {
+    "value": 0.2274,
+    "low": 0.1826,
+    "high": 0.2699,
+    "cases": 100
+   },
+   "pace ahead": {
+    "value": 0.2109,
+    "low": 0.1298,
+    "high": 0.2996,
+    "cases": 100
+   },
+   "pace ahead in part": {
+    "value": 0.0638,
+    "low": 0.0201,
+    "high": 0.1088,
+    "cases": 100
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "no loss": {
+    "value": 0.2235,
+    "low": 0.1777,
+    "high": 0.2665,
+    "cases": 100
+   },
+   "air": {
+    "value": -0.0039,
+    "low": -0.0103,
+    "high": 0.0012,
+    "cases": 100
+   },
+   "pace ahead": {
+    "value": 0.207,
+    "low": 0.1276,
+    "high": 0.2939,
+    "cases": 100
+   },
+   "pace ahead in part": {
+    "value": 0.06,
+    "low": 0.0183,
+    "high": 0.1026,
+    "cases": 100
+   }
+  },
+  "chosen": "air"
+ },
+ "overtake": {
+  "seasons": [
+   2021,
+   2023
+  ],
+  "cases": 65,
+  "miss": {
+   "all": 0.2687,
+   "without circuit_and_gap": 0.2832,
+   "without pace": 0.2821,
+   "without gap": 0.2703,
+   "without tyres": 0.2708,
+   "without queue": 0.28,
+   "without first_laps": 0.2689,
+   "without wet": 0.269,
+   "usual": 0.3376,
+   "only pace": 0.3541,
+   "only gap": 0.3476,
+   "only tyres": 0.3749,
+   "only queue": 0.3978
+  },
+  "page_now": "all",
+  "best": "all",
+  "best_better_than": {
+   "usual": {
+    "value": 0.0689,
+    "low": 0.0526,
+    "high": 0.0853,
+    "cases": 65
+   },
+   "only pace": {
+    "value": 0.0854,
+    "low": 0.0677,
+    "high": 0.1038,
+    "cases": 65
+   },
+   "only gap": {
+    "value": 0.0789,
+    "low": 0.0627,
+    "high": 0.0956,
+    "cases": 65
+   },
+   "only tyres": {
+    "value": 0.1062,
+    "low": 0.0825,
+    "high": 0.1312,
+    "cases": 65
+   },
+   "only queue": {
+    "value": 0.1291,
+    "low": 0.107,
+    "high": 0.1516,
+    "cases": 65
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "usual": {
+    "value": 0.0681,
+    "low": 0.0514,
+    "high": 0.0846,
+    "cases": 65
+   },
+   "only pace": {
+    "value": 0.0846,
+    "low": 0.0664,
+    "high": 0.1033,
+    "cases": 65
+   },
+   "only gap": {
+    "value": 0.0781,
+    "low": 0.0613,
+    "high": 0.0952,
+    "cases": 65
+   },
+   "only tyres": {
+    "value": 0.1053,
+    "low": 0.0811,
+    "high": 0.1308,
+    "cases": 65
+   },
+   "only queue": {
+    "value": 0.1283,
+    "low": 0.1058,
+    "high": 0.151,
+    "cases": 65
+   }
+  },
+  "chosen": "all"
+ },
+ "safety": {
+  "seasons": [
+   2018,
+   2023
+  ],
+  "cases": 66,
+  "miss": {
+   "one": 1.6852,
+   "each": 1.6408,
+   "clear": 2.8878
+  },
+  "page_now": "one",
+  "best": "each",
+  "best_better_than": {
+   "clear": {
+    "value": 1.247,
+    "low": 1.0098,
+    "high": 1.4689,
+    "cases": 66
+   },
+   "one": {
+    "value": 0.0445,
+    "low": -0.0014,
+    "high": 0.0897,
+    "cases": 66
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "clear": {
+    "value": 1.247,
+    "low": 1.0098,
+    "high": 1.4689,
+    "cases": 66
+   },
+   "one": {
+    "value": 0.0445,
+    "low": -0.0014,
+    "high": 0.0897,
+    "cases": 66
+   }
+  },
+  "chosen": "each"
+ },
+ "pits": {
+  "seasons": [
+   2022,
+   2023
+  ],
+  "cases": 42,
+  "miss": {
+   "last season counts 0": 0.5049,
+   "last season counts 0.25": 0.4873,
+   "last season counts 0.5": 0.4849,
+   "last season counts 1": 0.4843,
+   "average": 0.5574
+  },
+  "page_now": "last season counts 0",
+  "best": "last season counts 1",
+  "best_better_than": {
+   "average": {
+    "value": 0.0731,
+    "low": 0.0497,
+    "high": 0.0948,
+    "cases": 42
+   },
+   "last season counts 0": {
+    "value": 0.0207,
+    "low": -0.0188,
+    "high": 0.0567,
+    "cases": 42
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "average": {
+    "value": 0.0524,
+    "low": 0.0185,
+    "high": 0.0907,
+    "cases": 42
+   },
+   "last season counts 0": {
+    "value": -0.0,
+    "low": -0.0,
+    "high": 0.0,
+    "cases": 42
+   }
+  },
+  "chosen": "last season counts 1"
+ },
+ "fingerprint": {
+  "seasons": [
+   2023,
+   2023
+  ],
+  "cases": 22,
+  "miss": {
+   "mix 0": 0.4752,
+   "mix 0.1": 0.475,
+   "mix 0.2": 0.4749,
+   "mix 0.3": 0.4735,
+   "mix 0.4": 0.4769,
+   "mix 0.5": 0.4851,
+   "mix 1": 0.6986,
+   "chance": 0.9412
+  },
+  "page_now": "mix 0",
+  "best": "mix 0.3",
+  "best_better_than": {
+   "mix 1": {
+    "value": 0.2251,
+    "low": 0.2033,
+    "high": 0.2461,
+    "cases": 22
+   },
+   "mix 0": {
+    "value": 0.0018,
+    "low": -0.0008,
+    "high": 0.0044,
+    "cases": 22
+   },
+   "chance": {
+    "value": 0.4677,
+    "low": 0.4407,
+    "high": 0.4936,
+    "cases": 22
+   }
+  },
+  "chosen": "mix 0.3"
+ },
+ "ghost": {
+  "seasons": [
+   2018,
+   2023
+  ],
+  "cases": 122,
+  "miss": {
+   "0.0": 0.1662,
+   "0.25": 0.1256,
+   "0.5": 0.0863,
+   "0.75": 0.05,
+   "1.0": 0.0301
+  },
+  "page_now": "1.0",
+  "best": "1.0",
+  "best_better_than": {
+   "0.0": {
+    "value": 0.1361,
+    "low": 0.1206,
+    "high": 0.1531,
+    "cases": 122
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "0.0": {
+    "value": 0.1361,
+    "low": 0.1206,
+    "high": 0.1531,
+    "cases": 122
+   }
+  },
+  "chosen": "1.0"
+ },
+ "teammates": {
+  "seasons": [
+   2018,
+   2023
+  ],
+  "cases": 70,
+  "miss": {
+   "0.0": 0.2,
+   "0.25": 0.151,
+   "0.5": 0.1035,
+   "0.75": 0.0605,
+   "1.0": 0.0392
+  },
+  "page_now": "1.0",
+  "best": "1.0",
+  "best_better_than": {
+   "0.0": {
+    "value": 0.1608,
+    "low": 0.1531,
+    "high": 0.1687,
+    "cases": 70
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "0.0": {
+    "value": 0.1608,
+    "low": 0.1531,
+    "high": 0.1687,
+    "cases": 70
+   }
+  },
+  "chosen": "1.0"
+ },
+ "strengths": {
+  "seasons": [
+   2018,
+   2023
+  ],
+  "cases": 122,
+  "miss": {
+   "0.0": 0.1818,
+   "0.25": 0.159,
+   "0.5": 0.1413,
+   "0.75": 0.1316,
+   "1.0": 0.1328,
+   "average": 0.2362
+  },
+  "page_now": "1.0",
+  "best": "0.75",
+  "best_better_than": {
+   "0.0": {
+    "value": 0.0502,
+    "low": 0.0438,
+    "high": 0.0572,
+    "cases": 122
+   },
+   "average": {
+    "value": 0.1047,
+    "low": 0.0944,
+    "high": 0.1153,
+    "cases": 122
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "0.0": {
+    "value": 0.0502,
+    "low": 0.0438,
+    "high": 0.0572,
+    "cases": 122
+   },
+   "average": {
+    "value": 0.1047,
+    "low": 0.0944,
+    "high": 0.1153,
+    "cases": 122
+   }
+  },
+  "chosen": "0.75"
+ },
+ "similar": {
+  "seasons": [
+   2018,
+   2023
+  ],
+  "cases": 122,
+  "miss": {
+   "speed 1": 0.1628,
+   "speed 3": 0.1583,
+   "speed 6": 0.1608,
+   "time 1": 0.1669,
+   "time 3": 0.1625,
+   "time 6": 0.1647,
+   "same_lap_time": 0.2199,
+   "random": 0.2753
+  },
+  "page_now": "speed 3",
+  "best": "speed 3",
+  "best_better_than": {
+   "same_lap_time": {
+    "value": 0.0616,
+    "low": 0.0572,
+    "high": 0.0666,
+    "cases": 122
+   },
+   "random": {
+    "value": 0.117,
+    "low": 0.108,
+    "high": 0.1269,
+    "cases": 122
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "speed 3": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "cases": 122
+   },
+   "same_lap_time": {
+    "value": 0.0616,
+    "low": 0.0572,
+    "high": 0.0666,
+    "cases": 122
+   },
+   "random": {
+    "value": 0.117,
+    "low": 0.108,
+    "high": 0.1269,
+    "cases": 122
+   }
+  },
+  "chosen": "speed 3"
+ },
+ "forecast": {
+  "seasons": [
+   2022,
+   2023
+  ],
+  "cases": 38,
+  "miss": {
+   "all": 0.4463,
+   "without the kind": 0.4474,
+   "without tyres": 0.4558,
+   "same": 0.4978,
+   "line": 0.8984
+  },
+  "page_now": "all",
+  "best": "all",
+  "best_better_than": {
+   "same": {
+    "value": 0.0515,
+    "low": 0.0352,
+    "high": 0.0685,
+    "cases": 38
+   },
+   "line": {
+    "value": 0.452,
+    "low": 0.3772,
+    "high": 0.5397,
+    "cases": 38
+   },
+   "without tyres": {
+    "value": 0.0095,
+    "low": -0.003,
+    "high": 0.0237,
+    "cases": 38
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "same": {
+    "value": 0.0515,
+    "low": 0.0352,
+    "high": 0.0685,
+    "cases": 38
+   },
+   "line": {
+    "value": 0.452,
+    "low": 0.3772,
+    "high": 0.5397,
+    "cases": 38
+   },
+   "without tyres": {
+    "value": 0.0095,
+    "low": -0.003,
+    "high": 0.0237,
+    "cases": 38
+   }
+  },
+  "chosen": "all"
+ },
+ "pace": {
+  "seasons": [
+   2018,
+   2023
+  ],
+  "cases": 123,
+  "miss": {
+   "all three": 0.385,
+   "without tyres": 0.4651,
+   "without fuel and track": 1.2736,
+   "without traffic": 0.4097,
+   "only fuel and track": 0.4773,
+   "only tyres": 1.353,
+   "plain": 2.2122,
+   "moved": 0.5232
+  },
+  "page_now": "all three",
+  "best": "all three",
+  "best_better_than": {
+   "plain": {
+    "value": 1.8272,
+    "low": 1.4607,
+    "high": 2.2506,
+    "cases": 123
+   },
+   "moved": {
+    "value": 0.1382,
+    "low": 0.0784,
+    "high": 0.2352,
+    "cases": 123
+   },
+   "without tyres": {
+    "value": 0.0801,
+    "low": 0.0483,
+    "high": 0.1231,
+    "cases": 123
+   },
+   "without fuel and track": {
+    "value": 0.8886,
+    "low": 0.8086,
+    "high": 0.9716,
+    "cases": 123
+   },
+   "without traffic": {
+    "value": 0.0247,
+    "low": 0.017,
+    "high": 0.0327,
+    "cases": 123
+   },
+   "only fuel and track": {
+    "value": 0.0923,
+    "low": 0.0596,
+    "high": 0.1366,
+    "cases": 123
+   },
+   "only tyres": {
+    "value": 0.968,
+    "low": 0.8823,
+    "high": 1.0572,
+    "cases": 123
+   }
+  },
+  "chosen_without_its_season_better_than": {
+   "plain": {
+    "value": 1.8272,
+    "low": 1.4607,
+    "high": 2.2506,
+    "cases": 123
+   },
+   "moved": {
+    "value": 0.1382,
+    "low": 0.0784,
+    "high": 0.2352,
+    "cases": 123
+   },
+   "without tyres": {
+    "value": 0.0801,
+    "low": 0.0483,
+    "high": 0.1231,
+    "cases": 123
+   },
+   "without fuel and track": {
+    "value": 0.8886,
+    "low": 0.8086,
+    "high": 0.9716,
+    "cases": 123
+   },
+   "without traffic": {
+    "value": 0.0247,
+    "low": 0.017,
+    "high": 0.0327,
+    "cases": 123
+   },
+   "only fuel and track": {
+    "value": 0.0923,
+    "low": 0.0596,
+    "high": 0.1366,
+    "cases": 123
+   },
+   "only tyres": {
+    "value": 0.968,
+    "low": 0.8823,
+    "high": 1.0572,
+    "cases": 123
+   }
+  },
+  "chosen": "all three"
+ },
+ "racecraft": {
+  "races": [
+   "2019-german",
+   "2021-hungarian",
+   "2023-hungarian"
+  ],
+  "events": 519,
+  "kinds": {
+   "pit stop": 464,
+   "pass": 53,
+   "car failing": 2
+  },
+  "wrong_by_slowest_speed": {
+   "0.4": 0.2376,
+   "0.5": 0.1859,
+   "0.6": 0.1399,
+   "0.7": 0.1091,
+   "0.8": 0.0826,
+   "0.9": 0.0575
+  },
+  "slowest": 0.9,
+  "wrong": {
+   "racecraft": 0.0575,
+   "every_change": 0.8611,
+   "no_pit_stop": 0.0601
+  }
+ },
+ "limits": {
+  "seasons": [
+   2022,
+   2023
+  ],
+  "deleted_laps": 314,
+  "races": 36,
+  "named_turn_has_most_extra_speed": {
+   "0 m before to 100 m after": 0.072,
+   "0 m before to 200 m after": 0.0386,
+   "0 m before to 400 m after": 0.0174,
+   "100 m before to 100 m after": 0.0922,
+   "100 m before to 200 m after": 0.058,
+   "100 m before to 400 m after": 0.0427
+  },
+  "chance": 0.0649,
+  "chosen": "100 m before to 100 m after",
+  "wrong_laps_by_weekend": {
+   "map": 1.214,
+   "messages as they are": 2.048
+  }
+ },
+ "order_by_speed": {
+  "2019-german": {
+   "places": 882,
+   "same": 871,
+   "same_as_the_lap_before": 789,
+   "off_s": 0.124,
+   "places_that_changed": 93,
+   "changed_and_same": 90,
+   "leader_laps": 54,
+   "leader_same": 54,
+   "leader_as_the_lap_before": 53,
+   "periods": 4,
+   "around_places": 108,
+   "around_same": 104
+  },
+  "2021-hungarian": {
+   "places": 881,
+   "same": 881,
+   "same_as_the_lap_before": 849,
+   "off_s": 0.053,
+   "places_that_changed": 32,
+   "changed_and_same": 32,
+   "leader_laps": 64,
+   "leader_same": 64,
+   "leader_as_the_lap_before": 64,
+   "periods": 0,
+   "around_places": 0,
+   "around_same": 0
+  },
+  "2023-hungarian": {
+   "places": 1158,
+   "same": 1152,
+   "same_as_the_lap_before": 1124,
+   "off_s": 0.054,
+   "places_that_changed": 34,
+   "changed_and_same": 34,
+   "leader_laps": 65,
+   "leader_same": 65,
+   "leader_as_the_lap_before": 65,
+   "periods": 0,
+   "around_places": 0,
+   "around_same": 0
+  }
+ }
+}

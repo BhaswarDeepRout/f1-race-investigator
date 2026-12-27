@@ -982,3 +982,37 @@ Settings are chosen on 2018 to 2023 only (or on the part of it that has the data
 | 35 Season what-if | The page itself: a clearer sentence about what a change decides | – |
 
 The position signals of whole races are saved for nine races only: three from 2018 to 2023, three of the app and three unseen ones. For overtakes that is too few, so single laps of the cars in a sample of events are fetched, a small download.
+
+### 2026-12-27, round 2, part 3: what was chosen on 2018 to 2023, and the rules for the one look at 2024 and 2025
+
+Written before anything of 2024 or 2025 was scored. All figures are in `results/round2_part3_choices.json`; the average miss is smaller when better.
+
+**One change of plan.** The plan wanted to check overtakes, the race report, the safety car and the track limits against the cars' position signals. A first try on the 2021 and 2023 Hungarian Grands Prix agreed on 2,120 of 2,120 places, which was too good. The published positions of all cars lie on one line, about 3 cm apart sideways in every season (noted here once before, for the fingerprint). Two cars side by side are "5 cm" apart. So the positions have been processed, and nothing tells whether the timing loops were used for it. They are not counted as a second source, and that try is not used. The car's own speed sensor is used instead: the start of a lap from the timing loops, plus the time that the car needed for the length of its usual lap at the speed that it measured.
+
+| Feature | Chosen | Average miss on 2018 to 2023 | Against |
+|---|---|---|---|
+| 4 Fingerprint | 30% hand-made features, 70% networks | 47.4% of corners wrong | 47.5% networks alone, 69.9% hand-made features alone |
+| 5 Teammates | Believe the car's own speed fully, as now | 0.039 s | 0.200 s even spread |
+| 6 Race pace | All three parts, as now | 0.385 s | 0.465 without tyres, 1.274 without fuel and track, 0.410 without traffic, 0.523 moved, 2.212 plain |
+| 8 Racecraft | An overtake if the car behind afterwards did at least 0.9 of the other's speed there | 5.8% of changes judged otherwise | 6.0% "every change without a pit stop", 86% "every change" |
+| 10 Strengths | Believe three quarters of the split by kind of place | 0.132 s | 0.133 s as now, 0.182 s even spread, 0.236 s "average" |
+| 13 Pit crew | Last season's stops count fully | 0.484 s | 0.505 s without them, 0.557 s the field. Only 2023 has a season before it |
+| 17 Wear forecast | Everything, as now | 0.446 s | 0.447 without the kind, 0.456 without tyres, 0.498 last laps. Not clearly better than without tyres (−0.003 to 0.024) |
+| 22 Track limits | Extra speed from 100 m before to 100 m after a turn | The named turn stands out on 9% of deleted laps | 6% by chance. A weak check |
+| 23 Ghost lap | Believe the lap's own speed fully, as now | 0.030 s | 0.166 s the field's usual lap |
+| 25 Similar laps | Speed, window of 3, as now | 0.158 s | 0.163 time per metre, 0.220 same lap time, 0.275 random |
+| 27 Following | One loss for all cars, as now | 0.231 s | 0.459 no loss, 0.442 pace of the car ahead. Adding that pace changes nothing (0.232) |
+| 32 Overtake chance | All measurements, as now | 0.269 | 0.338 usual rate, 0.348 to 0.398 one measurement alone |
+| 33 Safety car luck | An own figure for a virtual safety car | 1.64 places | 1.69 one figure for all, 2.89 as on a clear track |
+
+Features 18 and 31 are added below when their run is done. 16, 19, 20, 24 and 35 have nothing to choose.
+
+**Rules for the look, for every feature:**
+
+1. A way is better only if the whole 95% range of the gain is above zero, over at least 10 cases.
+2. The page takes the chosen way if it is better than every simpler one, and than the way of today if that is another one. If not, it takes the simplest way that is not clearly beaten, and says so.
+3. "Passed" comes back only if the way that the page then uses is better than every way simpler than itself, every question that failed in the audit now gets a "yes", and the old check still holds.
+4. Checks without a setting, on the three unseen races of which every lap is saved: *Replay*: in each race nearer to the place by the car's own speed than a car at one speed, and nine of ten moments within 50 m. *Race report* (leader of a lap) and *safety car* (order before and after): at least 95% the same as by the car's own speed, and more than the order one lap earlier gets. *Perfect lap*: the middle miss of a best sector at most 0.1 s, nine of ten within 0.2 s.
+5. *Racecraft* needs fewer mistakes than "every change without a pit stop is an overtake". On the older races it hardly had fewer, so it may well fail. *Track limits*: the named turn must stand out more often than by chance, and the messages with laps given back and named twice sorted out must have fewer mistakes than the messages as they are.
+6. *Ask about a race* cannot get "passed" from us.
+7. The look is made once. What it says stays, also where it is bad.
