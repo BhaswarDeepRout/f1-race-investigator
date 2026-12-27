@@ -1,0 +1,40 @@
+{
+ "chosen_on": "2022 and 2023, one weekend left out at a time; for similar cases every weekend against what came before it",
+ "incidents": 325,
+ "sorted_rightly": {
+  "usual": 0.6256,
+  "old_model": 0.6347,
+  "family": 0.6325,
+  "new model, pull 0.03": 0.6388,
+  "new model, pull 0.1": 0.6408,
+  "new model, pull 0.3": 0.6444,
+  "new model, pull 1.0": 0.6468,
+  "new model, words, pull 0.03": 0.6416,
+  "new model, words, pull 0.1": 0.6473,
+  "new model, words, pull 0.3": 0.6523,
+  "new model, words, pull 1.0": 0.6548
+ },
+ "model": "new model, words, pull 1.0",
+ "pull": 1.0,
+ "words": true,
+ "better_than_usual": {
+  "value": 0.029,
+  "low": -0.023,
+  "high": 0.076
+ },
+ "similar_cases": 217,
+ "agree": {
+  "random": 0.5724,
+  "old distance": 0.5889,
+  "without telemetry": 0.5806,
+  "chance only": 0.5862,
+  "chance and old distance": 0.5935,
+  "chance and old distance, chance counts three times": 0.5972
+ },
+ "distance": "chance and old distance, chance counts three times",
+ "similar_better_by": {
+  "value": 0.025,
+  "low": 0.0,
+  "high": 0.051
+ }
+}

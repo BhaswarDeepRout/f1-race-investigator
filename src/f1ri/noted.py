@@ -57,6 +57,25 @@ def usable(d: pd.DataFrame) -> pd.Series:
     return d.finished & (d.lap > 1) & ~d.in_lap & ~d.out_lap & d.flag.isin(QUIET) & d.loss.notna() & d.good.notna() & d.time.notna()
 
 
+def measure(race: tuple[int, str], want: pd.DataFrame) -> pd.DataFrame:
+    """What the mistake finder and "why is this car slow?" see on each of these laps. Laps without enough telemetry are left out."""
+    from . import faults as F
+    from . import mistakes as M
+
+    f, rows = S.Full("", OUT / f"{race[0]}-{race[1]}.npz", race), []
+    table = f.table.set_index(["drv", "lap"], drop=False)
+    mine = f.table[[k in set(zip(want.drv, want.lap)) for k in zip(f.table.drv, f.table.lap)]]
+    slow = {(r.drv, int(r.lap)): (x, can, F.facts_of(r, info), info["good_age"]) for r, x, can, info in F.real_laps(f, mine, f.rain)}
+    for w in want.itertuples():
+        r = table.loc[(w.drv, w.lap)]
+        if (m := M.measured(f, r)) is None:
+            continue
+        x, can, facts, age = slow.get((w.drv, w.lap), (None, None, None, np.nan))
+        rows.append(dict(year=race[0], event=race[1], drv=w.drv, lap=w.lap, label=w.label, what=w.what, turn=w.turn, flag=r.flag, loss=float(r.loss), life=float(r.life), good_age=age,
+                         x=x, can=can, facts=facts) | {k: v for k, v in m.items() if k != "found"})
+    return pd.DataFrame(rows)
+
+
 def choose(race: tuple[int, str], said: pd.DataFrame, laps: pd.DataFrame) -> pd.DataFrame:
     """The noted laps of one race, each with two other laps of the same driver: one that is slow and one from all."""
     d, share = S.loss_table(laps, only=set(said.drv)), reach(race)

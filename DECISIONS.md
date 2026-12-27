@@ -782,3 +782,18 @@ Seasons 2018 to 2023 were used to build and choose. **Unseen: the races of 2024 
 - **Which lap a message belongs to:** the last time the car passed the named corner before the message was sent. Messages without a corner, first laps, laps with a pit stop and laps under a safety car are left out.
 - **Data:** the telemetry of the noted laps, their two comparison laps and, for 2024 and 2025, the good laps beside them. Only single laps, estimated under 100 MB, all from the source that is already used.
 - **No GPU.** 2026 stays locked.
+
+### 2026-12-27, round 2, part 1: what was chosen on 2018 to 2023, written before 2024 and 2025 were read again
+
+| Feature | Chosen | What it did on 2018 to 2023 |
+| --- | --- | --- |
+| Steward agent | New model with the words of the note, pull 1 | Sorts 65.5% of pairs rightly, the usual outcome 62.6% (gain 2.9 points, −2.3 to 7.6), 325 incidents |
+| Penalty consistency | Chance of that model and the old distance together, the chance counts three times | Five nearest end the same way in 59.7%, any older case with the same offence 57.2% (gain 2.5 points, 0.0 to 5.1), 217 incidents |
+| Why is this car slow? | The reader of round 1, unchanged, certainty limit 50% | On 30 real noted laps that timing does not explain it names "driver mistake" in 21, the simple rule in 10. On 56 other slow laps the reader names it in 5, the rule in 1 |
+| Mistake finder | At least 0.8 s lost at one corner, no other corner loses more, 6 times the usual scatter there; laps with a yellow flag are searched too | Finds 49 of 68 noted laps and picks 8 of 137 others, the same when each season is left out. The old limits: 18 and 9. "0.7 s slow": 60 and 85 |
+| Tyre management | Driver 0.05, car 0.05, driver in one season 0; noise 0.5 (seconds for 10 laps) | Misses by 0.187 s, one line for everybody by 0.191 s (gain 0.005, 0.001 to 0.008), 55 races |
+| Pressure and rain | Car behind: driver 0.1, car 0.05. Last laps: driver 0.05, driver in one season 0.05. Rain: no difference between drivers | Car behind 0.237 s against 0.245 s for the field's change (gain 0.008, 0.003 to 0.013). Last laps 0.288 against 0.290 (could be chance). Rain: no gain, 13 weekends |
+| Driver progress | Level 0.2% apart, drift 0.1% a season, noise 0.5% a race | Misses by 0.148%, shuffled 0.180%, plain average 0.237%, 17 drivers |
+
+- **Beyond the plan, still on 2018 to 2023:** one more weight was tried for the similar cases (the chance counts three times). For the slow-lap reader, adding real laps gained three noted laps and four wrong ones, which is chance, so a change was only allowed if it gains at least 5 points. The plan had not said that. The scatter of a corner in the mistake finder now comes from the good laps alone, so that single laps can be looked at.
+- **What the numbers above are not:** the limits of the mistake finder and the settings were picked as the best on these seasons, so they flatter a little. Only leaving out a season at a time guards against that.

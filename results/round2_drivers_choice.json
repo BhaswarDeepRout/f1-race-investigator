@@ -1,0 +1,116 @@
+{
+ "chosen_on": "each race or season of 2021 to 2023 (progress: 2020 to 2023) from what came before it; nothing after 2023 was read",
+ "progress": {
+  "base": 0.2,
+  "drift": 0.1,
+  "noise": 0.5,
+  "drivers": 17,
+  "order": 0.1481,
+  "shuffled": 0.18,
+  "average": 0.2369,
+  "better_than_shuffled": {
+   "value": 0.0319,
+   "low": 0.0034,
+   "high": 0.0677
+  },
+  "better_than_average": {
+   "value": 0.0888,
+   "low": 0.0206,
+   "high": 0.1618
+  },
+  "by_drift": {
+   "0.0": 0.1598,
+   "0.05": 0.149,
+   "0.1": 0.1481,
+   "0.2": 0.1481
+  }
+ },
+ "pressure": {
+  "behind": {
+   "spread": {
+    "driver": 0.1,
+    "car": 0.05,
+    "season": 0.0
+   },
+   "one": 1.0,
+   "noise": 0.1,
+   "driver": 0.237,
+   "field": 0.2452,
+   "own_laps": 0.2638,
+   "races": 65,
+   "better_than_field": {
+    "value": 0.0082,
+    "low": 0.0032,
+    "high": 0.0134
+   },
+   "better_than_own_laps": {
+    "value": 0.0267,
+    "low": 0.0153,
+    "high": 0.0383
+   }
+  },
+  "last": {
+   "spread": {
+    "driver": 0.05,
+    "car": 0.0,
+    "season": 0.05
+   },
+   "one": 1.0,
+   "noise": 0.1,
+   "driver": 0.2882,
+   "field": 0.29,
+   "own_laps": 0.2898,
+   "races": 65,
+   "better_than_field": {
+    "value": 0.0018,
+    "low": -0.0009,
+    "high": 0.0046
+   },
+   "better_than_own_laps": {
+    "value": 0.0016,
+    "low": -0.001,
+    "high": 0.0044
+   }
+  },
+  "rain": {
+   "spread": {
+    "driver": 0.0,
+    "car": 0.1,
+    "season": 0.0
+   },
+   "one": 1.0,
+   "noise": 0.3,
+   "driver": 0.9865,
+   "field": 0.9865,
+   "own_laps": 0.9865,
+   "races": 13,
+   "better_than_field": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "better_than_own_laps": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ },
+ "tyres": {
+  "spread": {
+   "driver": 0.05,
+   "car": 0.05,
+   "season": 0.0
+  },
+  "noise": 0.5,
+  "miss": 0.1867,
+  "same_line": 0.1912,
+  "races": 55,
+  "better_by": {
+   "value": 0.0045,
+   "low": 0.0011,
+   "high": 0.0079
+  },
+  "common_line": 0.1924
+ }
+}

@@ -70,6 +70,33 @@ def look(f, r, usual_scatter: dict) -> dict | None:
                 slowest=slowest, way_out=out, later=later, kind=kind)
 
 
+def good_scatter(f, drv: str, good: list[int], time: float, z) -> np.ndarray | None:
+    """How much the driver's good laps differ at each corner, in seconds, from these good laps alone. Round 2: it needs no other laps, so a single lap can be looked at."""
+    laps = [x for x in (f.lap(drv, n) for n in good) if x is not None and np.isnan(x[:, 0]).mean() <= 0.10]
+    if len(laps) < S.LEAST:
+        return None
+    each = np.array([[s[a:b].sum() for a, _, b in z] for s in (S.seconds(x[:, 0], time, f.step) for x in laps)])
+    return np.maximum(1.4826 * np.median(np.abs(each - np.median(each, axis=0)), axis=0), 0.03)
+
+
+def measured(f, r) -> dict | None:
+    """The corner that stands out on one lap and everything the rules of round 2 ask about it."""
+    if not r.good or (scale := good_scatter(f, r.drv, r.good, r.time - r.loss, zones(f))) is None:
+        return None
+    return look(f, r, {r.drv: scale})
+
+
+def passes(x: dict, rule: dict) -> bool:
+    """Whether a measured lap is called a possible mistake. `rule` holds the limits chosen on 2018 to 2023, see results/round2_mistakes_choice.json."""
+    return bool(x["lost"] >= rule["lost"] and x["lost"] >= rule["alone"] * max(x["next"], 0.05) and x["times"] >= rule["times"] and min(x["slowest"], x["way_out"]) <= -rule["slower"]
+                and x["later"] > -rule["early"])
+
+
+def strength(x: dict, rule: dict) -> float:
+    """How clearly a lap passes: the smallest of its three margins over the limits."""
+    return min(x["lost"] / rule["lost"], x["lost"] / (rule["alone"] * max(x["next"], 0.05)), x["times"] / rule["times"])
+
+
 def racing(f):
     """The laps that are searched: no pit stop, no flag, not the first lap, with good laps to compare with."""
     d = f.table

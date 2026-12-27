@@ -1,0 +1,43 @@
+{
+ "chosen_on": "2018 to 2023: noted laps that timing does not explain, one season left out at a time, and the artificial faults of 2023",
+ "noted_laps": 30,
+ "other_laps": 56,
+ "by_weight": {
+  "0": {
+   "limit": 0.5,
+   "faults_right": 0.761,
+   "noted_named": 0.7,
+   "others_named": 0.0893
+  },
+  "1": {
+   "limit": 0.5,
+   "faults_right": 0.7613,
+   "noted_named": 0.7,
+   "others_named": 0.0893
+  },
+  "3": {
+   "limit": 0.5,
+   "faults_right": 0.7588,
+   "noted_named": 0.6667,
+   "others_named": 0.0893
+  },
+  "10": {
+   "limit": 0.5,
+   "faults_right": 0.7588,
+   "noted_named": 0.8,
+   "others_named": 0.1607
+  },
+  "30": {
+   "limit": 0.5,
+   "faults_right": 0.7384,
+   "noted_named": 0.7333,
+   "others_named": 0.1607
+  }
+ },
+ "simple_rule": {
+  "noted_named": 0.3333,
+  "others_named": 0.0179
+ },
+ "weight": 0,
+ "limit": 0.5
+}

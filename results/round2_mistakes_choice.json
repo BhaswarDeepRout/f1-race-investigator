@@ -1,0 +1,51 @@
+{
+ "chosen_on": "laps that race control noted in 2018 to 2023, and two other laps of the same driver and race for each",
+ "most_of_the_others": 0.1,
+ "rule": {
+  "lost": 0.8,
+  "alone": 1.0,
+  "times": 6.0,
+  "slower": 0.0,
+  "early": 200.0,
+  "yellow": true
+ },
+ "with_it_on_the_same_laps": {
+  "noted": 68,
+  "found": 49,
+  "other_laps": 137,
+  "others_picked": 8
+ },
+ "leaving_out_each_season": {
+  "noted": 68,
+  "found": 49,
+  "other_laps": 137,
+  "others_picked": 8
+ },
+ "old_limits": {
+  "noted": 68,
+  "found": 18,
+  "other_laps": 137,
+  "others_picked": 9
+ },
+ "lap_at_least_0_7_slow": {
+  "noted": 68,
+  "found": 60,
+  "other_laps": 137,
+  "others_picked": 85
+ },
+ "by_flag": {
+  "clear": {
+   "noted": 40,
+   "found": 23,
+   "other_laps": 129,
+   "others_picked": 8
+  },
+  "yellow": {
+   "noted": 28,
+   "found": 26,
+   "other_laps": 8,
+   "others_picked": 0
+  }
+ },
+ "same_corner": 33
+}
