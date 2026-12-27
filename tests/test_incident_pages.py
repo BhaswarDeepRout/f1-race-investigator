@@ -266,4 +266,4 @@ def test_slow_and_mistake_files_fit_the_race(race):
     for q in slow["laps"]:
         assert q["loss"] >= F.SLOW - 0.005 and len(q["x"]) == F.START + F.WIDTH and len(q["can"]) == A.K
         assert q["where"] is None or abs(sum(q["where"]) - q["loss"]) < 0.25
-    assert all(q["lost"] >= M.LOSS - 0.005 for q in found["laps"])
+    assert all(q["lost"] >= found["limits"]["lost"] - 0.005 for q in found["laps"])

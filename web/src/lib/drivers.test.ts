@@ -40,12 +40,13 @@ describe.each(["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"])("driver pages
       for (const t of traces.laps[b.code] ?? []) if (t.splits) expect(t.splits[0]).toBeGreaterThanOrEqual(b.sectors[0] - 0.0015);
     }
   });
-  it("progress: nothing after this season, and the page never claims progress", () => {
+  it("progress: nothing after this season, and a change is only claimed when the range leaves out level", () => {
     for (const c of Object.keys(progress.drivers)) {
       const s = progressSay(progress, c, race.year, (x) => lastOf(race.year, x)), q = progress.drivers[c];
       whole(s);
       expect(s).not.toMatch(/\b[A-Z]{3}\b/);
-      if (q.seasons.length > 1 && q.seasons.at(-1)!.year === race.year) expect(s).toContain("No progress can be shown");
+      if (q.change) expect(s).toContain(q.change.low < 0 && q.change.high > 0 ? "no change can be shown" : "became");
+      else expect(s).not.toMatch(/became|no change can be shown/);
       for (const x of q.seasons) { expect(x.year).toBeLessThanOrEqual(race.year); expect(x.races).toBeGreaterThanOrEqual(progress.least); expect(x.low).toBeLessThanOrEqual(x.gap); expect(x.high).toBeGreaterThanOrEqual(x.gap); }
       for (const x of q.here) expect(race.teams[x.mate]).toBe(race.teams[c]);
     }

@@ -174,7 +174,9 @@ def test_teammates_mirror_each_other_in_the_rain():
 
 def test_the_words_follow_the_checks():
     f = {x["n"]: x for x in read(RESULTS / "features.json")}
-    progress, pressure = read(RESULTS / "progress_check.json"), read(RESULTS / "pressure_check.json")
-    assert f[26]["passed_its_check"] == (progress["better_than_shuffled"]["low"] > 0) and ("No progress could be shown" in f[26]["check"]) == (not f[26]["passed_its_check"])
+    progress, pressure = read(RESULTS / "progress_check_2.json"), read(RESULTS / "pressure_check_2.json")
+    first = read(RESULTS / "progress_check.json")["miss_percent"]
+    assert f[26]["passed_its_check"] == (progress["better_than_shuffled"]["low"] > 0) == ("It passes" in f[26]["check"])
+    assert f"missed by {first['order']:.2f}% against {first['shuffled']:.2f}% shuffled and did not pass" in f[26]["check"]  # the old result stays beside the new one
     assert f[9]["passed_its_check"] == any(k["drivers_differ"] for k in pressure["kinds"].values())
     assert "not a driving style" in f[4]["weakness"] and all(set(f[n]["in_the_app"]) == set(APP) for n in (4, 9, 24, 25, 26))

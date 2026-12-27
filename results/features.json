@@ -5,7 +5,7 @@
   "group": "Incidents",
   "starts_with": "Logistic regression",
   "checked_against": "Usual outcome for the offence, text only",
-  "state": "round 1 done, its check failed",
+  "state": "round 2 tried, its check failed",
   "passed_its_check": false,
   "points": {
    "question": "done",
@@ -18,7 +18,7 @@
   },
   "question": "What usually happens to an incident like this one?",
   "least": "A race control note that names the cars. If the note names the offence, the answer rests on earlier incidents for the same offence. Telemetry of both cars is shown when it exists.",
-  "check": "In 2024 and 2025, 570 incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in 68% of pairs, where 50% is a coin toss. A learned model with more details reached 71%, but the gain could be chance (95% range −0.1 to +5.7 points), so the usual outcome is used. The agent answered 66% of the cases and was right in 74% of those; always saying \"no penalty\" would be right in 68% of them.",
+  "check": "In 2024 and 2025, 570 incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in 68% of pairs, where 50% is a coin toss. Two learned models with more details were tried. The first reached 71% (95% range of the gain −0.1 to +5.7 points), the second, built after that, 68% (−5.2 to +3.1). Neither is reliably better, so the usual outcome is used. The agent answered 66% of the cases and was right in 74% of those; always saying \"no penalty\" would be right in 68% of them.",
   "weakness": "It knows how often an offence is punished, not what happened on track. Two very different crashes get the same chance, and it never sees the videos, radio or hearings that the stewards have.",
   "in_the_app": {
    "2024-sao-paulo": "The agent answered 5 of 10 incidents and was right in 2 of them. Always saying \"no penalty\" would be right in 2. Here it is no better than that.",
@@ -32,7 +32,7 @@
   "group": "Incidents",
   "starts_with": "Similar past cases",
   "checked_against": "Random cases with the same offence",
-  "state": "round 1 done, its check failed",
+  "state": "round 2 tried, its check failed",
   "passed_its_check": false,
   "points": {
    "question": "done",
@@ -45,7 +45,7 @@
   },
   "question": "Did incidents like this one end the same way?",
   "least": "At least 6 older incidents for the same offence, from 2022 on. With fewer, only the cases that exist are listed.",
-  "check": "In 2024 and 2025, the 5 most similar older cases of 519 incidents ended the same way in 63% of comparisons, against 62% for any older case with the same offence. The difference could be chance (95% range −0.7 to +3.3 points). So being similar in this data says little more than having the same offence.",
+  "check": "In 2024 and 2025, the 5 most similar older cases of 519 incidents ended the same way in 63% of comparisons, against 62% for any older case with the same offence. The difference could be chance (95% range −0.7 to +3.3 points). A second way to say what is similar was built after that, and did no better: 62.6% against 62.7%. So being similar in this data says little more than having the same offence.",
   "weakness": "Similar here means similar in the note and, for some pairs of cars, in the telemetry. What decides a case, such as who was ahead at the apex, is mostly not in this data. So a different ending does not show that decisions are inconsistent.",
   "in_the_app": {
    "2024-sao-paulo": "For 10 incidents with enough older cases, similar ones ended the same way in 60%, and any with the same offence in 45%.",
@@ -59,7 +59,7 @@
   "group": "Incidents",
   "starts_with": "Small neural network",
   "checked_against": "Hand-written rule, neural network",
-  "state": "round 1 done, checked on artificial faults only",
+  "state": "round 2 tried, checked on artificial faults only",
   "passed_its_check": null,
   "points": {
    "question": "done",
@@ -72,8 +72,8 @@
   },
   "question": "What does the timing data show about a slow lap, and if nothing, which artificial fault does it look like?",
   "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "Checked on artificial faults only. The page was tested exactly as it runs, on 1,008 artificial faults in 3 unseen races: the four timing checks are open, and nothing is said that the timing data can show or rules out. Above 50% certainty it says what a lap looks most like. It does so for 77% of these faults and is right in 86% of those. Over all of them, the small decision tree is right in 80%, against 66% for a hand-written rule and 70% for the neural network with its agent. So the simpler tree is used. The facts of the timing data are true by the rule that defines them and are not counted as a success.",
-  "weakness": "No real lap has a known cause of this kind, so nothing here can be checked on real laps. The tree only knows faults that we made ourselves. In the three races of the app, it finds 202 of 656 unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
+  "check": "On unseen races, checked on artificial faults only. The page was tested exactly as it runs, on 1,008 artificial faults in 3 races: the four timing checks are open, and nothing is said that the timing data can show or rules out. Above 50% certainty it says what a lap looks most like. It does so for 77% of these faults and is right in 86% of those. Over all of them, the small decision tree is right in 80%, against 66% for a hand-written rule and 70% for the neural network with its agent. One kind could be tried on real laps, all from 2018 to 2023: of 30 on which race control noted a spin or a car off the track, the tree calls 21 most like a driver mistake, the rule 10. Of 56 other laps it is 5 and 1. The facts of the timing data are not counted as a success.",
+  "weakness": "Only the driver mistake could be tried on real laps, and not in unseen seasons, because race control stopped sending such messages early in 2024. For the other kinds no real lap has a known cause. The tree only knows faults that we made ourselves. In the three races of the app, it finds 202 of 656 unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
   "in_the_app": {
    "2024-sao-paulo": "The timing data explains 237 of 324 slow laps. Of the other 87, 29 look most like one of our artificial faults, and for 58 the page only lists what was measured differently. The track was wet, so no artificial faults could be made here to test it.",
    "2025-abu-dhabi": "The timing data explains 113 of 305 slow laps. Of the other 192, 28 look most like one of our artificial faults, and for 164 the page only lists what was measured differently. On 336 artificial faults at this circuit, it is right in 88% of those for which it says something.",
@@ -167,7 +167,7 @@
   "group": "Drivers",
   "starts_with": "Regression",
   "checked_against": "Same tyre-wear line for every driver",
-  "state": "round 1 done, its check failed",
+  "state": "round 2 tried, its check failed",
   "passed_its_check": false,
   "points": {
    "question": "done",
@@ -180,7 +180,7 @@
   },
   "question": "Whose tyres wear faster or slower than the field's?",
   "least": "A dry race, and stints of at least 6 clean laps over 5 laps of tyre age. In rain the track changes faster than the tyres, so no wear is shown.",
-  "check": "It did not work. In 38 unseen races, a driver's wear so far that season predicted the next race to 0.17 s for 10 laps, no better than the 0.17 s of one line for every driver. So the page shows the field's line, and a driver's own laps beside it.",
+  "check": "It did not work. In 38 unseen races, a driver's wear so far that season predicted the next race to 0.17 s for 10 laps, no better than the 0.17 s of one line for every driver. A second try let the driver and the car each move the line a little, and learned from earlier seasons too. It was built after the first result and did no better: 0.167 s against 0.166 s. So the page shows the field's line, and a driver's own laps beside it.",
   "weakness": "We could not show that drivers differ in tyre wear. A steeper or flatter stint is what happened that day, not proof of looking after tyres better. Traffic, saving tyres on purpose and set-up all look the same here.",
   "in_the_app": {
    "2025-abu-dhabi": "The season so far predicts a driver's wear here to 0.15 s for 10 laps, against 0.16 s for one line for everybody.",
@@ -219,8 +219,8 @@
   "name": "Pressure and rain",
   "group": "Drivers",
   "starts_with": "Calculation",
-  "checked_against": "The driver's own normal laps",
-  "state": "round 1 done, its check failed",
+  "checked_against": "The driver's own normal laps, and the field's average",
+  "state": "round 2 tried, its check failed",
   "passed_its_check": false,
   "points": {
    "question": "done",
@@ -233,7 +233,7 @@
   },
   "question": "Does a driver gain or lose time with a car close behind, in the last laps, or in the rain?",
   "least": "Three such laps and five others in a race, or five shared laps on tyres for the wet. A season figure needs five races, or three for rain.",
-  "check": "No difference between drivers could be shown. With a car less than a second behind, the average driver lost 0.10 s a lap in 48 unseen races. But a driver's own earlier figure misses the next race by 0.223 s, against 0.228 s for assuming no change, which could be chance (95% range of the gain −0.007 to +0.017 s). For the last 10 laps it is 0.260 s against 0.258 s. Only 6 wet races could be checked, too few to tell.",
+  "check": "No difference between drivers could be shown that beats both simple guesses. With a car less than a second behind, the average driver lost 0.10 s a lap in 45 unseen races. A second try, built after the first had failed, takes figures of all earlier races apart into driver and car. It misses the next race by 0.216 s, against 0.225 s for the field's average, but 0.219 s for assuming no change, which could be chance (95% range of the gain −0.008 to +0.014 s). For the last 10 laps it is 0.246 s against 0.247 s, which could be chance too. Only 7 wet weekends could be checked, and nothing was found there. So the page shows what happened and foretells nothing.",
   "weakness": "A car is often followed closely because it is already slow, and the last laps are often driven to save the car. So a loss of time here has many possible reasons besides pressure.",
   "in_the_app": {
    "2024-sao-paulo": "With a car close behind, 16 drivers lost 0.13 s a lap on average. A driver's earlier figure misses this by 0.15 s, no change by 0.17 s. For the last 10 laps it is 0.27 s and 0.24 s, and in the rain 0.50 s and 0.48 s.",
@@ -542,8 +542,8 @@
   "name": "Mistake finder",
   "group": "Incidents",
   "starts_with": "Rules on telemetry",
-  "checked_against": "90 laps labelled by the AI assistant before it was written",
-  "state": "round 1 done, too few cases to tell",
+  "checked_against": "A lap at least 0.7 s slow, on laps that race control noted",
+  "state": "round 2 tried, too few cases to tell",
   "passed_its_check": null,
   "points": {
    "question": "done",
@@ -555,13 +555,13 @@
    "tests": "done"
   },
   "question": "Where did a driver possibly make a mistake?",
-  "least": "Telemetry on at least 90% of a lap without a flag or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
-  "check": "Too few cases to tell. Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. Only 2 of them looked like a mistake, and at least 10 are needed to judge. The finder picked 2 laps, and 2 of the 2 were among these. The simplest rule, a lap at least 0.7 s slow, picks 39 laps to find the same.",
-  "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner looks the same.",
+  "least": "Telemetry on at least 90% of a lap without a safety car or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
+  "check": "Too few cases to tell in unseen seasons. Race control stopped writing early in 2024 that a car \"spun and continued\", so no such lap of 2024 or 2025 can be used. On 2018 to 2023, with each season read by limits set on the others, the finder finds 49 of 68 noted laps and picks 8 of 137 other laps. The limits of the first version found 18 and picked 9. Calling every lap at least 0.7 s slow a mistake finds 60, but picks 85 others. In three unseen races the AI assistant, not a person, labelled 60 laps from drawings: 2 looked like a mistake, and the finder picked 4 laps, 2 of them among these. At least 10 are needed to judge.",
+  "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner, or letting another one by, looks the same.",
   "in_the_app": {
    "2024-sao-paulo": "Of 10 laps labelled here, 4 looked like a mistake. The finder picked 3, 2 of them labelled as one.",
    "2025-abu-dhabi": "Of 10 laps labelled here, none looked like a mistake. The finder picked none.",
-   "2025-monaco": "Of 10 laps labelled here, 1 looked like a mistake. The finder picked none."
+   "2025-monaco": "Of 10 laps labelled here, 1 looked like a mistake. The finder picked 1, 1 of them labelled as one."
   }
  },
  {
@@ -677,9 +677,9 @@
   "name": "Driver progress",
   "group": "Drivers",
   "starts_with": "Calculation with ranges",
-  "checked_against": "The same seasons in shuffled order",
-  "state": "round 1 done, its check failed",
-  "passed_its_check": false,
+  "checked_against": "The same seasons in shuffled order, and their plain average",
+  "state": "round 2 tried, passed",
+  "passed_its_check": true,
   "points": {
    "question": "done",
    "data": "done",
@@ -691,8 +691,8 @@
   },
   "question": "Has a driver moved closer to or further ahead of the teammate over the seasons?",
   "least": "At least five races in a season in which both teammates have ten usable laps. A season figure counts each race once.",
-  "check": "No progress could be shown. For 30 seasons of 17 drivers in 2024 and 2025, a line through the earlier seasons misses the gap to the teammate by 0.24% of the lap time. The same seasons in shuffled order miss by 0.27%, and the difference could be chance (95% range −0.04 to +0.11). The plain average of the earlier seasons misses by only 0.19%.",
-  "weakness": "The teammate changes too. A gap that shrinks can mean a quicker driver, a slower teammate or simply another teammate, and this data cannot tell which.",
+  "check": "It passes, at the second try. For 30 seasons of 17 drivers in 2024 and 2025, the seasons before foretell the gap to the teammate, and count how strong each teammate was. They miss by 0.115% of the lap time, about a tenth of a second. The same seasons in shuffled order miss by 0.145%, so the order matters (95% range of the gain 0.004 to 0.057). The plain average of the earlier seasons misses by 0.19%. The first version, a straight line that ignored the teammate's strength, missed by 0.24% against 0.27% shuffled and did not pass. The second one was built on 2018 to 2023, but after that result, so 2026 will be its first clean test.",
+  "weakness": "It shows that levels change over the years, not why. A car that suits one of two teammates better looks like a quicker driver. The range for a single driver is wide, and drivers who never changed teams are hard to compare with others.",
   "in_the_app": {
    "2024-sao-paulo": "For 8 pairs of teammates, the season so far misses the gap in this race by 0.46% of the lap time, against 0.53% for calling them level.",
    "2025-abu-dhabi": "For 10 pairs of teammates, the season so far misses the gap in this race by 0.21% of the lap time, against 0.31% for calling them level.",

@@ -88,13 +88,17 @@ export function limitsSay(d: Limits, session: string | null, last: Name): string
 }
 
 // --- Possible mistakes ---
-export const KIND: Record<Mistake["kind"], string> = { in: "possible lock-up, or too fast into the corner", out: "possible slide or wide exit" };
+export const KIND: Record<Mistake["kind"], string> = {
+  in: "possible lock-up, or too fast into the corner", out: "possible slide or wide exit", early: "possible mistake, or lifting to let a car by", time: "possible mistake, seen in the time more than in the speed",
+};
 export function mistakeSay(m: Mistake, last: Name): string {
-  const slow = m.kind === "in" ? `At its slowest, the car was ${Math.round(-m.slowest)} km/h slower than usual there` : `On the way out, the car was ${Math.round(-m.way_out)} km/h slower than usual`;
+  const least = Math.min(m.slowest, m.way_out), at = m.slowest <= m.way_out || m.kind === "in";
+  const slow = least > -3 ? "Its lowest speed was about as usual" : at ? `At its slowest, the car was ${Math.round(-m.slowest)} km/h slower than usual there` : `On the way out, the car was ${Math.round(-m.way_out)} km/h slower than usual`;
   const brake = Math.abs(m.later) >= 16 ? `, and it braked about ${Math.round(Math.abs(m.later) / 8) * 8} metres ${m.later > 0 ? "later" : "earlier"}` : "";
-  return `Lap ${m.lap}, turn ${m.corner}: ${KIND[m.kind]}. ${last(m.code)} lost ${secs(m.lost)} around this corner, more than anywhere else on the lap. ${slow}${brake}.`;
+  return `Lap ${m.lap}, turn ${m.corner}: ${KIND[m.kind]}. ${last(m.code)} lost ${secs(m.lost)} around this corner, more than anywhere else on the lap. ${slow}${brake}.${m.yellow ? " There was a yellow flag on this lap." : ""}`;
 }
-export const mistakesSay = (d: Mistakes) => (d.laps.length ? `In ${d.searched.toLocaleString("en")} laps on a clear track, ${d.laps.length} ${d.laps.length === 1 ? "has" : "have"} one corner where the car suddenly lost far more time than usual. Each is only a possible mistake: the data cannot see a locked wheel or a car off the road.` : "No lap of this race stands out.");
+const share = (d: Mistakes) => Math.round((100 * d.known.others_picked) / d.known.other_laps);
+export const mistakesSay = (d: Mistakes) => (d.laps.length ? `In ${d.searched.toLocaleString("en")} laps, ${d.laps.length} ${d.laps.length === 1 ? "has" : "have"} one corner where the car suddenly lost far more time than usual. Each is only a possible mistake: in older races, ${share(d)}% of laps without a noted mistake were picked too, and the data cannot see a locked wheel or a car off the road.` : "No lap of this race stands out.");
 
 // --- Why is this car slow? ---
 export const CHECK: Record<string, string> = {
@@ -146,6 +150,6 @@ export function slowSay(l: SlowLap, last: Name, looks: string, done: boolean): s
   if (l.facts.length) return `${start} The timing data shows why: ${list(l.facts.map((f) => FACT[f]))}.`;
   const none = `${start} The timing data does not explain it: no pit stop, no flag, no rain that slowed the field, and no car ahead that clearly held this one up.`;
   if (!done) return `${none} Open the other checks to see what was different.`;
-  return LOOKS[looks] ? `${none} It looks most like our artificial ${LOOKS[looks]}. That is not a cause: no real lap has a known one to check this against.` : `${none} It does not look clearly like any of our artificial faults, so only what was measured differently is listed.`;
+  return LOOKS[looks] ? `${none} It looks most like our artificial ${LOOKS[looks]}. That is a likeness, not a cause.` : `${none} It does not look clearly like any of our artificial faults, so only what was measured differently is listed.`;
 }
 export const slowest = (d: Slow, code: string) => d.laps.filter((l) => l.code === code).sort((a, b) => a.lap - b.lap);

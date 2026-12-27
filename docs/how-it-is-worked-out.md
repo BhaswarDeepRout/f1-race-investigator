@@ -108,7 +108,7 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Dry races only.** In rain the track changes faster than the tyres, so no wear is shown.
 - **Fuel hides wear:** cars get lighter while tyres get older. The effect of fuel and track comes from the whole field in true race pace, and for a driver's own stints from a fit without that driver. It never comes from the stint itself.
 - **Field line:** the wear of each kind of tyre with at least 60 clean laps. **Dots:** a driver's clean laps without fuel, track and traffic.
-- **What we could not show:** that some drivers wear tyres less than others. A driver's wear so far in a season does not predict the next race.
+- **What we could not show:** that some drivers wear tyres less than others. A driver's wear so far in a season does not predict the next race, and neither does a second model with a part for the driver and one for the car.
 
 ## Tyre-wear forecast
 
@@ -141,7 +141,7 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Facts first:** a pit stop, a flag, rain with a field at least 0.8 s slower, or a car ahead that was within a second at both ends of the lap and at least 0.5 s slower than this car's good laps. Then nothing is guessed.
 - **Looks most like:** for other laps, a decision tree of at most 6 questions, learned from artificial faults of 2018 to 2022, says which kind the readings are closest to. Never what the timing data can show or rules out, and only above 50% certainty. Otherwise the page lists what was measured differently.
 - **The network and its agent** were compared with the tree in the same set-up and were right less often, so the page no longer uses them. The recipes of the artificial faults are in `src/f1ri/faults.py`.
-- **Possible mistake:** one corner, from 200 m before it to 350 m after it, loses at least 0.45 s, 1.8 times as much as any corner that is not next to it, and 4 times the driver's usual spread there. The car is at least 8 km/h slower, and does not brake more than 20 m early.
+- **Possible mistake:** one corner, from 200 m before it to 350 m after it, loses at least 0.8 s, more than any corner that is not next to it, and 6 times as much as the driver's good laps differ there. These limits were set on laps of 2018 to 2023 on which race control noted that a car spun or left the track and carried on. When three or more cars stand out on the same lap, none is shown. A car that brakes 20 m earlier than usual may be letting someone by, and is called that.
 - **Track limits:** every lap time that race control deleted, once, without those it gave back.
 
 ## Driver pages
@@ -149,7 +149,7 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Fingerprint:** the saved answers of the network trained from scratch, the average of three runs, for up to six laps a driver. It reads 64 places of 8 metres: 320 m before a corner to 192 m after it.
 - **Similar laps:** from each lap, the middle of all laps within 3 laps of it on the same kind of tyre is taken out. The distance is the root mean square of the difference in speed, every 8 metres. Only laps of other teams, dry with dry and wet with wet.
 - **Perfect lap:** the best official time of each sector in one session, added up. Sectors that end or begin in the pit lane are left out, because the pit lane can be shorter than the track.
-- **Driver progress:** the difference in true race pace to the teammate, in percent of the lap time. A race counts once. A season's figure is the middle of its races, and its range comes from drawing whole races again.
+- **Driver progress:** the difference in true race pace to the teammate, in percent of the lap time. A race counts once. A season's figure is the middle of its races, and its range comes from drawing whole races again. **A driver's own level:** all pairs of teammates since 2018 are solved at once, with a level for each driver that may move a little from season to season (`src/f1ri/levels.py`). What the seasons before foretell uses nothing later.
 - **Pressure:** what true race pace leaves over on laps that began with a car less than a second behind, or on the last 10 laps, against the same driver's other laps of the race. **Rain:** the gap to the teammate on shared laps on tyres for the wet, minus their usual gap in dry races of the season.
 
 ## Overtakes, safety cars and turning points

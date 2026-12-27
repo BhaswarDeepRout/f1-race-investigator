@@ -9,7 +9,7 @@
   "path": "incidents/stewards",
   "question": "What usually happens to an incident like this one?",
   "least": "A race control note that names the cars. If the note names the offence, the answer rests on earlier incidents for the same offence. Telemetry of both cars is shown when it exists.",
-  "check": "In 2024 and 2025, {stcases} incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in {stusual}% of pairs, where 50% is a coin toss. A learned model with more details reached {stmodel}%, but the gain could be chance (95% range {stlow} to {sthigh} points), so the usual outcome is used. The agent answered {stansw}% of the cases and was right in {stright}% of those; always saying \"no penalty\" would be right in {stalways}% of them.",
+  "check": "In 2024 and 2025, {stcases} incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in {stusual}% of pairs, where 50% is a coin toss. Two learned models with more details were tried. The first reached {stmodel}% (95% range of the gain {stlow} to {sthigh} points), the second, built after that, {stsecond}% ({stsecondlow} to {stsecondhigh}). Neither is reliably better, so the usual outcome is used. The agent answered {stansw}% of the cases and was right in {stright}% of those; always saying \"no penalty\" would be right in {stalways}% of them.",
   "weakness": "It knows how often an offence is punished, not what happened on track. Two very different crashes get the same chance, and it never sees the videos, radio or hearings that the stewards have.",
   "related": [
    "consistency",
@@ -26,7 +26,7 @@
   "path": "incidents/consistency",
   "question": "Did incidents like this one end the same way?",
   "least": "At least 6 older incidents for the same offence, from 2022 on. With fewer, only the cases that exist are listed.",
-  "check": "In 2024 and 2025, the {conear} most similar older cases of {cocases} incidents ended the same way in {cosim}% of comparisons, against {corand}% for any older case with the same offence. The difference could be chance (95% range {colow} to {cohigh} points). So being similar in this data says little more than having the same offence.",
+  "check": "In 2024 and 2025, the {conear} most similar older cases of {cocases} incidents ended the same way in {cosim}% of comparisons, against {corand}% for any older case with the same offence. The difference could be chance (95% range {colow} to {cohigh} points). A second way to say what is similar was built after that, and did no better: {cosecond}% against {cofirst}%. So being similar in this data says little more than having the same offence.",
   "weakness": "Similar here means similar in the note and, for some pairs of cars, in the telemetry. What decides a case, such as who was ahead at the apex, is mostly not in this data. So a different ending does not show that decisions are inconsistent.",
   "related": [
    "stewards",
@@ -43,8 +43,8 @@
   "path": "incidents/slow",
   "question": "What does the timing data show about a slow lap, and if nothing, which artificial fault does it look like?",
   "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "Checked on artificial faults only. The page was tested exactly as it runs, on {slcases} artificial faults in {slraces} unseen races: the four timing checks are open, and nothing is said that the timing data can show or rules out. Above {sllimit}% certainty it says what a lap looks most like. It does so for {slsays}% of these faults and is right in {slright}% of those. Over all of them, the small decision tree is right in {slall}%, against {slrule}% for a hand-written rule and {slnet}% for the neural network with its agent. So the simpler tree is used. The facts of the timing data are true by the rule that defines them and are not counted as a success.",
-  "weakness": "No real lap has a known cause of this kind, so nothing here can be checked on real laps. The tree only knows faults that we made ourselves. In the three races of the app, it finds {sllike} of {slrest} unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
+  "check": "On unseen races, checked on artificial faults only. The page was tested exactly as it runs, on {slcases} artificial faults in {slraces} races: the four timing checks are open, and nothing is said that the timing data can show or rules out. Above {sllimit}% certainty it says what a lap looks most like. It does so for {slsays}% of these faults and is right in {slright}% of those. Over all of them, the small decision tree is right in {slall}%, against {slrule}% for a hand-written rule and {slnet}% for the neural network with its agent. One kind could be tried on real laps, all from 2018 to 2023: of {slnoted} on which race control noted a spin or a car off the track, the tree calls {slnamed} most like a driver mistake, the rule {slnamedrule}. Of {slothers} other laps it is {slothersnamed} and {slothersrule}. The facts of the timing data are not counted as a success.",
+  "weakness": "Only the driver mistake could be tried on real laps, and not in unseen seasons, because race control stopped sending such messages early in 2024. For the other kinds no real lap has a known cause. The tree only knows faults that we made ourselves. In the three races of the app, it finds {sllike} of {slrest} unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
   "related": [
    "mistakes",
    "tyres"
@@ -111,7 +111,7 @@
   "path": "drivers/tyres",
   "question": "Whose tyres wear faster or slower than the field's?",
   "least": "A dry race, and stints of at least 6 clean laps over 5 laps of tyre age. In rain the track changes faster than the tyres, so no wear is shown.",
-  "check": "It did not work. In {wraces} unseen races, a driver's wear so far that season predicted the next race to {wmiss} s for 10 laps, no better than the {wsame} s of one line for every driver. So the page shows the field's line, and a driver's own laps beside it.",
+  "check": "It did not work. In {wraces} unseen races, a driver's wear so far that season predicted the next race to {wmiss} s for 10 laps, no better than the {wsame} s of one line for every driver. A second try let the driver and the car each move the line a little, and learned from earlier seasons too. It was built after the first result and did no better: {wsecond} s against {wsecondsame} s. So the page shows the field's line, and a driver's own laps beside it.",
   "weakness": "We could not show that drivers differ in tyre wear. A steeper or flatter stint is what happened that day, not proof of looking after tyres better. Traffic, saving tyres on purpose and set-up all look the same here.",
   "related": [
    "forecast",
@@ -140,12 +140,12 @@
   "name": "Pressure and rain",
   "group": "Drivers",
   "starts_with": "Calculation",
-  "checked_against": "The driver's own normal laps",
+  "checked_against": "The driver's own normal laps, and the field's average",
   "id": "pressure",
   "path": "drivers/pressure",
   "question": "Does a driver gain or lose time with a car close behind, in the last laps, or in the rain?",
   "least": "Three such laps and five others in a race, or five shared laps on tyres for the wet. A season figure needs five races, or three for rain.",
-  "check": "No difference between drivers could be shown. With a car less than a second behind, the average driver lost {pbfield} s a lap in {pbraces} unseen races. But a driver's own earlier figure misses the next race by {pbdriver} s, against {pbown} s for assuming no change, which could be chance (95% range of the gain {pblow} to {pbhigh} s). For the last 10 laps it is {pldriver} s against {plown} s. Only {prraces} wet races could be checked, too few to tell.",
+  "check": "No difference between drivers could be shown that beats both simple guesses. With a car less than a second behind, the average driver lost {pbfield} s a lap in {pbraces} unseen races. A second try, built after the first had failed, takes figures of all earlier races apart into driver and car. It misses the next race by {pbdriver} s, against {pball} s for the field's average, but {pbown} s for assuming no change, which could be chance (95% range of the gain {pblow} to {pbhigh} s). For the last 10 laps it is {pldriver} s against {plown} s, which could be chance too. Only {prraces} wet weekends could be checked, and nothing was found there. So the page shows what happened and foretells nothing.",
   "weakness": "A car is often followed closely because it is already slow, and the last laps are often driven to save the car. So a loss of time here has many possible reasons besides pressure.",
   "related": [
    "pace",
@@ -344,13 +344,13 @@
   "name": "Mistake finder",
   "group": "Incidents",
   "starts_with": "Rules on telemetry",
-  "checked_against": "90 laps labelled by the AI assistant before it was written",
+  "checked_against": "A lap at least 0.7 s slow, on laps that race control noted",
   "id": "mistakes",
   "path": "incidents/mistakes",
   "question": "Where did a driver possibly make a mistake?",
-  "least": "Telemetry on at least 90% of a lap without a flag or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
-  "check": "Too few cases to tell. Before the finder was written, 60 laps of three unseen races were labelled from drawings, by the AI assistant and not by a person. Only {milab} of them looked like a mistake, and at least 10 are needed to judge. The finder picked {mifound} laps, and {miboth} of the {milab} {miwere} among these. The simplest rule, a lap at least 0.7 s slow, picks {milap} laps to find the same.",
-  "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner looks the same.",
+  "least": "Telemetry on at least 90% of a lap without a safety car or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
+  "check": "Too few cases to tell in unseen seasons. Race control stopped writing early in 2024 that a car \"spun and continued\", so no such lap of 2024 or 2025 can be used. On 2018 to 2023, with each season read by limits set on the others, the finder finds {mifound} of {minoted} noted laps and picks {miwrong} of {miothers} other laps. The limits of the first version found {mioldfound} and picked {mioldwrong}. Calling every lap at least 0.7 s slow a mistake finds {miplain}, but picks {miplainwrong} others. In three unseen races the AI assistant, not a person, labelled {mieye} laps from drawings: {milab} looked like a mistake, and the finder picked {mipicked} laps, {miboth} of them among these. At least 10 are needed to judge.",
+  "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner, or letting another one by, looks the same.",
   "related": [
    "slow",
    "ghost"
@@ -429,13 +429,13 @@
   "name": "Driver progress",
   "group": "Drivers",
   "starts_with": "Calculation with ranges",
-  "checked_against": "The same seasons in shuffled order",
+  "checked_against": "The same seasons in shuffled order, and their plain average",
   "id": "progress",
   "path": "drivers/progress",
   "question": "Has a driver moved closer to or further ahead of the teammate over the seasons?",
   "least": "At least five races in a season in which both teammates have ten usable laps. A season figure counts each race once.",
-  "check": "No progress could be shown. For {prseasons} seasons of {prdrivers} drivers in 2024 and 2025, a line through the earlier seasons misses the gap to the teammate by {prorder}% of the lap time. The same seasons in shuffled order miss by {prshuffled}%, and the difference could be chance (95% range {prlow} to {prhigh}). The plain average of the earlier seasons misses by only {praverage}%.",
-  "weakness": "The teammate changes too. A gap that shrinks can mean a quicker driver, a slower teammate or simply another teammate, and this data cannot tell which.",
+  "check": "It passes, at the second try. For {prseasons} seasons of {prdrivers} drivers in 2024 and 2025, the seasons before foretell the gap to the teammate, and count how strong each teammate was. They miss by {prexact}% of the lap time, about a tenth of a second. The same seasons in shuffled order miss by {prshuffled}%, so the order matters (95% range of the gain {prlow} to {prhigh}). The plain average of the earlier seasons misses by {praverage}%. The first version, a straight line that ignored the teammate's strength, missed by {profirst}% against {profirstshuffled}% shuffled and did not pass. The second one was built on 2018 to 2023, but after that result, so 2026 will be its first clean test.",
+  "weakness": "It shows that levels change over the years, not why. A car that suits one of two teammates better looks like a quicker driver. The range for a single driver is wide, and drivers who never changed teams are hard to compare with others.",
   "related": [
    "teammates",
    "pace"

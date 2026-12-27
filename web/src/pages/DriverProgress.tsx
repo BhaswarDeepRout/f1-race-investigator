@@ -11,6 +11,7 @@ import { Pick, useDriver } from "../ui/Pick";
 import { useTrack } from "../ui/useTrack";
 
 const TITLE = "Is a driver getting closer to the teammate?", W = 1000, H = 330, LAPS = 10;
+const pct = (v: number) => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(2)}%`;
 export default function DriverProgress({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<Progress>(shown && `races/${shown.race.id}-progress.json`);
   return shown && data ? <Page key={shown.race.id} {...shown} data={data} query={query} /> : <Loading race={race} title={TITLE} />;
@@ -19,7 +20,7 @@ export default function DriverProgress({ race, query }: { race: string | null; q
 function Page({ race, circuit, people, data, query }: Shown & { data: Progress; query: URLSearchParams }) {
   const { year } = race, last = (c: string) => lastOf(year, c), codes = [...people.keys()].filter((c) => data.drivers[c] && (data.drivers[c].seasons.length || data.drivers[c].here.length));
   const [code, pick] = useDriver(codes, query.get("d")), d = data.drivers[code], here = d.here[0], now = d.seasons.find((s) => s.year === year);
-  const most = Math.max(0.3, ...d.seasons.flatMap((s) => [Math.abs(s.low), Math.abs(s.high)])) * 1.08, X = (i: number) => ((i + 0.5) / d.seasons.length) * W, Y = (v: number) => H / 2 + (v / most) * (H / 2);
+  const most = Math.max(0.3, ...d.seasons.flatMap((s) => [Math.abs(s.low), Math.abs(s.high), Math.abs(s.said ?? 0)])) * 1.08, X = (i: number) => ((i + 0.5) / d.seasons.length) * W, Y = (v: number) => H / 2 + (v / most) * (H / 2);
   // After ten laps at this race's pace, the quicker teammate is this far ahead on the real circuit.
   const cars = useMemo<Runner[]>(() => {
     if (!here) return [];
@@ -31,16 +32,17 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
   return (
     <Feature id="progress" race={race.id} title={TITLE} say={progressSay(data, code, year, last)} warn={slowed(race.id)}
       facts={[{ value: now ? `${now.gap < 0 ? "−" : "+"}${Math.abs(now.gap).toFixed(2)}%` : "–", label: `${year}, against the teammate. Minus is quicker` }, { value: here ? secs(here.gap_s) : "–", label: here ? `A lap ${here.gap < 0 ? "quicker" : "slower"} than ${last(here.mate)} in this race` : "Too few laps to compare in this race" },
-        { value: d.seasons.length, label: `Seasons with at least ${data.least} races to compare` }]}
+        d.change ? { value: pct(d.change.value), label: `Change of ${last(code)}'s own level since ${d.change.since}, 95% range ${pct(d.change.low)} to ${pct(d.change.high)}` } : { value: d.seasons.length, label: `Seasons with at least ${data.least} races to compare` }]}
       notes={<details>
         <summary>Every season as a table, and how it is worked out</summary>
         <div>
           <table>
-            <thead><tr><th scope="col">Season</th><th scope="col">Against</th><th scope="col">Middle race</th><th scope="col">95% range</th><th scope="col">Races</th></tr></thead>
-            <tbody>{d.seasons.map((s) => <tr key={s.year}><th scope="row">{s.year}</th><td>{s.mates.map(last).join(", ")}</td><td>{side(s.gap)}</td><td>{s.low.toFixed(2)} to {s.high.toFixed(2)}</td><td>{s.races}</td></tr>)}</tbody>
+            <thead><tr><th scope="col">Season</th><th scope="col">Against</th><th scope="col">Middle race</th><th scope="col">95% range</th><th scope="col">Races</th><th scope="col">Foretold</th></tr></thead>
+            <tbody>{d.seasons.map((s) => <tr key={s.year}><th scope="row">{s.year}</th><td>{s.mates.map(last).join(", ")}</td><td>{side(s.gap)}</td><td>{s.low.toFixed(2)} to {s.high.toFixed(2)}</td><td>{s.races}</td><td>{s.said === null ? "–" : side(s.said)}</td></tr>)}</tbody>
           </table>
           <p>Each race gives one figure: the difference in true race pace to the teammate, with tyres, fuel, track and traffic taken out, in percent of the lap time. Both need at least {data.used} usable laps. The range comes from drawing whole races again.</p>
-          <p>The teammate is the best way to take the car out, but the teammate changes too. A smaller gap can mean that one driver got quicker, that the other got slower, or that the teammate is a new one.</p>
+          <p>The teammate changes too. So all pairs of teammates since 2018 are solved at once: who beat whom, and by how much, says how strong each driver was. A driver's level may move a little from season to season, so later seasons count more. This gives the change of a driver's own level, and what the earlier seasons foretold for the next one.</p>
+          <p>It needs drivers who change teams, because they link the teammates. It cannot see when a car suits one of the two better.</p>
         </div>
       </details>}>
       <div className="chase">
@@ -55,11 +57,12 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
                 {d.seasons.map((s, i) => <line key={s.year} x1={X(i)} x2={X(i)} y1={Y(s.low)} y2={Y(s.high)} stroke="#a3a1a6" strokeWidth="3" vectorEffect="non-scaling-stroke" />)}
                 <path d={d.seasons.map((s, i) => `${i ? "L" : "M"}${X(i)} ${Y(s.gap)}`).join("")} fill="none" stroke="#ff3b2e" strokeWidth="3" vectorEffect="non-scaling-stroke" />
               </svg>
+              {d.seasons.map((s, i) => s.said !== null && <i key={`said ${s.year}`} className="ring" style={{ left: `${(X(i) / W) * 100}%`, top: `${(Y(s.said) / H) * 100}%` }} />)}
               {d.seasons.map((s, i) => <i key={s.year} className={s.year === year ? "this-year" : undefined} style={{ left: `${(X(i) / W) * 100}%`, top: `${(Y(s.gap) / H) * 100}%` }} />)}
             </div>
-            <ol>{d.seasons.map((s) => <li key={s.year} className={s.year === year ? "this-year" : undefined}><b>{s.year}</b><span>{s.mates.map(last).join(", ")}</span><small>{s.gap < 0 ? "−" : "+"}{Math.abs(s.gap).toFixed(2)}%</small></li>)}</ol>
+            <ol>{d.seasons.map((s) => <li key={s.year} className={s.year === year ? "this-year" : undefined}><b>{s.year}</b><span className="long">{s.mates.map(last).join(", ")}</span><span className="short">{s.mates.join(" ")}</span><small>{s.gap < 0 ? "−" : "+"}{Math.abs(s.gap).toFixed(2)}<u>%</u></small></li>)}</ol>
           </> : <p className="none">Not enough races with a teammate in any season up to {year}.</p>}
-          <p className="cap">Each dot is the middle race of a season, and the grey line its 95% range. The names below are the teammates.</p>
+          <p className="cap">Each dot is the middle race of a season, and the grey line its 95% range. {d.seasons.some((s) => s.said !== null) && "A ring is what the seasons before it foretold. "}Below are the teammates and the gap in percent of the lap time.</p>
         </div>
         <div className="field pad">
           <h3 className="sub">{here ? `${LAPS} laps at this race's pace` : "No comparison in this race"}</h3>

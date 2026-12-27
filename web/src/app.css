@@ -511,16 +511,19 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .plot { position: relative; margin-top: 4px; }
 .plot svg { display: block; width: 100%; height: 330px; background: #17171a; }
 .plot > span { position: absolute; left: 14px; font-size: 14px; font-weight: 700; color: #cfccce; }
-.plot .up { top: 10px; }
+.plot .up { top: 10px; z-index: 1; background: #1d0403; padding-right: 8px; }
 .plot .down { bottom: 10px; }
 .plot > i { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #f7f5f4; }
 .plot > i.this-year { width: 22px; height: 22px; margin: -11px 0 0 -11px; background: var(--red-hover); border: 3px solid #fff; }
+.plot > i.ring { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: none; border: 3px solid #a3a1a6; }
 .seasons ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 2px 0 12px; }
 .seasons li { text-align: center; padding: 10px 4px; background: var(--panel2); }
 .seasons li.this-year { background: var(--red); }
 .seasons li b { display: block; font-size: 22px; font-stretch: 75%; font-weight: 850; line-height: 1.1; }
 .seasons li span { display: block; font-size: 14px; overflow-wrap: anywhere; }
 .seasons li small { font-size: 14px; font-weight: 700; }
+.seasons li small u { text-decoration: none; }
+.seasons li .short { display: none; }
 .changes { padding-top: 26px; }
 .changes > div { padding: 12px 18px 14px; background: var(--panel2); margin-bottom: 10px; }
 .changes > .me { background: var(--red4); }
@@ -624,6 +627,8 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .left-over :is(.plate, .plate-gap) { display: none; }
   .seasons ol { font-size: 14px; }
   .seasons li b { font-size: 17px; }
+  .seasons li .long, .seasons li small u { display: none; }
+  .seasons li .short { display: block; }
   .seasons li span { font-size: 12px; }
   .seasons li small { font-size: 12px; }
   .ends-of { padding: 0 80px 8px 88px; }

@@ -48,7 +48,9 @@ function Page({ race, circuit, people, data }: Shown & { data: Data }) {
         <summary>What is searched, and what cannot be seen</summary>
         <div>
           <p>{mistakesSay(data)}</p>
-          <p>A lap stands out when one corner costs at least 0.45 s, clearly more than any other corner and than this driver's usual spread there, with an unusually low speed. Laps with a flag, a pit stop or missing telemetry are not searched, nor is lap 1. A car that brakes much earlier than usual is left out, because that is mostly lifting or letting someone by.</p>
+          <p>A lap stands out when one corner costs at least {data.limits.lost} s, more than any other corner and at least {data.limits.times} times this driver's usual spread there. The clearest come first. Laps with a pit stop, a safety car or missing telemetry are not searched, nor is lap 1.</p>
+          <p>These limits were set on laps of 2018 to 2023 on which race control wrote that a car spun or left the track and carried on. With each season read by limits set on the others, {data.known.found} of {data.known.noted} such laps were found, and {data.known.others_picked} of {data.known.other_laps} other laps were picked too.</p>
+          <p>When {data.cars} or more cars stand out on the same lap, something on the track slowed them all, so none of them is shown.{data.together ? ` ${data.together} ${data.together === 1 ? "lap was" : "laps were"} left out here for that reason.` : ""} A car that brakes much earlier than usual may only be letting someone by, and the page says so.</p>
           <p>The source gives every position on one line. A car that runs wide looks the same as one on the usual line, and only its speed can hint at it. Traffic or a slower car ahead can look like a mistake.</p>
         </div>
       </details>}>

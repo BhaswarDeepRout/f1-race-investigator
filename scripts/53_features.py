@@ -12,12 +12,16 @@ FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecas
          "slow_looks", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check",
          "racecraft_check", "overtake_check", "following_check", "safety_check", "turning_check",
          "fit_check", "upgrades_check", "development_check", "setup_check", "reliability_check",
+        
+         "steward_check_2", "consistency_check_2", "mistake_check_2", "slow_check_2", "wear_check_2", "pressure_check_2", "progress_check_2",
          "drivercar_check", "drivercar_dev", "drivercar_compare", "rain_check", "rain_dev", "standings_check", "ask_first", "ask_check", "ask_outside", "report_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_looks"))
 FI, SI, PE, PR, PU = (R[n] for n in ("fingerprint", "similar_check", "perfect_check", "progress_check", "pressure_check"))
 DC, RN, SN, A1, AK, AO, RR = (R[n] for n in ("drivercar_check", "rain_check", "standings_check", "ask_first", "ask_check", "ask_outside", "report_check"))
+# Round 2, built after round 1 had been scored on the same seasons.
+ST2, CO2, MI2, SL2, W2, PU2, PR2 = (R[f"{n}_check_2"] for n in ("steward", "consistency", "mistake", "slow", "wear", "pressure", "progress"))
 DEV_SETUP = json.loads((ROOT / "results" / "season_settings.json").read_text(encoding="utf-8"))["setup_guess_on_2021_to_2023"]
 TF, UP, DE, SU, RT = (R[f"{n}_check"] for n in ("fit", "upgrades", "development", "setup", "reliability"))
 RA, OV, FO, SA, TU = (R[f"{n}_check"] for n in ("racecraft", "overtake", "following", "safety", "turning"))
@@ -26,6 +30,7 @@ WIN = {n: FI["scores"][n]["100%"] for n in (FI["winner"], "LightGBM on hand-made
 unseen = [r["published_positions"] for r in R["replay_checks"]["unseen_races"].values()]
 total = sum(r["positions"] for r in unseen)
 PG, LOOKS = R["slow_page_check"]["app_races"], SL["unseen"][SL["reader"]]
+LOOKS |= dict(real=dict(noted=SL2["noted_laps"], named=SL2["named"]["reader"]["noted"], others=SL2["other_laps"], others_named=SL2["named"]["reader"]["others"]))
 
 
 def points(x):
@@ -68,7 +73,8 @@ NUMBERS = {
     "pace": dict(races=P["races"], **{k: f"{P['typical_miss_s'][k]['value']:.2f}" for k in ("model", "plain", "moved")}),
     "ghost": dict(laps=f"{C['ghost']['laps']:,}", ghost=f"{C['ghost']['typical_miss_s']['value']:.2f}", metres=round(C["ghost"]["typical_miss_m"]),
                   field=f"{C['ghost']['typical_miss_field_lap_s']['value']:.2f}"),
-    "tyres": dict(wraces=W["races"], wmiss=f"{W['miss_s_for_10_laps']['value']:.2f}", wsame=f"{W['miss_same_line']['value']:.2f}"),
+    "tyres": dict(wraces=W["races"], wmiss=f"{W['miss_s_for_10_laps']['value']:.2f}", wsame=f"{W['miss_same_line']['value']:.2f}",
+                  wsecond=f"{W2['miss_s_for_10_laps']['value']:.3f}", wsecondsame=f"{W2['miss_same_line']['value']:.3f}"),
     "forecast": dict(fcount=f"{F['forecasts']:,}", fraces=F["races"], ftrees=f"{F['miss_s'][F['winner']]['value']:.2f}", fline=f"{F['miss_s']['line']['value']:.2f}",
                      fsame=f"{F['miss_s']['same']['value']:.2f}",
                      fin=round(100 * F["within_range"]["value"])),
@@ -82,16 +88,21 @@ NUMBERS = {
                        wide=S["widest_range"]),
     "stewards": dict(stcases=ST["all"]["cases"], stusual=round(100 * ST["usual_auc"]["value"]), stmodel=round(100 * ST["regression_auc"]["value"]), stlow=points(ST["regression_better_by"]["low"]),
                      sthigh=points(ST["regression_better_by"]["high"]), stansw=round(100 * ST["all"]["answered"] / ST["all"]["cases"]), stright=round(100 * ST["all"]["right_when_answered"]),
-                     stalways=round(100 * ST["all"]["always_no_penalty_on_the_answered"])),
+                     stalways=round(100 * ST["all"]["always_no_penalty_on_the_answered"]),
+                     stsecond=round(100 * ST2["model_auc"]["value"]), stsecondlow=points(ST2["model_better_by"]["low"]), stsecondhigh=points(ST2["model_better_by"]["high"])),
     "consistency": dict(conear=CO["nearest"], cocases=CO["all"]["cases"], cosim=round(100 * CO["all"]["similar_agree"]), corand=round(100 * CO["all"]["random_agree"]),
-                        colow=points(CO["better_by"]["low"]), cohigh=points(CO["better_by"]["high"])),
+                        colow=points(CO["better_by"]["low"]), cohigh=points(CO["better_by"]["high"]),
+                        cosecond=f"{100 * CO2['similar_agree']:.1f}", cofirst=f"{100 * CO2['old_distance_agree']:.1f}"),
     "slow": dict(slcases=f"{LOOKS['cases']:,}", slraces=len(SL["unseen"]["by_race"]), sllimit=round(100 * SL["limit"]), slsays=round(100 * LOOKS["says_something"]),
                  slright=round(100 * LOOKS["right_when_it_does"]), slall=round(100 * LOOKS["right"]),
                  slrule=round(100 * SL["unseen"]["rule"]["right"]), slnet=round(100 * SL["unseen"]["network"]["right"]),
-                 sllike=sum(v["says_something"] for v in PG.values()), slrest=sum(v["slow_laps"] - v["facts"] for v in PG.values())),
-    "mistakes": dict(mifound=MI["unseen"]["finder"]["flagged"], miboth=MI["unseen"]["finder"]["both"], milab=MI["unseen"]["finder"]["labelled"],
-                     miwere="was" if MI["unseen"]["finder"]["both"] == 1 else "were",
-                     milap=MI["unseen"]["lap_at_least_0_7_slow"]["flagged"]),
+                 sllike=sum(v["says_something"] for v in PG.values()), slrest=sum(v["slow_laps"] - v["facts"] for v in PG.values()),
+                 slnoted=SL2["noted_laps"], slnamed=SL2["named"]["reader"]["noted"], slnamedrule=SL2["named"]["rule"]["noted"], slothers=SL2["other_laps"],
+                 slothersnamed=SL2["named"]["reader"]["others"], slothersrule=SL2["named"]["rule"]["others"]),
+    "mistakes": dict(minoted=MI2["held_out"]["noted"], mifound=MI2["held_out"]["found"], miothers=MI2["held_out"]["other_laps"], miwrong=MI2["held_out"]["others_picked"],
+                     mioldfound=MI2["old_limits"]["found"], mioldwrong=MI2["old_limits"]["others_picked"], miplain=MI2["lap_at_least_0_7_slow"]["found"],
+                     miplainwrong=MI2["lap_at_least_0_7_slow"]["others_picked"], mieye=MI2["labelled_by_eye"]["unseen"]["laps"], milab=MI2["labelled_by_eye"]["unseen"]["mistakes"],
+                     mipicked=MI2["labelled_by_eye"]["unseen"]["picked"], miboth=MI2["labelled_by_eye"]["unseen"]["both"]),
     "limits": dict(lisess=LI["unseen"]["sessions"], lifound=f"{LI['unseen']['found']:,}", lilisted=f"{LI['unseen']['listed']:,}", lishare=round(100 * LI["unseen"]["share"]),
                    limore=LI["unseen"]["only_in_messages"]),
     "fingerprint": dict(ficorners=f"{FI['windows']:,}", firight=f"{100 * WIN[FI['winner']]['driver']['mean']:.1f}", filight=f"{100 * WIN['LightGBM on hand-made features']['driver']['mean']:.1f}",
@@ -99,12 +110,12 @@ NUMBERS = {
     "similar": dict(siraces=SI["races"], sinear=f"{SI['sector_balance_s']['similar']:.2f}", sirandom=f"{SI['sector_balance_s']['random']:.2f}", sitime=f"{SI['sector_balance_s']['same_lap_time']:.2f}",
                     siwins=SI["races_where_better_than_random"], sipedal=f"{100 * SI['pedals_differ']['similar']:.1f}", sirandpedal=f"{100 * SI['pedals_differ']['random']:.1f}"),
     "perfect": dict(pesame=f"{PE['same']:,}", pevalues=f"{PE['values']:,}", peshare=f"{100 * PE['share']:.1f}", pefirst=f"{100 * R['perfect_check_first']['share']:.1f}"),
-    "progress": dict(prseasons=PR["seasons_predicted"], prdrivers=PR["drivers"], prorder=f"{PR['miss_percent']['order']:.2f}", prshuffled=f"{PR['miss_percent']['shuffled']:.2f}",
-                     praverage=f"{PR['miss_percent']['average']:.2f}", prlow=f"−{abs(PR['better_than_shuffled']['low']):.2f}", prhigh=f"+{PR['better_than_shuffled']['high']:.2f}"),
-    "pressure": dict(pbfield=f"{PU['kinds']['behind']['field_change_s']['value']:.2f}", pbraces=PU["kinds"]["behind"]["races"], pbdriver=f"{PU['kinds']['behind']['miss_s']['driver']:.3f}",
-                     pbown=f"{PU['kinds']['behind']['miss_s']['own_laps']:.3f}", pblow=f"−{abs(PU['kinds']['behind']['driver_better_than']['own_laps']['low']):.3f}",
-                     pbhigh=f"+{PU['kinds']['behind']['driver_better_than']['own_laps']['high']:.3f}", pldriver=f"{PU['kinds']['last']['miss_s']['driver']:.3f}",
-                     plown=f"{PU['kinds']['last']['miss_s']['own_laps']:.3f}", prraces=PU["kinds"]["rain"]["races"]),
+    "progress": dict(prseasons=PR2["seasons_predicted"], prdrivers=PR2["drivers"], prorder=f"{PR2['miss_percent']['order']:.2f}", prshuffled=f"{PR2['miss_percent']['shuffled']:.3f}",
+                     praverage=f"{PR2['miss_percent']['average']:.2f}", prexact=f"{PR2['miss_percent']['order']:.3f}", prlow=f"{PR2['better_than_shuffled']['low']:.3f}",
+                     prhigh=f"{PR2['better_than_shuffled']['high']:.3f}", profirst=f"{PR['miss_percent']['order']:.2f}", profirstshuffled=f"{PR['miss_percent']['shuffled']:.2f}"),
+    "pressure": dict(pbfield=f"{PU['kinds']['behind']['field_change_s']['value']:.2f}", pbraces=PU2["kinds"]["behind"]["races"], prraces=PU2["kinds"]["rain"]["races"],
+                     **{f"p{k[0]}{n}": f"{PU2['kinds'][k]['miss_s'][v]:.3f}" for k in ("behind", "last") for n, v in dict(driver="driver", own="own_laps", all="field").items()},
+                     pblow=plus(PU2["kinds"]["behind"]["driver_better_than"]["own_laps"]["low"], 3), pbhigh=plus(PU2["kinds"]["behind"]["driver_better_than"]["own_laps"]["high"], 3)),
     "racecraft": dict(raagree=RA["unseen"]["agree"], raevents=RA["unseen"]["events"], raneed=RA["needed"], rafound=RA["unseen"]["overtakes_found"], ralabel=RA["unseen"]["overtakes_labelled"],
                       ralap=f"{RA['lap_1_places']['all']:,}", rasame=f"{RA['lap_1_places']['same']:,}"),
     "overtake": dict(ovraces=OV["races"], ovlaps=f"{OV['laps']:,}", ovpasses=f"{OV['passes']:,}", ovloss=f"{OV['log_loss']:.3f}", ovusual=f"{OV['usual_log_loss']:.3f}",
@@ -145,15 +156,16 @@ BEATS = {"fit": min(TF["page_better_than_last"]["low"], TF["page_better_than_ave
          # Its own questions do not count as a pass: whoever wrote them also built the matching. The outside ones decide, with the same limit of 3 wrong answers.
          "ask": A1["right"] > A1["baseline_right"] and A1["wrong"] + A1["cannot_wrong"] <= 3 and AO["wrong"] <= 3,
          "report": RR["untraced"] == 0 and RR["podium_right"] == RR["winner_right"] == RR["races"],
-         "tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
+         "tyres": W2["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
          "what-if": min(STOPS[k]["better_than_nothing_changes"]["low"] for k in ("every_stop_judged_from_the_whole_race", "every_stop_judged_before_it", "what_the_page_shows")) > 0,
          "strategist": GAME["within_range"] >= 0.75 and GAME["better_than_nothing_changes"]["low"] > 0,
-         "stewards": ST["regression_better_by"]["low"] > 0, "consistency": CO["better_by"]["low"] > 0, "limits": LI["unseen"]["share"] >= 0.95,
+         "stewards": ST2["model_better_by"]["low"] > 0, "consistency": CO2["better_by"]["low"] > 0, "limits": LI["unseen"]["share"] >= 0.95,
          "mistakes": MI["unseen"]["finder"]["both"] >= MI["unseen"]["finder"]["labelled"] / 2 and MI["unseen"]["finder"]["flagged"] < MI["unseen"]["lap_at_least_0_7_slow"]["flagged"],
          "slow": SL["gains"]["tree minus rule"]["low"] > 0,
          "fingerprint": FI["differences_in_driver_right"][f"{FI['winner']} minus LightGBM on hand-made features"]["100%"]["low"] > 0 and FI["more_than_the_team"][FI["winner"]]["low"] > 0,
-         "similar": SI["better_than_random_s"]["low"] > 0, "perfect": PE["share"] >= 0.99, "progress": PR["better_than_shuffled"]["low"] > 0,
-         "pressure": any(v["drivers_differ"] for v in PU["kinds"].values()),
+         "similar": SI["better_than_random_s"]["low"] > 0, "perfect": PE["share"] >= 0.99, 
+         "progress": min(PR2["better_than_shuffled"]["low"], PR2["better_than_average"]["low"], PR2["without_monaco_2025"]["better_than_shuffled"]["low"]) > 0,
+         "pressure": any(v["drivers_differ"] for v in PU2["kinds"].values()),
          "racecraft": RA["unseen"]["agree"] >= RA["needed"], "overtake": OV["better_than_usual_rate"]["low"] > 0 and SEV["holds"], "following": FO["close"]["better_than_no_loss"]["low"] > 0,
          "safety": SA["share"] >= 0.99, "turning": TU["better_than_the_place"]["low"] > 0 and TSE["holds"],
          "replay": total > 0 and sum(r["wrong"] for r in unseen) / total < 0.01, "teammates": C["teammates"]["better_by_s"]["low"] > 0, "ghost": C["ghost"]["better_by_s"]["low"] > 0,
@@ -209,9 +221,9 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     HERE[i]["consistency"] += "" if v["similar_agree"] > v["random_agree"] else " Here similar cases say less than that."
     v = LI["app_races"][i]
     HERE[i]["limits"] = f"{v['found']} of {v['listed']} lap times on the FIA's lists are on this map."
-    v = MI["app_races"][i]
-    HERE[i]["mistakes"] = f"Of {v['laps']} laps labelled here, {v['finder']['labelled'] or 'none'} looked like a mistake. The finder picked {v['finder']['flagged'] or 'none'}"\
-                          + (f", {v['finder']['both'] or 'none'} of them labelled as one." if v["finder"]["flagged"] else ".")
+    v = MI2["labelled_by_eye"]["app_races"][i]
+    HERE[i]["mistakes"] = f"Of {v['laps']} laps labelled here, {v['mistakes'] or 'none'} looked like a mistake. The finder picked {v['picked'] or 'none'}"\
+                          + (f", {v['both'] or 'none'} of them labelled as one." if v["picked"] else ".")
     v, own = PG[i], SL["app"]["by_race"].get(i)
     HERE[i]["slow"] = f"The timing data explains {v['facts']} of {v['slow_laps']} slow laps. Of the other {v['slow_laps'] - v['facts']}, "\
                       f"{v['says_something']} look most like one of our artificial faults, "\
@@ -307,8 +319,9 @@ SHORT |= {"ask": "passed its own questions, failed outside ones"} if A1["right"]
 SHORT |= {"setup": "did not beat a simpler baseline"} if not BEATS["setup"] else {}
 for k in ("page_better_than_last", "page_better_than_average"):
     assert (TF["without_monaco_2025"][k]["low"] > 0) == (TF[k]["low"] > 0), "the text says that Monaco 2025 does not change this"
-POSITIVES = {"upgrades": UP["reported"], "mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"],
+POSITIVES = {"upgrades": UP["reported"], "mistakes": MI2["labelled_by_eye"]["unseen"]["mistakes"] + MI2["usable_in_2024_and_2025"], "stewards": ST["all"]["penalties"],
              "driver-or-car": DC["pairs"], "rain-switch": RN["changes_measured"]}
+ROUND_2 = {"stewards", "consistency", "slow", "mistakes", "tyres", "pressure", "progress"}
 ARTIFICIAL = {"slow"}  # no real case can be checked, so the check neither passes nor fails
 out, app = [], {}
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):
@@ -318,8 +331,9 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
         here = {i: v[f["id"]] for i, v in HERE.items() if f["id"] in v}
         few, ok = POSITIVES.get(f["id"], ENOUGH) < ENOUGH, bool(BEATS[f["id"]])
         made = f["id"] in ARTIFICIAL
-        state = "round 1 done, too few cases to tell" if few else "round 1 done, checked on artificial faults only" if made else "round 1 done" if ok else \
-            f"round 1 done, {SHORT['ask']}" if f["id"] == "ask" and "ask" in SHORT else "round 1 done, its check failed"
+        so_far = "round 2 tried" if f["id"] in ROUND_2 else "round 1 done"
+        state = so_far + (", too few cases to tell" if few else ", checked on artificial faults only" if made else (", passed" if f["id"] in ROUND_2 else "") if ok else
+                          f", {SHORT['ask']}" if f["id"] == "ask" and "ask" in SHORT else ", its check failed")
         row |= dict(state=state, passed_its_check=None if few or made else ok,
                     points={p: "done" for p in POINTS} | dict(page="works on a phone; its full animation comes in round 3"),
                     question=f["question"], least=least, check=check, weakness=weakness, in_the_app=here)

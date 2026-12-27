@@ -50,7 +50,7 @@ function Page({ race, circuit, people, data, brain, query }: Shown & { data: Slo
         <div>
           <p>The timing data always comes first. When it shows a pit stop, a flag, rain that slowed the field or a slower car that held this one up, the page says so and stops there.</p>
           <p>For the other laps, nobody writes down why a car was slow. So a small decision tree learned from artificial faults: normal laps of 2018 to 2022 in which one thing was made worse by a known amount, without the circuits of this app. It asks a few questions, and each one opens a check. It never says anything that the timing data can show or rules out.</p>
-          <p>Above {Math.round(brain.limit * 100)}% certainty, a limit chosen on the artificial faults of 2023, the page says which of them this lap looks most like. That is right for {Math.round(score.right_when_it_does * 100)}% of the artificial faults in three unseen races for which it says something. No real lap has a known cause to check this against, so it is never called one.</p>
+          <p>Above {Math.round(brain.limit * 100)}% certainty, a limit chosen on the artificial faults of 2023, the page says which of them this lap looks most like. That is right for {Math.round(score.right_when_it_does * 100)}% of the artificial faults in three unseen races for which it says something. Only the driver mistake could be tried on real laps, with older ones that race control noted. So what a lap looks like is never called its cause.</p>
           <p>A lap is slow here when it is at least {data.slow} s off the driver's best laps on the same kind of tyre within 12 laps, after taking out fuel and track.</p>
         </div>
       </details>}>
@@ -78,7 +78,7 @@ function Page({ race, circuit, people, data, brain, query }: Shown & { data: Slo
             ) : (
               <>
                 <h3 className="sub">{looks ? `Looks most like our artificial ${LOOKS[looks]}` : finished ? "Like none of our artificial faults" : "What it looks like so far"}</h3>
-                {looks && kind ? <p className="cap">When this was said about an artificial fault in three unseen races, it was right {kind.right} of {kind.said} times. No real lap has a known cause to check it against.</p> : !finished && <p className="cap">Shares of our artificial faults with the same answers so far.</p>}
+                {looks && kind ? <p className="cap">When this was said about an artificial fault in three unseen races, it was right {kind.right} of {kind.said} times. {looks === "driver mistake" ? `On real laps of 2018 to 2023, it said this for ${score.real.named} of ${score.real.noted} on which race control noted a spin or a car off the track, and for ${score.real.others_named} of ${score.real.others} others.` : "No real lap has a known cause of this kind to check it against."}</p> : !finished && <p className="cap">Shares of our artificial faults with the same answers so far.</p>}
                 {finished && <><p className="cap">Measured differently on this lap:</p><ul className="differs">{differences(l).map((x) => <li key={x}>{x}.</li>)}</ul></>}
                 {!finished && <ol>{order.slice(0, 5).map(([c, v]) => <li key={c}><span>{cap(LOOKS[c] ?? "none of them")}</span><i><em style={{ width: `${v * 100}%` }} /></i><b>{Math.round(v * 100)}%</b></li>)}</ol>}
                 <div className="cta">

@@ -171,19 +171,21 @@ def limits(race, year, key):
 
 def slow_and_mistakes(race):
     f = S.Full(race)
-    rows = {(r.drv, int(r.lap)): r for r in M.racing(f).itertuples()}
-    usual, found = M.scatter(f, rows.values()), []
-    for r in rows.values():
-        q = M.look(f, r, usual)
-        if q is None or not q["found"]:
+    rule, check = (json.loads((g.ROOT / "results" / n).read_text(encoding="utf-8")) for n in ("round2_mistakes_choice.json", "mistake_check_2.json"))
+    rule, rows, found = rule["rule"], list(M.racing(f, ("clear", "yellow") if rule["rule"]["yellow"] else ("clear",)).itertuples()), []
+    for r in rows:
+        q = M.measured(f, r)
+        if q is None or not M.passes(q, rule):
             continue
         _, now, u = M.lost_at(f, r.drv, r.lap, r.time, r.loss, r.good)
         c = round(q["at"] * len(now))
         i = np.arange(c - AROUND, c + AROUND + 1) % len(now)
         found.append(dict(code=r.drv, lap=int(r.lap), corner=q["corner"], at=q["at"], lost=q["lost"], loss=float(r.loss), next=q["next"], slowest=q["slowest"],
-                          way_out=q["way_out"], later=q["later"], kind=q["kind"],
+                          way_out=q["way_out"], later=q["later"], kind=M.reading(q), clear=M.strength(q, rule), yellow=r.flag == "yellow",
                           compound=r.compound[0], now=[round(float(v)) if np.isfinite(v) else None for v in now[i, 0]], usual=[round(float(v)) if np.isfinite(v) else None for v in u[i, 0]]))
-    write(race, "mistakes", dict(searched=len(rows), step=f.step, before=M.BEFORE, after=M.AFTER, laps=sorted(found, key=lambda v: -v["lost"])))
+    mine = M.alone(found)
+    write(race, "mistakes", dict(searched=len(rows), step=f.step, before=M.BEFORE, after=M.AFTER, together=len(found) - len(mine), cars=M.TOGETHER,
+                                 limits={k: rule[k] for k in ("lost", "times")}, known=check["held_out"], laps=sorted(mine, key=lambda v: -v["clear"])))
     slow = []
     for r, x, can, info in F.real_laps(f, f.table, f.rain):
         where = [float(v.sum()) for v in np.array_split(info["lost"], BINS)] if info["lost"] is not None else None

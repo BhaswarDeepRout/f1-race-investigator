@@ -60,6 +60,8 @@ describe.each(ids)("incident pages of %s", (id) => {
       expect(circuit.corners.find((c) => c.name === m.corner)!.at).toBeCloseTo(m.at, 2);
       expect(m.now.length).toBe(m.usual.length);
       expect(m.lost).toBeGreaterThan(m.next);
+      expect(mistakeSay(m, last)).not.toMatch(/-\d|−\d/);
+      expect(mistakeSay(m, last).includes("yellow flag")).toBe(m.yellow);
     }
   });
   it("slow laps: lap times agree with the replay, and every reading becomes a full sentence", () => {

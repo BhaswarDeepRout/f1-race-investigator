@@ -33,8 +33,8 @@ def guess(levels: dict[str, dict], parts: pd.DataFrame) -> np.ndarray:
     return np.sum([parts[k].map(v).fillna(0).to_numpy(float) for k, v in levels.items()], axis=0) if len(parts) else np.zeros(0)
 
 
-def drivers(gaps: pd.DataFrame, seasons: list[int], base: float, drift: float, noise: float) -> dict[str, float]:
-    """Each driver's level after the last of the seasons, in the unit of the gaps, minus is faster. `gaps` holds one figure for a pair of teammates and a season (drv, mate, year, gap, races).
+def paths(gaps: pd.DataFrame, seasons: list[int], base: float, drift: float, noise: float) -> dict[str, np.ndarray]:
+    """Each driver's level in every one of the seasons, in the unit of the gaps, minus is faster. `gaps` holds one figure for a pair of teammates and a season (drv, mate, year, gap, races).
 
     A driver's level is their base and a small step from each season to the next, so that later seasons say more. All pairs are solved at once, which counts how strong each teammate was.
     """
@@ -49,7 +49,12 @@ def drivers(gaps: pd.DataFrame, seasons: list[int], base: float, drift: float, n
     w = d.races.to_numpy(float) / noise**2
     pull = np.tile(np.r_[1 / base**2, np.full(n - 1, 1 / max(drift, 1e-6) ** 2)], len(who))
     b = np.linalg.solve((Z * w[:, None]).T @ Z + np.diag(pull), (Z * w[:, None]).T @ d.gap.to_numpy(float)).reshape(len(who), n)
-    return dict(zip(who, b.sum(1)))
+    return dict(zip(who, b.cumsum(1)))
+
+
+def drivers(gaps: pd.DataFrame, seasons: list[int], base: float, drift: float, noise: float) -> dict[str, float]:
+    """Each driver's level after the last of the seasons."""
+    return {c: float(v[-1]) for c, v in paths(gaps, seasons, base, drift, noise).items()}
 
 
 def orders(seasons: list[int], most: int = 60) -> list[list[int]]:

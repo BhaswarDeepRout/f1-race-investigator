@@ -38,7 +38,7 @@ function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begi
         <summary>How the agent works, and what counts as a penalty</summary>
         <div>
           <p>A drive-through, seconds, places on the grid, a fine, a reprimand and a warning all count as a penalty here. "No further action" does not.</p>
-          <p>The chance is the share of earlier incidents for the same offence that ended in a penalty. An offence with few cases is pulled towards the average, as if it had {data.hold} average cases more. Between 40% and 60% the agent says that there is not enough evidence. A learned model with more details of the note was tried, and was not better by enough to replace this.</p>
+          <p>The chance is the share of earlier incidents for the same offence that ended in a penalty. An offence with few cases is pulled towards the average, as if it had {data.hold} average cases more. Between 40% and 60% the agent says that there is not enough evidence. Two learned models with more details of the note were tried, and neither was reliably better.</p>
           <p>Incidents whose note already tells the outcome are left out. The app does not know what the stewards saw or heard, shows no text from their documents, and does not guess their reasons.</p>
         </div>
       </details>}>

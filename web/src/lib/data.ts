@@ -98,8 +98,8 @@ export type StewardCase = Outcome & {
 };
 export type Stewards = { first: number; before: number; average: number; past: number; hold: number; unsure: [number, number]; nearest: number; cases: StewardCase[] };
 export type Limits = { laps: { session: string; code: string; turn: string | null; time: number | null }[]; since: number; years: Record<string, Record<string, number>> };
-export type Mistake = { code: string; lap: number; corner: string; at: number; lost: number; loss: number; next: number; slowest: number; way_out: number; later: number; kind: "in" | "out"; compound: string; now: (number | null)[]; usual: (number | null)[] };
-export type Mistakes = { searched: number; step: number; before: number; after: number; laps: Mistake[] };
+export type Mistake = { code: string; lap: number; corner: string; at: number; lost: number; loss: number; next: number; slowest: number; way_out: number; later: number; kind: "in" | "out" | "early" | "time"; clear: number; yellow: boolean; compound: string; now: (number | null)[]; usual: (number | null)[] };
+export type Mistakes = { searched: number; step: number; before: number; after: number; together: number; cars: number; limits: { lost: number; times: number }; known: { noted: number; found: number; other_laps: number; others_picked: number }; laps: Mistake[] };
 export type SlowLap = { code: string; lap: number; loss: number; x: number[]; can: number[]; facts: string[]; out: number[]; where: number[] | null };
 export type Slow = { slow: number; checks: Record<string, number>; causes: string[]; opening: number; laps: SlowLap[] };
 /** One answer: lap, number of the corner, then three times a driver and the chance given to them, and the chance given to the one who really drove. */
@@ -112,8 +112,8 @@ export type Prints = {
 export type Alike = { around: number; laps: Record<string, Record<string, { usual: number; of: number; near: [string, number, number][] }>> };
 export type Best = { code: string; sectors: number[]; laps: number[]; perfect: number; real: number; real_lap: number; real_sectors: number[]; deleted: boolean[] };
 export type Perfect = { sectors: [number, number]; sessions: Record<"Qualifying" | "Race", Best[]> };
-export type Season = { year: number; gap: number; low: number; high: number; races: number; mates: string[] };
-export type Progress = { least: number; used: number; drivers: Record<string, { seasons: Season[]; here: { mate: string; gap_s: number; gap: number; laps: number; before: number | null }[] }> };
+export type Season = { year: number; gap: number; low: number; high: number; races: number; mates: string[]; said: number | null };
+export type Progress = { least: number; used: number; drivers: Record<string, { seasons: Season[]; change: { since: number; value: number; low: number; high: number } | null; here: { mate: string; gap_s: number; gap: number; laps: number; before: number | null }[] }> };
 export type PressureKind = "behind" | "last" | "rain";
 export type Change = { here: number | null; laps: number; races: number; season: { change: number; low: number; high: number } | null };
 export type Pressure = {

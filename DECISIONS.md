@@ -815,3 +815,11 @@ Seasons 2018 to 2023 were used to build and choose. **Unseen: the races of 2024 
 
 - **What did not hold up:** the new steward model gained 3 points when weekends of 2022 and 2023 were left out, and lost 1 on later seasons. The wear of drivers gained 0.005 s on 2021 to 2023 and lost 0.001 s after. Both are what chance gains look like.
 - **Is driver progress too good?** Checked: a season is predicted from earlier seasons only, each pair of teammates counts once, and the shuffled seasons go through the same model. What helps is counting how strong each teammate was, and trusting later seasons more.
+
+### 2026-12-27, round 2, part 1: choices made for the pages, after the results were seen
+
+No score above was worked out again with these.
+
+- **Mistake finder:** a lap is left out when three or more cars stand out on the same lap. In the three races of the app the new limits also picked whole groups of cars on one lap, such as lap 43 in São Paulo and lap 10 in Monaco, because a flag or a restart slowed them all. That is not a mistake of any of them. The check could not show this, because it looks at single laps. The list is sorted by how clearly a lap passes the limits, and a car that braked at least 20 metres earlier than usual is called "possible mistake, or lifting to let a car by", unless it was more than 40 km/h slower at its slowest.
+- **Driver progress:** the page shows two things from the model that was checked: each season as the seasons before it foretold, and how far a driver's level changed since their first season, with a 95% range from drawing whole races again (400 draws). It says "quicker" or "slower" only when the range leaves out no change.
+- **Why is this car slow?** keeps the state "checked on artificial faults only", because that is still true of unseen seasons. The real laps of 2018 to 2023 are named beside it.

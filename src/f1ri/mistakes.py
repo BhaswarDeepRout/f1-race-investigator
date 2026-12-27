@@ -3,6 +3,8 @@
 The source gives positions on one line, so nothing here can see a car run wide or a wheel lock. Only the speed hints at it, so every result says "possible".
 """
 
+from collections import Counter
+
 import numpy as np
 
 from . import slow as S
@@ -11,9 +13,12 @@ BEFORE, AFTER = 200.0, 350.0  # metres around a corner in which its loss is coun
 LOSS = 0.45  # seconds lost at one corner, at least
 ALONE = 1.8  # the corner loses at least this many times as much as the next worst one
 SPREAD = 4.0  # and this many times the usual scatter of the same driver at that corner
+LIFT = 40.0  # km/h: a car that is slowed by more than this at its slowest is not just letting someone by
 SLOWER = 8.0  # km/h: lower slowest speed, or lower speed on the way out, that makes it more than a scatter of timing
 EARLY = 20.0  # metres: a car that brakes this much earlier than usual is lifting or letting someone by, which is no mistake
-KINDS = {"in": "possible lock-up, or too fast into the corner", "out": "possible slide or wide exit"}
+KINDS = {"in": "possible lock-up, or too fast into the corner", "out": "possible slide or wide exit", 
+         "early": "possible mistake, or lifting to let a car by", "time": "possible mistake, seen in the time more than in the speed"}
+TOGETHER = 3  # so many cars that stand out on the same lap were slowed by something on the track
 
 
 def zones(f) -> list[tuple[int, int, int]]:
@@ -97,7 +102,18 @@ def strength(x: dict, rule: dict) -> float:
     return min(x["lost"] / rule["lost"], x["lost"] / (rule["alone"] * max(x["next"], 0.05)), x["times"] / rule["times"])
 
 
-def racing(f):
+def reading(x: dict) -> str:
+    """Which of the KINDS a picked lap is closest to. A car that brakes much earlier than usual may only be lifting, unless it nearly stopped."""
+    return "early" if x["later"] <= -EARLY and x["slowest"] > -LIFT else "in" if x["slowest"] <= -SLOWER else "out" if x["way_out"] <= -SLOWER else "time"
+
+
+def alone(found: list[dict]) -> list[dict]:
+    """Without the laps on which several cars stand out at once: a flag, a queue or rain slowed them, and none of them made a mistake for that reason."""
+    laps = Counter(x["lap"] for x in found)
+    return [x for x in found if laps[x["lap"]] < TOGETHER]
+
+
+def racing(f, flags=("clear",)):
     """The laps that are searched: no pit stop, no flag, not the first lap, with good laps to compare with."""
     d = f.table
-    return d[d.finished & (d.lap > 1) & ~d.in_lap & ~d.out_lap & (d.flag == "clear") & d.loss.notna() & d.good.notna()]
+    return d[d.finished & (d.lap > 1) & ~d.in_lap & ~d.out_lap & d.flag.isin(flags) & d.loss.notna() & d.good.notna()]
