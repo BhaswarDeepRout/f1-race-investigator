@@ -203,7 +203,7 @@
   "name": "Track fit",
   "group": "Constructors",
   "path": "constructors/fit",
-  "question": "Which team will this circuit suit?",
+  "question": "Who should be quick at this circuit?",
   "related": [
    "development",
    "strengths"
@@ -270,7 +270,7 @@
   ],
   "state": "did not beat a simpler baseline",
   "least": "One race of this season or the two before. A failure only counts if F1DB names a part of the car or something mechanical.",
-  "check": "For 894 starts in 45 unseen races, 30 of which ended with a failure, a team's own record foretells failures no better than the average of all teams (log loss 0.153 against 0.154, 95% range of the gain −0.001 to +0.004). So every car gets the same chance on this page. Failures and crashes are now apart in every season: F1DB's reasons agree with the published ones for 303 of 323 stops up to 2023. Round 1 had to count both together for 2024 and 2025, and did no better (0.308 against 0.310). Our own count of laps agrees with the published one for 947 of 952 cars.",
+  "check": "In 45 unseen races, a failure ended 30 of 894 starts. A team's own record foretells failures no better than the average of all teams (log loss 0.153 against 0.154, 95% range of the gain −0.001 to +0.004). So every car gets the same chance on this page. Failures and crashes are now apart in every season: F1DB's reasons agree with the published ones for 303 of 323 stops up to 2023. Round 1 had to count both together for 2024 and 2025, and did no better (0.308 against 0.310). Our own count of laps agrees with the published one for 947 of 952 cars.",
   "weakness": "No team can be called more reliable than another. Failures are rare, so three seasons of one team hold only a few. The reasons are short words from one source, and a team may give another reason than the real one.",
   "here": {
    "2024-sao-paulo": "Of 18 cars that started, none stopped because the car failed. The average of all teams gave 1.2.",

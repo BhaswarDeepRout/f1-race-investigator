@@ -91,7 +91,7 @@ export function setupSay(d: Setup, team: string | null): string {
   const t = team ? d.teams[team] : undefined;
   if (!Object.keys(d.teams).length) return "It rained, and the few laps on tyres for the dry say nothing about a set-up. So there is nothing to compare for this race.";
   if (!t) return `${team} has too few laps on a clear road to compare.`;
-  const at = (w: Where) => `${signed(speedOf(t, w), 1)} km/h against the middle team, the ${ordinal(fastest(d, w).indexOf(team!) + 1)} fastest of ${Object.keys(d.teams).length}`;
+  const at = (w: Where) => { const k = fastest(d, w).indexOf(team!) + 1; return `${signed(speedOf(t, w), 1)} km/h against the middle team, the ${k === 1 ? "" : `${ordinal(k)} `}fastest of ${Object.keys(d.teams).length}`; };
   return `On the straights, ${team} was ${at("straight")}. In corners it was ${at("corner")}. These are two measured speeds. They do not show which set-up the team had chosen.`;
 }
 

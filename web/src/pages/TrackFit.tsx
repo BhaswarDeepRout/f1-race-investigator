@@ -7,7 +7,7 @@ import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { Morph, useTeam } from "../ui/Season";
 
 type Before = { name: string; points: number[] };
-const TITLE = "Which team will this circuit suit?";
+const TITLE = "Who should be quick at this circuit?";
 const KIND = [["full", "of the lap at full throttle"], ["slow", "of the lap in slow corners"], ["fast", "of the lap in fast corners"]] as const;
 export default function TrackFit({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<Fit>(shown && `races/${shown.race.id}-fit.json`), before = useData<Before>(shown && `races/${shown.race.id}-before.json`);
