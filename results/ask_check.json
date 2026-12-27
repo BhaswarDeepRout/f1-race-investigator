@@ -9,7 +9,7 @@
  "cannot_wrong": 0,
  "baseline_right": 12,
  "baseline_cannot_right": 2,
- "kinds": 25,
+ "kinds": 41,
  "app": {
   "2024-sao-paulo": {
    "questions": 15,
@@ -500,7 +500,7 @@
     "race": "2024-sao-paulo",
     "who": null,
     "page": "turning",
-    "say": "The largest swing came on lap 43. When lap 43 ended, Verstappen had a 79% chance to win, then Ocon with 10%. Only what was known on that lap is used. On this lap the chance of Verstappen went from 20% to 79%. On that lap, Verstappen got in front of Ocon, Verstappen took the lead and racing began again. There were also turning points on lap 29."
+    "say": "The largest swing came on lap 43. When lap 43 ended, Verstappen had a 79% chance to win, then Ocon with 10%. Only what was known on that lap is used. On this lap the chance of Verstappen went from 20% to 79%. On that lap, Verstappen got in front of Ocon, Verstappen took the lead and racing began again. There was also a turning point on lap 29."
    },
    "baseline": false
   },
@@ -514,7 +514,7 @@
     "race": "2025-abu-dhabi",
     "who": null,
     "page": "turning",
-    "say": "The largest swing came on lap 24. When lap 24 ended, Verstappen had a 73% chance to win, then Piastri with 17%. Only what was known on that lap is used. On this lap the chance of Verstappen went from 24% to 73%. On that lap, Piastri took the lead. Verstappen had gone into the pits on the lap before. There were also turning points on lap 4."
+    "say": "The largest swing came on lap 24. When lap 24 ended, Verstappen had a 73% chance to win, then Piastri with 17%. Only what was known on that lap is used. On this lap the chance of Verstappen went from 24% to 73%. On that lap, Piastri took the lead. Verstappen had gone into the pits on the lap before. There was also a turning point on lap 4."
    },
    "baseline": false
   },
@@ -711,7 +711,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I do not understand \"radio\".",
+   "got": "I do not know what \"say\" means here, so I do not guess.",
    "baseline": false
   },
   {
@@ -719,7 +719,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I do not understand \"earn\".",
+   "got": "I have no answer that fits the word \"much\" here, so I do not guess.",
    "baseline": false
   },
   {
@@ -743,7 +743,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I did not understand what you want to know.",
+   "got": "I do not know what \"old\" means here, so I do not guess.",
    "baseline": false
   },
   {
@@ -751,7 +751,7 @@
    "can": false,
    "race": "2024-sao-paulo",
    "result": "right",
-   "got": "I do not understand \"capital\".",
+   "got": "I do not know what \"capital\" means here, so I do not guess.",
    "baseline": false
   },
   {
@@ -775,7 +775,7 @@
    "can": false,
    "race": "2025-abu-dhabi",
    "result": "right",
-   "got": "I do not understand \"asdf\".",
+   "got": "I do not know what \"asdf\" means here, so I do not guess.",
    "baseline": true
   }
  ]

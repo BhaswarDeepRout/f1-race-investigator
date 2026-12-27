@@ -3,7 +3,7 @@ import type { Circuit, HomeRace } from "../lib/data";
 import { teamOf } from "../lib/grid";
 import { extraPoint, rulesOf, seasonSay, TABLE_NAME } from "../lib/round";
 import { useSettings } from "../lib/settings";
-import { hadFastest, hadSprints, isReal, realRules, standings, TABLES, type Row, type Rules, type SeasonFile, type Table } from "../lib/standings";
+import { hadFastest, hadSprints, isReal, realRules, standings, TABLES, withTable, type Row, type Rules, type SeasonFile, type Table } from "../lib/standings";
 import type { Runner } from "../lib/trackview";
 import grid from "../lib/grid.json";
 import { everyone, Helmet, Plate, RACES, useData } from "../ui/bits";
@@ -39,7 +39,7 @@ function Page({ race, circuit, data, choose }: Shown & { data: SeasonFile; choos
         <summary>Every rule that was used for {year}</summary>
         <div>
           <ul className="dots">{rulesOf(data).map((r) => <li key={r}>{r}</li>)}</ul>
-          <p>With another points table, a race under 75% of its distance gives half points, as was the rule in most years. Sprint points are only counted with the real tables of that year, because the older tables had no sprints. The point for the fastest lap can be switched off, but not added to a year that did not have it.</p>
+          <p>With another points table, a race under 75% of its distance gives half points, as was the rule in most years. The older tables knew no sprints and no point for the fastest lap, so both are left out at first. If you switch them on, they give the points of the season you see. Neither can be added to a year that did not have it.</p>
           <p>"Most wins first" orders everyone by wins, then second places, and so on. Points only decide when all of these are equal.</p>
           <p>Places and fastest laps: F1DB, under the licence CC BY 4.0. Its points were not used. The official totals that the check compares with are from the FIA's own documents.</p>
         </div>
@@ -49,7 +49,7 @@ function Page({ race, circuit, data, choose }: Shown & { data: SeasonFile; choos
         <div className="diagnose">
           <div className="rules stays">
             <h3 className="sub">The rules</h3>
-            <div className="tables" role="group" aria-label="Points table">{ORDER.map((t) => <button key={t} aria-pressed={rules.table === t} onClick={() => set({ ...rules, table: t })}><b>{TABLE_NAME[t]}</b><small>{t === "wins" ? "No points at all" : TABLES[t].join(" ")}</small></button>)}</div>
+            <div className="tables" role="group" aria-label="Points table">{ORDER.map((t) => <button key={t} aria-pressed={rules.table === t} onClick={() => set(withTable(rules, t, year))}><b>{TABLE_NAME[t]}</b><small>{t === "wins" ? "No points at all" : TABLES[t].join(" ")}</small></button>)}</div>
             {(hadSprints(year) || hadFastest(year)) && <div className="switches">
               {hadSprints(year) && <label><input type="checkbox" checked={rules.sprints} onChange={(e) => set({ ...rules, sprints: e.target.checked })} />Count sprints</label>}
               {hadFastest(year) && <label><input type="checkbox" checked={rules.fastest} onChange={(e) => set({ ...rules, fastest: e.target.checked })} />Point for the fastest lap</label>}

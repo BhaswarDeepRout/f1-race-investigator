@@ -22,6 +22,12 @@ const SAID: [string, string, Kind, string, string | null][] = [
   ["Is the Williams good on the straights?", AD, "strengths", AD, "Williams"], ["red bull weakness in monaco", AD, "strengths", MO, "Red Bull Racing"], ["Was it wet in Brazil?", AD, "weather", SP, null], ["weather monaco", SP, "weather", MO, null],
   ["Who won the championship in 2024?", AD, "standings", SP, null], ["points of piastri this season", MO, "standings", MO, "PIA"], ["when was the crossover to inters", SP, "switch", SP, null], ["Is the Ferrari reliable?", MO, "reliability", MO, "Ferrari"],
   ["Is it the driver or the car with Verstappen?", AD, "split", AD, "VER"],
+  // answers added on 27 December 2026
+  ["Who was third at Monaco?", AD, "finisher", MO, null], ["p5 in brazil", MO, "finisher", SP, null], ["who finished last in abu dhabi", MO, "last", AD, null], ["Who climbed the most places in Monaco?", AD, "gained", MO, null], ["places won by hulkenberg", AD, "gained", AD, "HUL"],
+  ["laps led by piastri", AD, "led", AD, "PIA"], ["Who was in the lead on lap 10 in Brazil?", AD, "leader", SP, null], ["Which lap did Piastri take the lead?", AD, "lead", AD, "PIA"], ["How many times did the lead change?", MO, "lead", MO, null],
+  ["Points for Hadjar in Monaco", AD, "points", MO, "HAD"], ["How many points did Ferrari get in Monaco?", AD, "points", MO, "Ferrari"], ["How many races did Piastri win this season?", AD, "wins", AD, "PIA"], ["Who has the most victories in 2024?", AD, "wins", SP, null], ["Williams wins in 2025", MO, "wins", MO, "Williams"],
+  ["best lap of alonso", MO, "own-lap", MO, "ALO"], ["What was the longest pit stop in Brazil?", AD, "slowest-stop", SP, null], ["Who was passed most often?", SP, "overtaken", SP, null], ["number of overtakes in monaco", AD, "all-passes", MO, null], ["constructors standings 2024", AD, "teams", SP, null],
+  ["Where did Williams finish in the championship?", AD, "teams", AD, "Williams"], ["Who gained most on the first lap?", AD, "start", AD, null], ["Did Albon finish before Sainz?", AD, "order", AD, "ALB"], ["Where did the Alpines finish?", MO, "team-place", MO, "Alpine"], ["Hamilton Ferrari result", MO, "place", MO, "HAM"],
   // small spelling mistakes
   ["versatppen result", AD, "place", AD, "VER"], ["who won in monacco", AD, "winner", MO, null], ["overtaks of stroll", AD, "passes", AD, "STR"], ["pit stops of picastri", AD, "stops", AD, "PIA"], ["turning piont", MO, "turning", MO, null],
 ];
@@ -29,11 +35,17 @@ const REFUSED: [string, string][] = [
   ["Will Norris win again?", AD], ["Who won in Silverstone?", AD], ["Where did Senna finish?", MO], ["Who won in 2019?", SP], ["Who won Monaco 2024?", AD], ["Who is the best driver?", AD], ["Was the penalty fair?", SP], ["What did the engineer tell Hamilton?", AD],
   ["What is the salary of Hamilton?", AD], ["Where did Ocon finish at Monaco 2021?", AD], ["Where did Bottas finish?", AD], ["Lewis Verstappen position", AD], ["Lando Leclerc result", MO], ["hello", AD], ["", AD], ["who is george clooney", MO], ["Why did Alonso stop?", MO],
   ["How tall is Tsunoda?", AD], ["What is the population of Monaco?", MO], ["When did they pit?", AD], ["Who won the football match?", AD], ["qualcosa", AD], ["Compare Norris and Verstappen", AD], ["How much did the car cost?", AD], ["Who is married to Leclerc?", MO],
+  // a word that carries meaning is left over, so the answer would be to another question
+  ["Who nearly won?", AD], ["Who finished behind Hamilton?", AD], ["Who did Norris overtake?", AD], ["When did Norris overtake?", AD], ["Who won the second stint?", AD], ["Who had the second fastest lap?", AD], ["What was the slowest lap?", AD], ["When did Hamilton finish?", AD],
+  ["How many podiums did Norris get?", AD], ["Where was Hamilton on lap 10?", AD], ["Where did Hamilton finish in qualifying?", AD], ["Who led the championship?", AD], ["Who made the fewest overtakes?", AD], ["Who had the worst start?", AD], ["Who won the sprint?", SP], ["Who was unlucky with the safety car?", SP],
+  ["Who caused the red flag?", SP], ["Who was leading when the red flag came out?", SP], ["Who won the championship in Brazil?", AD], ["Who won Monaco and Abu Dhabi?", AD], ["Who won in 2025?", AD], ["What was Norris's first stop?", MO], ["Who made the first pit stop?", MO], ["Is Ferrari faster than McLaren?", MO],
+  ["Was Ferrari faster in Monaco?", AD], ["Did Norris break the lap record?", MO], ["Hamilton McLaren result", MO], ["When did Norris lose the lead?", MO], ["Who won with the most laps led?", MO], ["top 5", MO], ["How much is the car?", MO], ["Which race did Norris win?", AD], ["Who are the Ferrari drivers?", AD],
+  ["Who won the last race?", AD], ["Did Norris win by much?", MO], ["How many Ferraris finished?", MO], ["Did Norris get a point for the fastest lap?", SP], ["Who won after the safety car?", SP], ["Who won on hard tyres?", AD], ["Did Norris win from pole?", MO], ["Which team won the race?", AD], ["Who did not start?", SP],
 ];
 
 describe("ask about a race", () => {
   it.each(SAID)("understands: %s", (q, open, kind, race, who) => {
-    expect(understand(q, open)).toEqual({ kind, race, who });
+    expect(understand(q, open)).toMatchObject({ kind, race, who });
   });
   it.each(REFUSED)("cannot answer: %s", (q, open) => {
     const a = understand(q, open);
@@ -44,8 +56,9 @@ describe("ask about a race", () => {
     let n = 0;
     for (const race of Object.keys(ASK_RACES)) {
       const home = read("home.json").find((r: { id: string }) => r.id === race), report = read(`races/${race}-report.json`) as ReportFile, people = Object.keys(home.teams), teams = [...new Set(Object.values(home.teams))] as string[];
-      const plans: Plan[] = [...(["winner", "podium", "grid", "retired", "fastest", "laps", "crew", "pace", "luck", "flags", "passes", "turning", "limits", "mistakes", "weather", "standings", "switch", "split"] as Kind[]).map((kind) => ({ kind, race, who: null })),
-        ...(["place", "grid", "stops", "luck", "passes", "mistakes", "perfect", "standings", "split"] as Kind[]).flatMap((kind) => people.map((who) => ({ kind, race, who }))), ...(["change", "strengths", "reliability", "mates"] as Kind[]).flatMap((kind) => teams.map((who) => ({ kind, race, who })))];
+      const plans: Plan[] = [...(["winner", "podium", "grid", "retired", "fastest", "laps", "crew", "pace", "luck", "flags", "passes", "turning", "limits", "mistakes", "weather", "standings", "switch", "split", "last", "gained", "led", "lead", "teams", "wins", "slowest-stop", "overtaken", "all-passes", "start"] as Kind[]).map((kind) => ({ kind, race, who: null })),
+        ...(["place", "grid", "stops", "luck", "passes", "mistakes", "perfect", "standings", "split", "gained", "led", "lead", "points", "wins", "own-lap", "start"] as Kind[]).flatMap((kind) => people.map((who) => ({ kind, race, who }))), ...(["change", "strengths", "reliability", "mates", "teams", "points", "wins", "team-place"] as Kind[]).flatMap((kind) => teams.map((who) => ({ kind, race, who }))),
+        ...(["finisher", "grid", "leader", "standings", "teams"] as Kind[]).flatMap((kind) => [1, 2, 9, 20, 77].map((n) => ({ kind, race, who: null, n }))), ...people.map((who, i) => ({ kind: "order" as Kind, race, who, also: people[(i + 7) % people.length] }))];
       for (const p of plans) {
         const a = answer(p, report, files(p).length ? read(files(p)[0]) : null);
         expect(a.say, JSON.stringify(p)).toMatch(/^[A-Z0-9ÉÜ].*[.!]$/s);
@@ -61,6 +74,25 @@ describe("ask about a race", () => {
   it("gives the season of the race that is asked about", () => {
     expect(say({ kind: "standings", race: SP, who: null }).say).toBe("Verstappen became champion in 2024 with 437 points, ahead of Norris with 374.");
     expect(say({ kind: "standings", race: AD, who: null }).say).toBe("Norris became champion in 2025 with 423 points, ahead of Verstappen with 421.");
+  });
+  it("answers the question that was asked, not one that sounds like it", () => {
+    const ask = (q: string, open: string) => { const p = understand(q, open); return p.kind ? say(p).say : `refused: ${p.why}`; };
+    expect(ask("How many positions did Verstappen gain?", SP)).toBe("Verstappen gained 16 places in São Paulo 2024: started 17th and finished 1st.");
+    expect(ask("Verstappen points in Abu Dhabi", SP)).toBe("Verstappen scored 25 points in Abu Dhabi 2025.");
+    expect(ask("How many points did Verstappen score?", AD)).toBe("Verstappen scored 25 points in Abu Dhabi 2025, and 421 points in the whole 2025 season.");
+    expect(ask("How many points did Verstappen score in 2025?", AD)).toBe("Verstappen finished 2nd in the 2025 season with 421 points. Norris became champion with 423.");
+    expect(ask("ocon points brazil", AD)).toBe("Ocon scored 18 points in São Paulo 2024, without the sprint.");
+    expect(ask("McLaren points in the 2025 season", AD)).toBe("McLaren won the teams' championship in 2025 with 833 points, ahead of Mercedes with 469.");
+    expect(ask("How many victories did Verstappen have this season?", AD)).toBe("Verstappen won 8 Grands Prix in 2025.");
+    expect(ask("How many laps did Verstappen lead?", AD)).toBe("Verstappen led 41 of 58 laps in Abu Dhabi 2025.");
+    expect(ask("On which lap did Verstappen take the lead?", SP)).toBe("Verstappen took the lead on lap 43 from Ocon in São Paulo 2024.");
+    expect(ask("fastest lap of verstappen", AD)).toBe("The best race lap of Verstappen in Abu Dhabi 2025 was 1:27.625, on lap 39. The fastest lap of the race was 1:26.725, by Leclerc.");
+    expect(ask("Slowest pit stop?", AD)).toContain("Alonso's on lap 16");
+  });
+  it("holds only grammar in the list of harmless words", () => {
+    const src = readFileSync("src/lib/ask.ts", "utf8"), harmless = /const GRAMMAR = "([^"]+)"/.exec(src)![1].split(" ");
+    for (const w of "not no never won win lost lose gained led total most least first last second slowest fastest team teams how many much when where why who which what before after without only than behind ahead start lap laps points".split(" ")) expect(harmless).not.toContain(w);
+    expect(harmless.length).toBeLessThan(65);
   });
   it("never treats a test question as an example to learn from", () => {
     const test = new Set((JSON.parse(readFileSync("../configs/questions.json", "utf8")).questions as { q: string }[]).map((x) => x.q.toLowerCase()));

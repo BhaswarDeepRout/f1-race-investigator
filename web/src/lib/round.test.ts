@@ -8,7 +8,7 @@ import { personOf, teamOf } from "./grid";
 import names from "./last-names.json";
 import { changeOfTyres, extraPoint, rulesOf, seasonSay, splitSay, splitWarn, switchSay, textOf, type DriverCar, type Rain } from "./round";
 import type { Reliability } from "./season";
-import { hadFastest, hadSprints, racePoints, realRules, standings, TABLES, type Rules, type SeasonFile, type Table } from "./standings";
+import { hadFastest, hadSprints, racePoints, realRules, standings, TABLES, withTable, type Rules, type SeasonFile, type Table } from "./standings";
 
 const read = <T,>(p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8")) as T, saved = (p: string) => JSON.parse(readFileSync(`../${p}`, "utf8"));
 const ids = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], last = (c: string) => (names as Record<string, string>)[c];
@@ -49,6 +49,17 @@ describe.each(YEARS)("the season of %i", (year) => {
     rulesOf(s).forEach(whole);
     expect(rulesOf(s).join(" ")).toContain(hadFastest(year) ? "One point for the fastest lap" : "No point for the fastest lap");
   });
+});
+it("leaves sprints out with an older table, and says when they decide who is champion", () => {
+  const s = read<SeasonFile>("seasons/2025.json"), old = withTable(realRules(2025), 1991, 2025), top = (r: Rules) => standings(s, r, "drivers").slice(0, 2).map((x) => [s.drivers[x.id].name, x.points, x.places[0]]);
+  expect(old).toEqual({ table: 1991, sprints: false, fastest: false });
+  expect(top(old)).toEqual([["Norris", 136, 7], ["Verstappen", 133, 8]]);
+  expect(top({ ...old, sprints: true })).toEqual([["Verstappen", 165, 8], ["Norris", 165, 7]]);
+  expect(seasonSay(s, old)).toContain("The sprints decide this: if they counted too, it would be Verstappen, level with Norris on 165 points but with more wins.");
+  expect(seasonSay(s, { ...old, sprints: true })).toContain("The sprints decide this: without them, it would be Norris, with 136 points to Verstappen's 133.");
+  expect(seasonSay(read<SeasonFile>("seasons/2024.json"), withTable(realRules(2024), 1991, 2024))).not.toContain("The sprints decide");
+  expect(withTable({ ...old, sprints: true }, 2003, 2025)).toEqual({ table: 2003, sprints: true, fastest: false });
+  expect(withTable(old, "real", 2024)).toEqual(realRules(2024));
 });
 it("knows the special races: half points in Belgium 2021, a smaller table never needed since, and no point for a fastest lap outside the first ten", () => {
   const s = read<SeasonFile>("seasons/2021.json"), spa = s.races.findIndex((r) => r.event === "belgian-grand-prix");

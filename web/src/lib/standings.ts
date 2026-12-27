@@ -18,6 +18,9 @@ export const hadFastest = (year: number) => year >= 2019 && year <= 2024;
 export const realRules = (year: number): Rules => ({ table: "real", sprints: hadSprints(year), fastest: hadFastest(year) });
 export const isReal = (r: Rules, year: number) => { const q = realRules(year); return r.table === q.table && r.sprints === q.sprints && r.fastest === q.fastest; };
 
+/** Another points table. The older tables knew no sprints and no point for the fastest lap, so both are left out until someone asks for them. */
+export const withTable = (r: Rules, table: Table, year: number): Rules => (table === "real" ? realRules(year) : r.table === "real" ? { table, sprints: false, fastest: false } : { ...r, table });
+
 const SHORT: [number, number[]][] = [[0.25, [6, 4, 3, 2, 1]], [0.5, [13, 10, 8, 6, 5, 4, 3, 2, 1]], [0.75, [19, 14, 12, 10, 8, 6, 4, 3, 2, 1]]];
 /** Points for the first places of a race. A short race gave half points up to 2021. Since 2022 there is a table for the distance, in 2022 only if the race was not restarted, which never happened. */
 export function racePoints(r: SeasonRace, year: number, table: Table): number[] {

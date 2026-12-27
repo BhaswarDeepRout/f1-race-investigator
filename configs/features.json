@@ -310,13 +310,13 @@
   "name": "Ask about a race",
   "group": "Races",
   "starts_with": "Matching in the browser",
-  "checked_against": "60 test questions",
+  "checked_against": "60 own and 60 outside questions",
   "id": "ask",
   "path": "races/ask",
   "question": "What do the pages say about this?",
-  "least": "A question about one of the three races, with words that the page knows. It has {askkinds} kinds of answers. Anything else gets \"I cannot answer that\".",
-  "check": "The AI assistant wrote {askall} questions with their answers before the matching was built, and the same assistant then built the matching. On the first run, {askright} of the {askcan} questions with an answer were answered right, {askwrong} wrong, and {askrefused} got \"I cannot answer that\". Of the {asknone} questions without an answer, {asknoneright} were refused and {asknonewrong} got a wrong answer. Picking the page whose name and question share most words finds the right page for {askbase} of {askcan}, and never refuses a question that shares a word.",
-  "weakness": "It matches words and does not understand language. Real visitors will ask in ways that the assistant did not think of when writing the test questions.",
+  "least": "A question about one of the three races, with words that the page knows. It has {askkinds} kinds of answers. If a word is left over that carries meaning, it says \"I cannot answer that\".",
+  "check": "The AI assistant wrote {askall} questions with their answers before the matching was built, and the same assistant then built the matching. On the first run, {askright} of the {askcan} questions with an answer were answered right, {askwrong} wrong, and {askrefused} got \"I cannot answer that\". Of the {asknone} questions without an answer, {asknoneright} were refused and {asknonewrong} got a wrong answer. Picking the page whose name and question share most words finds the right page for {askbase} of {askcan}, and never refuses a question that shares a word. Then another AI assistant wrote {askoutside} questions after reading the matching, some of them to find weak spots: {askoutwrong} got an answer to another question than the one asked, {askoutanswered} were answered, {askoutunclear} were unclear and {askoutrefused} were refused. That is a fail. Since then a question is refused if a word that carries meaning is left over. New outside questions have not been asked yet.",
+  "weakness": "It matches words and does not understand language. Visitors ask in ways that nobody thought of, and it refuses many questions that the pages could answer.",
   "related": [
    "report",
    "turning"

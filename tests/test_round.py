@@ -158,6 +158,14 @@ def test_the_first_score_is_kept_and_its_questions_are_the_committed_ones():
     assert all(page[k] == first[k] for k in ("right", "wrong", "refused", "can", "cannot", "cannot_right"))
 
 
+def test_own_questions_alone_are_not_a_pass():
+    outside, page = read(RESULTS / "ask_outside.json"), read(ROOT / "web" / "src" / "lib" / "ask-score.json")["outside"]
+    assert outside["answered"] + outside["wrong"] + outside["unclear"] + outside["refused"] == outside["questions"] == 60
+    assert all(outside[k] == v for k, v in page.items())
+    row = next(f for f in read(RESULTS / "features.json") if f["n"] == 19)
+    assert outside["wrong"] > 3 and row["passed_its_check"] is False and row["state"].endswith("passed its own questions, failed outside ones")
+
+
 # --- Race report ---
 
 def sources(race):

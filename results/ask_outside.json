@@ -1,0 +1,10 @@
+{
+ "about": "60 questions written by another AI assistant after reading the matching, some of them to find weak spots. So this is not a fair score, but the wrong answers are real. Counted by the owner of the project on the version before the strict matching. The questions are practice questions now.",
+ "date": "2026-12-27",
+ "commit": "15eb916",
+ "questions": 60,
+ "answered": 11,
+ "wrong": 19,
+ "unclear": 2,
+ "refused": 28
+}

@@ -13,7 +13,8 @@ export default function DriverOrCar({ race, query }: { race: string | null; quer
   const shown = useShown(race), data = useData<DriverCar>(shown && `races/${shown.race.id}-drivercar.json`);
   return shown && data ? <Page key={shown.race.id} {...shown} data={data} query={query} /> : <Loading race={race} title={TITLE} />;
 }
-/** Quicker is a minus in the data. Here it is a plus sign's direction, to the right, but the number keeps its meaning in words. */
+/** As in timing: a minus is quicker. */
+const signed = (v: number) => (Math.abs(v) < 0.005 ? "0.00" : `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(2)}`);
 const val = (p: Part | null) => (p ? `${Math.abs(p[0]).toFixed(2)}%` : "–"), word = (p: Part | null) => (p ? (p[0] < 0 ? "quicker" : "slower") : "");
 
 function Page({ race, circuit, people, data, query }: Shown & { data: DriverCar; query: URLSearchParams }) {
@@ -61,10 +62,10 @@ function Page({ race, circuit, people, data, query }: Shown & { data: DriverCar;
             <ol className="shares apart">{rows.map((d) => { const p = d[of]!, at = (v: number) => 50 - (v / most) * 50; return (
               <li key={of === "driver" ? d.code : d.team}><button aria-pressed={of === "driver" ? d.code === code : d.team === me.team} onClick={() => pick(d.code)} aria-label={`${of === "driver" ? last(d.code) : d.team}: ${val(p)} ${word(p)}, range ${span(p[1], p[2])}`}>
                 {of === "driver" ? <span className="hd"><Helmet who={people.get(d.code)!} /><b>{d.code}</b></span> : <Plate year={year} team={d.team} />}
-                <span className={of === "car" || d.apart ? "range" : "range vague"}><u style={{ left: "50%" }} /><i style={{ left: `${at(p[2])}%`, width: `${at(p[1]) - at(p[2])}%` }} /><em style={{ left: `${at(p[0])}%` }} /></span><b>{Math.abs(p[0]).toFixed(2)}</b>
+                <span className={of === "car" || d.apart ? "range" : "range vague"}><u style={{ left: "50%" }} /><i style={{ left: `${at(p[2])}%`, width: `${at(p[1]) - at(p[2])}%` }} /><em style={{ left: `${at(p[0])}%` }} /></span><b>{signed(p[0])}</b>
               </button></li>
             ); })}</ol>
-            <p className="cap">In percent of a lap, against the usual {of === "driver" ? "driver" : "car"}. The dot is the best guess, the bar its 95% range.{of === "driver" && known.some((d) => !d.apart) ? " A hollow dot: cannot be separated from the car." : ""}</p>
+            <p className="cap">In percent of a lap time, against the usual {of === "driver" ? "driver" : "car"}. A minus is quicker, a plus is slower. The dot is the best guess, the bar its 95% range.{of === "driver" && known.some((d) => !d.apart) ? " A hollow dot: cannot be separated from the car." : ""}</p>
           </div>
         </div>
       </div>

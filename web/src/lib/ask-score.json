@@ -5,7 +5,14 @@
  "refused": 5,
  "cannot": 15,
  "cannot_right": 15,
- "kinds": 25,
+ "kinds": 41,
  "now_right": 45,
- "now_wrong": 0
+ "now_wrong": 0,
+ "outside": {
+  "questions": 60,
+  "answered": 11,
+  "wrong": 19,
+  "unclear": 2,
+  "refused": 28
+ }
 }

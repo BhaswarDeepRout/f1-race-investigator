@@ -13,9 +13,9 @@ import { useTrack } from "../ui/useTrack";
 const TITLE = "Ask about a race";
 /** Examples for visitors. None of them is one of the test questions. */
 const TRY: Record<string, string[]> = {
-  "2024-sao-paulo": ["Who took the victory?", "How many overtakes did Verstappen make?", "Which lap decided the race?", "What laps did Russell stop on?", "Who won in Silverstone?"],
-  "2025-abu-dhabi": ["Who had the best race pace?", "Russell tyres", "Is it the driver or the car with Verstappen?", "Name the top three", "Why was Norris slow?"],
-  "2025-monaco": ["Who was on pole?", "What laps did Hadjar stop on?", "Which cars did not finish?", "Ideal lap of Norris", "Who is the best driver?"],
+  "2024-sao-paulo": ["Who took the victory?", "How many positions did Verstappen gain?", "Which lap decided the race?", "Who was in the lead on lap 40?", "Who won in Silverstone?"],
+  "2025-abu-dhabi": ["Who had the best race pace?", "Russell tyres", "Is it the driver or the car with Verstappen?", "Points for Verstappen", "Why was Norris slow?"],
+  "2025-monaco": ["Who was on pole?", "What laps did Hadjar stop on?", "How many times did the lead change?", "Ideal lap of Norris", "Who is the best driver?"],
 };
 type Reply = { q: string; race: string; plan: Plan | null; why?: string; said?: Answer };
 export default function AskRace({ race }: { race: string | null }) {
@@ -53,13 +53,14 @@ function Page({ race, homes }: Shown & { homes: HomeRace[] }) {
   const page = reply?.said && nameOfPage(reply.said.page), passed = page?.state === "passed", where = (id: string) => RACES.find(([r]) => r === id)![1];
   return (
     <Feature id="ask" race={race.id} title={TITLE} say="Ask in your own words, in English. The answer comes from the saved results of one of the pages, and links to it. No question leaves your browser."
-      facts={[{ value: `${scores.right} of ${scores.can}`, label: "Test questions answered right on the first run" }, { value: scores.wrong, label: "Answered wrong" }, { value: scores.refused, label: "\"I cannot answer that\", although the pages have the answer" }, { value: `${scores.cannot_right} of ${scores.cannot}`, label: "Questions without an answer that were refused" }]}
+      facts={[{ value: `${scores.outside.wrong} of ${scores.outside.questions}`, label: "Outside questions that got an answer to another question, before the matching became strict" }, { value: scores.outside.refused, label: "Outside questions that were refused" }, { value: `${scores.right} of ${scores.can}`, label: "Our own questions answered right on the first run" }, { value: scores.wrong, label: "Our own questions answered wrong" }]}
       notes={<details>
-        <summary>How a question is matched, and how fair the test is</summary>
+        <summary>How a question is matched, and why its check failed</summary>
         <div>
-          <p>The page looks for a race, names of drivers and teams, and words that belong to one of {scores.kinds} kinds of answers. Small spelling mistakes are allowed. One word that it does not know is enough to refuse, because a wrong answer is worse than none. There is no language model and no service behind it.</p>
-          <p>The AI assistant that built this page also wrote the {scores.can + scores.cannot} test questions with their answers, before building the matching. So the questions may be closer to what it understands than yours are.</p>
-          <p>After the first run, the words it had not known were added. Now it answers {scores.now_right} of the {scores.can} right and {scores.now_wrong || "none"} wrong. That is no longer a fair test, because it was made after seeing the questions.</p>
+          <p>The page looks for a race, names of drivers and teams, and words that belong to one of {scores.kinds} kinds of answers. Small spelling mistakes are allowed. Each kind of answer has a list of the words it uses. If any other word is left over, except plain grammar such as "the" or "in", the page refuses, because a wrong answer is worse than none. There is no language model and no service behind it.</p>
+          <p>The AI assistant that built this page wrote {scores.can + scores.cannot} test questions with their answers before building the matching. On those it did well. That proves little, because the questions were close to what it understands.</p>
+          <p>Then another assistant read the matching and wrote {scores.outside.questions} questions, some of them to find weak spots. {scores.outside.wrong} got an answer to another question than the one asked, {scores.outside.answered} were answered, {scores.outside.unclear} were unclear and {scores.outside.refused} were refused. So the check counts as failed.</p>
+          <p>The strict rule and more kinds of answers were added after that. Now none of our own questions gets a wrong answer, but we have seen all of them. Only new questions from outside can show whether it is better.</p>
         </div>
       </details>}>
       <div className="chase ask">
