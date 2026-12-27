@@ -953,3 +953,32 @@ A test that does not exist counts as "not shown", and that is treated like a "no
 17 of the 19 features that had passed lose it. Two keep it: find similar laps and season what-if. "Ask about a race" had not passed.
 
 **How a feature gets it back.** Every question with a "no" or "not shown" must be answered with "yes" by a new test on 2024 and 2025 without the app's three races, and the old check must still hold. The old results stay in their files. Each new result is marked as made after the old one was seen.
+
+### 2026-12-27, round 2, part 3: one change for each of the 20, written before anything was tried
+
+Settings are chosen on 2018 to 2023 only (or on the part of it that has the data), each season with the setting that is best without it. Then 2024 and 2025 are read once, without the app's three races. Ranges are drawn over whole races, or over pairs of teammates in a season where the case is a pair. If a feature does not beat its simplest version, the page uses the simplest version and says so.
+
+| Feature | Change to try | Must beat |
+|---|---|---|
+| 4 Fingerprint | Score the average of the three networks, which is what the page shows. Mix in the hand-made features (the share is chosen on 2023, learned from 2022). No new training | The networks alone, LightGBM alone |
+| 5 Teammates | All races since 2018 instead of three. How far to believe the car's own speed, between 0 (the lap gap spread evenly) and 1 | The even spread |
+| 6 Race pace | Leave out tyres, the lap's own effect (fuel and track) and traffic in turn. A part that does not help goes | The plain average, the average moved with the others, and the regression without each part |
+| 8 Racecraft | Check each counted overtake against the position signals of both cars: is one really going past the other on the track? | "Every change of order is an overtake" |
+| 10 Strengths | All races since 2018. How far to believe the split by kind of place, between 0 and 1 | The team's whole gap spread evenly over the lap; "every team is average" |
+| 13 Pit crew | Only stops before the race, at least five, in the check and on the page. Count last season's stops of the same crew in part | The field's average; the season without last year's stops |
+| 16 Replay | Check the drawn place against official sector times, which the replay does not use. Say on the page how far off a car can be drawn | A car that goes round at the same speed all lap |
+| 17 Wear forecast | Leave out all that it knows about tyres, or only the kind | The forecast without tyres, and the last laps alone |
+| 18 What if | The same simulation with no, half and full tyre effects | "Nothing changes", and the simulation without tyres |
+| 19 Ask | The eleven new kinds of answers from today, and words typed with a mistake. No test of ours can restore "passed": that takes new questions from outside | – |
+| 20 Race report | Check the leader of each lap against the position signals, and count the sentences of the whole pages too | – |
+| 22 Track limits | Check the turn: does the car's position signal show it further from the usual line at the turn that race control named than at other turns? | "Any other turn"; the messages taken as they are, without looking for laps given back or named twice |
+| 23 Ghost lap | All races since 2018. How far to believe the lap's own speed against the field's usual lap | The field's usual lap |
+| 24 Perfect lap | Check the best sectors against the time worked out from the car's own speed | – |
+| 25 Similar laps | Compare laps by time per metre instead of speed, and with a wider or narrower window of the field | The present way, laps with the same lap time, random laps |
+| 27 Following | Tell apart what the slower car ahead explains and what is left | "No loss", and the pace of the car ahead alone |
+| 31 Strategist | As in 18, seen from inside the race | "Keep the places", and the simulation without tyres |
+| 32 Overtake chance | Each measurement alone, and the regression without each | The usual rate, and each measurement alone |
+| 33 Safety car luck | Check the places before and after against the position signals. Give safety car, virtual safety car and red flag their own figure | "A stop costs the same as on a clear track", one figure for all |
+| 35 Season what-if | The page itself: a clearer sentence about what a change decides | – |
+
+The position signals of whole races are saved for nine races only: three from 2018 to 2023, three of the app and three unseen ones. For overtakes that is too few, so single laps of the cars in a sample of events are fetched, a small download.
