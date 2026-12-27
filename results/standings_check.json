@@ -1,0 +1,105 @@
+{
+ "seasons": {
+  "2018": {
+   "drivers": {
+    "rows": 20,
+    "wrong": [],
+    "baseline_wrong": 0
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 5
+   }
+  },
+  "2019": {
+   "drivers": {
+    "rows": 20,
+    "wrong": [],
+    "baseline_wrong": 8
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 3
+   }
+  },
+  "2020": {
+   "drivers": {
+    "rows": 23,
+    "wrong": [],
+    "baseline_wrong": 10
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 5
+   }
+  },
+  "2021": {
+   "drivers": {
+    "rows": 21,
+    "wrong": [],
+    "baseline_wrong": 15
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 8
+   }
+  },
+  "2022": {
+   "drivers": {
+    "rows": 22,
+    "wrong": [],
+    "baseline_wrong": 15
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 9
+   }
+  },
+  "2023": {
+   "drivers": {
+    "rows": 22,
+    "wrong": [],
+    "baseline_wrong": 17
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 9
+   }
+  },
+  "2024": {
+   "drivers": {
+    "rows": 24,
+    "wrong": [],
+    "baseline_wrong": 14
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 8
+   }
+  },
+  "2025": {
+   "drivers": {
+    "rows": 21,
+    "wrong": [],
+    "baseline_wrong": 19
+   },
+   "teams": {
+    "rows": 10,
+    "wrong": [],
+    "baseline_wrong": 9
+   }
+  }
+ },
+ "wrong": 0,
+ "rows": 253,
+ "baseline_wrong": 154,
+ "races": 346,
+ "races_wrong": []
+}

@@ -107,7 +107,8 @@ def switch(race: pd.DataFrame, at: int, old: str, new: str, clear: float = CLEAR
     if high <= both[0]:
         out["why_not"] = "quicker before both were seen"
     elif low > last:
-        out["why_not"] = "never quicker"
+        span = (f["laps"] >= both[0]) & (f["laps"] <= last)
+        out["why_not"] = "only for a while" if (quicker(f)[span] >= SURE).any() else "never quicker"
     elif high - low > WIDE or low <= first or high > last:
         out["why_not"] = "range too wide"
     return out
@@ -117,7 +118,12 @@ def held_out(race: pd.DataFrame, clear: float = CLEAR, driver: float = DRIVER) -
     """The check: for every two cars on different tyres on the same lap, which tyre is quicker, worked out without these two cars. Each pair counts once, at the change of tyres nearest to it."""
     laps, rows, done = fair(race, clear), [], set()
     share = laps.time / laps.groupby(["lap", "kind"]).time.transform("median") - 1
-    level = share.groupby(laps.drv).median()
+    level = {(drv, lap): v.median() for drv, q in share.groupby(laps.drv) for lap in set(laps.lap[q.index]) for v in [q[laps.lap[q.index] != lap]]}  # from the driver's other laps
+
+    def usual(car):
+        v = level[car.drv, car.lap]
+        return 0.0 if v != v else v
+
     cars = race.assign(kind=tyre(race.compound)).groupby(["lap", "kind"]).drv.nunique()
     sets = [(at, old, new, near(laps, at, old, new)) for at, old, new in changes(race)]
     pairs = [(abs(lap - at), at, old, new, lap, i, j) for at, old, new, d in sets if enough(d, old, new)["ok"]
@@ -131,5 +137,5 @@ def held_out(race: pd.DataFrame, clear: float = CLEAR, driver: float = DRIVER) -
         span = np.arange(max(1, at - AROUND), min(int(race.lap.max()), at + AROUND) + 1)
         says = quicker(fit(d[~d.drv.isin([a.drv, b.drv])], new, span, driver=driver))[lap - span[0]] > 0.5
         rows.append(dict(at=at, lap=int(lap), old=a.drv, new=b.drv, says=bool(says), most=bool(cars.get((lap, new), 0) > cars.get((lap, old), 0)),
-                         real=bool(b.time / (1 + level[b.drv]) < a.time / (1 + level[a.drv]))))
+                         real=bool(b.time / (1 + usual(b)) < a.time / (1 + usual(a)))))
     return pd.DataFrame(rows)
