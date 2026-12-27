@@ -22,13 +22,13 @@ def one(job):
 if __name__ == "__main__":
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
     laps = laps[laps.session == "Race"]
-    assert laps.year.max() <= 2025, "2026 is locked"
-    with ProcessPoolExecutor(5) as ex:
+    assert laps.year.max() <= g.LAST, "2026 is locked"
+    with ProcessPoolExecutor(g.WORKERS) as ex:
         done = list(ex.map(one, laps.groupby(["year", "event"])))
     pace, change = (pd.DataFrame([r for d in done for r in d[k]]) for k in (0, 1))
     change = F.rain_against_dry(change, pace)
     s = pd.read_parquet(g.DATA / "tables" / "sessions.parquet")
-    s = s[(s.session == "Race") & (s.year <= 2025)]
+    s = s[(s.session == "Race") & (s.year <= g.LAST)]
     date = {(y, t.event_key(y, e)): d[:10] for y, e, d in zip(s.year, s.event, s.start_local)}
     pace["date"], change["date"] = ([date.get(k) for k in zip(d.year, d.event)] for d in (pace, change))
     assert pace.date.notna().all() and change.date.notna().all()

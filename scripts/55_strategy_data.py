@@ -19,7 +19,7 @@ from f1ri import passing as R
 from f1ri import strategy as S
 from f1ri import text as t
 
-OUT, WEB = g.DATA / "strategy", g.ROOT / "web" / "public" / "data" / "races"
+OUT, WEB = g.DATA / "strategy", g.WEB / "races"
 NOTHING = dict(base={"SOFT": -0.1, "MEDIUM": 0.0, "HARD": 0.2}, wear={}, near=[0.0, 0.0])
 OLDEST = 2019  # the first season with today's names of the dry tyres
 CAUGHT = 0.3  # seconds: this close at the end of the lap counts as caught, as in web/src/lib/strategy.ts
@@ -150,7 +150,7 @@ if __name__ == "__main__":
     tyre = {k: d[d.kind == "stop"] for k, d in stops.groupby(["year", "event"])}
     good = {k: d for k, d in normal.groupby(["year", "event"])}
     empty = stops.iloc[:0]
-    with ProcessPoolExecutor(7) as ex:
+    with ProcessPoolExecutor(g.WORKERS) as ex:
         past = [r for r in ex.map(look_back, [(k, d, good.get(k, tyre.get(k, empty))) for k, d in by.items()]) if r]
         jobs = []
         for (y, e), d in by.items():

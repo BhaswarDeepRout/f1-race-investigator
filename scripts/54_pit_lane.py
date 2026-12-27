@@ -72,6 +72,8 @@ def page(race, d):
 
 if __name__ == "__main__":
     d = build()
+    if sys.argv[1] == "rows":
+        sys.exit()
     if sys.argv[1] == "app":
         for r in L.races("replay_races"):
             print(*page(r, d))

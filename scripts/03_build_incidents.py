@@ -13,7 +13,7 @@ from f1ri import text as t
 
 T = g.DATA / "tables"
 rcm, ses, docs = (pd.read_parquet(T / f"{n}.parquet") for n in ("rcm", "sessions", "docs"))
-assert max(rcm.year.max(), docs.year.max()) <= 2025, "2026 is locked"
+assert max(rcm.year.max(), docs.year.max()) <= g.LAST, "2026 is locked"
 rcm = rcm[~rcm.event.str.contains("Testing")]
 offset = {(s.year, s.event, s.session): s.offset_h for s in ses.itertuples()}
 docs["key"] = [t.event_key(y, e) for y, e in zip(docs.year, docs.event_slug)]
@@ -57,7 +57,7 @@ df = pd.DataFrame(rows)
 df.to_parquet(T / "incidents.parquet")
 n = df[df.noted]
 summary = dict(ambiguous_messages=ambiguous, both_sources_agree=agree, both_sources_conflict=len(conflicts))
-(g.ROOT / "results" / "linking.json").write_text(json.dumps(summary, indent=1))
+(g.RESULTS / "linking.json").write_text(json.dumps(summary, indent=1))
 (T / "docs_with_note.json").write_text(json.dumps(sorted(seen_docs)))
 (T / "conflicts.json").write_text(json.dumps(conflicts, indent=1))
 print(summary)

@@ -10,14 +10,25 @@ ROOT = Path(__file__).resolve().parents[2]
 CONFIG = json.loads((ROOT / "configs" / "data.json").read_text(encoding="utf-8"))
 DATA = Path(os.environ.get("F1DATA", CONFIG["data_dir"])).expanduser()
 GB = 1024**3
+OPENED = ROOT / "configs" / "locked_test_opened.json"  # written only after the owner has said yes to the locked test
+LAST = int(os.environ.get("F1_LAST", 2025))  # the last season that any script reads
+if LAST not in range(2018, 2026) and not (LAST == 2026 and OPENED.exists()):
+    raise RuntimeError(f"{LAST} is locked")
+# The locked test and its rehearsal keep their tables, results and page data apart from the ones of the app.
+REPOS = Path(os.environ.get("F1_REPOS", DATA / "repos"))
+RESULTS = Path(os.environ.get("F1_RESULTS", ROOT / "results"))
+WEB = Path(os.environ.get("F1_WEB", ROOT / "web" / "public" / "data"))
+
+
+WORKERS = int(os.environ.get("TASKS", 5))  # processes at the same time
 
 
 def repo_dir(repo: str) -> Path:
-    return DATA / "repos" / str(repo)
+    return REPOS / str(repo)
 
 
 def data_size_gb() -> float:
-    return sum(f.stat().st_size for f in DATA.rglob("*") if f.is_file()) / GB
+    return sum(f.stat().st_size for f in REPOS.parent.rglob("*") if f.is_file()) / GB
 
 
 def check_disk(extra_gb: float = 0.0) -> None:
@@ -66,7 +77,7 @@ def scratch(repo: str, name: str) -> str:
 def drop_scratch(name: str) -> None:
     """Delete a store made by `scratch`, and nothing else."""
     path = repo_dir(name)
-    if not name.startswith("tmp-") or path.parent != DATA / "repos":
+    if not name.startswith("tmp-") or path.parent != REPOS:
         raise ValueError(f"not a scratch store: {name}")
 
     def unlock(function, target, _):

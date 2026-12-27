@@ -97,13 +97,13 @@ def one(job):
 
 if __name__ == "__main__":
     laps, stops, normal = B.load()
-    assert laps.year.max() <= 2025, "2026 is locked"
+    assert laps.year.max() <= g.LAST, "2026 is locked"
     tyre, good = ({k: d for k, d in t.groupby(["year", "event"])} for t in (stops[stops.kind == "stop"], normal))
     by = {k: d for k, d in laps.groupby(["year", "event"])}
     s = pd.read_parquet(g.DATA / "tables" / "sessions.parquet")
-    s = s[(s.session == "Race") & s.year.between(2019, 2025)]
+    s = s[(s.session == "Race") & s.year.between(2019, g.LAST)]
     planned = {(y, t.event_key(y, e)): int(n) for y, e, n in zip(s.year, s.event, s.total_laps) if n == n}  # the distance announced before the start
-    with ProcessPoolExecutor(6) as ex:
+    with ProcessPoolExecutor(g.WORKERS) as ex:
         past = [r for r in ex.map(B.look_back, [(k, d, good.get(k, tyre.get(k, stops.iloc[:0]))) for k, d in by.items()]) if r]
         jobs = [(k, d, B.usual_before(past, *k) if k[0] > B.OLDEST else NOTHING, 3 if k == THREE_SETS else 2, planned.get(k, int(d.lap.max()))) for k, d in by.items()]
         done = [r for r in ex.map(one, jobs) if r]

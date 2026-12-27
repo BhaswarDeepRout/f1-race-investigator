@@ -43,7 +43,7 @@ def read(name):
     """A table without anything after the last season that this run may see."""
     d = pd.read_parquet(g.DATA / "shared" / f"{name}.parquet")
     d = d[d.year <= LAST].reset_index(drop=True)
-    assert d.year.max() <= 2025, "2026 is locked"
+    assert d.year.max() <= g.LAST, "2026 is locked"
     return d
 
 

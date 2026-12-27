@@ -8,6 +8,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from . import gitstore as g
 from . import text as t
 from .features import FEATURES
 from .inputs import note_text, steward_inputs
@@ -24,7 +25,7 @@ SEEN = ["closest_m", "order_changed", "gap_before_s", "speed_difference", "min_s
 def table(incidents: pd.DataFrame, features: pd.DataFrame | None = None) -> pd.DataFrame:
     """One row an incident with a known outcome, 2022 to 2025, oldest first. Only the note is used, apart from `penalty` and `outcome`."""
     x = steward_inputs(incidents)
-    x = x[(x.year >= FIRST) & (x.year <= 2025)].merge(incidents[["id", "group", "outcome", "turns", "cars", "source", "doc_path", "rcm_text", "rcm_time"]], on="id")
+    x = x[(x.year >= FIRST) & (x.year <= g.LAST)].merge(incidents[["id", "group", "outcome", "turns", "cars", "source", "doc_path", "rcm_text", "rcm_time"]], on="id")
     x = x[x.group.isin(["penalty", "no penalty"])].copy()
     x["penalty"] = (x.group == "penalty").astype(int)
     x["offence"] = x.offence.fillna("not named")

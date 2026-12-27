@@ -45,7 +45,7 @@ def pages(path):
 if __name__ == "__main__":
     REF.mkdir(exist_ok=True)
     tree = g.tree("DDocs")
-    want = {p: b for p, b in tree.items() if p.startswith("classification/20") and p.endswith("/classifications.json") and p.count("/") == 3 and int(p[15:19]) <= 2025}
+    want = {p: b for p, b in tree.items() if p.startswith("classification/20") and p.endswith("/classifications.json") and p.count("/") == 3 and int(p[15:19]) <= g.LAST}
     g.fetch("DDocs", list(want.values()))
     fia = {}
     for p, body in g.read_many("DDocs", want):
@@ -54,6 +54,8 @@ if __name__ == "__main__":
         fia[f"{y}/{t.event_key(int(y), d['slug'])}"] = {pg["key"]: {tb["name"]: tb["rows"] for tb in pg["tables"]} for pg in d["pages"]}
     (REF / "fia.json").write_text(json.dumps(fia), encoding="utf-8")
     print("FIA tables for", len(fia), "events")
+    if "fia" in sys.argv:
+        sys.exit()
 
     # the three example races, and one other race from each season, drawn at random
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet", columns=["year", "event", "session"])

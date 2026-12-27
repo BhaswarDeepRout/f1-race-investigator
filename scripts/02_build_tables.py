@@ -14,7 +14,7 @@ from f1ri import text as t
 OUT = g.DATA / "tables"
 OUT.mkdir(parents=True, exist_ok=True)
 rcm, sessions = [], []
-for y in range(2018, 2026):
+for y in range(2018, g.LAST + 1):
     files = g.tree(str(y))
     want = {p: b for p, b in files.items() if p.endswith(("/rcm.json", "/session_info.json"))}
     for path, body in g.read_many(str(y), want):
@@ -35,7 +35,7 @@ rcm.to_parquet(OUT / "rcm.parquet")
 sessions.to_parquet(OUT / "sessions.parquet")
 
 docs = []
-files = {p: b for p, b in g.tree("DDocs").items() if re.match(r"extracted/20(1[89]|2[0-5])/.*\.json$", p)}
+files = {p: b for p, b in g.tree("DDocs").items() if (m := re.match(r"extracted/(20\d\d)/.*\.json$", p)) and 2018 <= int(m[1]) <= g.LAST}
 for path, body in g.read_many("DDocs", files):
     d = json.loads(body)
     if not isinstance(d, dict) or d.get("doc_type") not in ("decision", "infringement", "offence"):

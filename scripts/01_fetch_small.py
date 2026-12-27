@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import gitstore as g
 
 SMALL = {"rcm.json", "session_info.json", "drivers.json", "session_laptimes.json", "weather.json", "corners.json"}
-SEASONS = [str(y) for y in range(2018, 2026)]
+SEASONS = [str(y) for y in range(2018, g.LAST + 1)]
 
 
 def job(repo):

@@ -24,7 +24,7 @@ YEARS, ROUNDS = (2024, 2025), 4000
 
 def table(name):
     d = pd.read_parquet(g.DATA / "shared" / f"{name}.parquet")
-    assert d.year.max() <= 2025, "2026 is locked"
+    assert d.year.max() <= g.LAST, "2026 is locked"
     return d
 
 

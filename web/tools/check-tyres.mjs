@@ -1,4 +1,4 @@
-// Does the race simulation gain anything from what it knows about tyres? The website's own code, with no, half and full tyre effects: node tools/check-tyres.mjs choose | look.
+// Does the race simulation gain anything from what it knows about tyres? The website's own code, with no, half and full tyre effects: node tools/check-tyres.mjs choose | look | locked.
 // choose: 2022 and 2023, to results/round2_part3_choices.json. look: 2024 and 2025 without the app's races, and those on their own, to results/round2_part3_look.json. Needs scripts/55_strategy_data.py first.
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { isMainThread, parentPort, Worker } from "node:worker_threads";
 
 registerHooks({ resolve: (name, from, next) => next(/^\.\.?\//.test(name) && !/\.\w+$/.test(name) ? `${name}.ts` : name, from) });
-const FROM = join(homedir(), "f1data", "strategy"), APP = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], WAYS = [0, 0.5, 1];
+const DATA = process.env.F1DATA ?? join(homedir(), "f1data"), FROM = join(DATA, "strategy"), APP = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], WAYS = [0, 0.5, 1];
 const S = await import("../src/lib/strategy.ts"), P = await import("../src/lib/plans.ts");
 const mean = (a) => a.reduce((x, y) => x + y, 0) / Math.max(1, a.length), round = (v, d = 4) => +v.toFixed(d);
 
@@ -40,8 +40,8 @@ function race({ file, runs }) {
 }
 if (!isMainThread) parentPort.on("message", (job) => parentPort.postMessage(race(job)));
 else {
-  const mode = process.argv[2], app = (f) => APP.includes(f.replace(".json", "")), done_ = join(homedir(), "f1data", "shared", `part3_tyres_${mode}.json`), rows = existsSync(done_) ? JSON.parse(readFileSync(done_, "utf8")) : [];
-  const files = readdirSync(FROM).filter((f) => (mode === "choose" ? /^202[23]/ : /^202[45]/).test(f) && !rows.some((r) => `${r.race}.json` === f));
+  const mode = process.argv[2], app = (f) => APP.includes(f.replace(".json", "")), done_ = join(DATA, "shared", `part3_tyres_${mode}.json`), rows = existsSync(done_) ? JSON.parse(readFileSync(done_, "utf8")) : [];
+  const files = readdirSync(FROM).filter((f) => (mode === "locked" ? new RegExp(`^${process.env.F1_LAST}`) : mode === "choose" ? /^202[23]/ : /^202[45]/).test(f) && !rows.some((r) => `${r.race}.json` === f));
   // Every finished race is kept, so that a stopped run goes on where it was. TASKS sets the number of processes.
   const keep = (r) => { rows.push(r); writeFileSync(`${done_}.part`, JSON.stringify(rows)); renameSync(`${done_}.part`, done_); };
   await Promise.all(Array.from({ length: +(process.env.TASKS ?? 2) }, () => new Promise((done, bad) => {
@@ -49,6 +49,7 @@ else {
     w.on("error", bad); w.on("message", (r) => { if (r) keep(r); go(); }); go();
   })));
   rows.sort((a, b) => (a.race < b.race ? -1 : 1));
+  if (mode === "locked") process.exit(0); // the locked test reads the rows itself
   const ranged = (v) => { const luck = S.dice(7, [0]), m = Array.from({ length: 4000 }, () => mean(v.map(() => v[Math.floor(luck.pass() * v.length)]))); return { value: round(mean(v)), low: round(S.quantile(m, 0.025)), high: round(S.quantile(m, 0.975)), cases: v.length }; };
   const name = `../results/round2_part3_${mode === "choose" ? "choices" : "look"}.json`, all = JSON.parse(readFileSync(name, "utf8")), own = rows.filter((r) => app(r.race)), q = rows.filter((r) => !app(r.race));
   for (const [k, id] of [["what_if", "what-if"], ["game", "strategist"]]) {

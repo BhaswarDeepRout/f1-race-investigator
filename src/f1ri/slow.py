@@ -20,7 +20,7 @@ LEAST = 3  # good laps needed
 
 def key_of(race: str) -> tuple[int, str]:
     """(year, event key) of one of the nine races with full telemetry."""
-    every = [r for n in ("replay_races", "check_races", "frozen_check") for r in L.races(n)]
+    every = [r for n in ("replay_races", "check_races", "frozen_check", "locked_races") for r in L.races(n)]
     r = next(x for x in every if x["id"] == race)
     return r["year"], t.event_key(r["year"], r["event"])
 

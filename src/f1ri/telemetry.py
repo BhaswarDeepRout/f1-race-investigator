@@ -19,7 +19,7 @@ NOTE_COLUMNS = ["id", "year", "event", "session", "noted", "note_time", "lap", "
 
 def two_car_notes() -> pd.DataFrame:
     df = pd.read_parquet(g.DATA / "tables" / "incidents.parquet", columns=NOTE_COLUMNS)
-    df = df[df.noted & ~df.note_has_outcome & (df.n_cars == 2) & df.session.isin(["Race", "Sprint"]) & df.year.between(2022, 2025)]
+    df = df[df.noted & ~df.note_has_outcome & (df.n_cars == 2) & df.session.isin(["Race", "Sprint"]) & df.year.between(2022, g.LAST)]
     df["drivers"] = [[c for _, c in sorted((int(n), c) for n, c in t.CAR.findall(s))] for s in df.note]
     return df.reset_index(drop=True)
 

@@ -111,7 +111,7 @@ def compare(times, read, best):
     for name, d, races, lost in (("speed_trap", speed, good[0], bad[0]), ("lap_times", lap, good[1], bad[1])):
         ok = d[[f"{y}/{e}" not in lost for y, e in zip(d.year, d.event)]]
         out[name] = dict(races=len(races), not_readable=lost, same=int(ok.same.sum()), all=len(ok))
-    (g.ROOT / "results" / "season_sources.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (g.RESULTS / "season_sources.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print({k: {a: b for a, b in v.items() if a != "not_readable"} | dict(not_readable=len(v["not_readable"])) for k, v in out.items()})
     return times[[f"{y}/{e}" not in bad[1] for y, e in zip(times.year, times.event)]].reset_index(drop=True), best[[*keys, "team", "kmh"]].dropna().reset_index(drop=True)
 
@@ -119,14 +119,14 @@ def compare(times, read, best):
 def cars(laps):
     """Every car of every race with what a source says about its end. Results from Jolpica, notes of contact from the race director's messages."""
     notes = pd.read_parquet(g.DATA / "tables" / "rcm.parquet")
-    notes = notes[(notes.session == "Race") & (notes.year <= 2025) & notes.msg.str.contains("INCIDENT") & notes.msg.str.contains("COLLISION|FORCING|CONTACT")]
+    notes = notes[(notes.session == "Race") & (notes.year <= g.LAST) & notes.msg.str.contains("INCIDENT") & notes.msg.str.contains("COLLISION|FORCING|CONTACT")]
     noted, out = {}, []
     for r in notes.itertuples():
         for car in t.cars_in(r.msg):
             noted.setdefault((r.year, t.event_key(r.year, r.event), int(car)), []).append(r.lap)
     team = {(y, e, d): x for (y, e, d), x in laps.groupby(["year", "event", "drv"]).team.last().items()}
     total = laps[laps.finished].groupby(["year", "event"]).lap.max().to_dict()
-    for y in range(2018, 2026):
+    for y in range(2018, g.LAST + 1):
         file = json.loads((g.DATA / "reference" / f"results-{y}.json").read_text(encoding="utf-8"))
         same = pd.DataFrame([dict(theirs=c["team"], ours=team.get((y, e, c["code"]))) for e, r in file.items() for c in r["cars"]]).dropna()
         ours = same.groupby("theirs").ours.agg(lambda s: s.mode().iloc[0]).to_dict()
@@ -143,7 +143,7 @@ def cars(laps):
 def family_names():
     """Season -> plain family name -> driver code."""
     out = {}
-    for y in range(2018, 2026):
+    for y in range(2018, g.LAST + 1):
         tree = g.tree(str(y))
         for _, body in g.read_many(str(y), {p: b for p, b in tree.items() if p.endswith("Race/drivers.json")}):
             for d in json.loads(body)["drivers"]:
@@ -171,15 +171,15 @@ def sectors(y):
 if __name__ == "__main__":
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
     laps = laps[laps.session == "Race"]
-    assert laps.year.max() <= 2025, "2026 is locked"
+    assert laps.year.max() <= g.LAST, "2026 is locked"
     s = pd.read_parquet(g.DATA / "tables" / "sessions.parquet")
-    s = s[(s.session == "Race") & (s.year <= 2025)]
+    s = s[(s.session == "Race") & (s.year <= g.LAST)]
     date = {(y, t.event_key(y, e)): d[:10] for y, e, d in zip(s.year, s.event, s.start_local)}
     jobs = [(k, with_traffic(d).reset_index(drop=True)) for k, d in laps.groupby(["year", "event"])]
-    with ProcessPoolExecutor(6) as ex:
+    with ProcessPoolExecutor(g.WORKERS) as ex:
         a, b = ex.map(race_pace, jobs), ex.map(speeds, jobs)
         pace, seen = pd.DataFrame([r for x in a for r in x]), list(b)
-        best = pd.concat(ex.map(sectors, range(2018, 2026)), ignore_index=True)
+        best = pd.concat(ex.map(sectors, range(2018, g.LAST + 1)), ignore_index=True)
     circuits, telemetry = pd.DataFrame([c for c, _ in seen if c]), pd.DataFrame([r for _, x in seen for r in x])
     best = best[[k in date for k in zip(best.year, best.event)]].reset_index(drop=True)
     times, read = fia_qualifying(laps, family_names())

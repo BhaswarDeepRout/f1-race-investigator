@@ -4,6 +4,7 @@ import re
 
 import pandas as pd
 
+from . import gitstore as g
 from . import text as t
 
 # The only columns a steward model may see. All of them come from the note itself.
@@ -39,7 +40,7 @@ def check_no_leak(inputs: pd.DataFrame, rcm: pd.DataFrame, docs: pd.DataFrame) -
     extra = set(inputs.columns) - set(INPUT_COLUMNS)
     if extra:
         raise LeakError(f"columns that are not allowed as inputs: {sorted(extra)}")
-    if inputs.year.max() > 2025:
+    if inputs.year.max() > g.LAST:
         raise LeakError("2026 is locked")
     rcm = rcm.assign(text=rcm.msg.map(t.norm), kind=rcm.msg.map(t.message_kind))
     sessions = {k: v for k, v in rcm.groupby(["year", "event", "session"])}

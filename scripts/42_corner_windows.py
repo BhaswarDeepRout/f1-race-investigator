@@ -17,8 +17,8 @@ laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
 laps = laps[(laps.session == "Race") & laps.clean].sort_values(["drv", "lap"])
 info = {}
 (g.DATA / "models").mkdir(exist_ok=True)
-for y in [int(a) for a in sys.argv[1:]] or range(2022, 2026):
-    assert y <= 2025, "2026 is locked"
+for y in [int(a) for a in sys.argv[1:]] or range(2022, g.LAST + 1):
+    assert y <= g.LAST, "2026 is locked"
     car, turn, rows, dropped, total = [], [], [], 0, 0
     for f in sorted((g.DATA / "points" / str(y)).glob("*.npz")):
         z = np.load(f)
@@ -39,4 +39,4 @@ for y in [int(a) for a in sys.argv[1:]] or range(2022, 2026):
     info[y] = dict(windows=len(r), races=int(r.event.nunique()), drivers=int(r.driver.nunique()), laps=len(r.drop_duplicates(["event", "driver", "lap"])),
                    left_out_for_missing_readings=round(dropped / total, 3))
     print(y, info[y])
-(g.ROOT / "results" / "fingerprint_windows.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8", newline="\n")
+(g.RESULTS / "fingerprint_windows.json").write_text(json.dumps(info, indent=1) + "\n", encoding="utf-8", newline="\n")

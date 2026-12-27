@@ -158,7 +158,7 @@ if __name__ == "__main__":
     app = {(r["year"], t.event_key(r["year"], r["event"])) for r in L.races("replay_races")}
     by = {k: d for k, d in laps.groupby(["year", "event"])}
     if sys.argv[1] == "rows":  # the slow part, once
-        with ProcessPoolExecutor(7) as ex:
+        with ProcessPoolExecutor(g.WORKERS) as ex:
             fits = {k: f for k, f in ex.map(one_fit, by.items()) if f is not None}
             past = F.history(fits)
             recent = [k for k in fits if k[0] >= 2022]

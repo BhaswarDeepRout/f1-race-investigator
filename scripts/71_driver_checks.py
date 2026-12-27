@@ -42,7 +42,7 @@ def ranged(v):
 def race_table():
     d = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
     d = d[d.session == "Race"]
-    assert d.year.max() <= 2025, "2026 is locked"
+    assert d.year.max() <= g.LAST, "2026 is locked"
     return d
 
 

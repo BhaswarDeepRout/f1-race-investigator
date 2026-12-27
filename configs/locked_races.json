@@ -1,0 +1,8 @@
+{
+ "why": "The races of the locked season on which \"why is this car slow?\" gets its artificial faults: the same three circuits as before. Written down before anything of that season was read. A race that was not held or has no telemetry is left out and not replaced.",
+ "races": [
+  { "id": "2026-sao-paulo", "year": 2026, "event": "São Paulo Grand Prix" },
+  { "id": "2026-abu-dhabi", "year": 2026, "event": "Abu Dhabi Grand Prix" },
+  { "id": "2026-monaco", "year": 2026, "event": "Monaco Grand Prix" }
+ ]
+}

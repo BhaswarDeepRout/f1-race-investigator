@@ -52,8 +52,10 @@ def build(item):
 
 
 notes = tel.two_car_notes()
+if "--new" in sys.argv:  # only what is not there yet
+    notes = notes[[not (tel.CACHE / f"{i}.npz").exists() for i in notes.id]]
 with ThreadPoolExecutor(4) as ex:
-    plans = list(ex.map(plan, range(2022, 2026)))
+    plans = list(ex.map(plan, range(2022, g.LAST + 1)))
 n = sum(len(p[2]) for p in plans)
 gb = n * 65 / 1150 / 1024
 print(f"{len(notes)} notes, {n} lap files, about {gb:.2f} GB", flush=True)

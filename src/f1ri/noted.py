@@ -20,7 +20,7 @@ QUIET = ("clear", "yellow")  # flags under which a lap counts
 
 def messages(years) -> pd.DataFrame:
     """Every such message sent during a race, with the seconds since the clock of the session began."""
-    if max(years) > 2025:
+    if max(years) > g.LAST:
         raise ValueError("2026 is locked")
     s = pd.read_parquet(g.DATA / "tables" / "sessions.parquet")
     s = s[(s.session == "Race") & s.year.isin(years)]

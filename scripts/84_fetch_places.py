@@ -69,6 +69,11 @@ def season(y):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:  # only the results of these seasons
+        for y in map(int, sys.argv[1:]):
+            assert y <= g.LAST, "2026 is locked"
+            season(y)
+        sys.exit()
     for y in (2024, 2025):
         for e, r in season(y).items():
             f = REF / f"laps-{y}-{e}.json"

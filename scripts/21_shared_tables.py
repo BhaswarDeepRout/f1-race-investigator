@@ -40,8 +40,8 @@ def season(y):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    with ProcessPoolExecutor(4) as ex:
-        made = list(ex.map(season, range(2018, 2026)))
+    with ProcessPoolExecutor(g.WORKERS) as ex:
+        made = list(ex.map(season, range(2018, g.LAST + 1)))
     for n in NAMES:
         d = pd.concat([m[n] for m in made], ignore_index=True)
         d.to_parquet(OUT / f"{n}.parquet")

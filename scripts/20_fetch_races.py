@@ -29,7 +29,7 @@ def job(race):
         d = json.loads(body)
         d = d.get("tel", d)
         _, _, drv, name = p.split("/")
-        f = {k: tel.num(d[k]).astype(np.float32) for k in FIELDS}
+        f = {k: tel.num(d[k]).astype(np.float32) if k in d else np.full(len(d["time"]), np.nan, np.float32) for k in FIELDS}  # a season may lack a channel
         parts.append(pd.DataFrame(dict(drv=drv, lap=int(name.split("_")[0]), t=tel.num(d["time"]), dist=tel.num(d["distance"]).astype(np.float32), **f)))
     df = pd.concat(parts, ignore_index=True).sort_values(["drv", "lap", "t"])
     df.to_parquet(OUT / f"{race['id']}.parquet")

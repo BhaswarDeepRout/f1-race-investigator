@@ -92,10 +92,10 @@ def build(job):
 if __name__ == "__main__":
     kind = sys.argv[1]
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet", columns=["year", "event", "session", "clean"])
-    seasons = dict(pretrain=range(2018, 2024), label=range(2024, 2026)).get(kind, [])
+    seasons = dict(pretrain=range(2018, 2024), label=[int(a) for a in sys.argv[2:]] or range(2024, 2026)).get(kind, [])
     jobs = [(int(sys.argv[2]), sys.argv[3], False)] if kind == "one" else [
         (y, e, kind == "label") for y in seasons for e in sorted(laps[(laps.year == y) & (laps.session == "Race")].event.unique())]
-    assert max(j[0] for j in jobs) <= 2025, "2026 is locked"
+    assert max(j[0] for j in jobs) <= g.LAST, "2026 is locked"
     g.check_disk(1.5)
     began, rows = time.time(), []
     with ProcessPoolExecutor(min(WORKERS, len(jobs))) as ex:

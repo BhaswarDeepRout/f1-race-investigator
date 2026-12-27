@@ -42,7 +42,7 @@ BELIEVE = (0.0, 0.25, 0.5, 0.75, 1.0)
 def table(name, years):
     d = pd.read_parquet(KEEP / f"{name}.parquet")
     d = d[d.year.isin(years)]
-    assert d.year.max() <= 2025, "2026 is locked"
+    assert d.year.max() <= g.LAST, "2026 is locked"
     return d
 
 
@@ -272,7 +272,7 @@ GROUP = dict(soft="kind", hard="kind")
 def forecast(years):
     """The trees of the page, learned from the other seasons (choosing) or from the seasons before (looking), with and without what they know about tyres."""
     T = importlib.import_module("56_tyres")
-    rows = table("forecast_rows", [y for y in range(2022, 2026) if y <= max(years)])
+    rows = table("forecast_rows", [y for y in range(2022, g.LAST + 1) if y <= max(years)])
     out = []
     for y in years:
         learn, now = rows[rows.year != y] if max(years) <= 2023 else rows[rows.year < y], rows[rows.year == y]

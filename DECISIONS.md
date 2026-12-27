@@ -1050,3 +1050,39 @@ Unseen races without the three of the app. Everything is in `results/round2_part
 | 33 Safety car luck | An own figure for a virtual safety car does not clearly help (−0.02 to 0.21). One figure beats "as on a clear track" (0.16 to 1.42), 18 races. By the cars' own speed 33 of 35 places are the same: 94%, and 95% was asked for | One figure for all, as before | no |
 
 19 stays not passed, 35 keeps "passed". For the replay, the way the published positions were processed is not known, so the check against the speed sensor is good evidence and not proof.
+
+## 2026-12-27: what counts as a pass in the locked test on 2026
+
+Written before the test script was run for the first time, not even on 2025, and before anything of 2026 was read. The same rules are in `RULES` of `scripts/140_locked_test.py`, and the script gives the verdict from them alone.
+
+**For all of them.**
+
+- One season, 2026, learned from the seasons before it, with the settings that are already chosen. Nothing is chosen on 2026. One run.
+- A case is a race, for the stewards and the fingerprint a race weekend. "Better" means that the whole 95% range of the gain is above zero, when whole races (weekends) are drawn again 4,000 times. This is the rule that the pages have today. It is not made easier because one season has half as many races as two.
+- Fewer than 10 cases: "too few cases to tell". That is neither a pass nor a fail.
+- The three circuits of the app count like any other race: no 2026 race is in the app apart from the replay. For the rehearsal on 2025, Abu Dhabi and Monaco 2025 are left out, as they always were.
+- Each result is published whatever it is, next to the same figure for 2025 from the rehearsal, and with how much it dropped. A drop is no reason to change the verdict.
+- A feature that fails in 2026 loses "passed" on its page. A feature that has not passed on 2024 and 2025 does not get "passed" from 2026 alone: the page then says what each of the two tests gave.
+
+| Feature | What is scored | Passes if |
+|---|---|---|
+| 1 Steward decisions | AUC for "penalty or not", incidents with a known outcome, learned from 2022 to 2025 | The model beats the usual share for that offence, with at least 10 incidents of each outcome. The usual share, which the page shows, is reported beside it |
+| 3 Why is this car slow? | The artificial faults, put into the 2026 races in São Paulo, Abu Dhabi and Monaco | It can never be "passed", since the faults are artificial. It "holds" if the tree names more causes rightly than the hand-written rule in every one of these races, and is right in at least 8 of 10 when it says something |
+| 4 Driver fingerprint | Share of corners with the right driver, average of three networks trained on 2024 and 2025 with the settings chosen on 2023 | It beats LightGBM on hand-made features, and it beats naming the right team and then tossing a coin between its two drivers |
+| 7 Tyre wear | Wear over 10 laps of each driver, said before the race | It beats "everyone wears the tyres alike" (the same line for all) |
+| 11 Track fit | Race pace of each team, said before the race | With the circuit it beats the same forecast without the circuit |
+| 17 Wear forecast | Lap times ahead, by the version without tyres that the page uses | It beats "the same as the last lap" and the straight line, and the version that knows the tyres beats it. The last part is why it does not pass today |
+| 18 What if | Places at the end, with the stops that really happened | The simulation beats "nothing changes" and itself without tyre wear |
+| 21 Mistake finder | Laps on which race control noted a mistake, against two other laps of the same driver | It finds at least half, picks fewer other laps than "at least 0.7 s slow", and sorts noted from other laps better than the time lost does. Race control sent few such messages in 2024 and 2025, so "too few cases" is likely |
+| 25 Similar laps | How two laps split over the sectors | The laps found are closer than laps with the same lap time, and than random laps |
+| 30 Turning point | Log loss for the winner, lap by lap | It beats the chance from the place alone, and what it calls 60 to 80% happens that often |
+| 32 Overtake chance | Log loss for a pass, lap by lap | It beats the usual rate and the best of its four single measurements (all four), and what it calls 60 to 80% happens that often |
+| Milestone 2, second look | AUC of the exact two models of commit `c61e37d`, learned from 2022 to 2025 | The bar of Milestone 2: at least 0.05 better with telemetry, and the range above zero. Reported next to the old result. It cannot change what the app uses |
+
+The strategist game (31) uses the simulation of 18. It is scored in the same run and shown, without a verdict of its own.
+
+**What counts as 2026.** The pinned commits from the plan. A race that is not in them is not tested, and the number of races is not known here, because the lists were not opened. Moving the pins to a later commit is possible only before the test is opened, and only if the owner says so.
+
+**If a file is missing or a step fails.** A failed step is tried once more. A race whose telemetry still cannot be read is left out and named. A mistake in the code that only shows on 2026 (a column with another name, for example) may be repaired. The repair is described here, and no rule, setting or model may change with it.
+
+**The rehearsal.** The whole script runs on 2025 as if it were locked, in its own folder, with every table built again from the raw files. If the numbers are not the published ones for 2025, the script is wrong, not the numbers. The telemetry of two races is fetched again to test that part; the rest is taken as it is saved, since fetching everything again would be about 0.4 GB for nothing.

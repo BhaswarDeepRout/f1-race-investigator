@@ -76,7 +76,7 @@ def old():
 
 def stints():
     d = pd.concat([pd.read_parquet(KEEP / f"{n}.parquet") for n in ("wear_2019_2021", "wear")], ignore_index=True)
-    assert d.year.max() <= 2025, "2026 is locked"
+    assert d.year.max() <= g.LAST, "2026 is locked"
     return with_dates(d[d.error < 0.6]).sort_values("date", kind="stable", ignore_index=True)
 
 
@@ -111,7 +111,7 @@ def changes():
     """Every figure with its squared error. A figure from few laps counts less; `one` is what a single lap adds to the error."""
     d = pd.read_parquet(KEEP / "form_change.parquet")
     q = pd.read_parquet(KEEP / "rain_qualifying.parquet")
-    assert max(d.year.max(), q.year.max()) <= 2025, "2026 is locked"
+    assert max(d.year.max(), q.year.max()) <= g.LAST, "2026 is locked"
     d = pd.concat([d.assign(where="race"), q.assign(where="qualifying", kind="rain")], ignore_index=True)
     return with_dates(d).sort_values("date", kind="stable", ignore_index=True)
 
@@ -209,7 +209,7 @@ def pairs_once(rows, pace):
 def still():
     """Added after the check of round 2: the same model in which no driver ever gets better or worse, and each pair counted once."""
     b, pace = json.loads((RESULTS / CHOICE).read_text(encoding="utf-8"))["progress"], pd.read_parquet(KEEP / "form_pace.parquet")
-    assert pace.year.max() <= 2025, "2026 is locked"
+    assert pace.year.max() <= g.LAST, "2026 is locked"
 
     def score(p, years):
         s = F.seasons(p)
@@ -324,7 +324,7 @@ def check():
             out["app_races"][i][k] = dict(drivers=len(v), miss_s={n: round(float(v[n].mean()), 3) for n in ("own_laps", "field", "driver")}) if len(v) else None
     write("pressure_check_2.json", out)
     pace, b = pd.read_parquet(KEEP / "form_pace.parquet"), pick["progress"]
-    assert pace.year.max() <= 2025, "2026 is locked"
+    assert pace.year.max() <= g.LAST, "2026 is locked"
 
     def score(p):
         d = progress_ahead(F.seasons(p), p, years, b["base"], b["drift"], b["noise"])
