@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { ReportFile, Sentence } from "./ask";
-import type { Limits, Pace, Racecraft, Safety, Stewards, Turning } from "./data";
+import { everyone, lineUp } from "../ui/bits";
+import type { HomeRace, Limits, Pace, Racecraft, Safety, Stewards, Turning } from "./data";
 import features from "./features.json";
 import { personOf, teamOf } from "./grid";
 import names from "./last-names.json";
@@ -128,6 +129,12 @@ describe.each(ids)("race report, %s", (id) => {
     for (const s of all) if (s.page && state(s.page) !== "passed") expect(["turning", "reliability", "stewards"]).toContain(s.page);
     expect(state("turning")).not.toBe("passed");
     expect(of("turning").map(textOf).join(" ")).toContain("its chances are too low");
+  });
+  it("gives a driver the same helmet as the season page", () => {
+    const year = Number(id.slice(0, 4)), s = read<SeasonFile>(`seasons/${year}.json`), homes = read<HomeRace[]>("home.json"), teams: Record<string, string> = {};
+    for (const x of s.races) for (const [d, t] of x.cars) teams[s.drivers[d].code] = s.teams[t];
+    const here = lineUp(year, homes.find((x) => x.id === id)!.teams), there = everyone(year, teams, homes);
+    for (const [c, who] of here) if (there.get(c)!.team === who.team) expect(there.get(c)!.second, c).toBe(who.second);
   });
   it("agrees with the season's results", () => {
     const [year, ...rest] = id.split("-"), s = read<SeasonFile>(`seasons/${year}.json`), it2 = s.races.find((x) => x.event === `${rest.join("-")}-grand-prix`)!, place = (n: number) => s.drivers[it2.cars.find((c) => c[2] === n)![0]].code;

@@ -107,6 +107,7 @@ const one = async ([name, hash]) => {
 await Promise.all(Array.from({ length: 4 }, async () => { while (LOADS.length) await one(LOADS.shift()); }));
 
 // Pages that rightly say there is nothing to compare, so there is little to press.
+const QUESTIONS = JSON.parse(readFileSync("../configs/questions.json", "utf8")).questions.map((q) => q.q);
 const EMPTY = ["races/forecast 2024-sao-paulo", "constructors/following 2024-sao-paulo", "races/safety 2025-abu-dhabi", "races/safety 2025-monaco", "constructors/setup 2024-sao-paulo", "races/report 2024-sao-paulo", "races/report 2025-abu-dhabi", "races/report 2025-monaco"];
 /** Every team, driver, step and ghost of a feature in one race: no error, and never a half-filled sentence or number. */
 async function through(page, id) {
@@ -115,13 +116,24 @@ async function through(page, id) {
   p.on("pageerror", (e) => bad.push(e.message));
   await p.goto(`${URL}#/${page}/${id}`);
   await p.waitForSelector(".trust");
-  const seen = await p.evaluate(async () => {
+  const seen = await p.evaluate(async (questions) => {
     const wait = () => new Promise((r) => setTimeout(r, 25)), out = [], set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
     const look = () => out.push(document.querySelector(".said").innerText, document.querySelector(".feature").innerText, document.querySelector(".strip")?.innerText ?? "");
     look();
     for (const b of document.querySelectorAll(".split > .rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button, .sets li button, .list button, .checks button, .alike button, .left-over button, .chase .choose .zoom button, .close-laps button, .moves-list li button, .odds button, .duels button, .lucky button, .turns-list button, .shares button, .days button, .picked .step, .who > .zoom button, .field .zoom button, .pad-top .zoom button, .tables button, .switches input, .tries button")) { b.click(); await wait(); look(); }
     const picks = document.querySelectorAll(".chase select");
     for (const s of picks) for (const o of [...s.querySelectorAll("option")]) { set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); await wait(); look(); }
+    // Every test question, typed into the page.
+    const box = document.querySelector(".feature form input");
+    if (box) for (const q of questions) {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(box, q);
+      box.dispatchEvent(new Event("input", { bubbles: true }));
+      await wait();
+      box.form.requestSubmit();
+      await new Promise((r) => setTimeout(r, 150));
+      look();
+      if (!document.querySelector(".feature").innerText.includes(q)) out.push("undefined: no answer to " + q);
+    }
     // The report is read by scrolling, so go through all of it.
     for (const s of document.querySelectorAll(".tell")) { s.scrollIntoView({ block: "center", behavior: "instant" }); await wait(); look(); }
     // Every fifth lap of a slider, and every kind of tyre.
@@ -131,7 +143,7 @@ async function through(page, id) {
     for (let i = 0; i < 90 && document.querySelector(".calls"); i++) { const b = [...document.querySelectorAll(".calls button")], go = b.find((x) => /5 laps/.test(x.textContent)) ?? b[0]; if (/again/.test(go.textContent)) break; go.click(); await wait(); look(); }
     if (document.querySelector(".calls") && !/again/.test(document.querySelector(".calls").textContent)) out.push("undefined: the game does not end");
     return { tried: out.length / 3, odd: out.filter((t) => /undefined|NaN|null|Infinity/.test(t)).slice(0, 3) };
-  });
+  }, QUESTIONS);
   await ctx.close();
   return bad.length || seen.odd.length || (seen.tried < 10 && !EMPTY.includes(`${page} ${id}`) && page !== "incidents/limits") ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
 }

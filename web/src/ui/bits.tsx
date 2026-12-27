@@ -26,6 +26,12 @@ export function lineUp(year: number, teams: Record<string, string>): Map<string,
   return out;
 }
 
+/** Everyone of a season. Whoever is in a race of the app comes first, in its order, so that a driver has the same helmet on every page. */
+export function everyone(year: number, teams: Record<string, string>, homes: { year: number; teams: Record<string, string> }[]): ReturnType<typeof lineUp> {
+  const shown = homes.filter((r) => r.year === year).flatMap((r) => Object.keys(r.teams)).filter((c) => c in teams);
+  return lineUp(year, Object.fromEntries([...new Set([...shown, ...Object.keys(teams).sort()])].map((c) => [c, teams[c]])));
+}
+
 /** Our own helmet for a driver. Decoration only, because the name is always beside it. */
 export const Helmet = memo(function Helmet({ who, number = false, turned = false }: { who: Who & { mate?: Who }; number?: boolean; turned?: boolean }) {
   const art = useMemo(() => helmet(who, number, patternOf(who, who.mate)), [who, number]);

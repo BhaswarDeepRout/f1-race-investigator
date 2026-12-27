@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Circuit } from "../lib/data";
+import type { Circuit, HomeRace } from "../lib/data";
 import { teamOf } from "../lib/grid";
 import { extraPoint, rulesOf, seasonSay, TABLE_NAME } from "../lib/round";
 import { useSettings } from "../lib/settings";
 import { hadFastest, hadSprints, isReal, realRules, standings, TABLES, type Row, type Rules, type SeasonFile, type Table } from "../lib/standings";
 import type { Runner } from "../lib/trackview";
 import grid from "../lib/grid.json";
-import { Helmet, lineUp, Plate, RACES, useData } from "../ui/bits";
+import { everyone, Helmet, Plate, RACES, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
 
@@ -18,15 +18,15 @@ export default function SeasonWhatIf({ race }: { race: string | null }) {
 const drawn = (year: number): boolean => String(year) in grid && year >= 2024;
 
 function Page({ race, circuit, data, choose }: Shown & { data: SeasonFile; choose: (y: number) => void }) {
-  const { year } = data, end = data.races.length, { motion } = useSettings(), [rules, set] = useState<Rules>(realRules(year)), [of, show] = useState<"drivers" | "teams">("drivers"), [after, go] = useState(end), [playing, play] = useState(false);
+  const homes = useData<HomeRace[]>("home.json"), { year } = data, end = data.races.length, { motion } = useSettings(), [rules, set] = useState<Rules>(realRules(year)), [of, show] = useState<"drivers" | "teams">("drivers"), [after, go] = useState(end), [playing, play] = useState(false);
   useEffect(() => { if (!playing) return; if (after >= end) { play(false); return; } const k = setTimeout(() => go(after + 1), motion ? 750 : 1200); return () => clearTimeout(k); }, [playing, after, end, motion]);
   const now = useMemo(() => standings(data, rules, of, after), [data, rules, of, after]), real = useMemo(() => standings(data, realRules(year), of, after), [data, year, of, after]), changed = !isReal(rules, year), it = data.races[after - 1];
   // Everyone of the season keeps one row, in the same order in the page, so that the rows can move.
   const all = useMemo(() => standings(data, realRules(year), of).map((r) => r.id).sort(), [data, year, of]), people = useMemo(() => {
     const teams: Record<string, string> = {};
     for (const r of data.races) for (const [d, t] of r.cars) teams[data.drivers[d].code] = data.teams[t];
-    return drawn(year) ? lineUp(year, teams) : null;
-  }, [data, year]);
+    return drawn(year) ? everyone(year, teams, homes ?? []) : null;
+  }, [data, year, homes]);
   const name = (r: { id: string }) => (of === "drivers" ? data.drivers[r.id].name : data.teams[r.id]), wins = rules.table === "wins", mark = (r: Row) => (wins ? `${r.places[0]}` : `${r.points}`), top = Math.max(1, ...now.map((r) => (wins ? r.places[0] : r.points)));
   const there = useData<Circuit>(it.circuit && it.circuit !== race.id ? `circuits/${it.circuit}.json` : null), map = it.circuit === race.id ? circuit : there, extra = rules.fastest ? extraPoint(data, after - 1) : null, first = [...it.cars].filter((c) => typeof c[2] === "number").sort((a, b) => Number(a[2]) - Number(b[2])).slice(0, 3);
   const moved = now.filter((r) => real.find((x) => x.id === r.id)?.place !== r.place).length;
