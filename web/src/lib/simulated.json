@@ -98,14 +98,14 @@
  "forecast": {
   "2025-abu-dhabi": {
    "forecasts": 6923,
-   "miss_s": 0.41,
+   "miss_s": 0.43,
    "line_s": 0.69,
    "no_change_s": 0.45,
    "within_range": 0.84
   },
   "2025-monaco": {
    "forecasts": 7758,
-   "miss_s": 1.01,
+   "miss_s": 1.02,
    "line_s": 1.55,
    "no_change_s": 1.1,
    "within_range": 0.48

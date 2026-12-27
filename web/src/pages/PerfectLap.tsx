@@ -24,7 +24,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Perfect; q
   const real = [...rows].sort((x, y) => x.real - y.real), best = [...rows].sort((x, y) => x.perfect - y.perfect), most = Math.max(0.001, ...rows.map(gain));
   const place = (list: typeof rows) => list.findIndex((x) => x.code === code) + 1, first = best[0];
   return (
-    <Feature id="perfect" race={race.id} title={TITLE} say={perfectSay(b, session, last)}
+    <Feature id="perfect" race={race.id} title={TITLE} say={perfectSay(b, session, last, rows)}
       facts={[{ value: lapTime(b.perfect), label: `${last(code)}'s best sectors together, a best case` }, { value: lapTime(b.real), label: "Best lap that was really driven" }, { value: secs(gain(b), 3), label: "Between the two" },
         { value: `${place(real)} → ${place(best)}`, label: "Place by real laps, and by best sectors" }]}
       notes={<details>

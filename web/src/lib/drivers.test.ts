@@ -32,6 +32,7 @@ describe.each(["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"])("driver pages
   it("perfect lap: agrees with the lap times and sector times of the replay files", () => {
     for (const session of ["Qualifying", "Race"] as const) for (const b of perfect.sessions[session]) {
       whole(perfectSay(b, session, last));
+      whole(perfectSay(b, session, last, perfect.sessions[session]));
       if (gain(b) >= 0.0005) expect(perfectSay(b, session, last)).toContain("best case");
       if (session !== "Race") continue;
       const times = file.drivers.find((d) => d.code === b.code)!.laps.time;

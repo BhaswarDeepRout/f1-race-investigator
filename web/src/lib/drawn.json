@@ -1,0 +1,17 @@
+{
+ "2024-sao-paulo": {
+  "middle": 4,
+  "nine": 9,
+  "ghost": 0.03
+ },
+ "2025-abu-dhabi": {
+  "middle": 6,
+  "nine": 15,
+  "ghost": 0.05
+ },
+ "2025-monaco": {
+  "middle": 4,
+  "nine": 9,
+  "ghost": 0.03
+ }
+}

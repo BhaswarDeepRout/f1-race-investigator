@@ -5,7 +5,8 @@ import { lapTime, TYRES } from "../lib/format";
 import { lapOf, leadAt, lostBy, placeAt } from "../lib/ghost";
 import { personOf, teamOf } from "../lib/grid";
 import { keep, recall, useSettings } from "../lib/settings";
-import { ghostSay, secs } from "../lib/say";
+import drawn from "../lib/drawn.json";
+import { ghostSay, secs, SURE } from "../lib/say";
 import { read, Surface, type } from "../lib/surface";
 import { Helmet, lineUp, useData } from "../ui/bits";
 import { Feature, Loading, PaceNote, useShown, type Shown } from "../ui/Feature";
@@ -170,7 +171,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; qu
               {row("Car rules", (p) => `${p.year}, the rules of 2022 to 2025`)}
             </tbody>
           </table>
-          <p>Both laps are each driver's best race lap that can be compared. The time is exact at the end of each official sector. {ghost.year !== race.year ? `The circuit had the same layout in ${ghost.year}, but the cars were a year ${ghost.year < race.year ? "older" : "newer"}.` : ""}</p>
+          <p>Both laps are each driver's best race lap that can be compared. The time is exact at the end of each official sector. In between it comes from the cars' own speed, and was typically {((drawn as Record<string, { ghost: number }>)[race.id]?.ghost ?? 0.03).toFixed(2)} s off in a test in this race. So a lead of less than {SURE} s in the middle of the lap is called level here. {ghost.year !== race.year ? `The circuit had the same layout in ${ghost.year}, but the cars were a year ${ghost.year < race.year ? "older" : "newer"}.` : ""}</p>
         </div>
       </details>}>
       <div className="chase">

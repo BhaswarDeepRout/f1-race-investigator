@@ -1,7 +1,7 @@
 /** The words of driver or car, the rain switch point, the season what-if and the race report. */
 import type { Sentence } from "./ask";
 import { list, ordinal } from "./say";
-import { fastestPoint, hadSprints, isReal, realRules, standings, type Row, type Rules, type SeasonFile } from "./standings";
+import { fastestPoint, hadSprints, isReal, realRules, standings, TABLES, type Row, type Rules, type SeasonFile } from "./standings";
 
 type Name = (code: string) => string;
 const pc = (v: number) => `${Math.abs(v).toFixed(2)}%`;
@@ -62,11 +62,14 @@ export function seasonSay(s: SeasonFile, rules: Rules): string {
   const same = now[0].id === was[0].id;
   const tie = !wins && now[0].points === now[1].points ? " Both have the same points, so the number of wins and then of second places decides." : wins && now[0].places[0] === now[1].places[0] ? " Both have the same number of wins, so second places and then third places decide." : "";
   const moved = now.map((r) => ({ r, by: was.find((x) => x.id === r.id)!.place - r.place })).sort((a, b) => Math.abs(b.by) - Math.abs(a.by))[0];
+  // What the change does to the lead. A point is not worth the same in every table, so the worth of a win stands beside it.
+  const ahead = now[0].points - now[1].points, before = was[0].points - was[1].points, win = (t: Rules["table"]) => TABLES[t === "wins" ? "real" : t][0], pts = (v: number) => `${v} ${v === 1 ? "point" : "points"}`;
+  const lead = wins || !ahead ? "" : ` The lead is ${pts(ahead)}, where a win gives ${win(rules.table)}. With the real rules${same ? "" : ` ${name(was[0])}'s lead`} ${same ? "it " : ""}was ${pts(before)}, where a win gives ${win("real")}.`;
   const move = moved.by ? ` The largest move is ${name(moved.r)}'s, from ${ordinal(moved.r.place + moved.by)} to ${ordinal(moved.r.place)}.` : " Nobody changes place.";
   // Do the sprints decide who is champion with this table?
   const other = !wins && rules.table !== "real" && hadSprints(s.year) ? standings(s, { ...rules, sprints: !rules.sprints }, "drivers") : null;
   const sprints = other && other[0].id !== now[0].id ? ` The sprints decide this: ${rules.sprints ? "without them" : "if they counted too"}, it would be ${name(other[0])}, ${other[0].points === other[1].points ? `level with ${name(other[1])} on ${other[0].points} points but ${other[0].places[0] > other[1].places[0] ? "with more wins" : "with better places"}` : `with ${other[0].points} points to ${name(other[1])}'s ${other[1].points}`}.` : "";
-  return `${name(now[0])} would ${same ? "still " : ""}have been champion in ${s.year} with ${count(now[0])}, ahead of ${name(now[1])} with ${wins ? now[1].places[0] : now[1].points}${same ? "" : `. The real champion was ${name(was[0])}`}.${sprints}${tie}${move}`;
+  return `${name(now[0])} would ${same ? "still " : ""}have been champion in ${s.year} with ${count(now[0])}, ahead of ${name(now[1])} with ${wins ? now[1].places[0] : now[1].points}${same ? "" : `. The real champion was ${name(was[0])}`}.${lead}${sprints}${tie}${move}`;
 }
 /** Every rule that decides the points of one season. */
 export function rulesOf(s: SeasonFile): string[] {

@@ -47,14 +47,15 @@ function Dry({ race, people, data, last }: Pick<Shown, "race" | "people"> & { da
     <Feature id="forecast" race={race.id} title={TITLE} say={forecastSay(data, me, lap, last)}
       facts={[
         { value: `${signed(d10)} s`, label: `In ${data.far} laps, against now`, mark: <Helmet who={people.get(me)!} number /> },
-        { value: `${signed(d10 - fuel)} s`, label: "From the tyres, an estimate" },
+        { value: `${signed(d10 - fuel)} s`, label: "From all the rest, the tyres above all" },
         { value: `${signed(fuel)} s`, label: "From lighter fuel, usual here" },
         { value: `${m.age} laps`, label: `On ${TYRES[m.kind].toLowerCase()} tyres`, mark: <span className="mark"><Outline id={race.id} /></span> },
       ]}
       notes={<details>
         <summary>How this is worked out</summary>
         <div>
-          <p>A model learned from the races of 2022 to the season before this one how lap times moved over the next {data.far} laps. It sees the tyres and their age, the last laps of the stint, what the other cars gained or lost lately, the car ahead, and the usual wear and fuel effect at this circuit in earlier seasons. It sees nothing from later laps.</p>
+          <p>A model learned from the races of 2022 to the season before this one how lap times moved over the next {data.far} laps. It sees the last laps of the stint, what the other cars gained or lost lately, the car ahead, and the usual effect of fuel and track at this circuit in earlier seasons. It sees nothing from later laps.</p>
+          <p>It does not use the kind of tyre or its age. An earlier version did, and on unseen races it was not clearly better. So the wear shows only through the laps that were already driven.</p>
           <p>The dashed line is the straight trend of the stint so far, the simple method it has to beat. The band should hold 8 of 10 real laps. Laps with a pit stop or a flag are left out.</p>
         </div>
       </details>}>

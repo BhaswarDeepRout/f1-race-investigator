@@ -46,8 +46,9 @@ def racecraft(race, y, e, f, laps):
     swaps, chances = of("chain_swaps", y, e), of("chain_pass", y, e)
     grid, after = X.grids()[y, e], K.order_after(laps, 1)
     codes = sorted(set(laps.drv))
-    passes = [dict(lap=int(r.lap), by=r.by, on=r.on, gap=r.gap, after=r.after, at=where(f, r)) for r in K.passes_of(swaps).itertuples()]
-    write(race, "racecraft", dict(starts=K.starts(grid, after), not_on_grid=[c for c in codes if c not in grid], passes=passes, not_counted=swaps[swaps.why != "pass"].why.value_counts().to_dict(),
+    passes = [dict(lap=int(r.lap), by=r.by, on=r.on, gap=r.gap, after=r.after, at=where(f, r)) for r in K.counted_as_overtakes(swaps).itertuples()]
+    write(race, "racecraft", dict(starts=K.starts(grid, after), not_on_grid=[c for c in codes if c not in grid], passes=passes,
+                                  not_counted=swaps[~swaps.why.isin(K.COUNTED)].why.value_counts().to_dict(),
                                   drivers={c: dict(made=sum(p["by"] == c for p in passes), lost=sum(p["on"] == c for p in passes),
                                                     defending=K.defending(chances, c), attacking=K.attacking(chances, c)) for c in codes}))
     return len(passes)

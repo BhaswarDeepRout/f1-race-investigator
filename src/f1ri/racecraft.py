@@ -34,6 +34,14 @@ def passes_of(swaps: pd.DataFrame) -> pd.DataFrame:
     return swaps[swaps.why == "pass"].reset_index(drop=True)
 
 
+COUNTED = ("pass", "car failing")
+
+
+def counted_as_overtakes(swaps: pd.DataFrame) -> pd.DataFrame:
+    """What the page counts since round 2: every change of order without a pit stop, except under a yellow flag or between teammates who moved over. Leaving out failing cars too was no better."""
+    return swaps[swaps.why.isin(COUNTED)].reset_index(drop=True)
+
+
 def defending(chances: pd.DataFrame, code: str) -> dict:
     """Laps on which a car began less than a second behind this driver, and on how many of them the driver was still ahead at the line."""
     q = chances[(chances.front == code) & (chances.why.isin(("", "pass")))]

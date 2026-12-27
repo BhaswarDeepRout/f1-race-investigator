@@ -5,6 +5,7 @@ import { personOf } from "../lib/grid";
 import { BEHIND, Replay as Engine, type Snapshot } from "../lib/replay";
 import { replayLink } from "../lib/route";
 import { keep, recall, useSettings } from "../lib/settings";
+import drawn from "../lib/drawn.json";
 import accuracy from "../lib/accuracy.json";
 import { speedOf } from "../lib/telemetry";
 import { Helmet, lineUp, Outline, RacePicker, RACES, useData } from "../ui/bits";
@@ -137,7 +138,7 @@ function Notes({ id }: { id: keyof typeof accuracy }) {
           <summary>How this is worked out</summary>
           <div>
             <p>The outline is the average line the cars drove that weekend. It is a little shorter than the official lap length, which is measured along the middle of the track.</p>
-            <p>Order, gaps and lap ends come from the checked timing data. Only the drawing of the cars is smoothed, by one to two metres on average, because their positions arrive unevenly.</p>
+            <p>Order, gaps and lap ends come from the checked timing data. Only the drawing of the cars is smoothed, by one to two metres on average, because their positions arrive unevenly. In this race, half the time a car is drawn within {drawn[id].middle} m of the place that its own speed gives, and nine times of ten within {drawn[id].nine} m.</p>
             <p>Everything here comes from data up to the replay clock, so nothing later is given away. The race is shown two seconds behind it. Penalties given after the race are not in the order.</p>
             <p>A car's data ends with its last finished lap. If it stops during the next one, the list says "No data", then "Out". In the pit lane, a car is drawn beside the nearest part of the track.</p>
             <p>The time between two laps is exact at the end of each official sector. In between, it is typically {accuracy[id]} seconds off in this race.</p>

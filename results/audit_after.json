@@ -1,0 +1,184 @@
+{
+ "fingerprint": {
+  "n": 4,
+  "lost": true,
+  "put_right": {
+   "4": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "teammates": {
+  "n": 5,
+  "lost": true,
+  "put_right": {
+   "5": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "pace": {
+  "n": 6,
+  "lost": true,
+  "put_right": {
+   "1": true,
+   "2": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "racecraft": {
+  "n": 8,
+  "lost": true,
+  "put_right": {
+   "1": false,
+   "3": false,
+   "5": false
+  },
+  "old_check_holds": true,
+  "passed_now": false
+ },
+ "strengths": {
+  "n": 10,
+  "lost": true,
+  "put_right": {
+   "1": false,
+   "5": false
+  },
+  "old_check_holds": true,
+  "passed_now": false
+ },
+ "pits": {
+  "n": 13,
+  "lost": true,
+  "put_right": {
+   "4": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "replay": {
+  "n": 16,
+  "lost": true,
+  "put_right": {
+   "3": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "forecast": {
+  "n": 17,
+  "lost": true,
+  "put_right": {
+   "1": false,
+   "2": false
+  },
+  "old_check_holds": true,
+  "passed_now": false
+ },
+ "what-if": {
+  "n": 18,
+  "lost": true,
+  "put_right": {
+   "1": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "ask": {
+  "n": 19,
+  "lost": false,
+  "put_right": {},
+  "old_check_holds": false,
+  "passed_now": false
+ },
+ "report": {
+  "n": 20,
+  "lost": true,
+  "put_right": {
+   "3": false,
+   "4": true
+  },
+  "old_check_holds": true,
+  "passed_now": false
+ },
+ "limits": {
+  "n": 22,
+  "lost": true,
+  "put_right": {
+   "1": true,
+   "3": false,
+   "5": true
+  },
+  "old_check_holds": true,
+  "passed_now": false
+ },
+ "ghost": {
+  "n": 23,
+  "lost": true,
+  "put_right": {
+   "5": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "perfect": {
+  "n": 24,
+  "lost": true,
+  "put_right": {
+   "3": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "similar": {
+  "n": 25,
+  "lost": false,
+  "put_right": {},
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "following": {
+  "n": 27,
+  "lost": true,
+  "put_right": {
+   "1": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "strategist": {
+  "n": 31,
+  "lost": true,
+  "put_right": {
+   "1": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "overtake": {
+  "n": 32,
+  "lost": true,
+  "put_right": {
+   "2": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
+ },
+ "safety": {
+  "n": 33,
+  "lost": true,
+  "put_right": {
+   "3": false
+  },
+  "old_check_holds": true,
+  "passed_now": false
+ },
+ "season": {
+  "n": 35,
+  "lost": false,
+  "put_right": {},
+  "old_check_holds": true,
+  "passed_now": true
+ }
+}

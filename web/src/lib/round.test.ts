@@ -137,7 +137,8 @@ describe.each(ids)("race report, %s", (id) => {
     expect(read<Stewards>(`races/${id}-stewards.json`)).toBeTruthy();
   });
   it("names a failed page only together with its state on the page, and says it in words where a result of a model is quoted", () => {
-    for (const s of all) if (s.page && state(s.page) !== "passed") expect(["turning", "reliability", "stewards"]).toContain(s.page);
+    // All but the turning points quote plain counts: overtakes, places, deleted laps, decisions. The page shows the state of the quoted page beside each sentence.
+    for (const s of all) if (s.page && state(s.page) !== "passed") expect(["turning", "reliability", "stewards", "racecraft", "safety", "limits"]).toContain(s.page);
     expect(state("turning")).not.toBe("passed");
     expect(of("turning").map(textOf).join(" ")).toContain("its chances are too low");
   });
@@ -157,4 +158,11 @@ describe.each(ids)("race report, %s", (id) => {
 it("loads no file of 2026 outside the replay", () => {
   expect(readdirSync("public/data/seasons").sort()).toEqual(YEARS.map((y) => `${y}.json`));
   expect(readdirSync("public/data/races").filter((f) => f.startsWith("2026"))).toEqual([]);
+});
+
+it("puts a lead beside what a win gives, because a point is not worth the same in every table", () => {
+  const s = read<SeasonFile>("seasons/2025.json"), with1991 = seasonSay(s, withTable(realRules(2025), 1991, 2025)), wins = seasonSay(s, withTable(realRules(2025), "wins", 2025));
+  expect(with1991).toContain("The lead is 3 points, where a win gives 10. With the real rules it was 2 points, where a win gives 25.");
+  expect(wins).not.toContain("The lead is");
+  expect(seasonSay(s, realRules(2025))).not.toContain("The lead is");
 });

@@ -88,12 +88,14 @@ export function paceSay(p: Pace, last: Name): string {
 }
 
 /** Two laps started together: who is ahead at the end, and by how much along the way. `lost` is what the ghost has lost at evenly spaced places. */
+/** Seconds: between the ends of the sectors the gap comes from the cars' own speed, which is 0.03 to 0.05 s off. A smaller lead is not called one. */
+export const SURE = 0.05;
 export function ghostSay(you: string, ghost: string, lost: ArrayLike<number>): string {
   const n = lost.length, end = lost[n - 1];
   let most = 0, least = 0;
   for (let i = 0; i < n; i++) { if (lost[i] > lost[most]) most = i; if (lost[i] < lost[least]) least = i; }
   const first = Math.abs(end) < 0.0005 ? `${you} and the ghost of ${ghost} finish level.` : `${end > 0 ? you : ghost} finishes ${secs(end, 3)} ahead.`;
-  const other = end >= 0 ? least : most, was = lost[other], lead = Math.abs(was) >= 0.02 && Math.sign(was) !== Math.sign(end);
+  const other = end >= 0 ? least : most, was = lost[other], lead = Math.abs(was) >= SURE && Math.sign(was) !== Math.sign(end);
   return first + (lead ? ` ${end >= 0 ? ghost : you} was ahead by up to ${secs(was)}, ${Math.round((other / (n - 1)) * 100)}% of the way round.` : ` ${end >= 0 ? you : ghost} was never clearly behind.`);
 }
 
@@ -134,7 +136,7 @@ export function forecastSay(f: Forecast, code: string, lap: number, last: Name):
   if (!m) return `There is no forecast for ${last(code)} after lap ${lap}: ${f.first} clean laps on the same tyres are needed, and the last lap must be clean.`;
   const n = m.change.length, d = m.change[n - 1], [low, high] = f.range![n - 1], fuel = f.fuel! * n, tyres = d - fuel;
   const way = Math.abs(d) < 0.05 ? "about the same as now" : `about ${secs(d)} ${d > 0 ? "slower" : "faster"} than now`;
-  const split = tyres > 0.05 ? ` The tyres cost about ${secs(tyres)} of that time, and lighter fuel gives back about ${secs(fuel)}.` : "";
+  const split = tyres > 0.05 ? ` Lighter fuel usually gives about ${secs(fuel)} back here, so all the rest, the tyres above all, would cost about ${secs(tyres)}.` : "";
   return `After lap ${lap}, ${last(code)}'s ${kindWord(m.kind)} tyres are ${m.age} laps old. In ${n} laps, the lap time should be ${way} (8 of 10 times between ${signed(d + low)} and ${signed(d + high)} s).${split}`;
 }
 export function pitsSay(p: Pits, last: Name): string {

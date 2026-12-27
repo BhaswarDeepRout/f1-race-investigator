@@ -36,7 +36,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Racecraft;
       notes={<details>
         <summary>What counts as an overtake, and every driver as a table</summary>
         <div>
-          <p>An overtake: a car that began a lap behind another one on the same lap crosses the line in front of it, on a lap with a clear track. The race simulation uses the same rule. Two cars that swap places twice on one lap count as none.</p>
+          <p>An overtake: a car that began a lap behind another one on the same lap crosses the line in front of it, on a lap with a clear track, and neither of them made a pit stop. A pass of a car that was failing counts too: leaving those out was no better, judged by the speed that each car measured itself. Two cars that swap places twice on one lap count as none.</p>
           <p>Not counted here: {out.length ? out.map(([w, v]) => `${v} ${v === 1 ? "change" : "changes"} of order (${w})`).join(", ") : "nothing"}. A teammate who lost at least a second on the lap may have been asked to move over. A pass in the first corners after a safety car is missed when a yellow flag was shown later on that lap.</p>
           <p>The grid place is the FIA's own number, also when a place in front stayed empty. Places won at the start are counted only among the cars that got through lap 1.</p>
           <table>

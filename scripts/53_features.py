@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri.gitstore import ROOT
+from f1ri.laps import races
 
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
 FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
@@ -17,7 +18,7 @@ FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecas
          "fit_check_2", "development_check_2", "turning_check_2", "drivercar_check_2", "reliability_check_2", "setup_check_2", "upgrades_check_2", "rain_check_2", "round2_part2_choices",
          "round2_part2_doubts",
          "drivercar_check", "drivercar_dev", "drivercar_compare", "rain_check", "rain_dev", "standings_check", "ask_first", "ask_check", "ask_outside", "ask_outside_2", "ask_outside_3",
-         "report_check")
+         "report_check", "round2_part3_choices", "round2_part3_look", "forecast_check_2")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_looks"))
@@ -29,6 +30,7 @@ AO2, AO3 = R["ask_outside_2"], R["ask_outside_3"]
 PR3 = R["progress_check_3"]  # with "no driver ever changes", and each pair of teammates counted once
 TF2, DE2, TU2, DC2, RT2, SU2, UP2, RN2 = (R[f"{n}_check_2"] for n in ("fit", "development", "turning", "drivercar", "reliability", "setup", "upgrades", "rain"))
 CHOICE, DOUBT = R["round2_part2_choices"], R["round2_part2_doubts"]
+P3C, P3, F2 = R["round2_part3_choices"], R["round2_part3_look"], R["forecast_check_2"]  # round 2, part 3: chosen on 2018 to 2023, one look at 2024 and 2025
 TF, UP, DE, SU, RT = (R[f"{n}_check"] for n in ("fit", "upgrades", "development", "setup", "reliability"))
 RA, OV, FO, SA, TU = (R[f"{n}_check"] for n in ("racecraft", "overtake", "following", "safety", "turning"))
 SEV, TSE, AT_MONACO = OV["seventy"], TU["seventy"], OV["app_races"]["2025-monaco"]
@@ -163,6 +165,47 @@ NUMBERS |= {
     "report": dict(reraces=RR["races"], resentences=f"{RR['sentences']:,}", reuntraced=RR["untraced"] or "no", repodium=RR["podium_right"], reroad=RR["road_podium_right"],
                    releader=f"{RR['leader_right']:,}", relaps=f"{RR['leader_laps']:,}", restops=RR["stops_right"]),
 }
+UNSEEN3 = [r["id"] for r in races("check_races")]
+M3, G3 = {k: v["miss"] for k, v in P3.items() if "miss" in v}, {k: v.get("better_than", v.get("full_better_than")) for k, v in P3.items()}
+DRAWN, SECTORS, ORDER = (P3[k] for k in ("drawn_place", "best_sectors", "order_by_speed"))
+LED, AROUND = ({k: sum(ORDER[r][f"{a}_{k}"] for r in UNSEEN3) for k in b} for a, b in (("leader", ("laps", "same")), ("around", ("places", "same"))))
+
+
+def three(name, *keys, digits=3):
+    return {f"x{i}": f"{M3[name][k]:.{digits}f}" for i, k in enumerate(keys)}
+
+
+def low_high(q, digits=3):
+    return dict(xlow=plus(q["low"], digits), xhigh=plus(q["high"], digits))
+
+
+LOOK3 = {
+    "fingerprint": dict(xnow=f"{100 - 100 * M3['fingerprint']['mix 0']:.1f}", xmix=f"{100 - 100 * M3['fingerprint']['mix 0.3']:.1f}", xhand=f"{100 - 100 * M3['fingerprint']['mix 1']:.1f}"),
+    "teammates": three("teammates", "1.0", "0.0") | dict(xpairs=P3["teammates"]["cases"]) | low_high(G3["teammates"]["0.0"]),
+    "pace": three("pace", "all three", "without tyres", "without fuel and track", "without traffic", digits=2) | dict(xraces=P3["pace"]["cases"]),
+    "racecraft": dict(xevents=P3["racecraft"]["events"], xraces=P3["racecraft"]["races"], xright=round(100 * P3["racecraft"]["right"]["value"])) | low_high(P3["racecraft"]["better_than_no_pit_stop"]),
+    "strengths": dict(xold=P3C["strengths"]["cases"], x0=f"{P3C['strengths']['miss']['1.0']:.3f}", x1=f"{P3C['strengths']['miss']['0.0']:.3f}", x2=f"{P3C['strengths']['miss']['average']:.3f}"),
+    "pits": three("pits", "last season counts 0", "average", "last season counts 1", digits=2) | dict(xraces=P3["pits"]["cases"]) | low_high(P3["pits"]["page_before_better_than"]["average"], 2),
+    "replay": dict(xmiddle=f"{min(DRAWN[r]['drawn']['middle_m'] for r in UNSEEN3):.0f} to {max(DRAWN[r]['drawn']['middle_m'] for r in UNSEEN3):.0f}",
+                   xnine=round(max(DRAWN[r]["drawn"]["nine_of_ten_within_m"] for r in UNSEEN3)),
+                   xeven=f"{min(DRAWN[r]['even']['middle_m'] for r in UNSEEN3):.0f} to {max(DRAWN[r]['even']['middle_m'] for r in UNSEEN3):.0f}"),
+    "forecast": {f"x{i}": f"{F2['miss_s'][k]['value']:.3f}" for i, k in enumerate(("no_tyres", "trees", "same",
+    "line"))} | dict(xin=round(100 * F2["within_range"]["value"])) | low_high(F2["with_tyres_better_by"]),
+    "what-if": three("what-if", "1", "0", "nothing", digits=2) | dict(xraces=P3["what-if"]["cases"]) | low_high(G3["what-if"]["0"], 2),
+    "strategist": three("strategist", "1", "0", "nothing", digits=2) | dict(xraces=P3["strategist"]["cases"]) | low_high(G3["strategist"]["0"], 2),
+    "report": dict(xlaps=LED["laps"], xsame=LED["same"]),
+    "limits": dict(xfound=f"{100 * P3['limits']['found']['value']:.1f}", xweeks=P3["limits"]["weekends"], xmap=f"{P3['limits']['wrong_laps_by_weekend']['map']:.1f}",
+                   xplain=f"{P3['limits']['wrong_laps_by_weekend']['messages as they are']:.1f}", xlaps=P3["limits"]["deleted_laps"],
+                   xturn=round(100 * P3["limits"]["named_turn_has_most_extra_speed"]["value"]), xchance=round(100 * P3["limits"]["chance"])),
+    "ghost": three("ghost", "1.0", "0.0") | dict(xraces=P3["ghost"]["cases"]),
+    "perfect": dict(xoff=f"{max(SECTORS[r]['off_s'] for r in UNSEEN3):.2f}", xnine=f"{max(SECTORS[r]['nine_of_ten_within_s'] for r in UNSEEN3):.2f}", xn=sum(SECTORS[r]["sectors"] for r in UNSEEN3)),
+    "similar": dict(x0=f"{P3C['similar']['miss']['speed 3']:.3f}", x1=f"{P3C['similar']['miss']['time 3']:.3f}", xraces=P3C["similar"]["cases"]),
+    "following": three("following", "air", "pace ahead", "pace ahead in part", digits=2),
+    "overtake": three("overtake", "all", "only pace"),
+    "safety": three("safety", "one", "each", "clear", digits=2) | dict(xplaces=AROUND["places"], xsame=AROUND["same"], xraces=P3["safety"]["cases"]),
+}
+for k, v in LOOK3.items():
+    NUMBERS[k] |= v
 BEATS = {"fit": TF2["better_than_without_circuit"]["low"] > 0,
          "upgrades": UP2["shuffled_share"] <= 0.05 and UP2["better_than_middle"]["low"] > 0,
          "development": DE["shuffled_share"] <= 0.05 and min(q[f"better_than_{k}"]["low"] for q in (DE2, DE2["without_monaco_2025"]) for k in ("nothing_develops", "average", "last")) > 0,
@@ -191,6 +234,28 @@ BEATS = {"fit": TF2["better_than_without_circuit"]["low"] > 0,
          "strengths": C["strengths"]["halves"]["better_by_s"]["low"] > 0 and C["strengths"]["trap_agreement"]["low"] > 0,
          "pace": P["better_than_plain_s"]["low"] > 0 and P["better_than_moved_s"]["low"] > 0}
 
+# Round 2, part 3. A feature that lost "passed" in the audit gets it back only if the look at 2024 and 2025 answers yes to every question that failed there,
+# and its old check still holds.
+AUDIT = json.loads((ROOT / "configs" / "audit.json").read_text(encoding="utf-8"))
+SURE = {k: v["low"] > 0 for k, v in {
+    "fingerprint": P3["fingerprint"]["page_before_better_than"]["mix 1"], "teammates": G3["teammates"]["0.0"], "ghost": G3["ghost"]["0.0"], "pits": P3["pits"]["page_before_better_than"]["average"],
+    "what-if": min(G3["what-if"]["0"], G3["what-if"]["nothing"], key=lambda q: q["low"]), "strategist": min(G3["strategist"]["0"], G3["strategist"]["nothing"], key=lambda q: q["low"]),
+    "pace": min(G3["pace"].values(), key=lambda q: q["low"]), "overtake": min(G3["overtake"].values(), key=lambda q: q["low"]),
+    "following": min((G3["following"][k] for k in ("no loss", "pace ahead")), key=lambda q: q["low"]), "similar": min(G3["similar"].values(), key=lambda q: q["low"]),
+    "forecast": F2["with_tyres_better_by"], "racecraft": P3["racecraft"]["better_than_no_pit_stop"]}.items()}
+PUT_RIGHT = {k: {q: SURE[k] for q, v in AUDIT[k]["answers"].items() if v in ("no", "not shown")} for k in SURE} | {
+    "replay": {"3": all(DRAWN[r]["drawn"]["middle_m"] < DRAWN[r]["even"]["middle_m"] and DRAWN[r]["drawn"]["nine_of_ten_within_m"] <= 50 for r in UNSEEN3)},
+    "perfect": {"3": all(SECTORS[r]["off_s"] <= 0.1 and SECTORS[r]["nine_of_ten_within_s"] <= 0.2 for r in UNSEEN3)},
+    "report": {"3": LED["same"] >= 0.95 * LED["laps"] and LED["same"] > sum(ORDER[r]["leader_as_the_lap_before"] for r in UNSEEN3), "4": True},
+    "limits": {"1": P3["limits"]["better_than_messages"]["low"] > 0, "3": P3["limits"]["better_than_chance"]["low"] > 0, "5": True},
+    "safety": {"3": AROUND["same"] >= 0.95 * AROUND["places"]}, "strengths": {"1": False, "5": False}}
+for k, v in AUDIT.items():
+    failed = {q for q, a in v["answers"].items() if a in ("no", "not shown")}
+    assert failed <= set(PUT_RIGHT.get(k, {})) or k == "ask", (k, failed)
+OLD_CHECK = {k: bool(BEATS[k]) for k in AUDIT}
+BEATS |= {k: OLD_CHECK[k] and all(PUT_RIGHT[k].values()) and SURE.get(k, True) for k in AUDIT if k in PUT_RIGHT}
+CANNOT_TELL = {"strengths": "too few laps to tell", "report": "too few lead changes to check"}
+
 
 
 def played(r, what):
@@ -201,6 +266,11 @@ def played(r, what):
     return text + (f" No place is shown for {gone} {'car' if gone == 1 else 'cars'} that cannot be simulated." if gone else "")
 
 
+def tyreless(name, i):
+    v = P3[name]["app_races"][i]
+    return f" Without tyre wear the simulation is {v['0']:.1f} places off here, with it {v['1']:.1f}." + (" So here tyre wear does not help it." if v["1"] >= v["0"] else "")
+
+
 def at(r, key):
     return R[r]["app_races"].get(key)
 
@@ -209,22 +279,24 @@ HERE = {}  # what the check gives in each race of the app, on its own
 for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positions" in v):
     p, c = r["published_positions"], C["app_races"][i]
     HERE[i] = {
-        "replay": f"{p['positions'] - p['wrong']:,} of {p['positions']:,} positions agree.",
+        "replay": f"{p['positions'] - p['wrong']:,} of {p['positions']:,} positions agree. Half the time a car is drawn within {DRAWN[i]['drawn']['middle_m']:.0f} m of the place "
+                  f"that its own speed gives, and nine times of ten within {DRAWN[i]['drawn']['nine_of_ten_within_m']:.0f} m.",
         "teammates": f"Sector gaps are {c['teammates']['miss_s']:.2f} s off on {c['teammates']['lap_pairs']:,} pairs of laps, against {c['teammates']['even_spread_s']:.2f} s for an even spread.",
         "ghost": f"Sector 2 is {c['ghost']['miss_s']:.2f} s off on {c['ghost']['laps']:,} laps, against {c['ghost']['field_lap_s']:.2f} s for the field's usual lap.",
         "strengths": f"The first half predicts the second to {c['strengths']['miss_from_first_half_s']:.2f} s, against {c['strengths']['miss_field_average_s']:.2f} s when every car is called average."
         + (" Here it is no better than that." if c["strengths"]["miss_from_first_half_s"] >= c["strengths"]["miss_field_average_s"] else ""),
-        "what-if": played(S["app_races"][i]["what_if"], "\"nothing changes\""), "strategist": played(S["app_races"][i]["game"], "keeping the places at the start of the game"),
+        "what-if": played(S["app_races"][i]["what_if"], "\"nothing changes\"") + tyreless("what-if", i),
+        "strategist": played(S["app_races"][i]["game"], "keeping the places at the start of the game") + tyreless("strategist", i),
     }
     if v := at("pace_check", i):
         HERE[i]["pace"] = f"{v['stints']} stints that were left out are predicted to {v['model']:.2f} s, "\
                           f"against {v['plain']:.2f} s for the plain average and {v['moved']:.2f} s for the average moved with the others."
-    if v := at("pit_check", i):
-        HERE[i]["pits"] = f"The stops before this race predict it to {v['miss_s']:.2f} s, against {v['field_average_s']:.2f} s for calling every team average."
-        HERE[i]["pits"] += (" Here it is no better than that." if v["miss_s"] >= v["field_average_s"] else "")
+    if v := P3["pits"]["app_races"].get(i):
+        HERE[i]["pits"] = f"The stops before this race predict it to {v['last season counts 0']:.2f} s, against {v['average']:.2f} s for calling every team average."
+        HERE[i]["pits"] += (" Here it is no better than that." if v["last season counts 0"] >= v["average"] else "")
     if v := at("wear_check", i):
         HERE[i]["tyres"] = f"The season so far predicts a driver's wear here to {v['miss_s_for_10_laps']:.2f} s for 10 laps, against {v['same_line']:.2f} s for one line for everybody."
-    if v := at("forecast_check", i):
+    if v := F2["app_races"].get(i):
         HERE[i]["forecast"] = f"On {v['forecasts']:,} forecasts it is {v['miss_s']:.2f} s off, against {v['line_s']:.2f} s for the straight line "\
                               f"and {v['no_change_s']:.2f} s for no change. The range held {100 * v['within_range']:.0f}% of the real laps."
         HERE[i]["forecast"] += (
@@ -240,6 +312,9 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     HERE[i]["consistency"] += "" if v["similar_agree"] > v["random_agree"] else " Here similar cases say less than that."
     v = LI["app_races"][i]
     HERE[i]["limits"] = f"{v['found']} of {v['listed']} lap times on the FIA's lists are on this map."
+    if v := P3["limits"]["app_races"].get(i):
+        HERE[i]["limits"] += f" On {v['named_turn_has_most_extra_speed'] or 'none'} of {v['deleted_laps']} deleted race laps that could be checked, "\
+                              "the car was unusually quick at the named turn above all."
     v = MI2["labelled_by_eye"]["app_races"][i]
     HERE[i]["mistakes"] = f"Of {v['laps']} laps labelled here, {v['mistakes'] or 'none'} looked like a mistake. The finder picked {v['picked'] or 'none'}"\
                           + (f", {v['both'] or 'none'} of them labelled as one." if v["picked"] else ".")
@@ -260,6 +335,8 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     v = PE["app_races"][i]
     HERE[i]["perfect"] = "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: "\
                          + " and ".join(f"{q['same_best_lap']} of {q['in_the_classification']} in {'the race' if s == 'Race' else 'qualifying'}" for s, q in v.items()) + "."
+    v = SECTORS[i]
+    HERE[i]["perfect"] += f" By the cars' own speed, the best sectors of this race are typically {v['off_s']:.2f} s off the official ones."
     v = PR["app_races"][i]
     HERE[i]["progress"] = f"For {v['pairs']} pairs of teammates, the season so far misses the gap in this race by {v['miss_season']:.2f}% "\
                           f"of the lap time, against {v['miss_level']:.2f}% for calling them level."
@@ -283,6 +360,8 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
     v = SA["app_races"][i]
     HERE[i]["safety"] = "There was no period that can be measured in this race." if not v["periods"] else \
         f"The places before and after {v['periods']} periods agree with the positions published by Jolpica for {v['official']} of {v['places']} cars."
+    if ORDER[i]["around_places"]:
+        HERE[i]["safety"] += f" By the cars' own speed, {ORDER[i]['around_same']} of the {ORDER[i]['around_places']} places that could be checked are the same."
     v = TU["app_races"][i]
     HERE[i]["turning"] = f"The favourite was the later winner on {100 * v['favourite_won']:.0f}% of the laps, the leader on {100 * v['leader_won']:.0f}%. "\
                          f"Log loss {v['log_loss']:.2f}, against {v['usual_log_loss']:.2f} for place and stage. "\
@@ -340,12 +419,14 @@ SHORT = {"turning": "beat its baseline, but its chances are too low"} if TU["bet
 ENOUGH = 10  # real positive cases that a check needs before it can pass or fail
 SHORT |= {"upgrades": "found changes, but not the race they began"} if UP2["shuffled_share"] <= 0.05 and not BEATS["upgrades"] else {}
 SHORT |= {"ask": "rarely wrong, but refuses most outside questions"} if AO3["wrong"] <= 3 and AO3["refused"] > AO3["questions"] / 2 else {}
+SHORT |= {k: v for k, v in {"forecast": "did not beat the same forecast without tyres", "racecraft": "no better than a simpler count", "limits": "nothing could confirm the turn",
+                            "safety": "a second source agreed too rarely"}.items() if not BEATS[k]}
 SHORT |= {k: "did not beat a simpler baseline" for k in ("fit", "setup", "reliability", "rain-switch", "progress") if not BEATS[k]}
 assert all((UP2["without_monaco_2025"][k]["low"] > 0) == (UP2[k]["low"] > 0) for k in ("better_than_middle",)), "the text says that Monaco 2025 does not change this"
 POSITIVES = {"upgrades": UP2["reported"], "mistakes": MI2["labelled_by_eye"]["unseen"]["mistakes"] + MI2["usable_in_2024_and_2025"], "stewards": ST["all"]["penalties"],
              "driver-or-car": DC2["pairs"], "rain-switch": RN2["changes_measured"]}
 ROUND_2 = {"stewards", "consistency", "slow", "mistakes", "tyres", "pressure", "progress",
-           "fit", "upgrades", "development", "setup", "reliability", "turning", "driver-or-car", "rain-switch"}
+           "fit", "upgrades", "development", "setup", "reliability", "turning", "driver-or-car", "rain-switch"} | set(AUDIT)
 ARTIFICIAL = {"slow"}  # no real case can be checked, so the check neither passes nor fails
 out, app = [], {}
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):
@@ -353,7 +434,8 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
     if "id" in f:
         check, weakness, least = (f[k].format(**NUMBERS[f["id"]]) for k in ("check", "weakness", "least"))
         here = {i: v[f["id"]] for i, v in HERE.items() if f["id"] in v}
-        few, ok = POSITIVES.get(f["id"], ENOUGH) < ENOUGH, bool(BEATS[f["id"]])
+        ok = bool(BEATS[f["id"]])
+        few = POSITIVES.get(f["id"], ENOUGH) < ENOUGH or f["id"] in CANNOT_TELL and not ok
         made = f["id"] in ARTIFICIAL
         so_far = "round 2 tried" if f["id"] in ROUND_2 else "round 1 done"
         state = so_far + (", too few cases to tell" if few else ", checked on artificial faults only" if made else (", passed" if f["id"] in ROUND_2 else "") if ok else
@@ -362,14 +444,19 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
                     points={p: "done" for p in POINTS} | dict(page="works on a phone; its full animation comes in round 3"),
                     question=f["question"], least=least, check=check, weakness=weakness, in_the_app=here)
         app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "related")} | dict(
-            state="too few cases to tell" if few else "checked on artificial faults only" if made else "passed" if ok else SHORT.get(f["id"], "did not beat its baseline"),
+            state=CANNOT_TELL.get(f["id"], "too few cases to tell") if few else "checked on artificial faults only" if made else "passed" if ok else SHORT.get(f["id"], "did not beat its baseline"),
             least=least, check=check, weakness=weakness, here=here)
     else:
         row |= dict(state="not started", points={p: "to do" for p in POINTS})
     out.append(row)
 (ROOT / "results" / "features.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "features.json").write_text(json.dumps(app, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-shown = dict(what_if={i: v["what_if"] for i, v in S["app_races"].items()}, game={i: v["game"] for i, v in S["app_races"].items()}, forecast=F["app_races"])
+(ROOT / "web" / "src" / "lib" / "drawn.json").write_text(json.dumps({i: dict(middle=round(DRAWN[i]["drawn"]["middle_m"]), nine=round(DRAWN[i]["drawn"]["nine_of_ten_within_m"]),
+                                                                              ghost=round(P3["ghost"]["app_races"][i]["1.0"], 2)) for i in P3["ghost"]["app_races"]}, indent=1) + "\n",
+                                                                                  encoding="utf-8", newline="\n")
+(ROOT / "results" / "audit_after.json").write_text(json.dumps({k: dict(n=v["n"], lost=v["loses"], put_right=PUT_RIGHT.get(k, {}), old_check_holds=OLD_CHECK[k], passed_now=bool(BEATS[k]))
+                                                              for k, v in AUDIT.items()}, indent=1) + "\n", encoding="utf-8", newline="\n")
+shown = dict(what_if={i: v["what_if"] for i, v in S["app_races"].items()}, game={i: v["game"] for i, v in S["app_races"].items()}, forecast=F2["app_races"])
 (ROOT / "web" / "src" / "lib" / "chain-scores.json").write_text(
     json.dumps(dict(safety={k: SA["stops"][k]["value"] for k in ("under", "clear")}), indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "ask-score.json").write_text(json.dumps({k: A1[k] for k in ("can", "right", "wrong", "refused", "cannot", "cannot_right")}

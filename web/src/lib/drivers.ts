@@ -1,7 +1,7 @@
 /** The words of the five driver pages of batch 4. They describe results, never a person's character, and never call the fingerprint a driving style. */
 import type { Alike, Answer, Best, Change, Perfect, Pressure, PressureKind, Prints, Progress } from "./data";
 import { lapTime } from "./format";
-import { list, secs } from "./say";
+import { list, ordinal, secs } from "./say";
 
 type Name = (code: string) => string;
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -35,11 +35,14 @@ export function alikeSay(d: Alike, code: string, lap: number, last: Name): strin
 
 // --- Perfect lap ---
 export const gain = (b: Best) => Math.max(0, b.real - b.perfect);
-export function perfectSay(b: Best, session: keyof Perfect["sessions"], last: Name): string {
+export function perfectSay(b: Best, session: keyof Perfect["sessions"], last: Name, field: Best[] = []): string {
   const who = last(b.code), when = session === "Race" ? "in the race" : "in qualifying", g = gain(b);
   if (g < 0.0005) return `${who}'s best lap ${when} already had all three best sectors: ${lapTime(b.real)}. By this measure there was nothing left.`;
+  // Everyone's best sectors, not only this driver's: with those, some cars change places and most do not.
+  const place = (of: (x: Best) => number) => 1 + field.filter((x) => of(x) < of(b)).length, now = place((x) => x.real), then = place((x) => x.perfect);
+  const order = !field.length ? "" : now === then ? ` If everyone had put their best sectors together, ${who} would still be ${ordinal(now)}.` : ` If everyone had put their best sectors together, ${who} would be ${ordinal(then)} instead of ${ordinal(now)}.`;
   const own = b.laps.filter((n) => n === b.real_lap).length, laps = new Set(b.laps).size;
-  return `${who}'s three best sectors ${when} add up to ${lapTime(b.perfect)}, ${secs(g, 3)} quicker than the best real lap, ${lapTime(b.real)}. They come from ${laps} different laps${own ? `, and ${own === 1 ? "one sector is" : "two sectors are"} from that best real lap` : ""}. It is a best case, not a lap that was certainly possible.`;
+  return `${who}'s three best sectors ${when} add up to ${lapTime(b.perfect)}, ${secs(g, 3)} quicker than the best real lap, ${lapTime(b.real)}. They come from ${laps} different laps${own ? `, and ${own === 1 ? "one sector is" : "two sectors are"} from that best real lap` : ""}. It is a best case, not a lap that was certainly possible.${order}`;
 }
 
 // --- Driver progress ---
