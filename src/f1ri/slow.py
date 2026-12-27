@@ -25,10 +25,10 @@ def key_of(race: str) -> tuple[int, str]:
     return r["year"], t.event_key(r["year"], r["event"])
 
 
-def loss_table(race: pd.DataFrame, have: set | None = None) -> pd.DataFrame:
+def loss_table(race: pd.DataFrame, have: set | None = None, only: set | None = None) -> pd.DataFrame:
     """Every lap of a race with `good`, the lap numbers of the good laps, and `loss`, the seconds lost against them once the lap effect (fuel and track) is taken out.
 
-    With `have`, only laps with telemetry, given as (driver, lap), can be good laps.
+    With `have`, only laps with telemetry, given as (driver, lap), can be good laps. With `only`, just these drivers are worked out.
     """
     d = P.with_traffic(race).sort_values(["drv", "lap"]).reset_index(drop=True)
     f = P.fit(d)
@@ -40,7 +40,9 @@ def loss_table(race: pd.DataFrame, have: set | None = None) -> pd.DataFrame:
         n = len(f["tyres"])
         rate = dict(zip(f["tyres"], f["b"]["tyre"][n:]))
         d["wear_s"] = [rate.get(k, 0.0) * (a if np.isfinite(a) else 1) / 10 for k, a in zip(d.compound, d.life)]
-    for _, q in d.groupby("drv"):
+    for c, q in d.groupby("drv"):
+        if only is not None and c not in only:
+            continue
         clean = q[q.clean & (True if have is None else pd.Series([(r.drv, int(r.lap)) in have for r in q.itertuples()], index=q.index))]
         for i in q.index:
             r = q.loc[i]
@@ -86,13 +88,13 @@ def seconds(speed: np.ndarray, lap_time: float, step: float) -> np.ndarray:
 class Full:
     """All laps of one race as 8 m points. `row[(drv, lap)]` gives the place in `points`."""
 
-    def __init__(self, race: str):
-        z = np.load(FULL / f"{race}.npz")
+    def __init__(self, race: str, file=None, key: tuple[int, str] | None = None):
+        z = np.load(file or FULL / f"{race}.npz")
         self.id, self.points, self.length, self.turning = race, z["points"], float(z["length"]), z["turning"]
         self.corners = [dict(name=str(n), at=float(a)) for n, a in zip(z["names"], z["corners"])]
         self.row = {(str(a), int(b)): i for i, (a, b) in enumerate(zip(z["driver"], z["lap"]))}
         self.step = self.length / self.points.shape[1]
-        y, e = key_of(race)
+        y, e = key or key_of(race)
         laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
         self.table = loss_table(laps[(laps.year == y) & (laps.event == e) & (laps.session == "Race")])
         self.year, self.event = y, e
