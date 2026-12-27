@@ -5,14 +5,23 @@
  "refused": 5,
  "cannot": 15,
  "cannot_right": 15,
- "kinds": 41,
+ "kinds": 53,
  "now_right": 45,
  "now_wrong": 0,
- "outside": {
-  "questions": 60,
-  "answered": 11,
-  "wrong": 19,
-  "unclear": 2,
-  "refused": 28
- }
+ "outside": [
+  {
+   "questions": 60,
+   "answered": 11,
+   "wrong": 19,
+   "unclear": 2,
+   "refused": 28
+  },
+  {
+   "questions": 60,
+   "answered": 12,
+   "wrong": 1,
+   "unclear": 1,
+   "refused": 46
+  }
+ ]
 }

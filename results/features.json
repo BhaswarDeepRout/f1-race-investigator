@@ -488,8 +488,8 @@
   "name": "Ask about a race",
   "group": "Races",
   "starts_with": "Matching in the browser",
-  "checked_against": "60 own and 60 outside questions",
-  "state": "round 1 done, passed its own questions, failed outside ones",
+  "checked_against": "60 own and two sets of 60 outside questions",
+  "state": "round 1 done, rarely wrong, but refuses most outside questions",
   "passed_its_check": false,
   "points": {
    "question": "done",
@@ -501,9 +501,9 @@
    "tests": "done"
   },
   "question": "What do the pages say about this?",
-  "least": "A question about one of the three races, with words that the page knows. It has 41 kinds of answers. If a word is left over that carries meaning, it says \"I cannot answer that\".",
-  "check": "The AI assistant wrote 60 questions with their answers before the matching was built, and the same assistant then built the matching. On the first run, 39 of the 45 questions with an answer were answered right, 1 wrong, and 5 got \"I cannot answer that\". Of the 15 questions without an answer, 15 were refused and none got a wrong answer. Picking the page whose name and question share most words finds the right page for 12 of 45, and never refuses a question that shares a word. Then another AI assistant wrote 60 questions after reading the matching, some of them to find weak spots: 19 got an answer to another question than the one asked, 11 were answered, 2 were unclear and 28 were refused. That is a fail. Since then a question is refused if a word that carries meaning is left over. New outside questions have not been asked yet.",
-  "weakness": "It matches words and does not understand language. Visitors ask in ways that nobody thought of, and it refuses many questions that the pages could answer.",
+  "least": "A question about one of the three races, with words that the page knows. It has 53 kinds of answers. If a word is left over that carries meaning, it says that it can't answer, and suggests three questions that it can.",
+  "check": "The AI assistant wrote 60 questions with their answers before the matching was built, and the same assistant then built the matching. On the first run, 39 of the 45 questions with an answer were answered right, 1 wrong, and 5 were refused. Of the 15 questions without an answer, 15 were refused and none got a wrong answer. Picking the page whose name and question share most words finds the right page for 12 of 45, and never refuses a question that shares a word. Then another AI assistant wrote 60 questions after reading the matching, some of them to find weak spots: 19 got an answer to another question than the one asked, 11 were answered, 2 were unclear and 28 were refused. That was a fail. Since then a question is refused if a word that carries meaning is left over. A second set of 60 outside questions, written without looking at the new matching, gave 12 right, 1 wrong, 1 unclear and 46 refused. So it is rarely wrong, but it refuses most outside questions, and that is not a pass either. More kinds of answers and suggestions were added after that. Both sets are practice questions now, and a third one has not been asked yet.",
+  "weakness": "It matches words and does not understand language. Visitors ask in ways that nobody thought of, and it refuses many questions that the pages could answer. Then it suggests the closest questions that it knows.",
   "in_the_app": {
    "2024-sao-paulo": "Of 15 test questions about this race, the first run answered 12 right and none wrong. The outside questions were not counted by race.",
    "2025-abu-dhabi": "Of 17 test questions about this race, the first run answered 15 right and 1 wrong. The outside questions were not counted by race.",

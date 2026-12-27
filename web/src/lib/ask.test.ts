@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { answer, ASK_RACES, files, mistakes, setRosters, understand, type Kind, type Plan, type ReportFile } from "./ask";
+import { answer, ASK_RACES, files, instead, mistakes, setRosters, understand, type Kind, type Plan, type ReportFile } from "./ask";
 
 const read = (p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8"));
 const SP = "2024-sao-paulo", MO = "2025-monaco", AD = "2025-abu-dhabi";
@@ -28,6 +28,11 @@ const SAID: [string, string, Kind, string, string | null][] = [
   ["Points for Hadjar in Monaco", AD, "points", MO, "HAD"], ["How many points did Ferrari get in Monaco?", AD, "points", MO, "Ferrari"], ["How many races did Piastri win this season?", AD, "wins", AD, "PIA"], ["Who has the most victories in 2024?", AD, "wins", SP, null], ["Williams wins in 2025", MO, "wins", MO, "Williams"],
   ["best lap of alonso", MO, "own-lap", MO, "ALO"], ["What was the longest pit stop in Brazil?", AD, "slowest-stop", SP, null], ["Who was passed most often?", SP, "overtaken", SP, null], ["number of overtakes in monaco", AD, "all-passes", MO, null], ["constructors standings 2024", AD, "teams", SP, null],
   ["Where did Williams finish in the championship?", AD, "teams", AD, "Williams"], ["Who gained most on the first lap?", AD, "start", AD, null], ["Did Albon finish before Sainz?", AD, "order", AD, "ALB"], ["Where did the Alpines finish?", MO, "team-place", MO, "Alpine"], ["Hamilton Ferrari result", MO, "place", MO, "HAM"],
+  // answers added after the second set of outside questions
+  ["Where did Gasly start and finish in Brazil?", AD, "journey", SP, "GAS"], ["Who overtook Hadjar?", AD, "passed-by", AD, "HAD"], ["Which drivers did Stroll pass in Monaco?", AD, "passed-who", MO, "STR"], ["Who did Norris overtake?", AD, "passed-who", AD, "NOR"], ["Who was Hadjar overtaken by?", AD, "passed-by", AD, "HAD"],
+  ["When was the final stop of Leclerc?", MO, "last-stop", MO, "LEC"], ["Which compound did Tsunoda end the race on?", MO, "last-tyre", MO, "TSU"], ["Which drivers made two pit stops?", AD, "stop-count", AD, null], ["Who pitted last in Monaco?", AD, "last-pitter", MO, null], ["Who ran the soft tyre?", MO, "users", MO, null],
+  ["Which driver dropped the most positions?", MO, "lost", MO, null], ["How many podiums did Norris get?", AD, "podiums", AD, "NOR"], ["Most podiums in 2024?", AD, "podiums", SP, null], ["Who scored the most points in Monaco?", AD, "most-points", MO, null], ["Who was in front after the red flag?", SP, "after-flag", SP, null],
+  ["Did Colapinto get lap times deleted for track limits?", AD, "limits", AD, "COL"], ["russell", MO, "place", MO, "RUS"], ["Tell me about Ocon", SP, "place", SP, "OCO"], ["Ferrari", MO, "team-place", MO, "Ferrari"],
   // small spelling mistakes
   ["versatppen result", AD, "place", AD, "VER"], ["who won in monacco", AD, "winner", MO, null], ["overtaks of stroll", AD, "passes", AD, "STR"], ["pit stops of picastri", AD, "stops", AD, "PIA"], ["turning piont", MO, "turning", MO, null],
 ];
@@ -36,10 +41,13 @@ const REFUSED: [string, string][] = [
   ["What is the salary of Hamilton?", AD], ["Where did Ocon finish at Monaco 2021?", AD], ["Where did Bottas finish?", AD], ["Lewis Verstappen position", AD], ["Lando Leclerc result", MO], ["hello", AD], ["", AD], ["who is george clooney", MO], ["Why did Alonso stop?", MO],
   ["How tall is Tsunoda?", AD], ["What is the population of Monaco?", MO], ["When did they pit?", AD], ["Who won the football match?", AD], ["qualcosa", AD], ["Compare Norris and Verstappen", AD], ["How much did the car cost?", AD], ["Who is married to Leclerc?", MO],
   // a word that carries meaning is left over, so the answer would be to another question
-  ["Who nearly won?", AD], ["Who finished behind Hamilton?", AD], ["Who did Norris overtake?", AD], ["When did Norris overtake?", AD], ["Who won the second stint?", AD], ["Who had the second fastest lap?", AD], ["What was the slowest lap?", AD], ["When did Hamilton finish?", AD],
-  ["How many podiums did Norris get?", AD], ["Where was Hamilton on lap 10?", AD], ["Where did Hamilton finish in qualifying?", AD], ["Who led the championship?", AD], ["Who made the fewest overtakes?", AD], ["Who had the worst start?", AD], ["Who won the sprint?", SP], ["Who was unlucky with the safety car?", SP],
+  ["Who nearly won?", AD], ["Who finished behind Hamilton?", AD], ["When did Norris overtake?", AD], ["Who won the second stint?", AD], ["Who had the second fastest lap?", AD], ["What was the slowest lap?", AD], ["When did Hamilton finish?", AD],
+  ["Where was Hamilton on lap 10?", AD], ["Where did Hamilton finish in qualifying?", AD], ["Who led the championship?", AD], ["Who made the fewest overtakes?", AD], ["Who had the worst start?", AD], ["Who won the sprint?", SP], ["Who was unlucky with the safety car?", SP],
   ["Who caused the red flag?", SP], ["Who was leading when the red flag came out?", SP], ["Who won the championship in Brazil?", AD], ["Who won Monaco and Abu Dhabi?", AD], ["Who won in 2025?", AD], ["What was Norris's first stop?", MO], ["Who made the first pit stop?", MO], ["Is Ferrari faster than McLaren?", MO],
   ["Was Ferrari faster in Monaco?", AD], ["Did Norris break the lap record?", MO], ["Hamilton McLaren result", MO], ["When did Norris lose the lead?", MO], ["Who won with the most laps led?", MO], ["top 5", MO], ["How much is the car?", MO], ["Which race did Norris win?", AD], ["Who are the Ferrari drivers?", AD],
+  // words that turn one of the new answers into another question
+  ["Who lost the most places at the start?", AD], ["Who passed Hamilton on lap 5?", AD], ["Who did Hamilton pass on the last lap?", AD], ["What tyre did Norris end the first stint on?", AD], ["Who led after the first red flag?", SP], ["Who used soft tyres at the end?", MO], ["Who used soft and hard tyres?", MO],
+  ["How many drivers did not make two stops?", MO], ["Who made the last two stops?", MO], ["How many podiums did Norris get before Monaco?", AD], ["What position did Norris start and end lap 1?", AD],
   ["Who won the last race?", AD], ["Did Norris win by much?", MO], ["How many Ferraris finished?", MO], ["Did Norris get a point for the fastest lap?", SP], ["Who won after the safety car?", SP], ["Who won on hard tyres?", AD], ["Did Norris win from pole?", MO], ["Which team won the race?", AD], ["Who did not start?", SP],
 ];
 
@@ -50,15 +58,54 @@ describe("ask about a race", () => {
   it.each(REFUSED)("cannot answer: %s", (q, open) => {
     const a = understand(q, open);
     expect(a.kind).toBeNull();
-    expect((a as { why: string }).why).toMatch(/\.$/);
+    expect((a as { why: string }).why).toMatch(/[.?]$/);
+    // the way a person would say it
+    expect((a as { why: string }).why).not.toMatch(/do not|cannot|did not|does not|means here|no answer that fits/);
+    // and three questions that do have an answer, about the same driver, team and race
+    const near = instead(q, open), plans = near.map((x) => understand(x, open));
+    expect(new Set(near).size).toBe(3);
+    for (const p of plans) { expect(p.kind).not.toBeNull(); expect(say(p as Plan).say).toMatch(/[.!]$/); }
+  });
+  it("suggests questions about the same driver, team and race", () => {
+    const at = (q: string, open: string) => instead(q, open).map((x) => understand(x, open) as Plan);
+    for (const [q, open, race, who] of [["Did Norris get a penalty?", AD, AD, "NOR"], ["what happened to alonso", MO, MO, "ALO"], ["Which engine did Russell have in Brazil?", AD, SP, "RUS"], ["Was Ferrari angry in Monaco?", AD, MO, "Ferrari"]]) for (const p of at(q, open)) expect(p).toMatchObject({ race, who });
+    expect(instead("Did Norris get a penalty?", AD)[0]).toBe("Did Norris exceed track limits?");
+    expect(instead("Verstappen vs Norris", AD)[0]).toBe("Did Verstappen finish ahead of Norris?");
+    expect(instead("What was the temperature?", AD)[0]).toBe("Did it rain?");
+    expect((understand("Did Norris get a penalty?", AD) as { why: string }).why).toBe("I can't tell you about penalties yet.");
+  });
+  it("every question it can suggest has an answer, in every race", () => {
+    const src = readFileSync("src/lib/ask.ts", "utf8"), all = [...src.matchAll(/\["([^"]+\?)", "/g)].map((m) => m[1]);
+    expect(all.length).toBeGreaterThan(45);
+    for (const race of Object.keys(ASK_RACES)) for (const q of all) {
+      const p = understand(q.replace("{d}", race === SP ? "Gasly" : "Hadjar").replace("{t}", "Ferrari"), race);
+      expect(p.kind, `${race} ${q}`).not.toBeNull();
+      expect(say(p as Plan).say).toMatch(/[.!]$/);
+    }
+  });
+  it("reports no start, stop or lap for a driver who did not start", () => {
+    const ask = (q: string) => say(understand(q, SP) as Plan).say;
+    for (const q of ["Did Stroll start the race?", "Where did Albon start?", "When did Stroll pit?", "How many places did Albon gain?", "How many laps did Stroll lead?", "Where did Stroll start and finish?", "Who passed Albon?", "Best lap of Stroll"]) {
+      expect(ask(q)).toMatch(/^(Stroll|Albon) did not start in São Paulo 2024 \(.+\), so there is (no start|nothing) to report\.$/);
+    }
+    expect(ask("Who started tenth?")).toBe("Nobody started 10th in São Paulo 2024. That place belonged to Stroll, who did not start (accident).");
+    expect(ask("stroll result")).toBe("Stroll did not start (accident) in São Paulo 2024.");
+  });
+  it("answers the questions of the second outside set that the results can answer", () => {
+    const ask = (q: string, open: string) => { const p = understand(q, open); return p.kind ? say(p).say : `refused: ${p.why}`; };
+    for (const [q, open, holds] of [["who was on pole for this one", SP, "Norris started 1st"], ["What position did Max start in and where did he end up?", SP, "Verstappen started 17th and finished 1st"], ["Who passed Hamilton?", AD, "Nobody overtook Hamilton"],
+      ["Were there any overtakes at all?", MO, "Russell passed Albon on lap 48 and Stroll passed Hülkenberg on lap 76"], ["Who led after the red flag?", SP, "Ocon was in the lead at the end of lap 33"], ["Which lap did Norris make his last stop?", AD, "on lap 40"],
+      ["What tyre did Verstappen finish on?", AD, "hard tyres"], ["Who did three stops?", MO, "Russell and Bortoleto made 3 pit stops"], ["Who was the last driver to pit?", MO, "Verstappen made the last pit stop in Monaco 2025, on lap 77"], ["which drivers used the full wet tyres", SP, "Tsunoda, Lawson, Pérez, Zhou and Hülkenberg"],
+      ["Who lost the most places?", AD, "Hadjar lost the most places in Abu Dhabi 2025: 8"], ["How many positions did Russell lose on lap 1?", SP, "Russell started 2nd and ended lap 1 1st"], ["How many podiums did Piastri get in 2025?", AD, "Piastri took 16 podiums in 2025"],
+      ["Who got the most points in Abu Dhabi?", AD, "Verstappen scored the most points in Abu Dhabi 2025: 25"], ["Did Verstappen exceed track limits?", AD, "Verstappen had 2 lap times deleted"], ["Who did Russell overtake?", MO, "Albon on lap 48"], ["gasly", SP, "Gasly finished 3rd"]]) expect(ask(q, open)).toContain(holds);
   });
   it("answers every kind for every race, driver and team in whole sentences", () => {
     let n = 0;
     for (const race of Object.keys(ASK_RACES)) {
       const home = read("home.json").find((r: { id: string }) => r.id === race), report = read(`races/${race}-report.json`) as ReportFile, people = Object.keys(home.teams), teams = [...new Set(Object.values(home.teams))] as string[];
-      const plans: Plan[] = [...(["winner", "podium", "grid", "retired", "fastest", "laps", "crew", "pace", "luck", "flags", "passes", "turning", "limits", "mistakes", "weather", "standings", "switch", "split", "last", "gained", "led", "lead", "teams", "wins", "slowest-stop", "overtaken", "all-passes", "start"] as Kind[]).map((kind) => ({ kind, race, who: null })),
-        ...(["place", "grid", "stops", "luck", "passes", "mistakes", "perfect", "standings", "split", "gained", "led", "lead", "points", "wins", "own-lap", "start"] as Kind[]).flatMap((kind) => people.map((who) => ({ kind, race, who }))), ...(["change", "strengths", "reliability", "mates", "teams", "points", "wins", "team-place"] as Kind[]).flatMap((kind) => teams.map((who) => ({ kind, race, who }))),
-        ...(["finisher", "grid", "leader", "standings", "teams"] as Kind[]).flatMap((kind) => [1, 2, 9, 20, 77].map((n) => ({ kind, race, who: null, n }))), ...people.map((who, i) => ({ kind: "order" as Kind, race, who, also: people[(i + 7) % people.length] }))];
+      const plans: Plan[] = [...(["winner", "podium", "grid", "retired", "fastest", "laps", "crew", "pace", "luck", "flags", "passes", "turning", "limits", "mistakes", "weather", "standings", "switch", "split", "last", "gained", "led", "lead", "teams", "wins", "slowest-stop", "overtaken", "all-passes", "start", "last-pitter", "lost", "podiums", "most-points", "after-flag"] as Kind[]).map((kind) => ({ kind, race, who: null })),
+        ...(["place", "grid", "stops", "luck", "passes", "mistakes", "perfect", "standings", "split", "gained", "led", "lead", "points", "wins", "own-lap", "start", "journey", "passed-by", "passed-who", "last-stop", "last-tyre", "limits", "podiums"] as Kind[]).flatMap((kind) => people.map((who) => ({ kind, race, who }))), ...(["change", "strengths", "reliability", "mates", "teams", "points", "wins", "team-place", "podiums"] as Kind[]).flatMap((kind) => teams.map((who) => ({ kind, race, who }))),
+        ...(["S", "M", "H", "I", "W"] as const).map((tyre) => ({ kind: "users" as Kind, race, who: null, tyre })), ...(["finisher", "grid", "leader", "standings", "teams", "stop-count"] as Kind[]).flatMap((kind) => [1, 2, 9, 20, 77].map((n) => ({ kind, race, who: null, n }))), ...people.map((who, i) => ({ kind: "order" as Kind, race, who, also: people[(i + 7) % people.length] }))];
       for (const p of plans) {
         const a = answer(p, report, files(p).length ? read(files(p)[0]) : null);
         expect(a.say, JSON.stringify(p)).toMatch(/^[A-Z0-9ÉÜ].*[.!]$/s);

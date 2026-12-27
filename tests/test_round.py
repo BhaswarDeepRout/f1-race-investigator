@@ -159,11 +159,13 @@ def test_the_first_score_is_kept_and_its_questions_are_the_committed_ones():
 
 
 def test_own_questions_alone_are_not_a_pass():
-    outside, page = read(RESULTS / "ask_outside.json"), read(ROOT / "web" / "src" / "lib" / "ask-score.json")["outside"]
-    assert outside["answered"] + outside["wrong"] + outside["unclear"] + outside["refused"] == outside["questions"] == 60
-    assert all(outside[k] == v for k, v in page.items())
+    tests, page = [read(RESULTS / f"{n}.json") for n in ("ask_outside", "ask_outside_2")], read(ROOT / "web" / "src" / "lib" / "ask-score.json")["outside"]
+    for outside, shown in zip(tests, page, strict=True):
+        assert outside["answered"] + outside["wrong"] + outside["unclear"] + outside["refused"] == outside["questions"] == 60
+        assert all(outside[k] == v for k, v in shown.items())
     row = next(f for f in read(RESULTS / "features.json") if f["n"] == 19)
-    assert outside["wrong"] > 3 and row["passed_its_check"] is False and row["state"].endswith("passed its own questions, failed outside ones")
+    assert tests[0]["wrong"] > 3 >= tests[1]["wrong"] and tests[1]["refused"] > 30
+    assert row["passed_its_check"] is False and row["state"].endswith("rarely wrong, but refuses most outside questions")
 
 
 # --- Race report ---

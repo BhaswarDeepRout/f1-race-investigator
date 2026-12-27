@@ -9,7 +9,7 @@
  "cannot_wrong": 0,
  "baseline_right": 12,
  "baseline_cannot_right": 2,
- "kinds": 41,
+ "kinds": 53,
  "app": {
   "2024-sao-paulo": {
    "questions": 15,
@@ -584,7 +584,7 @@
     "race": "2024-sao-paulo",
     "who": "VER",
     "page": "mistakes",
-    "say": "Verstappen has 3 possible mistakes in São Paulo 2024. Lap 29, turn 14: possible lock-up, or too fast into the corner. Verstappen lost 2.13 s around this corner, more than anywhere else on the lap. At its slowest, the car was 79 km/h slower than usual there. The data cannot see a locked wheel."
+    "say": "No lap of Verstappen stands out as a possible mistake in São Paulo 2024."
    },
    "baseline": false
   },
@@ -663,7 +663,7 @@
    "can": false,
    "race": "2025-abu-dhabi",
    "result": "right",
-   "got": "I only know what has happened in the three races of this app, not what will happen.",
+   "got": "I can't look ahead. I only know what happened in the three races of this app.",
    "baseline": false
   },
   {
@@ -671,7 +671,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I only know what has happened in the three races of this app, not what will happen.",
+   "got": "I can't look ahead. I only know what happened in the three races of this app.",
    "baseline": false
   },
   {
@@ -679,7 +679,7 @@
    "can": false,
    "race": "2025-abu-dhabi",
    "result": "right",
-   "got": "Schumacher did not race in this one.",
+   "got": "Schumacher didn't race in this one.",
    "baseline": false
   },
   {
@@ -687,7 +687,7 @@
    "can": false,
    "race": "2024-sao-paulo",
    "result": "right",
-   "got": "This app has no page about that race. I only know São Paulo 2024, Monaco 2025 and Abu Dhabi 2025.",
+   "got": "I don't have that race. I only know São Paulo 2024, Monaco 2025 and Abu Dhabi 2025.",
    "baseline": false
   },
   {
@@ -695,7 +695,7 @@
    "can": false,
    "race": "2025-abu-dhabi",
    "result": "right",
-   "got": "That is a matter of opinion. I only answer from measured results.",
+   "got": "That's a matter of opinion, and I only have measured results.",
    "baseline": false
   },
   {
@@ -703,7 +703,7 @@
    "can": false,
    "race": "2025-abu-dhabi",
    "result": "right",
-   "got": "That is a matter of opinion. I only answer from measured results.",
+   "got": "That's a matter of opinion, and I only have measured results.",
    "baseline": false
   },
   {
@@ -711,7 +711,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I do not know what \"say\" means here, so I do not guess.",
+   "got": "I don't have the team radio or any interviews.",
    "baseline": false
   },
   {
@@ -719,7 +719,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I have no answer that fits the word \"much\" here, so I do not guess.",
+   "got": "Sorry, I can't answer that one yet.",
    "baseline": false
   },
   {
@@ -727,7 +727,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "Pérez did not race in this one.",
+   "got": "Pérez didn't race in this one.",
    "baseline": false
   },
   {
@@ -743,7 +743,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I do not know what \"old\" means here, so I do not guess.",
+   "got": "I only know about the racing, not about people's lives or money.",
    "baseline": false
   },
   {
@@ -751,7 +751,7 @@
    "can": false,
    "race": "2024-sao-paulo",
    "result": "right",
-   "got": "I do not know what \"capital\" means here, so I do not guess.",
+   "got": "Sorry, I can't answer that yet. I got stuck on the word \"capital\".",
    "baseline": false
   },
   {
@@ -759,7 +759,7 @@
    "can": false,
    "race": "2025-monaco",
    "result": "right",
-   "got": "I can say what happened, but not why. The data does not hold anyone's reasons.",
+   "got": "I can tell you what happened, but not why. The data doesn't hold anyone's reasons.",
    "baseline": false
   },
   {
@@ -767,7 +767,7 @@
    "can": false,
    "race": "2025-abu-dhabi",
    "result": "right",
-   "got": "I know no driver with that name.",
+   "got": "I don't know a driver with that name.",
    "baseline": true
   },
   {
@@ -775,7 +775,7 @@
    "can": false,
    "race": "2025-abu-dhabi",
    "result": "right",
-   "got": "I do not know what \"asdf\" means here, so I do not guess.",
+   "got": "Sorry, I can't answer that yet. I got stuck on the word \"asdf\".",
    "baseline": true
   }
  ]
