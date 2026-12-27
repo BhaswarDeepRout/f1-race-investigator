@@ -17,7 +17,7 @@ const TRY: Record<string, string[]> = {
   "2025-abu-dhabi": ["Who had the best race pace?", "Russell tyres", "Is it the driver or the car with Verstappen?", "Points for Verstappen", "Why was Norris slow?"],
   "2025-monaco": ["Who was on pole?", "What laps did Hadjar stop on?", "How many times did the lead change?", "Ideal lap of Norris", "Who is the best driver?"],
 };
-const [first, second] = scores.outside;
+const latest = scores.outside.at(-1)!, NTH = ["First", "Second", "Third", "Fourth"];
 type Reply = { q: string; race: string; plan: Plan | null; why?: string; near?: string[]; said?: Answer };
 export default function AskRace({ race }: { race: string | null }) {
   const shown = useShown(race), homes = useData<HomeRace[]>("home.json");
@@ -52,20 +52,21 @@ function Page({ race, homes }: Shown & { homes: HomeRace[] }) {
   }, [reply, motion]);
   useEffect(() => () => { turn.current++; }, []);
   const page = reply?.said && nameOfPage(reply.said.page), passed = page?.state === "passed", where = (id: string) => RACES.find(([r]) => r === id)![1];
+  const examples = <div className={reply ? "tries instead" : "tries first"} role="group" aria-label="Examples">{TRY[race.id].map((q) => <button key={q} onClick={(e) => { type(q); void ask(q, e.currentTarget.getBoundingClientRect()); }}>{q}</button>)}</div>;
   return (
     <Feature id="ask" race={race.id} title={TITLE} say="Ask in your own words, in English. The answer comes from the saved results of one of the pages, and links to it. No question leaves your browser."
-      facts={[{ value: `${second.wrong} of ${second.questions}`, label: `Outside questions that got a wrong answer in the second test. In the first it was ${first.wrong} of ${first.questions}` }, { value: `${second.refused} of ${second.questions}`, label: "Outside questions that were refused in the second test" }, { value: `${second.answered} of ${second.questions}`, label: "Outside questions answered right in the second test" }]}
+      facts={[{ value: `${latest.answered} of ${latest.questions}`, label: "Outside questions answered right in the last test" }, { value: `${latest.wrong} of ${latest.questions}`, label: `Wrong answers in the last test. In the first there were ${scores.outside[0].wrong}` }, { value: `${latest.refused} of ${latest.questions}`, label: `Refused in the last test. ${latest.no_answer} of them have no answer in our data` }]}
       notes={<details>
-        <summary>How a question is matched, and both tests with outside questions</summary>
+        <summary>How a question is matched, and the three tests with outside questions</summary>
         <div>
           <p>The page looks for a race, names of drivers and teams, and words that belong to one of {scores.kinds} kinds of answers. Small spelling mistakes are allowed. Each kind of answer has a list of the words it uses. If any other word is left over, except plain grammar such as "the" or "in", the page refuses, because a wrong answer is worse than none. There is no language model and no service behind it.</p>
           <p>The AI assistant that built this page wrote {scores.can + scores.cannot} test questions with their answers before building the matching. On those it did well. That proves little, because the questions were close to what it understands.</p>
           <table>
             <thead><tr><th scope="col">Questions from outside</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">Unclear</th><th scope="col">Refused</th></tr></thead>
-            <tbody>{scores.outside.map((t, i) => <tr key={i}><th scope="row">{i ? "Second" : "First"} test, {t.questions} questions</th><td>{t.answered}</td><td>{t.wrong}</td><td>{t.unclear}</td><td>{t.refused}</td></tr>)}</tbody>
+            <tbody>{scores.outside.map((t, i) => <tr key={i}><th scope="row">{NTH[i]} test, {t.questions} questions</th><td>{t.answered}</td><td>{t.wrong}</td><td>{t.unclear}</td><td>{t.refused}</td></tr>)}</tbody>
           </table>
-          <p>Another assistant wrote both sets. For the first one it had read the matching and looked for weak spots. The strict rule came after it. The second set was written without looking at the new matching: wrong answers became rare, but most questions were refused. So the check does not count as passed.</p>
-          <p>After the second test we fixed its wrong answer, added more kinds of answers, and let the page suggest questions when it refuses. Both sets are practice questions now. Only new ones can show whether it is better.</p>
+          <p>Another assistant wrote all three sets. For the first one it had read the matching and looked for weak spots. The strict rule came after it. The other two were written without looking at the matching. In the third test no answer was wrong, but only {latest.answered} of the {latest.questions - latest.no_answer} questions that have an answer in our data got one. That is less than half, so the check does not count as passed.</p>
+          <p>After each test we added kinds of answers for the questions that were refused. So all three sets are practice questions now, and only new ones can show whether the page is better.</p>
         </div>
       </details>}>
       <div className="chase ask">
@@ -73,17 +74,17 @@ function Page({ race, homes }: Shown & { homes: HomeRace[] }) {
           <label><span className="hide">Your question about {where(race.id)}</span><input ref={box} value={text} onChange={(e) => type(e.target.value)} placeholder="Type a question" maxLength={160} autoComplete="off" enterKeyHint="search" /></label>
           <button className="b" type="submit">Ask</button>
         </form>
-        <div className="tries" role="group" aria-label="Examples">{TRY[race.id].map((q) => <button key={q} onClick={(e) => { type(q); void ask(q, e.currentTarget.getBoundingClientRect()); }}>{q}</button>)}</div>
         <div className="diagnose">
           <div className={reply && !reply.said ? "reply no" : "reply"} aria-live="polite" aria-busy={busy}>
             {reply ? <>
               <h2 ref={title}>{reply.q}</h2>
               {reply.said ? <><p className="answer">{reply.said.say}</p>
                 <p className="cap source">From the page <b>{page!.name}</b>, {where(reply.race)}. Its check: <b className={passed ? "" : "bad"}>{page!.state}</b>.</p>
-                <div className="cta"><a className="b dark" href={featureLink(reply.said.page, reply.race, reply.said.query)}>Open {page!.name}</a></div></>
+                <div className="cta"><a className="b dark" href={featureLink(reply.said.page, reply.race, reply.said.query)}>Open {page!.name}</a></div>
+                <p className="cap or">Or try one of these:</p>{examples}</>
                 : <><p className="answer">{reply.why}</p>
                   {!!reply.near?.length && <><p className="cap">You could ask one of these instead:</p><div className="tries instead" role="group" aria-label="Questions with an answer">{reply.near.map((q) => <button key={q} onClick={(e) => { type(q); void ask(q, e.currentTarget.getBoundingClientRect()); }}>{q}</button>)}</div></>}</>}
-            </> : <><h2 className="empty">{where(race.id)}</h2><p className="cap">Without a race in the question, it is about {where(race.id)}. You can also ask about {RACES.filter(([id]) => id !== race.id).map(([, n]) => n).join(" or ")}.</p></>}
+            </> : <><h2 className="empty">{where(race.id)}</h2><p className="cap">Without a race in the question, it is about {where(race.id)}. You can also ask about {RACES.filter(([id]) => id !== race.id).map(([, n]) => n).join(" or ")}. Type a question, or start with one of these:</p>{examples}</>}
           </div>
           <Place id={reply?.said ? reply.race : race.id} homes={homes} code={reply?.said?.who ?? null} />
         </div>

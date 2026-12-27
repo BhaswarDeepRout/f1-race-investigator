@@ -16,7 +16,8 @@ FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecas
          "steward_check_2", "consistency_check_2", "mistake_check_2", "slow_check_2", "wear_check_2", "pressure_check_2", "progress_check_2", "progress_check_3",
          "fit_check_2", "development_check_2", "turning_check_2", "drivercar_check_2", "reliability_check_2", "setup_check_2", "upgrades_check_2", "rain_check_2", "round2_part2_choices",
          "round2_part2_doubts",
-         "drivercar_check", "drivercar_dev", "drivercar_compare", "rain_check", "rain_dev", "standings_check", "ask_first", "ask_check", "ask_outside", "ask_outside_2", "report_check")
+         "drivercar_check", "drivercar_dev", "drivercar_compare", "rain_check", "rain_dev", "standings_check", "ask_first", "ask_check", "ask_outside", "ask_outside_2", "ask_outside_3",
+         "report_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_looks"))
@@ -24,7 +25,7 @@ FI, SI, PE, PR, PU = (R[n] for n in ("fingerprint", "similar_check", "perfect_ch
 DC, RN, SN, A1, AK, AO, RR = (R[n] for n in ("drivercar_check", "rain_check", "standings_check", "ask_first", "ask_check", "ask_outside", "report_check"))
 # Round 2, built after round 1 had been scored on the same seasons.
 ST2, CO2, MI2, SL2, W2, PU2, PR2 = (R[f"{n}_check_2"] for n in ("steward", "consistency", "mistake", "slow", "wear", "pressure", "progress"))
-AO2 = R["ask_outside_2"]
+AO2, AO3 = R["ask_outside_2"], R["ask_outside_3"]
 PR3 = R["progress_check_3"]  # with "no driver ever changes", and each pair of teammates counted once
 TF2, DE2, TU2, DC2, RT2, SU2, UP2, RN2 = (R[f"{n}_check_2"] for n in ("fit", "development", "turning", "drivercar", "reliability", "setup", "upgrades", "rain"))
 CHOICE, DOUBT = R["round2_part2_choices"], R["round2_part2_doubts"]
@@ -157,7 +158,8 @@ NUMBERS |= {
     "ask": dict(askkinds=AK["kinds"], askall=A1["questions"], askright=A1["right"], askcan=A1["can"], askwrong=A1["wrong"], askrefused=A1["refused"], asknone=A1["cannot"],
                 asknoneright=A1["cannot_right"], asknonewrong=A1["cannot_wrong"] or "none", askbase=A1["baseline_right"], asknow=AK["right"], asknowwrong=AK["wrong"] or "none",
                 askoutside=AO["questions"], askoutanswered=AO["answered"], askoutwrong=AO["wrong"], askoutunclear=AO["unclear"], askoutrefused=AO["refused"],
-                **{f"asktwo{k}": AO2[k] for k in ("questions", "answered", "wrong", "unclear", "refused")}),
+                **{f"asktwo{k}": AO2[k] for k in ("questions", "answered", "wrong", "unclear", "refused")},
+                **{f"askthree{k}": AO3[k] or "none" for k in ("questions", "answered", "wrong", "refused", "no_answer")}, askthreecan=AO3["questions"] - AO3["no_answer"]),
     "report": dict(reraces=RR["races"], resentences=f"{RR['sentences']:,}", reuntraced=RR["untraced"] or "no", repodium=RR["podium_right"], reroad=RR["road_podium_right"],
                    releader=f"{RR['leader_right']:,}", relaps=f"{RR['leader_laps']:,}", restops=RR["stops_right"]),
 }
@@ -169,8 +171,9 @@ BEATS = {"fit": TF2["better_than_without_circuit"]["low"] > 0,
          "reliability": RT2["better_than_field"]["low"] > 0,
          "driver-or-car": min(DC2["gain_on_equal"]["low"], DC2["gain_on_old_gaps"]["low"], PART["gain_on_old_gaps_in_part"]["low"]) > 0, "rain-switch": RN2["better_than_most"]["low"] > 0,
          "season": SN["wrong"] == 0,
-         # Its own questions do not count as a pass: whoever wrote them also built the matching. The outside ones decide: at most 3 wrong answers, and at least half of them answered right.
-         "ask": A1["right"] > A1["baseline_right"] and A1["wrong"] + A1["cannot_wrong"] <= 3 and AO2["wrong"] <= 3 and AO2["answered"] >= AO2["questions"] / 2,
+         # Its own questions do not count as a pass: whoever wrote them also built the matching.
+         # The outside ones decide: in the last set at most 3 wrong answers, and at least half of the questions with an answer answered right.
+         "ask": A1["right"] > A1["baseline_right"] and A1["wrong"] + A1["cannot_wrong"] <= 3 and AO3["wrong"] <= 3 and AO3["answered"] >= (AO3["questions"] - AO3["no_answer"]) / 2,
          "report": RR["untraced"] == 0 and RR["podium_right"] == RR["winner_right"] == RR["races"],
          "tyres": W2["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
          "what-if": min(STOPS[k]["better_than_nothing_changes"]["low"] for k in ("every_stop_judged_from_the_whole_race", "every_stop_judged_before_it", "what_the_page_shows")) > 0,
@@ -336,7 +339,7 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
 SHORT = {"turning": "beat its baseline, but its chances are too low"} if TU["better_than_the_place"]["low"] > 0 and not TSE["holds"] and TSE["happened"] > TSE["said"] else {}
 ENOUGH = 10  # real positive cases that a check needs before it can pass or fail
 SHORT |= {"upgrades": "found changes, but not the race they began"} if UP2["shuffled_share"] <= 0.05 and not BEATS["upgrades"] else {}
-SHORT |= {"ask": "rarely wrong, but refuses most outside questions"} if AO2["wrong"] <= 3 and AO2["refused"] > AO2["questions"] / 2 else {}
+SHORT |= {"ask": "rarely wrong, but refuses most outside questions"} if AO3["wrong"] <= 3 and AO3["refused"] > AO3["questions"] / 2 else {}
 SHORT |= {k: "did not beat a simpler baseline" for k in ("fit", "setup", "reliability", "rain-switch", "progress") if not BEATS[k]}
 assert all((UP2["without_monaco_2025"][k]["low"] > 0) == (UP2[k]["low"] > 0) for k in ("better_than_middle",)), "the text says that Monaco 2025 does not change this"
 POSITIVES = {"upgrades": UP2["reported"], "mistakes": MI2["labelled_by_eye"]["unseen"]["mistakes"] + MI2["usable_in_2024_and_2025"], "stewards": ST["all"]["penalties"],
@@ -371,7 +374,8 @@ shown = dict(what_if={i: v["what_if"] for i, v in S["app_races"].items()}, game=
     json.dumps(dict(safety={k: SA["stops"][k]["value"] for k in ("under", "clear")}), indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "ask-score.json").write_text(json.dumps({k: A1[k] for k in ("can", "right", "wrong", "refused", "cannot", "cannot_right")}
                                                                
-    | dict(kinds=AK["kinds"], now_right=AK["right"], now_wrong=AK["wrong"], outside=[{k: v[k] for k in ("questions", "answered", "wrong", "unclear", "refused")} for v in (AO, AO2)]), indent=1) + "\n",
+    | dict(kinds=AK["kinds"], now_right=AK["right"], now_wrong=AK["wrong"], outside=[{k: v.get(k, 0) for k in ("questions", "answered", "wrong", "unclear", "refused",
+        "no_answer")} for v in (AO, AO2, AO3)]), indent=1) + "\n",
     encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "looks.json").write_text(json.dumps(LOOKS, indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "simulated.json").write_text(json.dumps(shown, indent=1) + "\n", encoding="utf-8", newline="\n")

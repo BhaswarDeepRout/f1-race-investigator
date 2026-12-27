@@ -1,0 +1,11 @@
+{
+ "about": "60 questions written by another AI assistant without looking at the matching. Counted by the owner of the project. The questions are practice questions now.",
+ "date": "2026-12-27",
+ "commit": "031f254",
+ "questions": 60,
+ "answered": 26,
+ "wrong": 0,
+ "unclear": 0,
+ "refused": 34,
+ "no_answer": 4
+}

@@ -225,7 +225,7 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
   .feature .lead { max-width: 74ch; margin: 0; }
 }
 .feature ~ .strip .hm { right: 30px; }
-.strip .mark { position: absolute; right: 0; top: 18px; width: 176px; color: #fff; }
+.strip .mark { position: absolute; right: 0; top: 28px; width: 118px; color: #fff; }
 .strip .mark svg { display: block; width: 100%; }
 .said { min-height: 3em; }
 .page > .said { margin-top: 18px; }
@@ -608,8 +608,11 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .rep { grid-template-columns: 270px minmax(0, 1fr); }
   .feed { grid-column: 1 / -1; height: 230px; border-left: 0; border-top: 1px solid var(--line); }
 }
-@media (max-width: 1180px) { .strip .mark { display: none; } }
-@media (max-width: 900px) { .strip .hm { display: none; } }
+/* Next to a fact there is only room for a picture on a wide screen, and the words keep clear of it. */
+.strip .in > div:has(.mark, .hm) { padding-right: 132px; }
+@media (max-width: 1280px) { .strip :is(.mark, .hm) { display: none; } .strip .in > div:has(.mark, .hm) { padding-right: 16px; } }
+/* The helmets of a card stand beside its title, above the sentence. */
+@media (max-width: 1280px) { .vs { gap: 8px; } .vs .hm { width: 50px; height: 45px; } .four h2 { max-width: calc(100% - 116px); } }
 @media (max-width: 720px) {
   .duels { padding: 8px 16px 0; }
   .duels button { grid-template-columns: 50px minmax(0, 1fr) 40px 58px; gap: 8px; padding: 0 6px; }
@@ -860,7 +863,10 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .tries button { min-height: 44px; padding: 0 16px; background: var(--panel2); font-weight: 600; font-size: 15px; transition: background-color 0.15s; }
 .tries button:hover { background: #34343a; }
 .tries.instead { padding: 12px 0 0; }
-.reply { padding-top: 34px; min-height: 360px; }
+.reply { padding: 34px 0 26px; }
+.ask .diagnose { align-items: center; }
+.reply .cap.or { margin-top: 26px; }
+.tries.first { flex-direction: column; align-items: flex-start; padding: 18px 0 0; }
 .reply h2 { font-size: clamp(34px, 3.8vw, 56px); transform-origin: left top; overflow-wrap: anywhere; }
 .reply .answer { margin: 18px 0 14px; padding: 18px 22px 20px; background: var(--red); font-size: 20px; font-weight: 650; line-height: 1.4; }
 .reply.no .answer { background: var(--panel2); }
@@ -881,6 +887,8 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .tell a { font-weight: 700; text-underline-offset: 4px; text-decoration-color: var(--red-hover); }
 .notes .path { font-size: 14px; overflow-wrap: anywhere; }
 @media (max-width: 1100px) {
+  .ask .diagnose .plan { height: 340px; }
+  .tries.first { flex-direction: row; flex-wrap: wrap; }
   .story { grid-template-columns: minmax(0, 1fr); padding: 0 26px 30px; }
   .seen { z-index: 2; height: 38vh; background: var(--panel); border-bottom: 1px solid var(--line); }
   .seen .lap { left: 8px; bottom: 8px; font-size: 34px; }
@@ -897,7 +905,9 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .tries button { flex: none; }
   .tries.instead { flex-wrap: wrap; overflow: visible; }
   .tries.instead button { flex: 0 1 auto; padding: 8px 14px; text-align: left; }
-  .reply { min-height: 260px; padding-top: 24px; }
+  .reply { padding: 24px 0 14px; }
+  .ask .diagnose .plan { height: 260px; }
+  .tries.first { flex-direction: row; flex-wrap: wrap; }
   .story { padding: 0 16px 24px; }
   .tell p:first-child { font-size: 18px; }
 }

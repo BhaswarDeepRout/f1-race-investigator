@@ -50,7 +50,7 @@ function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; qu
         { value: ordinal(v.place), label: `${last(me)}, end of lap ${lap}`, mark: <Helmet who={people.get(me)!} number /> },
         { value: String(v.left), label: "Laps to go" },
         { value: `${v.stop.cost.toFixed(0)} s`, label: "Cost of a stop now" },
-        { value: STATE[v.state], label: "On this lap", mark: <span className="mark"><Outline id={race.id} /></span> },
+        { value: STATE[v.state], label: "On this lap" },
       ]}
       notes={<details>
         <summary>What you see, and what you do not</summary>

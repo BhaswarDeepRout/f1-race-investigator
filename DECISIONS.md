@@ -905,3 +905,9 @@ No score above was worked out again with these.
 - **Reliability:** each team's own record is shown as what happened, with its exact range, and every car gets the same chance to fail.
 - **Set-up guess:** the page keeps its name in the list, but shows two measured speeds and no guess.
 - **Rain switch point:** the page shows the lap from which most cars were on the other tyre, and the middle lap times as they were driven. It names no best lap.
+
+### 2026-12-27, after round 2, part 2 was approved: layout, and a third outside test for "Ask about a race"
+
+- No picture may cover text. `web/tools/check-cover.mjs` opens every page for all three races and fails if a helmet or a drawing touches a line of text. It is run at 820 and 1040 px, and also passes at 390, 1290 and 1440 px.
+- The third set of outside questions was asked of the matching of commit `031f254`: 26 right, none wrong, 34 refused. Four of the refused ones have no answer in our data. The state stays, because 26 of 56 is less than half. The rule was made to say so: it now counts the questions with an answer, in the newest set.
+- After that, eleven kinds of answers were added for the questions that were refused. 28 of the 30 with an answer get one now. The other two are refused with the real reason: the poles of a whole season and the time that a race took are not in the results the page reads. These questions are practice questions now, so nothing of this counts as a test.

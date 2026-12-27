@@ -9,7 +9,7 @@ import type { Page } from "./links";
 import realWords from "./real-words.json";
 import names from "./last-names.json";
 import { carsSay, list, matesSay, ordinal, paceSay, pitsSay } from "./say";
-import { changeSay, reliabilitySay, type Reliability, type Upgrades } from "./season";
+import { changeSay, reliabilitySay, type Development, type Reliability, type Upgrades } from "./season";
 import { realRules, standings, type SeasonFile } from "./standings";
 
 export type Kind = "winner" | "podium" | "place" | "grid" | "retired" | "fastest" | "laps" | "stops" | "crew" | "pace" | "mates" | "luck" | "flags" | "passes" | "turning" | "limits" | "change" | "mistakes" | "perfect" | "strengths"
@@ -17,10 +17,12 @@ export type Kind = "winner" | "podium" | "place" | "grid" | "retired" | "fastest
   // answers added after the outside questions of 27 December 2026
   | "finisher" | "last" | "gained" | "led" | "leader" | "lead" | "points" | "wins" | "own-lap" | "slowest-stop" | "overtaken" | "all-passes" | "teams" | "start" | "order" | "team-place"
   // answers added after the second set of outside questions
-  | "journey" | "passed-by" | "passed-who" | "last-stop" | "last-tyre" | "stop-count" | "last-pitter" | "users" | "lost" | "podiums" | "most-points" | "after-flag";
+  | "journey" | "passed-by" | "passed-who" | "last-stop" | "last-tyre" | "stop-count" | "last-pitter" | "users" | "lost" | "podiums" | "most-points" | "after-flag"
+  // answers added after the third set of outside questions
+  | "behind" | "ahead" | "spells" | "starters" | "tyre-age" | "first-pitter" | "all-stops" | "nth-lap" | "crashed" | "entries" | "improved";
 type Rubber = "S" | "M" | "H" | "I" | "W";
-/** `n` is a place or a lap that was asked for. `both` means that it was not said whether the race or the season is meant. */
-export type Plan = { kind: Kind; race: string; who: string | null; also?: string; n?: number; both?: boolean; tyre?: Rubber };
+/** `n` is a place or a lap that was asked for, and `half` the lap at half distance. `both` means that it was not said whether the race or the season is meant. */
+export type Plan = { kind: Kind; race: string; who: string | null; also?: string; n?: number; both?: boolean; tyre?: Rubber; half?: boolean };
 export type Refusal = { kind: null; why: string };
 export type AskCar = { code: string; name: string; place: number | null; end: string | null; why: string | null; grid: number | string | null; first: string | null; stops: [number, string, string][] };
 export type ReportFile = {
@@ -83,7 +85,16 @@ const WAYS: Way[] = [
   way("limits", "nobody", /\btrack limits?\b|\bdeleted\b|\b(left|leaving|leave|off) the track\b/, "track limit limits deleted lap laps time times most often whose lost left leave leaving off corner turn where", WHO, COUNT),
   way("limits", "driver", /\btrack limits?\b|\bdeleted\b/, "track limit limits deleted exceed exceeded exceeding lap laps time times lost any", COUNT, MADE, RACE),
   way("turning", "nobody", /\bturning points?\b|\b(decided|decide|turned|turn|tipped|settled)\b|\b(decisive|key|crucial|deciding) (moment|lap|point)\b/, "turning point points decided decide turned turn tipped settled decisive key crucial deciding moment lap win victory when where what which won lost", RACE),
+  shaped(/^who (finished|came|ended up|end up|was|crossed the line)( just| right| directly)? (behind|after) ~d$/, way("behind", "driver", /\b(behind|after)\b/, "who finished came ended up crossed line behind after just right directly", RACE)),
+  shaped(/^who (finished|came|ended up|end up|was|crossed the line)( just| right| directly)? (ahead of|before|in front of) ~d$/, way("ahead", "driver", /\b(ahead|before|front)\b/, "who finished came ended up crossed line ahead before front just right directly", RACE)),
+  way("starters", "nobody", /\b(start|started|starting)\b.*\b(softs?|mediums?|hards?|intermediates?|inters|wets?)\b/, "start started starting soft softs medium mediums hard hards intermediate intermediates inters full wet wets", WHO, COUNT, TYRES, RACE),
+  way("tyre-age", "driver", /\bhow old\b.*\b(tyres?|tires?)\b/, "how old end finish", TYRES, RACE), way("tyre-age", "driver", /\b(tyres?|tires?)\b.*\bhow old\b/, "how old end finish", TYRES, RACE),
+  way("nth-lap", "nobody", /# (fastest|quickest|best) lap\b/, "# fastest quickest best lap time set drove did", WHO, RACE),
+  way("crashed", "nobody", /\bcrash(ed|es)?\b/, "crash crashed crashes any", WHO, COUNT, MADE, RACE),
+  way("entries", "nobody", /\bhow many\b.*\b(cars|drivers)\b.*\b(start|started|raced|took part)\b/, "start started raced took part cars drivers", COUNT, RACE),
   // the season
+  inSeason(way("improved", "nobody", /\bteams?\b.*\b(improved?|developed)\b.*\bmost\b|\bmost improved team\b/, "which what who team teams improve improved developed most car during", YEAR)),
+  inSeason(way("teams", "nobody", /\bteams?\b.*\bmost\b.*\bpoints\b.*\b(season|year)\b/, "which what team teams most points score scored earn earned take took", MADE, YEAR)),
   inSeason(way("standings", "nobody", /\bmost\b.*\bpoints\b.*\bseason\b/, "most points score scored get got earn earned", WHO, YEAR)),
   ...(["nobody", "driver", "team"] as Named[]).map((x) => inSeason(way("podiums", x, x === "nobody" ? /\bmost\b.*\bpodiums?\b/ : /\bpodiums\b|\b(how many|number)\b.*\bpodium\b/, "podiums podium finishes take took", x === "nobody" ? `most ${WHO}` : "", COUNT, MADE, YEAR))),
   inSeason(way("teams", "nobody", /\b(constructors?|teams?)\b.*\b(champions?|championship|title|standings)\b|\b(champions?|championship|title|standings)\b.*\b(constructors?|teams?)\b/, "who which what won win became become finished came was constructor constructors team teams champion champions championship title standings world place # position", YEAR)),
@@ -92,6 +103,7 @@ const WAYS: Way[] = [
   inSeason(way("standings", "driver", /\b(champions?|championship|title|standings)\b|\bpoints?\b.*\bseason\b|\bseason\b.*\bpoints?\b|\b(finish|finished|place|position|end|ended|come|came)\b.*\bseason\b/,
     "where which what how many points point score scored get got earn earned total number driver drivers champion champions championship title standings world place # position win won become finish finished end ended up come came", YEAR)),
   way("most-points", "nobody", /\bmost\b.*\bpoints\b/, "most points score scored earn earned take took", WHO, MADE, RACE),
+  ...(["driver", "team"] as Named[]).map((x) => way("points", x, /\bwhat\b.*\bscored?\b(?!.*\bpoints?\b)/, "what score scored", RACE)),
   way("points", "driver", /\bpoints?\b/, "what points point score scored get got earn earned take took", COUNT, RACE), way("points", "team", /\bpoints?\b/, "what points point score scored get got earn earned take took", COUNT, RACE),
   ...(["nobody", "driver", "team"] as Named[]).map((x) => inSeason(way("wins", x, x === "nobody" ? /\bmost\b.*\b(wins|races|victories)\b|\b(wins|races|victories)\b.*\bmost\b/ : /\b(wins|victories)\b|\b(how many|number)\b.*\b(races|times)\b.*\b(win|won)\b|\b(win|won)\b.*\b(races|times)\b/,
     "wins win won victories races times most take took get got", x === "nobody" ? WHO : "", COUNT, YEAR))),
@@ -102,11 +114,13 @@ const WAYS: Way[] = [
     "lucky unlucky luck gain gained profit profited benefit benefited benefitted lose lost help helped under during place places", COUNT, SAFETY, RACE),
   way("flags", "nobody", /\b(safety cars?|vsc|red flags?|red flagged|interrupted|suspended|race (was |get |got )?stopped)\b/, "get got red flag flags flagged any when which what lap laps interrupted suspended stopped behind out", COUNT, SAFETY, RACE), way("flags", "nobody", /\bhow long\b.*\b(safety car|vsc|red flag)\b/, "how long red flag out last", SAFETY, RACE),
   way("stop-count", "nobody", /\b0 (pit )?(stops?|pitstops?)\b/, "0", WHO, COUNT, PIT, MADE, RACE),
+  way("first-pitter", "nobody", /#.*\b(pit|pits|pitted|box|boxed|pitstop|stop)\b|\b(pit|pitted|boxed|stop|stopped)\b.*#/, "# box boxed when lap", WHO, PIT, MADE, RACE),
+  way("all-stops", "nobody", /\b(how many|number|total)\b.*\b(stops|pitstops)\b/, "total altogether all", COUNT, PIT, MADE, RACE),
   way("last-pitter", "nobody", /\b(last|final)\b.*\b(pit|pits|pitted|box|boxed|pitstop|stop)\b|\b(pitted|boxed)\b.*\blast\b/, "last final box boxed", WHO, PIT, MADE, RACE),
   way("last-stop", "driver", /\b(last|final)\b.*\b(pit|pits|pitted|box|boxed|pitstop|stop)\b/, "when what which lap last final box boxed", PIT, MADE, RACE),
   way("last-tyre", "driver", /^(?=.*\b(tyres?|tires?|compound|softs?|mediums?|hards?|intermediates?|inters|wets?)\b).*\b(finish|finished|end|ended)\b/,
     "what which compound finish finished end ended up use used soft softs medium mediums hard hards intermediate intermediates inters full wet wets", TYRES, RACE),
-  way("users", "nobody", /\b(used|use|ran|run|fitted)\b.*\b(softs?|mediums?|hards?|intermediates?|inters|wets?)\b/, "used use ran run fitted soft softs medium mediums hard hards intermediate intermediates inters full wet wets", WHO, COUNT, TYRES, RACE),
+  way("users", "nobody", /\b(used|use|ran|run|fitted)\b.*\b(softs?|mediums?|hards?|intermediates?|inters|wets?)\b/, "used use ran run fitted soft softs medium mediums hard hards intermediate intermediates inters full wet wets anyone anybody any", WHO, COUNT, TYRES, RACE),
   way("slowest-stop", "nobody", /\b(slowest|longest)\b.*\b(stops?|pits?|pit ?stops?|pit lane)\b/, "slowest longest time", WHO, PIT, RACE),
   way("crew", "nobody", /\b(pit )?crews?\b/, "crew crews fastest quickest slowest best team teams was", WHO, PIT, RACE), way("crew", "nobody", /\b(fastest|quickest|best)\b.*\b(pits?|stops?|pitstops?)\b/, "fastest quickest best team teams", WHO, PIT, RACE),
   way("crew", "nobody", /\bteams?\b.*\bslowest\b.*\b(pits?|stops?|pitstops?)\b|\bslowest\b.*\b(pits?|stops?|pitstops?)\b.*\bteams?\b/, "slowest team teams which what", PIT),
@@ -117,33 +131,37 @@ const WAYS: Way[] = [
   way("strengths", "team", /\b(strong|strengths?|weak|weakness\w*|good|bad|corners?|straights?|win time|lose time|gain time)\b/, "where which what strong strength strengths weak weakness weaknesses good bad corner corners straight straights win lose gain time car cars", RACE),
   way("start", "nobody", /\b(won|win|best|gained|gain)\b.*(\bstart\b|# lap\b|\blap 0\b|\bopening lap\b)/, "won win best gained gain start # lap 0 opening most places place positions position", WHO, MADE, RACE), way("start", "driver", /\b(gain|gained|lose|lost)\b.*(\bstart\b|# lap\b|\blap 0\b|\bopening lap\b)(?!.*\bfinish)/, "gain gained lose lost start # lap 0 opening places place positions position", COUNT, RACE),
   way("gained", "nobody", /\b(gained|gain|climbed|climb|climber|won|up)\b.*\b(places|positions)\b|\bbiggest (climb|climber)\b/, "gained gain climbed climb climber biggest made up won most places positions start finish", WHO, RACE),
+  way("gained", "nobody", /\b(moved|went|came|climbed) up\b.*\bmost\b|\bmost\b.*\b(moved|went|came|climbed) up\b/, "moved went came climbed up most", WHO, RACE), way("lost", "nobody", /\bbiggest losers?\b/, "biggest loser losers", WHO, RACE),
   way("lost", "nobody", /\b(lost|lose|dropped)\b.*\b(places|positions)\b(?!.*\bstart\b(?!.*\bfinish\b))/, "lost lose dropped most places positions start finish", WHO, RACE),
   way("journey", "driver", /\b(start|started|starts|starting|grid)\b.*\b(finish|finished|end|ended)\b|\b(finish|finished|end|ended)\b.*\b(start|started|starts|starting|grid)\b/, "where which what how position place grid start started starts starting finish finished end ended up", RACE),
   way("gained", "driver", /\b(gain|gained|lose|lost|climb|climbed|make up|made up|win|won)\b.*\b(places?|positions?)\b|\b(places|positions)\b.*\b(gain|gained|lose|lost|climb|climbed|make up|made up|win|won)\b/, "gain gained lose lost climb climbed make made up win won place places position positions start finish", COUNT, RACE),
+  way("leader", "nobody", /\b(led|leading|leader|lead|front)\b.*\b(half ?way|half distance|half time)\b|\b(half ?way|half distance)\b.*\b(led|leading|leader|lead|front)\b/, "led leading leader lead front half way halfway distance time mark stage point", WHO, RACE),
   way("leader", "nobody", /\b(led|leading|leader|lead|front)\b.*\blap 0\b|\blap 0\b.*\b(led|leading|leader|lead|front)\b/, "led leading leader lead front lap 0 after end", WHO, RACE),
   way("lead", "driver", /\b(take|took|taken|get|got)\b.*\blead\b/, "when which what lap take took taken get got lead", RACE), way("lead", "nobody", /\blead(er)? changes?\b|\b(lead|leader)\b.*\bchanged?\b/, "lead leader change changes changed when which what lap laps times", COUNT, RACE),
-  way("led", "driver", /\b(led|lead|leading|leader|front)\b/, "led lead leading front laps lap", COUNT, RACE), way("led", "nobody", /\b(led|lead|leaders)\b/, "led lead leaders most laps", WHO, RACE),
+  way("spells", "driver", /\bhow many times\b.*\b(led|lead|leading|front)\b/, "times led lead leading front", COUNT, RACE), way("led", "driver", /\b(how many|number)\b.*\blaps\b.*#/, "# laps place", COUNT, RACE),
+  way("led", "driver", /\b(led|lead|leading|leader|front)\b/, "led lead leading front laps lap ever", COUNT, RACE), way("led", "nobody", /\b(led|lead|leaders)\b/, "led lead leaders most laps", WHO, RACE),
   way("overtaken", "nobody", /\bmost\b.*\b(overtaken|passed)\b|\b(was|were|been|got) (overtaken|passed)\b/, "overtaken passed most often times got", WHO, RACE),
   way("all-passes", "nobody", /\b(how many|number|total|all|any)\b.*\b(overtakes?|passes|overtaking)\b|\b(overtakes?|passes)\b.*\btotal\b/, "total all any overtakes overtake overtaking passes track", COUNT, RACE),
-  shaped(/^(who|which (driver|car)s?|what (driver|car)s?|how many (people|drivers|cars))( has| have| had| did)? (overtook|overtaken|overtake|passed|pass|got past) ~d\b|^(who|whom|by whom|by who) (was|got) ~d (overtaken|passed)\b/,
-    way("passed-by", "driver", /\b(overtook|overtaken|overtake|passed|pass|past)\b/, "overtook overtaken overtake passed pass past whom people track", COUNT, WHO, MADE, RACE)),
-  shaped(/^(who|whom|which (driver|car)s?|what (driver|car)s?) (did|has|had) ~d (overtake|overtook|overtaken|pass|passed|get past|got past)\b/,
-    way("passed-who", "driver", /\b(overtook|overtaken|overtake|passed|pass|past)\b/, "overtook overtaken overtake passed pass past whom track", WHO, MADE, RACE)),
+  shaped(/^(who|which (driver|car)s?|what (driver|car)s?|how many (people|drivers|cars))( has| have| had| did)? (overtook|overtaken|overtake|passed|pass|got past) ~d\b|^(who|whom|by whom|by who) (was|got) ~d (overtaken|passed)\b|^did (anyone|anybody|someone) (overtake|pass|get past) ~d$/,
+    way("passed-by", "driver", /\b(overtook|overtaken|overtake|passed|pass|past)\b/, "overtook overtaken overtake passed pass past whom people track anyone anybody someone", COUNT, WHO, MADE, RACE)),
+  shaped(/^(who|whom|which (driver|car)s?|what (driver|car)s?) (did|has|had) ~d (overtake|overtook|overtaken|pass|passed|get past|got past)\b|^did ~d (overtake|pass|get past) (anyone|anybody|someone)\b/,
+    way("passed-who", "driver", /\b(overtook|overtaken|overtake|passed|pass|past)\b/, "overtook overtaken overtake passed pass past whom track anyone anybody someone", WHO, MADE, RACE)),
   way("passes", "nobody", /\bmost\b.*\b(overtakes?|passes|overtook|passed)\b|\b(overtook|passed)\b.*\bmost\b/, "most overtakes overtake overtaking overtook passes passed track", MADE, WHO, RACE),
   way("passes", "driver", /\b(overtakes?|overtaking|overtook|overtaken|passes|passed|pass)\b/, "overtakes overtake overtaking overtook overtaken passes passed pass car cars times track", MADE, COUNT, RACE),
   way("order", "two", /\b(ahead|behind|beat|beaten|before|higher|after)\b/, "finish finished end ended come came ahead behind beat beaten before after higher than who which what driver", RACE),
-  way("mates", "pair", new RegExp(`${NOTHING.source}|${COMPARE.source}`), "compare compared comparison faster quicker slower gap difference how big between against versus vs than pace speed better team mate mates teammate teammates", WHO, RACE),
+  way("mates", "pair", new RegExp(`${NOTHING.source}|${COMPARE.source}`), "compare compared comparison faster quicker slower gap difference how big much between against versus vs than pace speed better team mate mates teammate teammates", WHO, RACE),
   way("mates", "team", /^(?=.*\b(drivers|pair|duo|team ?mates?)\b).*\b(compared?|comparison|faster|quicker|slower|gap|difference|between)\b/, "compare compared comparison faster quicker slower gap difference how big between pace speed team mate mates teammate teammates pair duo", WHO, RACE),
+  way("mates", "team", /\bwhich\b.*\b(faster|quicker|slower)\b/, "which driver car faster quicker slower", RACE),
   way("mates", "driver", COMPARE, "compare compared comparison faster quicker slower gap difference how big much between against versus vs than pace speed team mate mates teammate", RACE),
   way("grid", "nobody", /\b(grid|pole|starting|started|starts|start)\b/, "grid pole position place spot slot starting started starts start # won took got", WHO, RACE),
   way("grid", "driver", /\b(grid|pole|starting|started|starts|start)\b/, "where which what grid pole position place spot slot starting started starts start # get got", RACE),
   way("stops", "driver", /\b(pit|pits|pitted|pitting|pit ?stops?|stops?|stopped|box|boxed|tyres?|tires?|stints?|compounds?|softs?|mediums?|hards?|intermediates?|inters|wets?)\b/,
-    "when what which lap laps box boxed change changed changes use used run ran start started stint stints compound compounds soft softs medium mediums hard hards intermediate intermediates inters wets times", PIT, TYRES, COUNT, MADE, RACE),
+    "when what which lap laps box boxed change changed changes use used run ran start started stint stints compound compounds soft softs medium mediums hard hards intermediate intermediates inters wets times once twice", PIT, TYRES, COUNT, MADE, RACE),
   way("podium", "nobody", /\bpodiums?\b(?!.*0)|\btop three\b/, "podium podiums top three stood stand standing name list finish finished finishers", WHO, MADE, RACE),
-  way("team-place", "team", /^$|\b(finish|finished|result|results|place|places|placed|position|positions|podium|end|ended|come|came|win|won)\b/, "where which what how finish finished result results place places placed position positions podium podiums end ended up come came win won # driver drivers car cars", MADE, RACE),
+  way("team-place", "team", /^$|\b(finish|finished|result|results|place|places|placed|position|positions|podium|end|ended|come|came|win|won)\b/, "where which what how finish finished result results place places placed position positions podium podiums end ended up come came win won # driver drivers car cars both", MADE, RACE),
   way("retired", "nobody", /\b(dnfs?|retired?|retirements?|retiring|drop out|dropped out|gave up|out|not (finish|finished))\b/, "dnf dnfs retire retired retirement retirements retiring drop dropped gave up out not finish finished list", WHO, COUNT, RACE),
   way("fastest", "nobody", /\b(fastest|quickest|best) laps?\b/, "fastest quickest best lap laps time set drove did when", WHO, RACE),
-  way("own-lap", "driver", /\b(fastest|quickest|best)\b.*\blaps?\b/, "fastest quickest best lap time what which when set drive drove", RACE),
+  way("own-lap", "driver", /\b(fastest|quickest|best)\b.*\blaps?\b/, "fastest quickest best lap time what which when set drive drove", RACE), way("own-lap", "driver", /\bhow (quick|fast)\b.*\b(fastest|quickest|best)\b.*\blap\b/, "how quick fast fastest quickest best lap", RACE),
   way("laps", "nobody", /\b(how many|number)\b.*\blaps\b|\brace distance\b/, "laps distance driven raced what", COUNT, RACE),
   way("pace", "nobody", /\bpace\b|\b(fastest|quickest) (driver|car)\b|\bwho (really )?was( really)? (the )?(fastest|quickest)\b/, "pace best true real really fastest quickest", WHO, RACE),
   way("weather", "nobody", /\b(rain|rained|raining|rainy|weather|wet|dry)\b/, "rain rained raining rainy weather wet dry what like any track during", RACE),
@@ -163,6 +181,8 @@ const REFUSE: [RegExp, string][] = [
 ];
 /** Things people ask about that no answer covers. Only used when nothing matched. */
 const NOT_YET: [RegExp, string][] = [
+  [/\bold\b.*\b(tyres?|tires?|softs?|mediums?|hards?|inters|rubber)\b|\b(tyres?|tires?|softs?|mediums?|hards?|inters|rubber)\b.*\bold\b/, "I can only tell you how old one driver's tyres were at the end of the race."],
+  [/\bpoles\b|\bpole positions\b/, "I only know who started first in the three races of this app, not the poles of a whole season."], [/\b(how long|duration)\b.*\b(race|grand prix|take|took|last|lasted)\b/, "I don't know how long the race took, only how many laps it had."],
   [/\b(penalt\w*|penali[sz]ed|investigat\w*|stewards?|reprimand\w*|warnings?)\b/, "I can't tell you about penalties yet."],
   [/\b(temperature|temperatures|degrees|hot|cold|wind|windy|humid\w*)\b/, "I can't tell you how warm or windy it was, only whether it rained."],
   [/\blapped\b/, "I can't tell you yet which cars were lapped."], [/\brookies?\b/, "I don't know which drivers were rookies."], [/\blap record\b/, "I don't know the lap record here, only the fastest lap of this race."],
@@ -180,7 +200,7 @@ export function understand(question: string, open: string): Plan | Refusal {
   for (const [r, why] of REFUSE) if (r.test(asked)) return no(why);
   // years and races
   const years = [...asked.matchAll(/\b(19|20)\d\d\b/g)].map((m) => Number(m[0])), known = list(Object.values(ASK_RACES).map((r) => r.name));
-  let text = ` ${asked.replace(/\b(19|20)\d\d\b/g, " ").replace(/\btop 3\b/, "top three").replace(/\bthis one\b/, "this race").replace(/\b(one|two|three|four|five)(?= (pit )?(stops?|pitstops?)\b)/, (w) => String(["one", "two", "three", "four", "five"].indexOf(w) + 1))} `.replace(/\s+/g, " ");
+  let text = ` ${asked.replace(/\b(19|20)\d\d\b/g, " ").replace(/\btop 3\b/, "top three").replace(/\btop (five|ten)\b/, (_, x) => `top ${x === "five" ? 5 : 10}`).replace(/\bthis one\b/, "this race").replace(/^(who|which|what|how many)\b(.*) (stopped|pitted|stop|pit) (?:only |just )?(once|twice)\b(?! or)/, (_, a, b, __, x) => `${a}${b} made ${x === "once" ? 1 : 2} stop`).replace(/\b(one|two|three|four|five)(?= (pit )?(stops?|pitstops?)\b)/, (w) => String(["one", "two", "three", "four", "five"].indexOf(w) + 1))} `.replace(/\s+/g, " ");
   if (years.some((y) => y !== 2024 && y !== 2025)) return no(`I only know ${known}.`);
   if (new Set(years).size > 1) return no("Please ask about one season at a time.");
   const race = findPlace(text, Object.entries(ASK_RACES).map(([id, r]) => [id, r.words])), rest = race ? text.replace(race.said, " ") : text;
@@ -196,12 +216,12 @@ export function understand(question: string, open: string): Plan | Refusal {
   if (team) text = text.replace(team.said, " ~t ");
   if (team && findPlace(text, squads.filter(([t]) => t !== team.id))) return no("Please ask about one team at a time.");
   const here = PEOPLE[year].drivers, everyone = { ...PEOPLE["2024"].drivers, ...PEOPLE["2025"].drivers }, out: string[] = [], shape: string[] = [], found: string[] = [], first = (c: string) => plain(everyone[c]?.name ?? "").split(" ")[0];
-  let before: string | null = null, n: number | undefined;
+  let before: string | null = null, n: number | undefined, either = false;
   const take = () => { if (before) { const c = Object.keys(here).find((x) => first(x) === before)!; if (!found.includes(c)) found.push(c); shape.push("~d"); before = null; } };
   for (const w of text.trim().split(" ").filter(Boolean)) {
     if (w === "~t") { take(); continue; }
     const nth = ORDINALS.indexOf(w) + 1 || Number(/^p?(\d+)(st|nd|rd|th)?$/.exec(w)?.[1] ?? 0), word = VOCABULARY.has(w), lasts = Object.entries(LAST).map(([c, x]) => [c, plain(x).split(" ").at(-1)!] as const);
-    if (nth) { take(); if (n !== undefined) return sorry("Please ask about one place or one lap at a time."); n = nth; out.push(/^\d+$/.test(w) && !/^(place|position|p)$/.test(out.at(-1) ?? "") ? "0" : "#"); shape.push(out.at(-1)!); continue; }
+    if (nth) { take(); if (n !== undefined && out.at(-1) === "or" && out.at(-2) === "#" && !/^\d+$/.test(w)) { out.splice(-2, 2, "position"); shape.splice(-2, 2, "position"); either = true; n = undefined; continue; } if (n !== undefined || either) return sorry("Please ask about one place or one lap at a time."); n = nth; out.push(/^\d+$/.test(w) && !/^(place|position|p)$/.test(out.at(-1) ?? "") ? "0" : "#"); shape.push(out.at(-1)!); continue; }
     const exact = lasts.find(([, x]) => x === w) ?? (w.length === 3 && !word ? Object.keys(LAST).filter((c) => c.toLowerCase() === w).map((c) => [c, w] as const)[0] : undefined);
     if (!exact && PAST.includes(w)) return no(`${w[0].toUpperCase()}${w.slice(1)} didn't race here.`);
     const near = word || exact || REAL.has(w) ? undefined : lasts.map(([c, x]) => ({ c, off: mistakes(w, x), x })).filter((x) => x.off <= allowed(x.x) && w.length >= 4).sort((a, b) => a.off - b.off)[0], last = exact?.[0] ?? near?.c;
@@ -226,6 +246,10 @@ export function understand(question: string, open: string): Plan | Refusal {
   if (found.length > 2) return no("Please ask about one driver, or about two.");
   const teams = [...new Set(found.map((c) => teamOfDriver(id, c)))], squad = team ? (["RB", "Racing Bulls"].includes(team.id) ? (year === 2024 ? "RB" : "Racing Bulls") : team.id) : null;
   if (squad && found.length && teams.some((t) => t !== squad)) return no(`${LAST[found.find((c) => teamOfDriver(id, c) !== squad)!]} didn't drive for ${squad} in this race.`);
+  // "Was Piastri second or third?" and "in the top ten" are answered by the real place, but only for one driver.
+  if (either && found.length !== 1) return sorry("Please ask about one place or one lap at a time.");
+  const top = out.indexOf("top");
+  if (found.length === 1 && top >= 0 && /^(three|0)$/.test(out[top + 1] ?? "")) { if (out[top + 1] === "0") n = undefined; out.splice(top, 2, "position"); }
   // A driver together with the right team means the driver.
   const said = out.join(" "), named: Named[] = found.length === 2 ? (teams.length === 1 ? ["two", "pair"] : ["two"]) : found.length ? ["driver", "any driver"] : squad ? ["team"] : ["nobody", "any driver"];
   const sounds = WAYS.filter((w) => named.includes(w.named) && w.like.test(said) && (!w.shape || w.shape.test(shape.join(" ")))), left = (w: Way) => out.filter((x) => !HARMLESS.has(x) && !w.words.has(x)), fits = sounds.find((w) => !left(w).length);
@@ -242,11 +266,13 @@ export function understand(question: string, open: string): Plan | Refusal {
     if (fits.kind !== "points" && fits.kind !== "most-points") return no(`Please name the race in ${years[0]} too.`);
     return { kind: squad && !found.length ? "teams" : "standings", race: id, who: found[0] ?? squad };
   }
-  const kinds = fits.kind === "users" ? [...new Set(out.map((w) => RUBBER.find(([r]) => r.test(w))?.[1]).filter((x) => x !== undefined))] : [];
+  if (fits.kind === "first-pitter" && n !== 1) return no("I can only tell you about the first and the last pit stop of a race.");
+  if (fits.kind === "led" && n !== undefined) { if (n !== 1) return no("I only know who was first on each lap."); n = undefined; }
+  const kinds = fits.kind === "users" || fits.kind === "starters" ? [...new Set(out.map((w) => RUBBER.find(([r]) => r.test(w))?.[1]).filter((x) => x !== undefined))] : [];
   if (kinds.length > 1) return no("Please ask about one kind of tyre at a time.");
   if (fits.kind === "finisher" && n === 1) return { kind: "winner", race: id, who: null };
   const who = fits.kind === "mates" ? squad ?? teams[0] : found[0] ?? squad;
-  return { kind: fits.kind, race: id, who: who ?? null, ...(fits.kind === "order" ? { also: found[1] } : {}), ...(n !== undefined && !(fits.kind === "podium") ? { n } : {}), ...(kinds.length ? { tyre: kinds[0] } : {}), ...((fits.kind === "points" || fits.kind === "most-points") && !race && !out.includes("race") ? { both: true } : {}) };
+  return { kind: fits.kind, race: id, who: who ?? null, ...(fits.kind === "order" ? { also: found[1] } : {}), ...(n !== undefined && !(fits.kind === "podium") ? { n } : {}), ...(kinds.length ? { tyre: kinds[0] } : {}), ...(fits.kind === "leader" && n === undefined ? { half: true } : {}), ...((fits.kind === "points" || fits.kind === "most-points") && !race && !out.includes("race") ? { both: true } : {}) };
 }
 const RUBBER: [RegExp, Rubber][] = [[/^softs?$/, "S"], [/^mediums?$/, "M"], [/^hards?$/, "H"], [/^(inters|intermediates?)$/, "I"], [/^wets?$/, "W"]];
 const rosters: Record<string, Record<string, string>> = {};
@@ -311,6 +337,7 @@ export function instead(question: string, open: string, size = 3): string[] {
 }
 
 // --- Answers ---
+const lapTime = (t: number) => `${Math.floor(Math.round(t * 1000) / 60000)}:${((Math.round(t * 1000) % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
 const season = (p: Plan) => `seasons/${ASK_RACES[p.race].year}.json`;
 /** The files an answer needs, beside the report of the race. */
 export function files(p: Plan): string[] {
@@ -318,7 +345,9 @@ export function files(p: Plan): string[] {
   switch (p.kind) {
     case "crew": return one("pits");
     case "pace": case "mates": case "limits": case "mistakes": case "perfect": case "turning": case "reliability": return one(p.kind);
-    case "own-lap": return one("perfect");
+    case "own-lap": case "nth-lap": return one("perfect");
+    case "tyre-age": return one("reliability");
+    case "improved": return one("development");
     case "slowest-stop": return one("pits");
     case "luck": return one("safety");
     case "passed-by": case "passed-who": case "passes": case "overtaken": case "all-passes": case "start": return one("racecraft");
@@ -336,9 +365,10 @@ const PAGE: Record<Kind, Page | "replay"> = {
   turning: "turning", limits: "limits", change: "upgrades", mistakes: "mistakes", perfect: "perfect", strengths: "strengths", standings: "season", switch: "rain-switch", reliability: "reliability", split: "driver-or-car",
   finisher: "report", last: "report", gained: "report", led: "report", leader: "report", lead: "report", order: "report", "team-place": "report", points: "season", wins: "season", teams: "season", "own-lap": "perfect", "slowest-stop": "pits", overtaken: "racecraft", "all-passes": "racecraft", start: "racecraft",
   journey: "report", "passed-by": "racecraft", "passed-who": "racecraft", "last-stop": "replay", "last-tyre": "replay", "stop-count": "replay", "last-pitter": "replay", users: "replay", lost: "report", podiums: "season", "most-points": "season", "after-flag": "report",
+  behind: "report", ahead: "report", spells: "report", starters: "replay", "tyre-age": "replay", "first-pitter": "replay", "all-stops": "replay", "nth-lap": "perfect", crashed: "report", entries: "report", improved: "development",
 };
 /** Answers about what a driver did in the race. */
-const AFTER_THE_START = new Set<Kind>(["grid", "journey", "stops", "last-stop", "last-tyre", "own-lap", "perfect", "gained", "led", "lead", "luck", "passes", "passed-by", "passed-who", "start", "mistakes"]);
+const AFTER_THE_START = new Set<Kind>(["behind", "ahead", "spells", "tyre-age", "grid", "journey", "stops", "last-stop", "last-tyre", "own-lap", "perfect", "gained", "led", "lead", "luck", "passes", "passed-by", "passed-who", "start", "mistakes"]);
 export const KIND_COUNT = Object.keys(PAGE).length;
 export const pageOf = (k: Kind) => PAGE[k];
 export const nameOfPage = (p: Page | "replay") => (features as Record<string, { name: string; state: string }>)[p];
@@ -354,6 +384,49 @@ export function answer(p: Plan, report: ReportFile, file: unknown): Answer {
   if (car?.end === "DNS" && AFTER_THE_START.has(p.kind)) return done(`${car.name} did not start ${at} (${car.why}), so there is ${p.kind === "grid" ? "no start" : "nothing"} to report.`);
   switch (p.kind) {
     case "journey": return done(`${car!.name} ${car!.grid === "pit lane" ? "started from the pit lane" : `started ${ordinal(car!.grid as number)}`} and ${placed(car!)} ${at}.`);
+    case "behind": case "ahead": {
+      if (!car!.place) return done(`${car!.name} ${placed(car!)} ${at}, so nobody finished right ${p.kind === "behind" ? "behind" : "ahead"}.`);
+      const by = p.kind === "behind" ? 1 : -1, c = stood[car!.place - 1 + by], others = by === 1 ? stood.length - car!.place : car!.place - 1, side = by === 1 ? "behind" : "ahead of";
+      return done(c ? `${c.name} finished directly ${side} ${car!.name} ${at}: ${c.name} was ${ordinal(c.place!)} and ${car!.name} ${ordinal(car!.place)}.${others > 1 ? ` In all, ${others} classified cars finished ${side} ${car!.name}.` : ""}` : `Nobody finished ${side} ${car!.name} ${at}: ${car!.name} was ${by === 1 ? "the last classified car" : "the winner"}.`, undefined, c?.code ?? car!.code);
+    }
+    case "spells": {
+      const spells: [number, number][] = [];
+      r.leader.forEach((c, i) => { if (c !== p.who) return; const s = spells.at(-1); if (s && s[1] === i) s[1] = i + 1; else spells.push([i + 1, i + 1]); });
+      return done(spells.length ? `${car!.name} was in the lead ${spells.length === 1 ? "once" : spells.length === 2 ? "twice" : `${spells.length} times`} ${at}: ${list(spells.map(([a, b]) => (a === b ? `on lap ${a}` : `from lap ${a} to lap ${b}`)))}. Only the ends of laps are counted.` : `${car!.name} did not lead at the end of any lap ${at}.`);
+    }
+    case "starters": {
+      const who = cars.filter((c) => c.end !== "DNS" && c.first === p.tyre), all = cars.filter((c) => c.end !== "DNS").length;
+      return done(who.length === all ? `Every car started on ${TYRE[p.tyre!]} tyres ${at}.` : who.length ? `${who.length} of ${all} cars started on ${TYRE[p.tyre!]} tyres ${at}: ${list(who.map((c) => c.name))}.` : `No car started on ${TYRE[p.tyre!]} tyres ${at}.`, undefined, who[0]?.code ?? null);
+    }
+    case "tyre-age": {
+      const laps_ = (file as Reliability).cars.find((c) => c.drv === p.who)?.laps, s = car!.stops.filter(([, , t]) => t).at(-1);
+      if (!laps_) return done(`The saved results do not say how many laps ${car!.name} drove ${at}.`, { d: car!.code });
+      return done(`${s ? `${car!.name} got the last set of tyres on lap ${s[0]} ${at}` : `${car!.name} never changed tyres ${at}`} and drove ${laps(laps_)}, so the ${rubber(s?.[2] ?? car!.first)} tyres had done ${laps(laps_ - (s?.[0] ?? 0))} of this race at the end. Laps from before the race are not counted.`, { d: car!.code });
+    }
+    case "first-pitter": {
+      const all = cars.flatMap((c) => real(c).map(([l]) => l)), lap = Math.min(...all), who = cars.filter((c) => real(c).some(([l]) => l === lap));
+      return done(all.length ? `The first pit ${who.length > 1 ? "stops" : "stop"} ${at} came on lap ${lap}, by ${list(who.map((c) => c.name))}.` : `Nobody made a pit stop ${at}.`, undefined, who[0]?.code ?? null);
+    }
+    case "all-stops": {
+      const n = cars.reduce((sum, c) => sum + real(c).length, 0), who = cars.filter((c) => real(c).length).length;
+      return done(`There ${n === 1 ? "was 1 pit stop" : `were ${n || "no"} pit stops`} ${at}${n ? `, by ${who} ${who === 1 ? "car" : "cars"}` : ""}.${r.slowed.some((x) => x.kind === "red flag") ? " Tyres changed during the red flag are not counted." : ""}`);
+    }
+    case "nth-lap": {
+      const all = (file as Perfect).sessions.Race.filter((x) => x.real).sort((a, b) => a.real - b.real), x = all[p.n! - 1];
+      return x ? done(`${lastOf(x.code)} had the ${p.n === 1 ? "" : `${ordinal(p.n!)} `}fastest best lap ${at}: ${lapTime(x.real)}, on lap ${x.real_lap}. Only each driver's best lap is counted.`, { d: x.code }) : beyond(p.n!, all.length, "drivers have a complete lap");
+    }
+    case "crashed": {
+      const hit = cars.filter((c) => /accident|collision|spun|crash|debris|contact/.test(c.why ?? "")), out = hit.filter((c) => c.end === "DNF" || c.place), not = hit.filter((c) => c.end === "DNS");
+      return done(`${out.length ? `${list(out.map((c) => `${c.name} (${c.why})`))} stopped after a crash or contact ${at}.` : `No car stopped because of a crash ${at}.`}${not.length ? ` ${list(not.map((c) => c.name))} did not start after an accident before the race.` : ""} Cars that touched and drove on are not listed.`, undefined, out[0]?.code ?? null);
+    }
+    case "entries": {
+      const not = cars.filter((c) => c.end === "DNS");
+      return done(`${cars.length - not.length} cars started ${at}.${not.length ? ` ${list(not.map((c) => `${c.name} (${c.why})`))} did not start.` : ""}`);
+    }
+    case "improved": {
+      const t = (file as Development).teams, year = ASK_RACES[p.race].year, up = Object.entries(t).filter(([, x]) => x.reported && x.trend! < 0).sort((a, b) => a[1].trend! - b[1].trend!);
+      return done(up.length ? `${up[0][0]} got ${Math.abs(up[0][1].trend!).toFixed(2)}% of a lap quicker against the middle team over the ${year} season, ${up.length === 1 ? "the only clear gain" : "the largest clear gain"} of any team.` : `No team clearly got quicker against the others over the ${year} season.`, up.length ? { t: up[0][0] } : undefined);
+    }
     case "after-flag": {
       const flag = r.slowed.filter((x) => x.kind === "red flag").at(-1), c = flag && cars.find((x) => x.code === r.leader[flag.last]);
       return done(!flag ? `There was no red flag ${at}.` : c ? `${c.name} was in the lead at the end of lap ${flag.last + 1} ${at}, the first lap after the red flag.` : `The timing data does not say who was in the lead after the red flag ${at}.`, undefined, c?.code ?? null);
@@ -402,6 +475,7 @@ export function answer(p: Plan, report: ReportFile, file: unknown): Answer {
       return done(`${r.led[0].name} led the most laps ${at}: ${r.led[0].laps} of ${r.laps}.${r.led.length > 1 ? ` ${list(r.led.slice(1).map((x) => `${x.name} led ${x.laps}`))}.` : ""}`, undefined, r.led[0].code);
     }
     case "leader": {
+      if (p.half) { const lap = Math.ceil(r.laps / 2), c = cars.find((x) => x.code === r.leader[lap - 1]); return done(c ? `${c.name} was in the lead at half distance ${at}, at the end of lap ${lap} of ${r.laps}.` : `The timing data does not say who was in the lead at half distance ${at}.`, undefined, c?.code ?? null); }
       const c = cars.find((x) => x.code === r.leader[p.n! - 1]);
       return p.n! > r.laps ? done(`${where} had ${r.laps} laps, so there was no lap ${p.n}.`) : c ? done(`${c.name} was in the lead at the end of lap ${p.n} ${at}.`, undefined, c.code) : done(`The timing data does not say who was in the lead on lap ${p.n} ${at}.`);
     }
@@ -440,8 +514,7 @@ export function answer(p: Plan, report: ReportFile, file: unknown): Answer {
     }
     case "own-lap": {
       const b = (file as Perfect).sessions.Race.find((x) => x.code === p.who), f = r.fastest!;
-      const time = (t: number) => `${Math.floor(Math.round(t * 1000) / 60000)}:${((Math.round(t * 1000) % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
-      return done(b ? `The best race lap of ${car!.name} ${at} was ${time(b.real)}, on lap ${b.real_lap}. ${f.code === p.who ? "It was the fastest lap of the race." : `The fastest lap of the race was ${f.time}, by ${f.name}.`}` : `${car!.name} has no complete lap to work with ${at}.`, { d: p.who! });
+      return done(b ? `The best race lap of ${car!.name} ${at} was ${lapTime(b.real)}, on lap ${b.real_lap}. ${f.code === p.who ? "It was the fastest lap of the race." : `The fastest lap of the race was ${f.time}, by ${f.name}.`}` : `${car!.name} has no complete lap to work with ${at}.`, { d: p.who! });
     }
     case "slowest-stop": {
       const all = (file as Pits).stops.filter((s) => s.seconds !== null).sort((a, b) => b.seconds! - a.seconds!), top = all[0], normal = all.find((s) => !s.why), say = (s: Pits["stops"][number]) => `${lastOf(s.code)}'s on lap ${s.lap}, with ${s.seconds!.toFixed(1)} s from pit entry to pit exit`;
