@@ -5,6 +5,7 @@ import { personOf, teamOf } from "../lib/grid";
 import { keep, recall } from "../lib/settings";
 import { disagree, matesSay, secs } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
+import { slowed } from "../lib/season";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
 
@@ -49,7 +50,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Mates; que
     </div>
   );
   return (
-    <Feature id="teammates" race={race.id} title={TITLE} say={matesSay(t, last)}
+    <Feature id="teammates" race={race.id} title={TITLE} say={matesSay(t, last)} warn={slowed(race.id)}
       facts={t.sectors && [
         { value: secs(t.gap!, 3), label: `${last(t.gap! > 0 ? a : b)} faster, middle of ${t.laps} laps` },
         ...t.sectors.map((v, i) => ({ value: secs(v, 3), label: Math.abs(v) < 0.0005 ? `Sector ${i + 1}, level` : `Sector ${i + 1}, ${last(v > 0 ? a : b)} faster` })),

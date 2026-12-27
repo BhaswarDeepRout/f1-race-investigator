@@ -54,8 +54,10 @@ def per_race(d, cols):
 
 # --- Track fit ---
 
-def forecasts():
+def forecasts(slowed=True):
+    """`slowed=False` leaves Monaco 2025 out, both as a race to predict and as one to learn from."""
     level, circuits, out = N.race_level(table("pace")), N.Circuits(table("circuits")), []
+    level = level if slowed else level[(level.year != N.SLOWED[0]) | (level.event != N.SLOWED[1])]
     for r in level[level.year.isin(YEARS)].drop_duplicates(["year", "event"]).itertuples():
         f = N.forecast(level, circuits, r.year, r.event, r.date)
         if len(f):
@@ -63,12 +65,15 @@ def forecasts():
     return pd.concat(out, ignore_index=True)
 
 
-def fit():
-    d = forecasts()
+def misses(d):
     for k in ("fit", "recent", "average", "last"):
         d["miss_" + k] = (d[k] - d.v).abs()
         d["order_" + k] = d.groupby(["year", "event"])[k].rank() - d.groupby(["year", "event"]).v.rank()
-    m = [f"miss_{k}" for k in ("fit", "recent", "average", "last")]
+    return d
+
+
+def fit():
+    d, m = misses(forecasts()), [f"miss_{k}" for k in ("fit", "recent", "average", "last")]
 
     def one(q):
         return dict(miss_percent={k[5:]: round(float(v), 3) for k, v in per_race(q, m).mean().items()},
@@ -78,10 +83,16 @@ def fit():
     r = per_race(q, m)
     helps = ranged(r.miss_recent - r.miss_fit, 4)
     page = r.miss_fit if helps["low"] > 0 else r.miss_recent  # the page uses the circuit only if it helped
+    n = misses(forecasts(slowed=False))
+    normal = per_race(n[unseen(n)], m)
+    use = "miss_fit" if helps["low"] > 0 else "miss_recent"
     write("fit", dict(races=len(r), forecasts=len(q), **one(q), page="fit" if helps["low"] > 0 else "recent",
                       page_better_than_last=ranged(r.miss_last - page), page_better_than_average=ranged(r.miss_average - page, 4),
                       better_than_last=ranged(r.miss_last - r.miss_fit), better_than_average=ranged(r.miss_average - r.miss_fit),
-                      circuit_helps=helps, app_races={k: one(x) if len(x) else None for k, (y, e) in APP.items() for x in [d[(d.year == y) & (d.event == e)]]}))
+                      circuit_helps=helps, without_monaco_2025=dict(races=len(normal), miss_percent={k[5:]: round(float(v), 3) for k, v in normal.mean().items()},
+                                                                    page_better_than_last=ranged(normal.miss_last - normal[use]), page_better_than_average=ranged(normal.miss_average - normal[use], 4),
+                                                                    circuit_helps=ranged(normal.miss_recent - normal.miss_fit, 4)),
+                      app_races={k: one(x) if len(x) else None for k, (y, e) in APP.items() for x in [d[(d.year == y) & (d.event == e)]]}))
 
 
 # --- Upgrade tracker and development race ---
@@ -114,7 +125,9 @@ def reports(done, kind):
             found += hit
             clear, k, size = (float(x[0]) for x in N.step(v[None]))
             m = m.sort_values("date")
+            first, last = N.starts(v)
             rows.append(dict(year=int(y), team=team, races=len(v), p=p, reported=p <= N.SURE, before=int(k), event=m.event.iloc[int(k)], date=m.date.iloc[int(k)],
+                             first=m.event.iloc[first], last=m.event.iloc[last],
                              size=size if kind == "step" else float(N.trend(v[None])[0])))
         together.append(found)
     return pd.DataFrame(rows), float(np.mean(alone)), np.sum(together, axis=0)
@@ -130,6 +143,16 @@ def in_qualifying(r, kind, quali):
     return float(N.trend(m.v.to_numpy(float)[None])[0])
 
 
+def without_slowed(kind):
+    """The season with Monaco 2025 again, without that race. Some cars drove slowly on purpose there. The kind of circuit is worked out again too."""
+    y, event = N.SLOWED
+    if y not in YEARS:
+        return pd.DataFrame(columns=["reported", "size"])
+    level = N.race_level(table("pace"))
+    level = level[(level.year == y) & (level.event != event)]
+    return reports({y: N.without_circuit(level, N.Circuits(table("circuits")))}, kind)[0]
+
+
 def changes(kind):
     done, quali = seasons(N.race_level(table("pace"))), seasons(N.qualifying_level(table("qualifying")))
     rows, alone, together = reports(done, kind)
@@ -137,11 +160,17 @@ def changes(kind):
     q = rows[rows.reported]
     n, same = len(q), int((np.sign(q["size"]) == np.sign(q.qualifying)).sum())
     left = {y: d[unseen(d)] for y, d in done.items()}
-    without = reports(left, kind)[0]
+    without, normal = reports(left, kind)[0], without_slowed(kind)
+
+    def named(r, kept=None):
+        out = dict(year=r.year, team=r.team, event=r.event if kind == "step" else None, percent=round(r.size_, 2), p=round(r.p, 4))
+        return out | (dict(first=r.first, last=r.last) if kind == "step" else {}) | (dict(qualifying=round(r.qualifying, 2)) if kept is None else dict(reported=bool(r.reported)))
+
     return rows, dict(teams=len(rows), reported=n, by_chance=round(float(together.mean()), 1), shuffled_share=round(alone, 4), as_many_by_chance=round(float((together >= n).mean()), 4),
                       same_way_in_qualifying=same, without_the_app_races=int(without.reported.sum()),
-                      found=[dict(year=r.year, team=r.team, event=r.event if kind == "step" else None, percent=round(r.size_, 2), qualifying=round(r.qualifying, 2), p=round(r.p, 4))
-                             for r in q.rename(columns={"size": "size_"}).itertuples()])
+                      found=[named(r) for r in q.rename(columns={"size": "size_"}).itertuples()],
+                      without_monaco_2025=dict(reported=int(rows.reported[rows.year != N.SLOWED[0]].sum() + normal.reported.sum()) if len(normal) else None,
+                                               teams=[named(r, True) for r in normal.rename(columns={"size": "size_"}).itertuples()]))
 
 
 def big_packages(done):
@@ -170,7 +199,9 @@ def development():
     rows, out = changes("trend")
     d = forecasts()
     d["miss_recent"], d["miss_average"] = (d.recent - d.v).abs(), (d.average - d.v).abs()
-    r = per_race(d[unseen(d)], ["miss_recent", "miss_average"])
+    r, n = per_race(d[unseen(d)], ["miss_recent", "miss_average"]), misses(forecasts(slowed=False))
+    n = per_race(n[unseen(n)], ["miss_recent", "miss_average"])
+    out["without_monaco_2025"]["better_than_average"] = ranged(n.miss_average - n.miss_recent, 4)
     app = per_race(d, ["miss_recent", "miss_average"])
     write("development", dict(races=len(r), miss_percent=dict(recent=round(float(r.miss_recent.mean()), 3), average=round(float(r.miss_average.mean()), 3)),
                               better_than_average=ranged(r.miss_average - r.miss_recent, 4), **out,
@@ -190,9 +221,11 @@ def official():
 
 
 def setup():
+    """The guess, and each of the two speeds it is made of on its own. The guess is worth something only if it beats both and the team's usual guess."""
     lean = N.leaning(table("telemetry"))
     lean["guess"] = N.guess(lean, SPREAD)
     lean["usual"] = N.usual_before(lean, "guess")
+    lean["straights_only"], lean["corners_only"] = lean.straight, -lean.corner  # slow in corners leans to straight-line speed, as in the guess
     out = {}
     for name, source in official().items():
         q = source.assign(usually=N.usual_before(source, "v"))
@@ -205,16 +238,23 @@ def setup():
             x = x[x.groupby(["year", "event"]).team.transform("size") >= 6]
             return x.groupby(["year", "event"])[[a, b]].apply(lambda t: t[a].corr(t[b], method="spearman")).dropna()
 
-        same, usual, change = order("guess", "v"), order("usual", "v"), order("moved", "other")
         def keep(s):
             return s[[k not in OF_APP for k in s.index]]
 
+        same, usual, change, alone = order("guess", "v"), order("usual", "v"), order("moved", "other"), {k: order(k, "v") for k in ("straights_only", "corners_only")}
         both = keep(same).index.intersection(keep(usual).index)
         out[name] = dict(races=len(keep(same)), order_agrees=ranged(keep(same), 2), races_with_usual=len(both), usual_order_agrees=ranged(usual[both], 2),
-                         better_than_usual=ranged(same[both] - usual[both], 2), change_races=len(keep(change)), change_agrees=ranged(keep(change), 2),
-                         app_races={k: dict(order=round(float(same[key]), 2), change=round(float(change[key]), 2) if key in change.index else None)
+                         better_than_usual=ranged(same[both] - usual[both], 2), **{k: ranged(keep(v), 2) for k, v in alone.items()},
+                         **{f"{k}_better_by": ranged(keep(v - same), 2) for k, v in alone.items()},
+                         change_races=len(keep(change)), change_agrees=ranged(keep(change), 2),
+                         app_races={k: dict(order=round(float(same[key]), 2), **{n: round(float(v[key]), 2) for n, v in alone.items()},
+                                           change=round(float(change[key]), 2) if key in change.index else None)
                                    if key in same.index else None for k, key in APP.items()})
     write("setup", out)
+    if DEV:  # kept beside the settings, because the page quotes it
+        f = g.ROOT / "results" / "season_settings.json"
+        kept = json.loads(f.read_text(encoding="utf-8")) | dict(setup_guess_on_2021_to_2023=out["speed_trap"] | dict(app_races=None))
+        f.write_text(json.dumps(kept, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 # --- Reliability ---

@@ -17,8 +17,8 @@ export function Teams({ year, teams, team, pick, note }: { year: number; teams: 
 export type Line = { name: string; color: string; values: (number | null)[]; strong: boolean };
 export const W = 1000, H = 330;
 /** A season from left to right, quicker at the top. The lines draw themselves and wait for a moment at `pause`. */
-export function SeasonChart({ days, lines, at, chosen, choose, steps, pause, label, dots }: {
-  days: Day[]; lines: Line[]; at: number; chosen?: number; choose?: (i: number) => void; steps?: { from: number; to: number; value: number }[]; pause?: number | null; label: string; dots?: { i: number; many: number }[];
+export function SeasonChart({ days, lines, at, chosen, choose, steps, pause, label, dots, span }: {
+  days: Day[]; lines: Line[]; at: number; chosen?: number; choose?: (i: number) => void; steps?: { from: number; to: number; value: number }[]; pause?: number | null; label: string; dots?: { i: number; many: number }[]; span?: [number, number];
 }) {
   const all = lines.flatMap((l) => l.values.filter((v): v is number => v !== null)), low = Math.min(-0.2, ...all), high = Math.max(0.2, ...all);
   const X = (i: number) => 28 + (i / (days.length - 1)) * (W - 56), Y = (v: number) => 34 + ((v - low) / (high - low)) * (H - 74);
@@ -28,6 +28,7 @@ export function SeasonChart({ days, lines, at, chosen, choose, steps, pause, lab
     <div className="plot year">
       <span className="up">Quicker than the middle team</span><span className="down">Slower</span>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={label}>
+        {span && <rect x={X(span[0]) - 14} width={X(span[1]) - X(span[0]) + 28} y="0" height={H} fill="#2f2f36" />}
         {days.map((d, i) => d.wet && <rect key={d.event} x={X(i) - 14} width="28" y="0" height={H} fill="#1b2430" />)}
         <line x1={X(at)} x2={X(at)} y1="0" y2={H} stroke="#e10600" strokeWidth="2" vectorEffect="non-scaling-stroke" />
         <line x1="0" x2={W} y1={Y(0)} y2={Y(0)} stroke="#a3a1a6" vectorEffect="non-scaling-stroke" />

@@ -25,8 +25,8 @@ export function useShown(race: string | null): Shown | null {
 }
 
 /** The frame of a feature page: question, answer in words, the feature itself, a red band with facts, and how far to trust it. */
-export function Feature({ id, race, title, say, children, facts, notes }: {
-  id: Page; race: string | null; title: string; say: ReactNode; children: ReactNode; facts?: { value: ReactNode; label: string; mark?: ReactNode }[]; notes?: ReactNode;
+export function Feature({ id, race, title, say, children, facts, notes, warn }: {
+  id: Page; race: string | null; title: string; say: ReactNode; warn?: string; children: ReactNode; facts?: { value: ReactNode; label: string; mark?: ReactNode }[]; notes?: ReactNode;
 }) {
   const at = start(race), f = features[id];
   useEffect(() => { keep("race", at); }, [at]);
@@ -41,6 +41,7 @@ export function Feature({ id, race, title, say, children, facts, notes }: {
           </div>
           <RacePicker chosen={at} choose={(r) => { location.hash = featureLink(id, r); }} />
         </div>
+        {warn && <p className="warned"><b>Caution</b><span>{warn}</span></p>}
         {children}
       </div>
       {facts && (

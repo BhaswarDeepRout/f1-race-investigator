@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { changeSay, fitSay, growthSay, leaning, orderAfter, orderBy, partsSay, reliabilitySay, setupSay, type Development, type Fit, type Reliability, type Setup, type Upgrades } from "./season";
+import { changeSay, changeWarn, fitSay, fitWarn, growthSay, growthWarn, leaning, orderAfter, orderBy, partsSay, reliabilitySay, setupSay, type Development, type Fit, type Reliability, type Setup, type Upgrades } from "./season";
 
 const RACES = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], DIR = "public/data/races";
 const read = <T>(race: string, name: string): T => JSON.parse(readFileSync(`${DIR}/${race}-${name}.json`, "utf8"));
@@ -19,10 +19,21 @@ describe("the five pages of batch 6", () => {
     for (const t of Object.keys(u.teams)) expect(changeSay(u, t)).not.toMatch(/upgrade|part|because|thanks|gave|caused/i);
   });
   it("name a change only when random orders seldom show one", () => {
-    for (const race of RACES) for (const [n, t] of Object.entries(read<Upgrades>(race, "upgrades").teams)) expect(/pace changed after/.test(changeSay(read<Upgrades>(race, "upgrades"), n))).toBe(t.chance! <= 0.04);
+    for (const race of RACES) for (const [n, t] of Object.entries(read<Upgrades>(race, "upgrades").teams)) expect(/pace changed during/.test(changeSay(read<Upgrades>(race, "upgrades"), n))).toBe(t.chance! <= 0.04);
+  });
+  it("show every race at which a change could have started, not one alone", () => {
+    const u = read<Upgrades>("2025-monaco", "upgrades"), c = u.teams["Kick Sauber"].change!, name = (i: number) => u.days[i].name;
+    expect(c.first).toBeLessThan(c.at);
+    expect(c.last).toBeGreaterThan(c.at);
+    expect(changeSay(u, "Kick Sauber")).toContain(`anywhere from ${name(c.first)} to ${name(c.last)}`);
+    expect(changeSay(u, "Kick Sauber")).toContain(`Without Monaco, ${name(u.teams["Kick Sauber"].without!.change!.at)} is the clearest.`);
+  });
+  it("warn about Monaco 2025 wherever its race pace is used, and nowhere else", () => {
+    for (const race of ["2025-abu-dhabi", "2025-monaco"]) for (const w of [fitWarn(read<Fit>(race, "fit")), changeWarn(read<Upgrades>(race, "upgrades")), growthWarn(read<Development>(race, "development"))]) { expect(w).toMatch(/slowly on purpose/); expect(w).toMatch(/\.$/); expect(w).not.toMatch(ODD); }
+    expect([fitWarn(read<Fit>("2024-sao-paulo", "fit")), changeWarn(read<Upgrades>("2024-sao-paulo", "upgrades")), growthWarn(read<Development>("2024-sao-paulo", "development"))]).toEqual([undefined, undefined, undefined]);
   });
   it("always call the set-up a guess, and make none in the rain", () => {
-    for (const race of RACES) { const s = read<Setup>(race, "setup"); for (const t of Object.keys(s.teams)) expect(setupSay(s, t)).toMatch(/^A guess: /); }
+    for (const race of RACES) { const s = read<Setup>(race, "setup"); for (const t of Object.keys(s.teams)) expect(setupSay(s, t)).toMatch(/^Only a guess, because just the speed on the straights could be confirmed, not a set-up\. /); }
     expect(setupSay(read<Setup>("2024-sao-paulo", "setup"), "Ferrari")).toMatch(/no guess/);
     expect([leaning(0.6), leaning(-0.6), leaning(0.1)]).toEqual(["straight-line speed", "grip in corners", "neither side"]);
   });

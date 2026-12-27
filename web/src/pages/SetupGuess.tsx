@@ -9,7 +9,7 @@ import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTeam } from "../ui/Season";
 import { useTrack } from "../ui/useTrack";
 
-const TITLE = "Straight-line speed or grip?", COLOR: Record<string, string> = { "slow corners": "#b30600", "medium corners": "#4a4a52", "fast corners": "#ff9c92", straights: "#f7f5f4" };
+const TITLE = "Straight-line speed or grip?", COLOR: Record<string, string> = { slow: "#d00700", fast: "#ff9c92", straight: "#f7f5f4" };
 export default function SetupGuess({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<Setup>(shown && `races/${shown.race.id}-setup.json`);
   return shown && data ? <Page key={shown.race.id} {...shown} data={data} query={query} /> : <Loading race={race} title={TITLE} />;
@@ -29,6 +29,8 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Setup; que
         <summary>How the guess is made, and why it is only a guess</summary>
         <div>
           <p>The speed on the straights and the speed in slow and fast corners are measured on clean race laps on a clear road, and compared with the middle team. Both are divided by how much teams usually differ. The guess is the first minus the second. A team needs {data.least} such laps.</p>
+          <p>The speed on the straights is read in the fastest twentieth of the lap only, not on every straight. In corners it is read within about 20 metres of the slowest point.</p>
+          <p>On its own, the speed on the straights agrees with the official speed trap better than the guess does. So the guess adds nothing that could be confirmed, and only the straight-line speed is supported. Both speeds stay on this page, because they are measured.</p>
           <p>More wing gives grip and costs speed on the straights. But a strong engine, a car with little drag or a car with a lot of grip looks the same here. Teams do not publish their set-up, so nobody outside can check a guess directly.</p>
           <p>The speed trap of the FIA is not used here. It is what the guess is checked against.</p>
           {names.length > 0 && <table>
@@ -39,8 +41,8 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Setup; que
       </details>}>
       <div className="split cars">
         <div className="stage">
-          <canvas ref={canvas} className="plan" role="img" aria-label="The circuit with straights in white, slow corners in dark red and fast corners in light red" />
-          <p className="cap">White is a straight, dark red a slow corner, light red a fast corner. Grey corners are not used.</p>
+          <canvas ref={canvas} className="plan" role="img" aria-label="The circuit. White is the fastest twentieth of the lap, dark red the middle of slow corners, light red the middle of fast corners" />
+          <p className="cap">Only the coloured parts are measured: in white the fastest twentieth of the lap, in dark red the middle of slow corners{data.sections.some((s) => s.kind === "fast") ? ", in light red the middle of fast corners" : ""}.</p>
           {t && <p className="picked">{team}: {Math.abs(t.guess) < 0.5 ? "no clear lean" : `towards ${leaning(t.guess)}`}, with {signed(t.straight, 1)} km/h on straights and {signed(corner(t), 1)} km/h in corners.</p>}
         </div>
         <div className="bars lean">

@@ -21,6 +21,7 @@ from f1ri import form as F
 from f1ri import gitstore as g
 from f1ri import laps as L
 from f1ri import perfect as P
+from f1ri import season as N
 from f1ri import similar as Q
 from f1ri import slow as S
 from f1ri import text as t
@@ -200,8 +201,12 @@ def progress():
         rows = [dict(real=x.gap, season=q[(q.drv == x.drv) & (q.mate == x.mate) & (q.date < day)].gap.median()) for x in q[q.event == e].itertuples()]
         v = pd.DataFrame(rows).dropna()
         app[r] = dict(pairs=len(v) // 2, miss_season=round(float((v.real - v.season).abs().mean()), 3), miss_level=round(float(v.real.abs().mean()), 3))
+    normal = pace[(pace.year != N.SLOWED[0]) | (pace.event != N.SLOWED[1])]  # some cars drove slowly on purpose at Monaco 2025
+    n = F.ahead(F.seasons(normal), (2024, 2025)).groupby("drv")[["order", "shuffled", "average"]].mean()
+    old, new = (x[x.year == N.SLOWED[0]].set_index("drv").gap for x in (s, F.seasons(normal)))
+    without = dict(better_than_shuffled=ranged(n.shuffled - n.order), largest_move_of_a_season_percent=round(float((new - old).abs().max()), 3), seasons_that_change_sides=int((new * old < 0).sum()))
     write("progress_check.json", dict(drivers=len(by), seasons_predicted=len(d), miss_percent={k: round(float(by[k].mean()), 4) for k in by}, better_than_shuffled=ranged(by.shuffled - by.order),
-                                      average_better_than_line=ranged(by.order - by.average), driver_seasons=len(s), app_races=app))
+                                      average_better_than_line=ranged(by.order - by.average), driver_seasons=len(s), without_monaco_2025=without, app_races=app))
 
 
 def pressure():

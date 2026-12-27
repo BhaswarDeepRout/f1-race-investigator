@@ -5,6 +5,7 @@ import { lastOf, teamOf } from "../lib/grid";
 import { secs } from "../lib/say";
 import type { Runner } from "../lib/trackview";
 import { useData } from "../ui/bits";
+import { slowed } from "../lib/season";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { Pick, useDriver } from "../ui/Pick";
 import { useTrack } from "../ui/useTrack";
@@ -28,7 +29,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
   const pieces = useMemo(() => (cars.length ? [{ from: 0.02, to: Math.max(...cars.map((c) => c.at)), color: "#ff3b2e", wide: 9 }] : []), [cars]), none = useMemo(() => new Set<string>(), []);
   const { canvas } = useTrack(circuit, pieces, none, undefined, cars), metres = here ? Math.round(((Math.abs(here.gap) / 100) * LAPS * circuit.length) / 10) * 10 : 0;
   return (
-    <Feature id="progress" race={race.id} title={TITLE} say={progressSay(data, code, year, last)}
+    <Feature id="progress" race={race.id} title={TITLE} say={progressSay(data, code, year, last)} warn={slowed(race.id)}
       facts={[{ value: now ? `${now.gap < 0 ? "−" : "+"}${Math.abs(now.gap).toFixed(2)}%` : "–", label: `${year}, against the teammate. Minus is quicker` }, { value: here ? secs(here.gap_s) : "–", label: here ? `A lap ${here.gap < 0 ? "quicker" : "slower"} than ${last(here.mate)} in this race` : "Too few laps to compare in this race" },
         { value: d.seasons.length, label: `Seasons with at least ${data.least} races to compare` }]}
       notes={<details>

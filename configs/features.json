@@ -179,7 +179,7 @@
   "path": "constructors/fit",
   "question": "Which team will this circuit suit?",
   "least": "Three dry races of the season before this one, and an older race at the circuit. For the check, a dry race.",
-  "check": "On {firaces} unseen dry races, the expected pace misses a team's race pace by {fipage}% of a lap, against {filast}% for last race's result and {fiaverage}% for the average of the season so far. It clearly beats the last race{fiavg}. The kind of circuit, which was the idea of this page, {ficircuit}.",
+  "check": "On {firaces} unseen dry races, the expected pace misses a team's race pace by {fipage}% of a lap, against {filast}% for last race's result and {fiaverage}% for the average of the season so far. It clearly beats the last race{fiavg}. The kind of circuit, which was the idea of this page, {ficircuit}. Leaving out Monaco 2025, where some cars drove slowly on purpose, does not change this.",
   "weakness": "Ten teams and some 20 races a season are too few to learn what each car likes. So the page shows how the circuits differ, but the expected order is mostly the order of the season so far.",
   "related": [
    "development",
@@ -196,8 +196,8 @@
   "path": "constructors/upgrades",
   "question": "Did a team's pace change, and after which race?",
   "least": "Twelve dry races of a season, with four on each side of a change.",
-  "check": "In 2024 and 2025, ten teams each, {upfound} of {upteams} team seasons have a change that stands out. With the same races in random order it would be {upchance}. A team is wrongly named in {upshare}% of random orders, and the limit is 5%. {upsame} of the {upfound} go the same way in qualifying, but that is too few to tell. After weekends with three or more kinds of new part, pace against the others changed by {upbig}% over three races, and after weekends without any by {upnone}%: no difference could be shown.",
-  "weakness": "It says after which race pace changed, not why. The others change too, a gain spread over many races looks like a step or like nothing, and the race it names can be one or two off.",
+  "check": "In 2024 and 2025, ten teams each, {upfound} of {upteams} team seasons have a change that stands out. With the same races in random order it would be {upchance}. A team is wrongly named in {upshare}% of random orders, and the limit is 5%. {upsame} of the {upfound} go the same way in qualifying, but that is too few to tell. Without Monaco 2025, where some cars drove slowly on purpose, {upless} stand out. After weekends with three or more kinds of new part, pace against the others changed by {upbig}% over three races, and after weekends without any by {upnone}%: no difference could be shown.",
+  "weakness": "It says during which races pace changed, not why, and the range of possible starts is often half a season long. The others change too, and a gain spread over many races looks like a step or like nothing.",
   "related": [
    "development",
    "fit"
@@ -438,8 +438,8 @@
   "path": "constructors/setup",
   "question": "Did a team lean towards straight-line speed or grip in corners?",
   "least": "Four laps on a clear road by a team, in a dry race.",
-  "check": "The order of the guess agrees with the official speed trap in qualifying, which the page never uses, with a rank correlation of {sutrap} in {suraces} unseen races (95% range {sulow} to {suhigh}; 1 is the same order, 0 is chance). A team's usual guess reaches {suusual}. For the twistiest sector of the lap it is {suslow}.",
-  "weakness": "The agreement is weak: it is right about the direction more often than chance, not about each team. Engine, drag and grip of the car itself look the same as a set-up.",
+  "check": "The order of the guess agrees with the official speed trap in qualifying, which the page never uses, with a rank correlation of {sutrap} in {suraces} unseen races (1 is the same order, 0 is chance). But the speed on the straights alone reaches {sustraight}, and on 2021 to 2023 it was clearly better too, {sudevstraight} against {sudevguess}. The speed in corners alone gives {sucorner}. So only the straight-line speed could be confirmed, not a set-up. For the twistiest sector of the lap the guess reaches {suslow}, and the corners alone {suslowcorner}.",
+  "weakness": "Nothing shows that the guess says more than its straight-line speed. Engine, drag and grip of the car itself look the same as a set-up, and teams do not publish theirs.",
   "related": [
    "strengths",
    "fit"
@@ -455,7 +455,7 @@
   "path": "constructors/development",
   "question": "Who got quicker against the others over a season?",
   "least": "Twelve dry races of a season.",
-  "check": "In 2024 and 2025, ten teams each, {defound} of {deteams} team seasons have a clear trend. With the same races in random order it would be {dechance}, and a team is wrongly named in {deshare}% of random orders (limit 5%). But recent form does not predict the next race better than the average of the season so far: it misses by {derecent}% of a lap against {deaverage}% on {deraces} unseen races (95% range of the gain {delow} to {dehigh}).",
+  "check": "In 2024 and 2025, ten teams each, {defound} of {deteams} team seasons have a clear trend. With the same races in random order it would be {dechance}, and a team is wrongly named in {deshare}% of random orders (limit 5%). But recent form does not predict the next race better than the average of the season so far: it misses by {derecent}% of a lap against {deaverage}% on {deraces} unseen races (95% range of the gain {delow} to {dehigh}). Without Monaco 2025, where some cars drove slowly on purpose, {deless} trends stand out.",
   "weakness": "Most teams move less over a season than from one race to the next, so the order after each race is mostly noise. Everything is against the middle team, which changes too.",
   "related": [
    "upgrades",

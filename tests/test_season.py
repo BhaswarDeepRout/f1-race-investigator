@@ -89,6 +89,42 @@ def test_a_real_step_is_found_at_the_right_race():
     assert k == 9 and size == pytest.approx(-0.8, abs=0.1) and N.chance_of(v, "step", 500) <= 0.01
 
 
+def test_the_range_of_starts_holds_the_best_split_and_is_wide_for_a_slow_change():
+    sharp, slow = np.r_[np.zeros(9), np.ones(11)] + np.random.default_rng(1).normal(0, 0.05, 20), np.linspace(0, 1, 20)
+    assert N.starts(sharp) == (9, 9)
+    first, last = N.starts(slow)
+    assert first < N.step(slow[None])[1][0] < last or last - first >= 3
+    assert N.starts(slow, 0)[0] == N.step(slow[None])[1][0]
+
+
+def test_the_range_was_chosen_on_2021_to_2023_and_holds_the_start_in_95_percent():
+    s = read("season_settings")["start_of_a_change"]
+    assert s["used"] == N.WITHIN and next(x for x in s["tried"] if x["within"] == s["used"])["holds"] >= 0.95
+    assert all(x["holds"] < 0.95 for x in s["tried"] if x["within"] < s["used"])
+
+
+def test_monaco_2025_is_warned_about_where_it_is_used():
+    for name in ("fit", "upgrades", "development"):
+        assert page("2025-monaco", name)["slowed"] and page("2025-abu-dhabi", name)["slowed"] and not page("2024-sao-paulo", name)["slowed"]
+    for name in ("upgrades_check", "development_check"):
+        d = read(name)["without_monaco_2025"]
+        shown = {t: v["without"] for t, v in page("2025-monaco", name.replace("_check", ""))["teams"].items()}
+        assert {t["team"] for t in d["teams"] if t["reported"]} == {t for t, v in shown.items() if v["reported"]}
+
+
+def test_a_page_and_its_check_show_the_same_size_of_a_change():
+    for r in ("2024-sao-paulo", "2025-monaco"):
+        for f in read("upgrades_check")["found"]:
+            if str(f["year"]) == r[:4]:
+                assert f"{page(r, 'upgrades')['teams'][f['team']]['change']['size']:.2f}" == f"{f['percent']:.2f}"
+
+
+def test_every_race_has_the_name_of_a_place():
+    names = {d["name"] for r in APP for d in page(r, "upgrades")["days"]}
+    assert {"Austria", "Spain", "São Paulo", "Saudi Arabia"} <= names
+    assert not [n for n in names if n.endswith(("ian", "ish", "ese", "Dutch", "French"))]
+
+
 def test_one_odd_race_is_not_a_change():
     v = np.random.default_rng(2).normal(0, 0.1, 20)
     v[10] = 3
@@ -134,6 +170,22 @@ def test_the_guess_is_speed_on_straights_minus_speed_in_corners():
 def test_laps_in_traffic_or_rain_and_teams_with_few_laps_are_left_out():
     t = N.leaning(pd.DataFrame(lap("A", 300, 100) + lap("B", 300, 100, n=3) + lap("C", 300, 100, clear=False) + lap("D", 300, 100, wet=True)))
     assert list(t.team) == ["A"]
+
+
+def test_the_map_colours_only_what_is_measured():
+    for r in APP:
+        s = page(r, "setup")["sections"]
+        assert {x["kind"] for x in s} <= {"straight", "slow", "fast"}
+        assert sum(x["end"] - x["start"] for x in s if x["kind"] == "straight") == pytest.approx(0.05, abs=0.006)
+        assert sum(x["end"] - x["start"] for x in s) < 0.25
+
+
+def test_the_guess_is_compared_with_each_of_its_two_speeds_alone():
+    trap = read("setup_check")["speed_trap"]
+    beats = min(trap["order_agrees"]["low"], trap["better_than_usual"]["low"], -trap["straights_only_better_by"]["high"]) > 0
+    state = next(f for f in read("features") if f["n"] == 28)
+    assert state["passed_its_check"] is beats and not beats
+    assert "corners_only" in trap and "not a set-up" in state["check"]
 
 
 def test_the_usual_guess_never_contains_the_race_itself():

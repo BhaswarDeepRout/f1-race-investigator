@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import gitstore as g
 from f1ri import pace as P
 from f1ri import reliability as Y
+from f1ri import season as N
 from f1ri import telemetry as tel
 from f1ri import text as t
 from f1ri import windows as W
@@ -55,8 +56,7 @@ def speeds(job):
     z = np.load(file)
     v = W.unpack(z["points"])
     rows = pd.DataFrame(dict(drv=z["driver"], lap=z["lap"], i=range(len(v)))).merge(laps[["drv", "lap", "team", "time", "ahead_s", "compound"]], on=["drv", "lap"])
-    speed, throttle = np.nanmedian(v[..., 0], axis=0), np.nanmedian(v[..., 1], axis=0)
-    speed = pd.Series(speed).interpolate(limit_direction="both").to_numpy()
+    speed, throttle = N.usual_speed(v), np.nanmedian(v[..., 1], axis=0)
     took = 1 / np.maximum(speed, 20)
     took /= took.sum()
     full = np.nan_to_num(throttle) >= 98
@@ -67,10 +67,7 @@ def speeds(job):
     ends = np.cumsum([m.s1.median(), m.s2.median(), m.s3.median()]) / m.time.median()
     part = np.searchsorted(ends[:2], np.cumsum(took))
     circuit |= {f"full_{k + 1}": float(took[full & (part == k)].sum() / took[part == k].sum()) for k in range(3)}
-    # The straights: the fastest twentieth of the lap. Corners: around each place where the usual speed is lowest.
-    low = [i for i in range(len(speed)) if speed[i] == speed[np.arange(i - 12, i + 13) % len(speed)].min() and speed[i] < 250]
-    parts = dict(straight=np.flatnonzero(speed >= np.quantile(speed, 0.95)), slow=np.unique([(i + k) % len(speed) for i in low if speed[i] < 130 for k in range(-2, 3)]).astype(int),
-                 fast=np.unique([(i + k) % len(speed) for i in low if speed[i] >= 160 for k in range(-2, 3)]).astype(int))
+    parts = N.measured(speed)
     out = []
     for r in rows.itertuples():
         lap = v[r.i, :, 0]

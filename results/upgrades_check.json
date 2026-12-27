@@ -12,34 +12,147 @@
    "team": "Aston Martin",
    "event": "miami-grand-prix",
    "percent": 0.4,
-   "qualifying": 0.31,
-   "p": 0.003
+   "p": 0.003,
+   "first": "chinese-grand-prix",
+   "last": "monaco-grand-prix",
+   "qualifying": 0.31
   },
   {
    "year": 2024,
    "team": "Mercedes",
    "event": "emilia-romagna-grand-prix",
    "percent": -0.37,
-   "qualifying": -0.23,
-   "p": 0.007
+   "p": 0.007,
+   "first": "miami-grand-prix",
+   "last": "monaco-grand-prix",
+   "qualifying": -0.23
   },
   {
    "year": 2024,
    "team": "Red Bull Racing",
    "event": "italian-grand-prix",
    "percent": 0.4,
-   "qualifying": 0.19,
-   "p": 0.019
+   "p": 0.019,
+   "first": "miami-grand-prix",
+   "last": "mexico-city-grand-prix",
+   "qualifying": 0.19
   },
   {
    "year": 2025,
    "team": "Kick Sauber",
    "event": "monaco-grand-prix",
    "percent": -0.43,
-   "qualifying": -0.27,
-   "p": 0.0205
+   "p": 0.0205,
+   "first": "miami-grand-prix",
+   "last": "austrian-grand-prix",
+   "qualifying": -0.27
   }
  ],
+ "without_monaco_2025": {
+  "reported": 5,
+  "teams": [
+   {
+    "year": 2025,
+    "team": "Alpine",
+    "event": "miami-grand-prix",
+    "percent": 0.34,
+    "p": 0.2629,
+    "first": "miami-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": false
+   },
+   {
+    "year": 2025,
+    "team": "Aston Martin",
+    "event": "spanish-grand-prix",
+    "percent": -0.33,
+    "p": 0.072,
+    "first": "miami-grand-prix",
+    "last": "united-states-grand-prix",
+    "reported": false
+   },
+   {
+    "year": 2025,
+    "team": "Ferrari",
+    "event": "sao-paulo-grand-prix",
+    "percent": 0.62,
+    "p": 0.0265,
+    "first": "belgian-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": true
+   },
+   {
+    "year": 2025,
+    "team": "Haas F1 Team",
+    "event": "singapore-grand-prix",
+    "percent": -0.18,
+    "p": 0.5257,
+    "first": "miami-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": false
+   },
+   {
+    "year": 2025,
+    "team": "Kick Sauber",
+    "event": "spanish-grand-prix",
+    "percent": -0.43,
+    "p": 0.027,
+    "first": "miami-grand-prix",
+    "last": "singapore-grand-prix",
+    "reported": true
+   },
+   {
+    "year": 2025,
+    "team": "McLaren",
+    "event": "italian-grand-prix",
+    "percent": 0.31,
+    "p": 0.1574,
+    "first": "miami-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": false
+   },
+   {
+    "year": 2025,
+    "team": "Mercedes",
+    "event": "austrian-grand-prix",
+    "percent": 0.17,
+    "p": 0.8606,
+    "first": "miami-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": false
+   },
+   {
+    "year": 2025,
+    "team": "Racing Bulls",
+    "event": "singapore-grand-prix",
+    "percent": 0.15,
+    "p": 0.5942,
+    "first": "miami-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": false
+   },
+   {
+    "year": 2025,
+    "team": "Red Bull Racing",
+    "event": "miami-grand-prix",
+    "percent": 0.23,
+    "p": 0.7241,
+    "first": "miami-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": false
+   },
+   {
+    "year": 2025,
+    "team": "Williams",
+    "event": "dutch-grand-prix",
+    "percent": -0.14,
+    "p": 0.5072,
+    "first": "miami-grand-prix",
+    "last": "sao-paulo-grand-prix",
+    "reported": false
+   }
+  ]
+ },
  "declared": {
   "races": 21,
   "big": 88,

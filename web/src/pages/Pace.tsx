@@ -5,6 +5,7 @@ import { personOf, teamOf } from "../lib/grid";
 import { keep, recall, useSettings } from "../lib/settings";
 import { level, list, ordinal, paceSay, rankBy, signed } from "../lib/say";
 import { Helmet, Outline, Plate, useData } from "../ui/bits";
+import { slowed } from "../lib/season";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 
 const STEPS: { name: string; words: string; of: (d: PaceRow) => number }[] = [
@@ -35,7 +36,7 @@ function Page({ race, people, data }: Shown & { data: File }) {
   const me = data.drivers.find((d) => d.code === picked)!, X = (v: number) => Math.max(0, (v / most) * 100), tops = level(data).length;
   const few = Object.entries(data.too_few).filter(([, n]) => n > 0);
   return (
-    <Feature id="pace" race={race.id} title={TITLE} say={paceSay(data, last)}
+    <Feature id="pace" race={race.id} title={TITLE} say={paceSay(data, last)} warn={slowed(race.id)}
       facts={[
         { value: lapTime(me.pace), label: `${last(picked)}'s true pace, ${ordinal(rankBy(data, (d) => d.pace).get(picked)!)}`, mark: <Helmet who={people.get(picked)!} number /> },
         { value: `${signed(me.tyre)} s`, label: "from tyres" },

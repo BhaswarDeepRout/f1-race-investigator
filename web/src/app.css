@@ -300,6 +300,9 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
 .field .plan { height: 440px; }
 .field .live { right: 26px; bottom: 18px; pointer-events: none; }
 .lead-strip { width: calc(100% - 52px); height: 130px; margin: 18px 26px 0; }
+.warned { display: flex; gap: 16px; align-items: stretch; margin: 22px 0 26px; background: var(--panel2); font-size: 16px; }
+.warned b { flex: none; display: flex; align-items: center; padding: 8px 22px 8px 16px; background: var(--caution); color: var(--black); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+.warned span { padding: 12px 18px 12px 0; }
 .trust h2 { font-size: clamp(34px, 4vw, 58px); }
 .verdict { display: inline-block; margin-top: 16px; padding: 8px 18px; background: var(--panel2); font-weight: 650; }
 .verdict.not { background: var(--red); }

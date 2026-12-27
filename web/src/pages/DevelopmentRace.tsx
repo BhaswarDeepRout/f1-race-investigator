@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { onBlack } from "../lib/color";
 import { teamOf } from "../lib/grid";
-import { growthSay, middle, orderAfter, type Development } from "../lib/season";
+import { growthSay, growthWarn, middle, orderAfter, type Development } from "../lib/season";
 import { ordinal, signed } from "../lib/say";
 import { useSettings } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
@@ -26,7 +26,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Developmen
   const pieces = useMemo(() => (cars.length === 2 ? [{ from: cars[1].at, to: cars[0].at, color: "#ff3b2e", wide: 9 }] : []), [cars]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars);
   const found = names.filter((n) => data.teams[n].reported), at = order.indexOf(team) + 1, start = orderAfter(data, first).indexOf(team) + 1;
   return (
-    <Feature id="development" race={race.id} title={TITLE} say={growthSay(data, team)}
+    <Feature id="development" race={race.id} title={TITLE} say={growthSay(data, team)} warn={growthWarn(data)}
       facts={[{ value: t.trend === null ? "–" : `${signed(t.trend)}%`, label: `Of a lap: ${team} over the season${t.reported ? "" : ", not clear"}` }, { value: `${ordinal(start)} → ${ordinal(names.indexOf(team) + 1)}`, label: `${team} in recent form, first race and last` },
         { value: t.qualifying === null ? "–" : `${signed(t.qualifying)}%`, label: "The same trend in qualifying, which the page does not use" }, { value: found.length, label: `Teams of ${year} with a clear trend` }]}
       notes={<details>

@@ -17,6 +17,15 @@
   "high": 0.1404
  },
  "driver_seasons": 163,
+ "without_monaco_2025": {
+  "better_than_shuffled": {
+   "value": 0.035,
+   "low": -0.0351,
+   "high": 0.1143
+  },
+  "largest_move_of_a_season_percent": 0.03,
+  "seasons_that_change_sides": 0
+ },
  "app_races": {
   "2024-sao-paulo": {
    "pairs": 8,

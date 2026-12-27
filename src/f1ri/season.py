@@ -16,6 +16,43 @@ LEAST = 4  # races on each side of a change in pace
 SURE = 0.04  # how often a change may be reported when the races are in random order. The limit is 5%; a little less leaves room for the error of the measurement
 HALF, PULL = 4.0, 30.0  # races until an older one counts half; how strongly a circuit's effect on a team is pulled towards none. Chosen on 2019 to 2023
 
+WITHIN = 7.0  # how much worse than the best split a race may explain a change and still count as a possible start. Chosen on 2021 to 2023, see results/season_settings.json
+STRAIGHT, SLOW, FAST, AROUND = 0.95, 130, 160, 2  # the fastest twentieth of a lap; corners below and above these speeds in km/h; points on each side of a corner's slowest one
+SLOWED = (2025, "monaco-grand-prix")  # some cars drove slowly on purpose here, so its race pace is not a normal one
+
+
+LANDS = dict(austrian="Austria", spanish="Spain", british="Britain", hungarian="Hungary", belgian="Belgium", dutch="Netherlands", italian="Italy", chinese="China", japanese="Japan", canadian="Canada",
+             australian="Australia", russian="Russia", turkish="Turkey", french="France", german="Germany", portuguese="Portugal", mexican="Mexico", brazilian="Brazil")
+WRITTEN = LANDS | {"sao paulo": "São Paulo", "emilia romagna": "Emilia-Romagna", "70th anniversary": "70th Anniversary", "saudi arabian": "Saudi Arabia", "united states": "United States"}
+
+
+def place(event: str) -> str:
+    """The name of a race as a place, so that it can stand in a sentence."""
+    words = event.replace("-grand-prix", "").replace("-", " ")
+    return WRITTEN.get(words) or " ".join(w.capitalize() for w in words.split())
+
+
+def usual_speed(v: np.ndarray) -> np.ndarray:
+    """The middle speed of all laps at each point of the lap. `v` is (laps, points, channels) from the telemetry windows."""
+    return pd.Series(np.nanmedian(v[..., 0], axis=0)).interpolate(limit_direction="both").to_numpy()
+
+
+def measured(speed: np.ndarray) -> dict[str, np.ndarray]:
+    """The points of a lap at which the set-up guess reads its speeds: the fastest part of the lap, and around the slowest point of slow and fast corners."""
+    n = len(speed)
+    low = [i for i in range(n) if speed[i] == speed[np.arange(i - 12, i + 13) % n].min() and speed[i] < 250]
+
+    def around(points):
+        return np.unique([(i + k) % n for i in points for k in range(-AROUND, AROUND + 1)]).astype(int)
+
+    return dict(straight=np.flatnonzero(speed >= np.quantile(speed, STRAIGHT)), slow=around([i for i in low if speed[i] < SLOW]), fast=around([i for i in low if speed[i] >= FAST]))
+
+
+def stretches(points: np.ndarray, n: int) -> list[tuple[float, float]]:
+    """Points of a lap as pieces of it, from 0 to 1, for the map."""
+    cut = np.flatnonzero(np.diff(points) > 1)
+    return [(float(points[a] / n), float((points[b] + 1) / n)) for a, b in zip(np.r_[0, cut + 1], np.r_[cut, len(points) - 1])] if len(points) else []
+
 
 def against(d: pd.DataFrame, col: str, how: str = "mean") -> pd.DataFrame:
     """One figure a team and race, minus that of the middle team."""
@@ -116,6 +153,21 @@ def step(v: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     i = clear.argmax(1)
     row = np.arange(len(v))
     return clear[row, i], k[i], size[row, i]
+
+
+def fits(v: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """For one order of the races: every allowed split, and how much worse than the best one it explains them, in units of twice the log likelihood."""
+    n = len(v)
+    k = np.arange(LEAST, n - LEAST + 1)
+    left = np.array([((v[:i] - v[:i].mean()) ** 2).sum() + ((v[i:] - v[i:].mean()) ** 2).sum() for i in k])
+    return k, n * np.log(np.maximum(left, 1e-12) / max(left.min(), 1e-12))
+
+
+def starts(v: np.ndarray, within: float | None = None) -> tuple[int, int]:
+    """The first and the last race at which the change could have started: every split that explains the races nearly as well as the best one."""
+    k, worse = fits(v)
+    k = k[worse <= (WITHIN if within is None else within)]
+    return int(k.min()), int(k.max())
 
 
 def trend(v: np.ndarray) -> np.ndarray:

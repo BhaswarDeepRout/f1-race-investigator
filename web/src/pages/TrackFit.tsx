@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fitSay, middle, orderBy, pc, type By, type Fit } from "../lib/season";
+import { fitSay, fitWarn, middle, orderBy, pc, type By, type Fit } from "../lib/season";
 import { ordinal, signed } from "../lib/say";
 import { useSettings } from "../lib/settings";
 import { Plate, useData } from "../ui/bits";
@@ -20,7 +20,7 @@ function Page({ race, circuit, people, data, before, query }: Shown & { data: Fi
   const rows = orderBy(data, by), me = data.teams.find((t) => t.team === team)!, most = Math.max(...data.teams.flatMap((t) => [t.last, t.forecast, t.real ?? 0].map(Math.abs))), X = (v: number) => 50 + (v / most) * 48, at = here ? data.here : data.previous;
   const place = orderBy(data, "forecast").indexOf(me) + 1, was = orderBy(data, "last").indexOf(me) + 1;
   return (
-    <Feature id="fit" race={race.id} title={TITLE} say={fitSay(data, team)}
+    <Feature id="fit" race={race.id} title={TITLE} say={fitSay(data, team)} warn={fitWarn(data)}
       facts={[{ value: ordinal(place), label: `${team}, expected here` }, { value: ordinal(was), label: `${team} in the last dry race, ${data.last_dry}` }, { value: me.real === null ? "–" : ordinal(orderBy(data, "real").indexOf(me) + 1), label: data.wet ? "It rained, so race pace cannot be compared" : `${team}'s race pace here` },
         { value: `${signed(me.suits)}%`, label: "What this kind of circuit seems to change for this team, not proved" }]}
       notes={<details>

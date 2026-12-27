@@ -17,6 +17,26 @@
    "low": 0.18,
    "high": 0.42
   },
+  "straights_only": {
+   "value": 0.41,
+   "low": 0.3,
+   "high": 0.51
+  },
+  "corners_only": {
+   "value": 0.03,
+   "low": -0.08,
+   "high": 0.12
+  },
+  "straights_only_better_by": {
+   "value": 0.1,
+   "low": -0.01,
+   "high": 0.2
+  },
+  "corners_only_better_by": {
+   "value": -0.29,
+   "low": -0.39,
+   "high": -0.19
+  },
   "change_races": 34,
   "change_agrees": {
    "value": 0.28,
@@ -27,10 +47,14 @@
    "2024-sao-paulo": null,
    "2025-abu-dhabi": {
     "order": -0.18,
+    "straights_only": 0.07,
+    "corners_only": -0.24,
     "change": -0.33
    },
    "2025-monaco": {
     "order": 0.39,
+    "straights_only": 0.35,
+    "corners_only": -0.31,
     "change": -0.21
    }
   }
@@ -53,6 +77,26 @@
    "low": -0.02,
    "high": 0.23
   },
+  "straights_only": {
+   "value": 0.22,
+   "low": 0.11,
+   "high": 0.33
+  },
+  "corners_only": {
+   "value": 0.3,
+   "low": 0.18,
+   "high": 0.42
+  },
+  "straights_only_better_by": {
+   "value": -0.11,
+   "low": -0.22,
+   "high": 0.0
+  },
+  "corners_only_better_by": {
+   "value": -0.02,
+   "low": -0.12,
+   "high": 0.06
+  },
   "change_races": 34,
   "change_agrees": {
    "value": 0.17,
@@ -63,10 +107,14 @@
    "2024-sao-paulo": null,
    "2025-abu-dhabi": {
     "order": 0.6,
+    "straights_only": -0.02,
+    "corners_only": 0.9,
     "change": 0.52
    },
    "2025-monaco": {
     "order": 0.32,
+    "straights_only": -0.11,
+    "corners_only": 0.14,
     "change": 0.0
    }
   }

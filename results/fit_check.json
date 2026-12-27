@@ -39,6 +39,30 @@
   "low": -0.0095,
   "high": -0.001
  },
+ "without_monaco_2025": {
+  "races": 35,
+  "miss_percent": {
+   "fit": 0.267,
+   "recent": 0.263,
+   "average": 0.267,
+   "last": 0.338
+  },
+  "page_better_than_last": {
+   "value": 0.075,
+   "low": 0.048,
+   "high": 0.103
+  },
+  "page_better_than_average": {
+   "value": 0.004,
+   "low": -0.0018,
+   "high": 0.0103
+  },
+  "circuit_helps": {
+   "value": -0.0032,
+   "low": -0.0075,
+   "high": 0.0008
+  }
+ },
  "app_races": {
   "2024-sao-paulo": null,
   "2025-abu-dhabi": {

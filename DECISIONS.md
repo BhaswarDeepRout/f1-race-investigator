@@ -660,3 +660,23 @@ All on 2024 and 2025. "Unseen" leaves out the three races of the app, which are 
 - **The guess itself was not changed.** The new source made the result better, so it deserves suspicion: it was chosen after the first result had been seen.
 - **A team with two names.** RB is called Racing Bulls in the presentation documents, so its parts of 2024 were not counted. The difference after big weekends was −0.006% and is −0.019% now. Neither shows anything.
 - **Disqualified cars** were counted as having finished. They now have their own name and are still not stops. The score did not change.
+
+### 2026-12-27, corrections to batch 6 after its checks had been seen
+
+The owner of the project asked for these after reading the results above, so all of them were made knowing the numbers of 2024 and 2025.
+
+- **Set-up guess: its check now fails.** The guess is made of two speeds, so it has to beat each of them alone. It does not. Agreement with the speed trap:
+
+  | | Guess | Straights alone | Corners alone | Straights minus guess |
+  | --- | --- | --- | --- | --- |
+  | 2021 to 2023, 63 races | 0.30 | 0.41 | 0.01 | 0.11 (0.05 to 0.16) |
+  | 2024 and 2025, 42 unseen races | 0.31 | 0.41 | 0.03 | 0.10 (−0.01 to 0.20) |
+
+  In the twistiest sector the guess (0.33) is no better than the corners alone (0.30). The state is now "did not beat a simpler baseline". The first check had only the team's usual guess as a baseline, which was too easy. The page keeps the guess and its two speeds, and says that only the straight-line speed could be confirmed.
+- **Set-up guess, map:** the white parts were all straights, but only the fastest twentieth of the lap is read. The map now shows exactly the points that are read, from the same code.
+- **Upgrade tracker, when a change started:** the page named one race. Now it shows a range: every split that explains the season nearly as well as the best one, at most 7 worse in twice the log likelihood. The 7 was chosen on 2021 to 2023: changes as large as the real ones were put into those seasons at a known race, and 7 is the smallest value tried whose range held the real start in 95% of 1,317 cases. The best single race was right in 66%. A range cannot reach into the first or last three dry races, because a change needs four on each side.
+- **Monaco 2025:** some cars drove slowly on purpose. The pages for track fit, upgrade tracker, development race, true race pace, teammate comparison and driver progress now warn about it. Everything was worked out again without that race:
+  - Upgrade tracker: Kick Sauber's change of 2025 still stands out (−0.43%), now with Spain instead of Monaco as the clearest start. Its range is Miami to Austria with Monaco, and Miami to Singapore without it. **Ferrari would stand out too** (+0.62%, São Paulo, range Belgium to São Paulo), which it does not with Monaco. So the 2025 list depends on one race. The three changes of 2024 are not touched.
+  - Development race: Kick Sauber's trend still stands out (−0.50%), and no other appears.
+  - Track fit: the forecast still beats the last race (gain 0.075, 0.048 to 0.103) and still does not beat the season so far (0.004, −0.002 to 0.010).
+  - Driver progress: no season changes sides, and the largest move is 0.03% of a lap.

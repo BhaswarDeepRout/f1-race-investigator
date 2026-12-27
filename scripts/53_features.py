@@ -16,6 +16,7 @@ R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8"))
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_looks"))
 FI, SI, PE, PR, PU = (R[n] for n in ("fingerprint", "similar_check", "perfect_check", "progress_check", "pressure_check"))
+DEV_SETUP = json.loads((ROOT / "results" / "season_settings.json").read_text(encoding="utf-8"))["setup_guess_on_2021_to_2023"]
 TF, UP, DE, SU, RT = (R[f"{n}_check"] for n in ("fit", "upgrades", "development", "setup", "reliability"))
 RA, OV, FO, SA, TU = (R[f"{n}_check"] for n in ("racecraft", "overtake", "following", "safety", "turning"))
 SEV, TSE, AT_MONACO = OV["seventy"], TU["seventy"], OV["app_races"]["2025-monaco"]
@@ -44,13 +45,17 @@ NUMBERS = {
                 ficircuit="helped and is used" if TF["page"] == "fit"
                 else "made the forecast slightly worse and is not used" if TF["circuit_helps"]["high"] < 0 else "could not be shown to help and is not used"),
     "upgrades": dict(upfound=UP["reported"], upteams=UP["teams"],
-                     upchance=UP["by_chance"], upshare=f"{100 * UP['shuffled_share']:.1f}", upsame=UP["same_way_in_qualifying"],
+                     upchance=UP["by_chance"], upshare=f"{100 * UP['shuffled_share']:.1f}", upsame=UP["same_way_in_qualifying"], upless=UP["without_monaco_2025"]["reported"],
                      upbig=plus(UP["declared"]["change"]["value"]), upnone=plus(UP["declared"]["without"]["value"])),
-    "development": dict(defound=DE["reported"], deteams=DE["teams"], dechance=DE["by_chance"], deshare=f"{100 * DE['shuffled_share']:.1f}", derecent=f"{DE['miss_percent']['recent']:.3f}",
+    "development": dict(defound=DE["reported"], deteams=DE["teams"], deless=DE["without_monaco_2025"]["reported"],
+                        dechance=DE["by_chance"], deshare=f"{100 * DE['shuffled_share']:.1f}", derecent=f"{DE['miss_percent']['recent']:.3f}",
                         deaverage=f"{DE['miss_percent']['average']:.3f}", deraces=DE["races"], delow=plus(DE["better_than_average"]["low"], 3), dehigh=plus(DE["better_than_average"]["high"], 3)),
     "setup": dict(sutrap=f"{SU['speed_trap']['order_agrees']['value']:.2f}", suraces=SU["speed_trap"]["races"], sulow=f"{SU['speed_trap']['order_agrees']['low']:.2f}",
                   suhigh=f"{SU['speed_trap']['order_agrees']['high']:.2f}",
-                  suusual=f"{SU['speed_trap']['usual_order_agrees']['value']:.2f}", suslow=f"{SU['slow_corners']['order_agrees']['value']:.2f}"),
+                  sustraight=f"{SU['speed_trap']['straights_only']['value']:.2f}", sucorner=f"{SU['speed_trap']['corners_only']['value']:.2f}",
+                  sudevstraight=f"{DEV_SETUP['straights_only']['value']:.2f}", sudevguess=f"{DEV_SETUP['order_agrees']['value']:.2f}",
+                  suslowcorner=f"{SU['slow_corners']['corners_only']['value']:.2f}",
+                  suslow=f"{SU['slow_corners']['order_agrees']['value']:.2f}"),
     "reliability": dict(rtstarts=RT["starts"], rtraces=RT["races"], rtteam=f"{RT['log_loss']['team']:.3f}", rtfield=f"{RT['log_loss']['field']:.3f}", rtlow=plus(RT["better_than_field"]["low"], 3),
                         rthigh=plus(RT["better_than_field"]["high"], 3), rtsame=RT["laps_agree"]["same"], rtall=RT["laps_agree"]["all"]),
     "replay": dict(right=f"{total - sum(r['wrong'] for r in unseen):,}", all=f"{total:,}"),
@@ -116,7 +121,9 @@ NUMBERS = {
 }
 BEATS = {"fit": min(TF["page_better_than_last"]["low"], TF["page_better_than_average"]["low"]) > 0, "upgrades": UP["shuffled_share"] <= 0.05 and UP["as_many_by_chance"] <= 0.05,
          "development": DE["shuffled_share"] <= 0.05 and DE["as_many_by_chance"] <= 0.05 and DE["better_than_average"]["low"] > 0,
-         "setup": min(SU["speed_trap"]["order_agrees"]["low"], SU["speed_trap"]["better_than_usual"]["low"]) > 0, "reliability": RT["better_than_field"]["low"] > 0,
+         # The set-up guess has to beat the team's usual guess, and the speed on the straights alone.
+         "setup": min(SU["speed_trap"]["order_agrees"]["low"], SU["speed_trap"]["better_than_usual"]["low"], -SU["speed_trap"]["straights_only_better_by"]["high"]) > 0,
+         "reliability": RT["better_than_field"]["low"] > 0,
          "tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
          "what-if": min(STOPS[k]["better_than_nothing_changes"]["low"] for k in ("every_stop_judged_from_the_whole_race", "every_stop_judged_before_it", "what_the_page_shows")) > 0,
          "strategist": GAME["within_range"] >= 0.75 and GAME["better_than_nothing_changes"]["low"] > 0,
@@ -236,17 +243,19 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
         + ("" if v["miss_percent"][TF["page"]] < min(v["miss_percent"]["last"], v["miss_percent"]["average"]) else " Here it is not better than both.")
     for k, q in (("upgrades", UP), ("development", DE)):
         found = [f for f in q["found"] if str(f["year"]) == season]
+        less = sorted(f"{f['team']} ({plus(f['percent'])}%)" for f in q["without_monaco_2025"]["teams"] if f["reported"])
         what = "a change that stands out" if k == "upgrades" else "a clear trend"
         HERE[i][k] = f"The whole season of {season} is used, not this race alone. In it, {len(found) or 'no'} {'team has' if len(found) == 1 else 'teams have'} {what}" \
-                     + (": " + ", ".join(f"{f['team']} ({plus(f['percent'])}%, in qualifying {plus(f['qualifying'])}%)" for f in found) if found else "") + "."
+                     + (": " + ", ".join(f"{f['team']} ({plus(f['percent'])}%, in qualifying {plus(f['qualifying'])}%)" for f in found) if found else "") + "." \
+                     + (f" Without Monaco: {', '.join(less) or 'none'}." if season == "2025" else "")
     v = DE["app_races"][i]
     HERE[i]["development"] += " It rained in this race, so it cannot test recent form." if v is None else \
         f" Recent form misses a team's pace in this race by {v['recent']:.2f}%, the season so far by {v['average']:.2f}%."
     v, w = SU["speed_trap"]["app_races"][i], SU["slow_corners"]["app_races"][i]
     HERE[i]["setup"] = "It rained, so there is no guess." if v is None else \
-        f"The guess agrees with the speed trap at {plus(v['order'])} "\
+        f"The guess agrees with the speed trap at {plus(v['order'])}, its speed on the straights alone at {plus(v['straights_only'])}, "\
         f"and with the twistiest sector at {plus(w['order'])} (1 is the same order, 0 is chance)."\
-        + (" So here the speed trap says the opposite." if v["order"] < 0 else "")
+        + (" So here the speed trap says the opposite of the guess." if v["order"] < 0 else "")
     v = RT["app_races"][i]
     HERE[i]["reliability"] = f"Of {v['starts']} cars that started, {v['stopped'] or 'none'} stopped without a noted collision. "\
                               f"The teams' records gave {v['expected']:.1f}, the average of all teams {v['by_field']:.1f}."
@@ -256,6 +265,9 @@ SHORT = {"turning": "beat its baseline, but its chances are too low"} if TU["bet
 ENOUGH = 10  # real positive cases that a check needs before it can pass or fail
 SHORT |= {"fit": "beat the last race, but not the season average"} if TF["page_better_than_last"]["low"] > 0 and not BEATS["fit"] else {}
 SHORT |= {"development": "found trends, but they do not predict the next race"} if DE["shuffled_share"] <= 0.05 and not BEATS["development"] else {}
+SHORT |= {"setup": "did not beat a simpler baseline"} if not BEATS["setup"] else {}
+for k in ("page_better_than_last", "page_better_than_average"):
+    assert (TF["without_monaco_2025"][k]["low"] > 0) == (TF[k]["low"] > 0), "the text says that Monaco 2025 does not change this"
 POSITIVES = {"upgrades": UP["reported"], "mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"]}
 ARTIFICIAL = {"slow"}  # no real case can be checked, so the check neither passes nor fails
 out, app = [], {}
