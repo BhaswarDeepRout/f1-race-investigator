@@ -1,0 +1,282 @@
+{
+ "fingerprint": {
+  "n": 4,
+  "passed_before": true,
+  "answers": {
+   "1": "yes",
+   "2": "not needed",
+   "3": "yes",
+   "4": "no",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "The page shows the average of three trained networks. The score of 48.8% is the average score of each network on its own.",
+  "loses": true
+ },
+ "teammates": {
+  "n": 5,
+  "passed_before": true,
+  "answers": {
+   "1": "yes",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "no",
+   "6": "yes"
+  },
+  "why": "The range draws blocks of five rows, not whole races or pairs, and only three unseen races were used.",
+  "loses": true
+ },
+ "pace": {
+  "n": 6,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not shown",
+   "3": "yes",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "It beats the plain average, but nobody tried it without tyres, without fuel or without traffic. The page shows a step for each of them.",
+  "loses": true
+ },
+ "racecraft": {
+  "n": 8,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not needed",
+   "3": "no",
+   "4": "yes",
+   "5": "no",
+   "6": "yes"
+  },
+  "why": "The labels were made from drawings of the same timing data. No simple version was tried, and there is no range: 30 events of three races.",
+  "loses": true
+ },
+ "strengths": {
+  "n": 10,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "no",
+   "6": "yes"
+  },
+  "why": "Never compared with the team's whole gap spread evenly over the lap, which is the same method without the kind of place. The range draws blocks of four rows from three races.",
+  "loses": true
+ },
+ "pits": {
+  "n": 13,
+  "passed_before": true,
+  "answers": {
+   "1": "yes",
+   "2": "not needed",
+   "3": "yes",
+   "4": "no",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "The check asks for four earlier stops, the page for five. The page also counts the stops of the race itself, which the check cannot.",
+  "loses": true
+ },
+ "replay": {
+  "n": 16,
+  "passed_before": true,
+  "answers": {
+   "1": "not needed",
+   "2": "not needed",
+   "3": "no",
+   "4": "yes",
+   "5": "not needed",
+   "6": "yes"
+  },
+  "why": "Our order and Jolpica's order both come from the timing loops. That shows that nothing was copied wrongly, not that the cars are drawn in the right place.",
+  "loses": true
+ },
+ "forecast": {
+  "n": 17,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not shown",
+   "3": "yes",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "It beats a straight line and no change, but was never tried without what it knows about tyres (kind, age, usual wear).",
+  "loses": true
+ },
+ "what-if": {
+  "n": 18,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "The baseline is that no place changes, which is weak. The same simulation without tyres was never tried.",
+  "loses": true
+ },
+ "ask": {
+  "n": 19,
+  "passed_before": false,
+  "answers": {
+   "1": "yes",
+   "2": "not needed",
+   "3": "yes",
+   "4": "no",
+   "5": "not needed",
+   "6": "yes"
+  },
+  "why": "It had not passed before. Each test was made with an older version of the matching than the page runs.",
+  "loses": false
+ },
+ "report": {
+  "n": 20,
+  "passed_before": true,
+  "answers": {
+   "1": "not needed",
+   "2": "not needed",
+   "3": "no",
+   "4": "no",
+   "5": "not needed",
+   "6": "yes"
+  },
+  "why": "The leader of each lap and the stops come from the same timing loops on both sides. The figure for 172 races covers only the plain facts, and the pages say more.",
+  "loses": true
+ },
+ "limits": {
+  "n": 22,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not needed",
+   "3": "no",
+   "4": "yes",
+   "5": "not shown",
+   "6": "yes"
+  },
+  "why": "Race control's messages and the FIA's lists report the same decision. The turn, which is what the map shows, was never checked. No simple version and no range.",
+  "loses": true
+ },
+ "ghost": {
+  "n": 23,
+  "passed_before": true,
+  "answers": {
+   "1": "yes",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "no",
+   "6": "yes"
+  },
+  "why": "The range draws blocks of five laps from three races.",
+  "loses": true
+ },
+ "perfect": {
+  "n": 24,
+  "passed_before": true,
+  "answers": {
+   "1": "not needed",
+   "2": "not needed",
+   "3": "no",
+   "4": "yes",
+   "5": "not needed",
+   "6": "yes"
+  },
+  "why": "Our sector times and the FIA's lists come from the same timing loops.",
+  "loses": true
+ },
+ "similar": {
+  "n": 25,
+  "passed_before": true,
+  "answers": {
+   "1": "yes",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "Speed of the car against official sector times, ranges over 45 races, and the page's own laps were judged with the same code.",
+  "loses": false
+ },
+ "following": {
+  "n": 27,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "The loss is compared with no loss, not with a car that simply has to drive the pace of the slower one ahead. That pace explains more than the whole loss, so the disturbed air is not shown. The page also shows teams, and a team's figure was no better than the field's.",
+  "loses": true
+ },
+ "strategist": {
+  "n": 31,
+  "passed_before": true,
+  "answers": {
+   "1": "not shown",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "As in \"what if they'd pitted earlier\": never tried without tyres.",
+  "loses": true
+ },
+ "overtake": {
+  "n": 32,
+  "passed_before": true,
+  "answers": {
+   "1": "yes",
+   "2": "not shown",
+   "3": "yes",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "It combines the gap, the pace, the tyres and the circuit, but was only compared with the usual rate for gap and circuit, not with each of the others alone.",
+  "loses": true
+ },
+ "safety": {
+  "n": 33,
+  "passed_before": true,
+  "answers": {
+   "1": "yes",
+   "2": "not needed",
+   "3": "no",
+   "4": "yes",
+   "5": "yes",
+   "6": "yes"
+  },
+  "why": "The places before and after come from the same timing loops as Jolpica's.",
+  "loses": true
+ },
+ "season": {
+  "n": 35,
+  "passed_before": true,
+  "answers": {
+   "1": "not needed",
+   "2": "not needed",
+   "3": "yes",
+   "4": "yes",
+   "5": "not needed",
+   "6": "yes"
+  },
+  "why": "The page adds points up from the classified places. The FIA did the same sum on its own, and its documents give the same totals. No measurement is claimed.",
+  "loses": false
+ }
+}

@@ -911,3 +911,45 @@ No score above was worked out again with these.
 - No picture may cover text. `web/tools/check-cover.mjs` opens every page for all three races and fails if a helmet or a drawing touches a line of text. It is run at 820 and 1040 px, and also passes at 390, 1290 and 1440 px.
 - The third set of outside questions was asked of the matching of commit `031f254`: 26 right, none wrong, 34 refused. Four of the refused ones have no answer in our data. The state stays, because 26 of 56 is less than half. The rule was made to say so: it now counts the questions with an answer, in the newest set.
 - After that, eleven kinds of answers were added for the questions that were refused. 28 of the 30 with an answer get one now. The other two are refused with the real reason: the poles of a whole season and the time that a race took are not in the results the page reads. These questions are practice questions now, so nothing of this counts as a test.
+
+### 2026-12-27, round 2, part 3: the audit of the 20 features without a second round, written before anything new was run
+
+Only code, texts and saved results were read for this. The answers are in `configs/audit.json`.
+
+**The six questions and how they are answered**
+
+1. **Simplest version.** Does it beat the same method without the thing it is about? "Yes" needs a saved result with a range above zero.
+2. **Combined.** If it puts two or more measurements together, does it beat each of them alone?
+3. **Sources.** Both sides are traced back to where they were first recorded: the timing loops in the track, the car's own sensors, its position signal, the speed trap, race control's messages, or the FIA's documents. The same recording published by two bodies is not two sources. A forecast may be checked against what was measured later, because it could not see it.
+4. **Same set-up.** The score must be that of what the page runs. A check may hide something that the page knows, because that is harder. Any other difference is a "no".
+5. **Cases.** Every range is drawn over whole races, weekends or pairs of teammates. Two teammates are one case. Fewer than 10 cases are too few.
+6. **The app's races.** The figure of each race stands on its page, also when it is worse.
+
+A test that does not exist counts as "not shown", and that is treated like a "no". A calculation that predicts nothing (16, 20, 23, 24 and 35) needs only questions 3, 4 and 6; where a range is given all the same, question 5 is asked too. One "no" or "not shown" takes "passed" away.
+
+| Feature | 1 Simplest | 2 Combined | 3 Sources | 4 Set-up | 5 Cases | 6 App's races | "Passed" | Why |
+|---|---|---|---|---|---|---|---|---|
+| 4 Driver fingerprint | yes | – | yes | no | yes | yes | loses it | The page shows the average of three trained networks. The score of 48.8% is the average score of each network on its own. |
+| 5 Teammate comparison | yes | – | yes | yes | no | yes | loses it | The range draws blocks of five rows, not whole races or pairs, and only three unseen races were used. |
+| 6 True race pace | not shown | not shown | yes | yes | yes | yes | loses it | It beats the plain average, but nobody tried it without tyres, without fuel or without traffic. The page shows a step for each of them. |
+| 8 Racecraft: starts, overtakes, defending | not shown | – | no | yes | no | yes | loses it | The labels were made from drawings of the same timing data. No simple version was tried, and there is no range: 30 events of three races. |
+| 10 Car strengths | not shown | – | yes | yes | no | yes | loses it | Never compared with the team's whole gap spread evenly over the lap, which is the same method without the kind of place. The range draws blocks of four rows from three races. |
+| 13 Pit crew and strategy | yes | – | yes | no | yes | yes | loses it | The check asks for four earlier stops, the page for five. The page also counts the stops of the race itself, which the check cannot. |
+| 16 Race replay | – | – | no | yes | – | yes | loses it | Our order and Jolpica's order both come from the timing loops. That shows that nothing was copied wrongly, not that the cars are drawn in the right place. |
+| 17 Tyre-wear forecast | not shown | not shown | yes | yes | yes | yes | loses it | It beats a straight line and no change, but was never tried without what it knows about tyres (kind, age, usual wear). |
+| 18 What if they'd pitted earlier? | not shown | – | yes | yes | yes | yes | loses it | The baseline is that no place changes, which is weak. The same simulation without tyres was never tried. |
+| 19 Ask about a race | yes | – | yes | no | – | yes | was not passed | It had not passed before. Each test was made with an older version of the matching than the page runs. |
+| 20 Race report | – | – | no | no | – | yes | loses it | The leader of each lap and the stops come from the same timing loops on both sides. The figure for 172 races covers only the plain facts, and the pages say more. |
+| 22 Track limits map | not shown | – | no | yes | not shown | yes | loses it | Race control's messages and the FIA's lists report the same decision. The turn, which is what the map shows, was never checked. No simple version and no range. |
+| 23 Ghost lap | yes | – | yes | yes | no | yes | loses it | The range draws blocks of five laps from three races. |
+| 24 Perfect lap | – | – | no | yes | – | yes | loses it | Our sector times and the FIA's lists come from the same timing loops. |
+| 25 Find similar laps | yes | – | yes | yes | yes | yes | keeps it | Speed of the car against official sector times, ranges over 45 races, and the page's own laps were judged with the same code. |
+| 27 Following another car | not shown | – | yes | yes | yes | yes | loses it | The loss is compared with no loss, not with a car that simply has to drive the pace of the slower one ahead. That pace explains more than the whole loss, so the disturbed air is not shown. The page also shows teams, and a team's figure was no better than the field's. |
+| 31 Beat the strategist | not shown | – | yes | yes | yes | yes | loses it | As in "what if they'd pitted earlier": never tried without tyres. |
+| 32 Overtake chance | yes | not shown | yes | yes | yes | yes | loses it | It combines the gap, the pace, the tyres and the circuit, but was only compared with the usual rate for gap and circuit, not with each of the others alone. |
+| 33 Safety car luck | yes | – | no | yes | yes | yes | loses it | The places before and after come from the same timing loops as Jolpica's. |
+| 35 Season what-if | – | – | yes | yes | – | yes | keeps it | The page adds points up from the classified places. The FIA did the same sum on its own, and its documents give the same totals. No measurement is claimed. |
+
+17 of the 19 features that had passed lose it. Two keep it: find similar laps and season what-if. "Ask about a race" had not passed.
+
+**How a feature gets it back.** Every question with a "no" or "not shown" must be answered with "yes" by a new test on 2024 and 2025 without the app's three races, and the old check must still hold. The old results stay in their files. Each new result is marked as made after the old one was seen.
