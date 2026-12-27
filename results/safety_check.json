@@ -1,24 +1,26 @@
 {
  "periods": 27,
  "places": 979,
+ "source": "Jolpica",
  "official": 979,
  "share": 1.0,
  "stops": {
   "races": 17,
+  "made_under": 190,
   "under": {
-   "value": -1.61,
-   "low": -2.33,
-   "high": -0.99
+   "value": -2.27,
+   "low": -3.12,
+   "high": -1.51
   },
   "clear": {
-   "value": -4.56,
-   "low": -5.48,
-   "high": -3.72
+   "value": -4.44,
+   "low": -5.39,
+   "high": -3.6
   },
   "cheaper_by": {
-   "value": 2.95,
-   "low": 1.73,
-   "high": 4.12
+   "value": 2.17,
+   "low": 0.88,
+   "high": 3.42
   }
  },
  "app_races": {
@@ -26,8 +28,8 @@
    "periods": 3,
    "places": 101,
    "official": 101,
-   "stops_under": 28,
-   "under": -0.36,
+   "stops_under": 13,
+   "under": -1.54,
    "stops_clear": 1,
    "clear": -8.0
   },
@@ -46,8 +48,8 @@
    "official": 0,
    "stops_under": 0,
    "under": null,
-   "stops_clear": 35,
-   "clear": -1.94
+   "stops_clear": 34,
+   "clear": -1.97
   }
  }
 }

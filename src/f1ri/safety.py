@@ -24,48 +24,61 @@ def periods(d: pd.DataFrame) -> list[dict]:
 
 
 def crossing(d: pd.DataFrame, lap: int) -> pd.DataFrame:
-    """Who ended a lap, in the order of the times at the line, with the official place beside it."""
+    """Who ended a lap, in the order of the times at the line."""
     q = d[(d.lap == lap) & d.finished & d.sesT.notna()].sort_values("sesT", kind="stable")
-    return pd.DataFrame(dict(drv=q.drv.to_numpy(), at=q.sesT.to_numpy(float), official=q.pos.to_numpy(float)))
+    return pd.DataFrame(dict(drv=q.drv.to_numpy(), at=q.sesT.to_numpy(float)))
 
 
-def luck(d: pd.DataFrame, p: dict) -> list[dict]:
-    """For every car that ended the lap before and the last lap of the period: places among these cars, the gap to the first of them, and when it stopped."""
-    a, b = crossing(d, p["before"]), crossing(d, p["last"])
+def during(stops: pd.DataFrame, p: dict, kind: str = "stop") -> pd.DataFrame:
+    """Tyre changes of one kind in a period. A "stop" costs time in the pit lane, a change under a red flag costs none."""
+    return stops[stops.changed & (stops.kind == kind) & stops.lap.between(p["first"], p["last"])]
+
+
+def end_of(d: pd.DataFrame, p: dict, stops: pd.DataFrame) -> int:
+    """The lap after which places are compared. A stop on the last lap of a period costs its places one lap later, so then the lap out of the pits belongs to it."""
+    return p["last"] + int(p["last"] in set(during(stops, p).lap))
+
+
+def luck(d: pd.DataFrame, p: dict, stops: pd.DataFrame) -> list[dict]:
+    """For every car that ended the lap before the period and its end: places among these cars, the gap to the first of them, and what it did with its tyres."""
+    a, b = crossing(d, p["before"]), crossing(d, end_of(d, p, stops))
     both = set(a.drv) & set(b.drv)
     a, b = (q[q.drv.isin(both)].reset_index(drop=True) for q in (a, b))
+    paid, free = during(stops, p), during(stops, p, "red flag")
+    # Just before the free change when there is one, otherwise just before the period.
+    red = int(free.lap.min()) if len(free) else p["first"]
+    early = set(stops[stops.changed & (stops.kind == "stop") & stops.lap.between(red - JUST, red - 1)].drv)
     rows = []
     for i, r in a.iterrows():
         k = int(b.index[b.drv == r.drv][0])
-        stops = d[(d.drv == r.drv) & d.in_lap].lap
-        inside = stops[(stops >= p["first"]) & (stops <= p["last"])]
-        ago = p["before"] - stops[stops <= p["before"]]
-        rows.append(dict(drv=r.drv, before=i + 1, after=k + 1, places=i - k, gap_before=float(r["at"] - a["at"][0]), gap_after=float(b["at"][k] - b["at"][0]), stopped=len(inside) > 0,
-                         just_before=bool(len(ago) and ago.min() < JUST and not len(inside))))
+        rows.append(dict(drv=r.drv, before=i + 1, after=k + 1, places=i - k, gap_before=float(r["at"] - a["at"][0]), gap_after=float(b["at"][k] - b["at"][0]), stopped=r.drv in set(paid.drv),
+                         on_last_lap=r.drv in set(paid.drv[paid.lap == p["last"]]), free=r.drv in set(free.drv), just_before=r.drv in early))
     return rows
 
 
-def official(d: pd.DataFrame, p: dict) -> tuple[int, int]:
-    """How many places before and after agree with the official ones, and how many there are."""
-    same = every = 0
-    for lap in (p["before"], p["last"]):
-        q = crossing(d, lap)
-        q = q[q.official.notna()]
-        same += int((q.official.rank(method="first").to_numpy() == range(1, len(q) + 1)).sum())
-        every += len(q)
-    return same, every
+def published(d: pd.DataFrame, lap: int, places: pd.DataFrame) -> tuple[int, int]:
+    """How many cars ended a lap in the place that Jolpica published, and how many there are. `places` has drv, lap and place, and comes from another source than our times."""
+    ours, theirs = crossing(d, lap).drv.tolist(), places[places.lap == lap].sort_values("place").drv.tolist()
+    ours, theirs = [c for c in ours if c in theirs], [c for c in theirs if c in ours]
+    return sum(a == b for a, b in zip(ours, theirs)), len(ours)
 
 
-def usual_stops(d: pd.DataFrame) -> list[int]:
-    """Places that each stop on a clear track cost: from the lap before the pits to the end of the lap out of them, among the cars that ended both."""
-    flag, out = d[d.finished].groupby("lap").flag.agg(lambda s: s.mode().iloc[0]), []
-    order = {int(n): crossing(d, int(n)).drv.tolist() for n in flag.index}
-    for r in d[d.in_lap].itertuples():
+def cost(d: pd.DataFrame, drv: str, lap: int) -> int | None:
+    """Places that a stop at the end of `lap` cost: from the lap before it to the end of the lap out of the pits, among the cars that ended both. The same everywhere."""
+    a, b = crossing(d, lap - 1).drv.tolist(), crossing(d, lap + 1).drv.tolist()
+    if drv not in a or drv not in b:
+        return None
+    return [c for c in a if c in b].index(drv) - [c for c in b if c in a].index(drv)
+
+
+def costs(d: pd.DataFrame, stops: pd.DataFrame, found: list[dict]) -> tuple[list[int], list[int]]:
+    """What each stop cost: those made in one of the periods, and those on a clear track (three laps in a row without a flag)."""
+    flag = d[d.finished].groupby("lap").flag.agg(lambda s: s.mode().iloc[0])
+    under, clear = [], []
+    for r in stops[stops.changed & (stops.kind == "stop") & (stops.lap >= 3)].itertuples():
         n = int(r.lap)
-        if n < 3 or n + 1 not in order or any(flag.get(k) != "clear" for k in (n - 1, n, n + 1)):
-            continue
-        both = set(order[n - 1]) & set(order[n + 1])
-        if r.drv in both:
-            a, b = ([c for c in order[k] if c in both] for k in (n - 1, n + 1))
-            out.append(a.index(r.drv) - b.index(r.drv))
-    return out
+        to = under if any(p["first"] <= n <= p["last"] for p in found) else clear if all(flag.get(k) == "clear" for k in (n - 1, n, n + 1)) else None
+        v = cost(d, r.drv, n) if to is not None else None
+        if v is not None:
+            to.append(v)
+    return under, clear

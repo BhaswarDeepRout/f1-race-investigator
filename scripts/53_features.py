@@ -75,7 +75,7 @@ NUMBERS = {
                      pbhigh=f"+{PU['kinds']['behind']['driver_better_than']['own_laps']['high']:.3f}", pldriver=f"{PU['kinds']['last']['miss_s']['driver']:.3f}",
                      plown=f"{PU['kinds']['last']['miss_s']['own_laps']:.3f}", prraces=PU["kinds"]["rain"]["races"]),
     "racecraft": dict(raagree=RA["unseen"]["agree"], raevents=RA["unseen"]["events"], raneed=RA["needed"], rafound=RA["unseen"]["overtakes_found"], ralabel=RA["unseen"]["overtakes_labelled"],
-                      ralap=f"{RA['lap_1_places']['all']:,}"),
+                      ralap=f"{RA['lap_1_places']['all']:,}", rasame=f"{RA['lap_1_places']['same']:,}"),
     "overtake": dict(ovraces=OV["races"], ovlaps=f"{OV['laps']:,}", ovpasses=f"{OV['passes']:,}", ovloss=f"{OV['log_loss']:.3f}", ovusual=f"{OV['usual_log_loss']:.3f}",
                      **{f"ov{k}": round(100 * SEV[k]) for k in ("said", "happened", "low", "high")}, ovmonaco=f"{AT_MONACO['expected']:.1f}",
                      ovreal="was none" if not AT_MONACO["passes"] else "was one" if AT_MONACO["passes"] == 1 else f"were {AT_MONACO['passes']}"),
@@ -84,7 +84,8 @@ NUMBERS = {
     "safety": dict(saraces="2024 and 2025", saperiods=SA["periods"], sasame=f"{SA['official']:,}", saplaces=f"{SA['places']:,}", saunder=f"{abs(SA['stops']['under']['value']):.1f}",
                    saclear=f"{abs(SA['stops']['clear']['value']):.1f}", sacheap=f"{SA['stops']['cheaper_by']['value']:.1f}", salow=f"{SA['stops']['cheaper_by']['low']:.1f}",
                    sahigh=f"{SA['stops']['cheaper_by']['high']:.1f}", sastops=SA["stops"]["races"]),
-    "turning": dict(turaces=TU["races"], tuloss=f"{TU['log_loss']:.2f}", tuusual=f"{TU['usual_log_loss']:.2f}", tufav=round(100 * TU["favourite_won"]["value"]),
+    "turning": dict(turaces=TU["races"], tuloss=f"{TU['log_loss']:.2f}", tuusual=f"{TU['usual_log_loss']:.2f}",
+                    tuswings=TU["swings"]["swings"], tuleft=TU["swings"]["left_out"], tufav=round(100 * TU["favourite_won"]["value"]),
                     tulead=round(100 * TU["leader_won"]["value"]),
                     tuclear="" if TU["favourite_better_than_leader"]["low"] > 0 else ", so no difference between the two could be shown",
                     **{f"tu{k}": round(100 * TSE[k]) for k in ("said", "happened", "low", "high")}),
@@ -195,10 +196,11 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
         f"The average of earlier seasons misses a team's loss here by {v['field']:.2f} s, no loss by {v['none']:.2f} s."
     v = SA["app_races"][i]
     HERE[i]["safety"] = "There was no period that can be measured in this race." if not v["periods"] else \
-        f"The places before and after {v['periods']} periods agree with the official ones for {v['official']} of {v['places']} cars."
+        f"The places before and after {v['periods']} periods agree with the positions published by Jolpica for {v['official']} of {v['places']} cars."
     v = TU["app_races"][i]
     HERE[i]["turning"] = f"The favourite was the later winner on {100 * v['favourite_won']:.0f}% of the laps, the leader on {100 * v['leader_won']:.0f}%. "\
-                         f"Log loss {v['log_loss']:.2f}, against {v['usual_log_loss']:.2f} for place and stage."
+                         f"Log loss {v['log_loss']:.2f}, against {v['usual_log_loss']:.2f} for place and stage. "\
+                         f"{v['swings']['left_out'] or 'None'} of {v['swings']['swings']} moves of 20 points or more {'was' if v['swings']['left_out'] == 1 else 'were'} mostly undone and left out."
 
 # What failed, where it was not the comparison with the baseline.
 SHORT = {"turning": "beat its baseline, but its chances are too low"} if TU["better_than_the_place"]["low"] > 0 and not TSE["holds"] and TSE["happened"] > TSE["said"] else {}

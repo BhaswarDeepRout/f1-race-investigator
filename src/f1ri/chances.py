@@ -12,6 +12,7 @@ BINS = (0.0, 0.3, 0.5, 0.7, 0.85, 1.0)  # seconds behind when the lap began
 SHARED = 20  # laps: how strongly a circuit's own rate is pulled towards the usual one
 SOFT = {"SOFT": 2, "MEDIUM": 1, "HARD": 0}
 MOST = 1.0  # seconds a lap: a larger difference in pace comes from too few laps, and counts as this much. Chosen on 2021 to 2023
+SWING = 0.2  # a chance that moved by at least this much on one lap is a swing
 STOP_S = 22.0  # seconds: about what a stop costs, for a car that still has to make one
 
 
@@ -131,6 +132,9 @@ def facts(laps: pd.DataFrame, order: dict, state: pd.Series, n: int, code: str) 
     cars = [a for a in on_lap(laps, n) if raced(a)] if state[n] in "gy" else []
     out += [dict(what="ahead", who=c.drv, on=a.drv) for i, a in enumerate(cars) for c in cars[i + 1 :] if passed(a, c) and (code in (a.drv, c.drv) or c.drv == now)]
     if now != was:
+        # The lead often changes one lap late: the leader is still first at the line in the pit lane, and only then falls back.
+        ahead, before = order[n - 1][: order[n - 1].index(now)] if now in order[n - 1] else order[n - 1][:3], laps[laps.lap == n - 1]
+        out += [dict(what="stopped before", who=c) for c in ahead if c in set(before.drv[before.in_lap]) and c not in order[n][:1]]
         out.append(dict(what="lead", who=now))
     if state[n] != state[n - 1]:
         out.append(dict(what="state", to=state[n], was=state[n - 1]))
@@ -148,6 +152,33 @@ def story(d: pd.DataFrame, laps: pd.DataFrame, swing: float) -> dict:
     return dict(chance={c: [None if v != v else float(v) for v in p[c]] for c in p.columns}, order=[order[n][:6] for n in range(1, total + 1)],
                 gaps=[d[d.lap == n].sort_values("place").gap.head(6).tolist() for n in range(1, total + 1)], states="".join(state), points=points,
                 lap_times=[float(took[(laps.lap <= n) & laps.finished].median()) for n in range(1, total + 1)])
+
+
+BACK = 2  # laps
+
+
+def turning_points(p: pd.DataFrame, swing: float) -> tuple[list[tuple], list[tuple]]:
+    """Which swings are turning points, and which are not. This list is made after the race, so unlike everything else on the page it may look at later laps.
+
+    `p` has one row a lap and one column a car. A swing is left out when at least half of it is undone within two laps. The way back is left out with it,
+    unless it ends a whole swing away from where the car had been.
+    """
+    v = {c: p[c].to_numpy(float) for c in p.columns}
+    kept, undone = [], []
+    for c, x in v.items():
+        out = {}
+        for i in range(1, len(x)):
+            a, b = x[i - 1], np.nan_to_num(x[i])
+            if not a == a or abs(b - a) < swing:
+                continue
+            later = np.nan_to_num(x[i + 1 : i + 1 + BACK])
+            home = [x[j - 1] for j in range(max(1, i - BACK), i) if j in out and (out[j] > 0) != (b > a)]
+            if any((b - k) / (b - a) >= 0.5 for k in later) or any(abs(b - h) < swing for h in home):
+                out[i] = b - a
+                undone.append((int(p.index[i]), c))
+            else:
+                kept.append((int(p.index[i]), c))
+    return sorted(kept), sorted(undone)
 
 
 def bands(p: np.ndarray, y: np.ndarray, edges=(0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0001)) -> list[dict]:

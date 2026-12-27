@@ -150,7 +150,7 @@
   ],
   "state": "passed",
   "least": "For the start, a place on the FIA's grid and a finished lap 1. A share of laps defended needs at least ten laps that began with another car less than a second behind.",
-  "check": "Before it was run, 30 changes of order and close fights from three unseen races were picked by a written rule and labelled from drawings, by the AI assistant and not by a person. It agrees with 28 of 30; at least 27 were asked for. 11 of the 13 events labelled as overtakes are counted as one. The order at the end of lap 1 agrees with the official places for all 930 cars in 2024 and 2025.",
+  "check": "Before it was run, 30 changes of order and close fights from three unseen races were picked by a written rule and labelled from drawings, by the AI assistant and not by a person. It agrees with 28 of 30; at least 27 were asked for. 11 of the 13 events labelled as overtakes are counted as one. The order at the end of lap 1 agrees with the positions published by Jolpica for 930 of 930 cars in 2024 and 2025.",
   "weakness": "Passes in the first corners after a safety car are missed when a yellow flag was shown on that lap, which happens in wild races such as São Paulo 2024. Two cars that swap places twice on one lap count as no overtake.",
   "here": {
    "2024-sao-paulo": "It agrees with 7 of 10 events labelled in this race. 1 of the 4 labelled overtakes are counted. The others fell on laps with a yellow flag or right after a restart, so here it misses passes.",
@@ -429,12 +429,12 @@
   ],
   "state": "beat its baseline, but its chances are too low",
   "least": "A race with at least one lap on a clear track. Chances are given for every car that is still running.",
-  "check": "The chances predict the winner of 45 unseen races better than the place and the stage of the race do (log loss 0.73 against 0.83, lower is better). The favourite won on 79% of the laps and the leader on 78%, so no difference between the two could be shown. A chance of 60% to 80%, 71% on average, came true in 82% (95% range 71 to 92%). So the chances of a favourite are too low, and this part of the check failed.",
+  "check": "The chances predict the winner of 45 unseen races better than the place and the stage of the race do (log loss 0.73 against 0.83, lower is better). The favourite won on 79% of the laps and the leader on 78%, so no difference between the two could be shown. A chance of 60% to 80%, 71% on average, came true in 82% (95% range 71 to 92%). So the chances of a favourite are too low, and this part of the check failed. Of 269 moves of 20 points or more, 110 were mostly undone within two laps and are not called turning points.",
   "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. It also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
   "here": {
-   "2024-sao-paulo": "The favourite was the later winner on 38% of the laps, the leader on 38%. Log loss 1.86, against 2.41 for place and stage.",
-   "2025-abu-dhabi": "The favourite was the later winner on 98% of the laps, the leader on 70%. Log loss 0.50, against 0.83 for place and stage.",
-   "2025-monaco": "The favourite was the later winner on 82% of the laps, the leader on 53%. Log loss 0.87, against 1.29 for place and stage."
+   "2024-sao-paulo": "The favourite was the later winner on 38% of the laps, the leader on 38%. Log loss 1.86, against 2.41 for place and stage. None of 5 moves of 20 points or more were mostly undone and left out.",
+   "2025-abu-dhabi": "The favourite was the later winner on 98% of the laps, the leader on 70%. Log loss 0.50, against 0.83 for place and stage. 6 of 9 moves of 20 points or more were mostly undone and left out.",
+   "2025-monaco": "The favourite was the later winner on 82% of the laps, the leader on 53%. Log loss 0.87, against 1.29 for place and stage. 4 of 15 moves of 20 points or more were mostly undone and left out."
   }
  },
  "strategist": {
@@ -489,10 +489,10 @@
   ],
   "state": "passed",
   "least": "A safety car, virtual safety car or red flag that began after lap 2 and ended before the flag, and a car that ended the laps before and after it.",
-  "check": "In 2024 and 2025, the order before and after 27 unseen periods agrees with the official places for 979 of 979 cars. A stop cost 1.6 places during such a period and 4.6 on a clear track, 3.0 fewer (95% range 1.7 to 4.1, 17 races).",
-  "weakness": "It shows places at the end of the period, not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
+  "check": "In 2024 and 2025, the order before and after 27 unseen periods agrees with the positions published by Jolpica for 979 of 979 cars. From the lap before a stop to the end of the lap out of the pits, a stop cost 2.3 places during such a period and 4.4 on a clear track, 2.2 fewer (95% range 0.9 to 3.4, 17 races).",
+  "weakness": "It shows places at the end of the period, or one lap later when a car stopped on its last lap, and not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
   "here": {
-   "2024-sao-paulo": "The places before and after 3 periods agree with the official ones for 101 of 101 cars.",
+   "2024-sao-paulo": "The places before and after 3 periods agree with the positions published by Jolpica for 101 of 101 cars.",
    "2025-abu-dhabi": "There was no period that can be measured in this race.",
    "2025-monaco": "There was no period that can be measured in this race."
   }

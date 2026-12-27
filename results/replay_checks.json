@@ -22,18 +22,6 @@
    "worst": 0.5,
    "over_1_s": 0
   },
-  "positions_compared": 1133,
-  "positions_wrong": 2,
-  "wrong": [
-   [
-    33,
-    "PER"
-   ],
-   [
-    33,
-    "SAI"
-   ]
-  ],
   "metres_from_outline": {
    "median": 0.0,
    "p99": 21.4
@@ -54,9 +42,6 @@
    "worst": 0.5,
    "over_1_s": 0
   },
-  "positions_compared": 1156,
-  "positions_wrong": 0,
-  "wrong": [],
   "metres_from_outline": {
    "median": 0.0,
    "p99": 2.4
@@ -77,9 +62,6 @@
    "worst": 0.5,
    "over_1_s": 0
   },
-  "positions_compared": 1423,
-  "positions_wrong": 0,
-  "wrong": [],
   "metres_from_outline": {
    "median": 0.0,
    "p99": 5.1
@@ -110,18 +92,6 @@
     "worst": 0.6,
     "over_1_s": 0
    },
-   "positions_compared": 1249,
-   "positions_wrong": 2,
-   "wrong": [
-    [
-     5,
-     "COL"
-    ],
-    [
-     5,
-     "STR"
-    ]
-   ],
    "metres_from_outline": {
     "median": 0.0,
     "p99": 21.0
@@ -142,9 +112,6 @@
     "worst": 0.5,
     "over_1_s": 0
    },
-   "positions_compared": 1033,
-   "positions_wrong": 0,
-   "wrong": [],
    "metres_from_outline": {
     "median": 0.0,
     "p99": 12.4
@@ -178,22 +145,6 @@
     "worst": 34.73,
     "over_1_s": 7
    },
-   "positions_compared": 1233,
-   "positions_wrong": 3,
-   "wrong": [
-    [
-     1,
-     "HAM"
-    ],
-    [
-     1,
-     "PIA"
-    ],
-    [
-     1,
-     "SAI"
-    ]
-   ],
    "metres_from_outline": {
     "median": 0.1,
     "p99": 31.8

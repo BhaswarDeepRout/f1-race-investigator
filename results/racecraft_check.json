@@ -60,6 +60,8 @@
   }
  ],
  "lap_1_places": {
+  "source": "Jolpica",
+  "races": 48,
   "same": 930,
   "all": 930
  },

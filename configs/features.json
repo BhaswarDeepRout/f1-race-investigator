@@ -128,7 +128,7 @@
   "path": "drivers/racecraft",
   "question": "Who won places on the track, at the start, by overtaking and by defending?",
   "least": "For the start, a place on the FIA's grid and a finished lap 1. A share of laps defended needs at least ten laps that began with another car less than a second behind.",
-  "check": "Before it was run, 30 changes of order and close fights from three unseen races were picked by a written rule and labelled from drawings, by the AI assistant and not by a person. It agrees with {raagree} of {raevents}; at least {raneed} were asked for. {rafound} of the {ralabel} events labelled as overtakes are counted as one. The order at the end of lap 1 agrees with the official places for all {ralap} cars in 2024 and 2025.",
+  "check": "Before it was run, 30 changes of order and close fights from three unseen races were picked by a written rule and labelled from drawings, by the AI assistant and not by a person. It agrees with {raagree} of {raevents}; at least {raneed} were asked for. {rafound} of the {ralabel} events labelled as overtakes are counted as one. The order at the end of lap 1 agrees with the positions published by Jolpica for {rasame} of {ralap} cars in 2024 and 2025.",
   "weakness": "Passes in the first corners after a safety car are missed when a yellow flag was shown on that lap, which happens in wild races such as São Paulo 2024. Two cars that swap places twice on one lap count as no overtake.",
   "related": [
    "overtake",
@@ -422,7 +422,7 @@
   "path": "races/turning",
   "question": "When did the race tilt towards its winner?",
   "least": "A race with at least one lap on a clear track. Chances are given for every car that is still running.",
-  "check": "The chances predict the winner of {turaces} unseen races better than the place and the stage of the race do (log loss {tuloss} against {tuusual}, lower is better). The favourite won on {tufav}% of the laps and the leader on {tulead}%{tuclear}. A chance of 60% to 80%, {tusaid}% on average, came true in {tuhappened}% (95% range {tulow} to {tuhigh}%). So the chances of a favourite are too low, and this part of the check failed.",
+  "check": "The chances predict the winner of {turaces} unseen races better than the place and the stage of the race do (log loss {tuloss} against {tuusual}, lower is better). The favourite won on {tufav}% of the laps and the leader on {tulead}%{tuclear}. A chance of 60% to 80%, {tusaid}% on average, came true in {tuhappened}% (95% range {tulow} to {tuhigh}%). So the chances of a favourite are too low, and this part of the check failed. Of {tuswings} moves of 20 points or more, {tuleft} were mostly undone within two laps and are not called turning points.",
   "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. It also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
   "related": [
    "replay",
@@ -468,13 +468,13 @@
   "name": "Safety car luck",
   "group": "Races",
   "starts_with": "Calculation",
-  "checked_against": "Official positions before and after",
+  "checked_against": "Positions published by Jolpica, before and after",
   "id": "safety",
   "path": "races/safety",
   "question": "Who gained or lost places while the safety car was out?",
   "least": "A safety car, virtual safety car or red flag that began after lap 2 and ended before the flag, and a car that ended the laps before and after it.",
-  "check": "In {saraces}, the order before and after {saperiods} unseen periods agrees with the official places for {sasame} of {saplaces} cars. A stop cost {saunder} places during such a period and {saclear} on a clear track, {sacheap} fewer (95% range {salow} to {sahigh}, {sastops} races).",
-  "weakness": "It shows places at the end of the period, not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
+  "check": "In {saraces}, the order before and after {saperiods} unseen periods agrees with the positions published by Jolpica for {sasame} of {saplaces} cars. From the lap before a stop to the end of the lap out of the pits, a stop cost {saunder} places during such a period and {saclear} on a clear track, {sacheap} fewer (95% range {salow} to {sahigh}, {sastops} races).",
+  "weakness": "It shows places at the end of the period, or one lap later when a car stopped on its last lap, and not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
   "related": [
    "turning",
    "strategist"

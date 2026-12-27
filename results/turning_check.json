@@ -89,11 +89,21 @@
    "happened": 0.88
   }
  ],
+ "swings": {
+  "swings": 269,
+  "left_out": 110,
+  "turning_points": 159
+ },
  "app_races": {
   "2024-sao-paulo": {
    "laps": 68,
    "favourite_won": 0.382,
    "leader_won": 0.382,
+   "swings": {
+    "swings": 5,
+    "left_out": 0,
+    "turning_points": 5
+   },
    "log_loss": 1.862,
    "usual_log_loss": 2.407
   },
@@ -101,6 +111,11 @@
    "laps": 57,
    "favourite_won": 0.982,
    "leader_won": 0.702,
+   "swings": {
+    "swings": 9,
+    "left_out": 6,
+    "turning_points": 3
+   },
    "log_loss": 0.503,
    "usual_log_loss": 0.832
   },
@@ -108,6 +123,11 @@
    "laps": 77,
    "favourite_won": 0.818,
    "leader_won": 0.532,
+   "swings": {
+    "swings": 15,
+    "left_out": 4,
+    "turning_points": 11
+   },
    "log_loss": 0.873,
    "usual_log_loss": 1.288
   }

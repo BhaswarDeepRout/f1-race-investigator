@@ -21,7 +21,6 @@ from f1ri import slow as S
 X = importlib.import_module("82_chain_checks")
 write = importlib.import_module("66_incident_data").write
 WEB = g.ROOT / "web" / "public" / "data"
-SWING = 0.2  # a chance that moved by at least this much on one lap is a turning point
 AROUND, LEAST = 10, 3  # laps in which a clear lap may be compared, and how many of each kind a driver needs
 
 
@@ -100,8 +99,10 @@ def following(race, y, e, f, laps):
 
 
 def safety(race, y, e, f, laps):
-    found = [dict(first=p["first"], last=p["last"], kinds=p["kinds"], cars=Z.luck(laps, p)) for p in Z.periods(laps)]
-    usual = Z.usual_stops(laps)
+    tyres, periods = of("pit_stops", y, e), Z.periods(laps)
+    tyres = tyres[tyres.session == "Race"]
+    found = [dict(first=p["first"], last=p["last"], end=Z.end_of(laps, p, tyres), kinds=p["kinds"], stops=len(Z.during(tyres, p)), cars=Z.luck(laps, p, tyres)) for p in periods]
+    _, usual = Z.costs(laps, tyres, periods)
     write(race, "safety", dict(just=Z.JUST, periods=found, lap_time=float(laps.time[laps.clean].median()), usual_stop=dict(stops=len(usual), places=float(np.mean(usual)) if usual else None)))
     return len(found)
 
@@ -109,8 +110,10 @@ def safety(race, y, e, f, laps):
 def turning(race, y, e, f, laps):
     rows = X.table("chain_win")
     d = rows[(rows.year == y) & (rows.event == e)].reset_index(drop=True)
-    shown = C.story(d.assign(p=C.Winning(rows, y).chance(d)), laps, SWING)
-    write(race, "turning", dict(learned=[int(rows.year.min()), y - 1], swing=SWING, total=int(d.lap.max()), winner=d[d.won].drv.iloc[0]) | shown)
+    d = d.assign(p=C.Winning(rows, y).chance(d))
+    shown = C.story(d, laps, C.SWING)
+    kept, undone = C.turning_points(d.pivot(index="lap", columns="drv", values="p"), C.SWING)
+    write(race, "turning", dict(learned=[int(rows.year.min()), y - 1], swing=C.SWING, back=C.BACK, turns=kept, undone=undone, total=int(d.lap.max()), winner=d[d.won].drv.iloc[0]) | shown)
     return len(shown["points"])
 
 

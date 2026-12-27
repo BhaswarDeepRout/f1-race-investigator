@@ -70,7 +70,7 @@ def build(race):
     data["share"], data["off"] = share, off
     by_lap = {k: d for k, d in data[data.x.notna() & data.y.notna()].groupby(["drv", "lap"])}
     names = {d["driver"]: f"{d['fn']} {d['ln']}" for d in raw[f"{ev}/Race/drivers.json"]["drivers"] if d.get("ln")} or teams["names"]
-    drivers, traces, left_out, errors, wrong_order = [], {}, {}, [], []
+    drivers, traces, left_out, errors = [], {}, {}, []
     # Where the sectors end on this circuit: the middle place at which clean laps reached their official sector times.
     split = []
     for r in laps[laps.clean & laps.s1.notna() & laps.s2.notna()].nsmallest(150, "time").itertuples():
@@ -129,16 +129,8 @@ def build(race):
             ct = C.corner_times(p, d.t.to_numpy(), R.read_speed(d, np.maximum.accumulate(p) * official)[0], corners, r.time)
             for c in ct or []:
                 corner_rows.append(dict(year=race["year"], event=key, drv=drv, lap=int(r.lap), clean=bool(r.clean), **c))
-    # does the order at the end of each lap match the official position?
     P = {d["code"]: R.unpack(d["start"], d["moves"], length) for d in drivers}
-    ends, total = {c: dict(zip(q.lap, q.sesT)) for c, q in laps[laps.finished].groupby("drv")}, 0
-    F = laps[laps.finished & laps.pos.notna()]
-    for lap, q in F.groupby("lap"):
-        crossed = {c: np.searchsorted(P[c], lap - 1e-3) for c in q.drv if c in P}
-        order = q.sort_values("pos").drv.tolist()
-        mine = sorted(crossed, key=lambda c: (crossed[c], ends[c].get(lap, np.inf)))
-        total += len(mine)
-        wrong_order += [(int(lap), c) for a, c in enumerate(mine) if order[a] != c]
+    ends = {c: dict(zip(q.lap, q.sesT)) for c, q in laps[laps.finished].groupby("drv")}
     st = T.track_status(info)
     st = st[(st.end > t0) & (st.start < end)]
     clock = pd.to_datetime(pd.Series(rcm["time"])) - pd.Timestamp(info["t0_date"])
@@ -165,7 +157,6 @@ def build(race):
     e = np.abs(errors)
     check = dict(published_positions=published(race, key, P, ends), drivers=len(drivers), laps=len(e),
                  line_crossing_error_s=dict(median=r1(np.median(e), 2), worst=r1(e.max(), 2), over_1_s=int((e > 1).sum())),
-                 positions_compared=total, positions_wrong=len(wrong_order), wrong=wrong_order[:20],
                  metres_from_outline=dict(median=r1(np.nanmedian(off)), p99=r1(np.nanpercentile(off, 99))),
                  laps_without_telemetry=int(sum((d, n) not in by_lap for d, n in zip(laps.drv[laps.finished], laps.lap[laps.finished]))))
     return race["id"], check, corner_rows, sum(map(len, left_out.values())), ghost

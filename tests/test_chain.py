@@ -94,9 +94,20 @@ def test_the_grid_is_read_in_order_of_the_places():
 
 
 def test_nobody_wins_a_place_at_the_start_because_another_car_stopped():
-    s = K.starts(list("ABCD"), list("CBD"))
+    s = K.starts(dict(A=1, B=2, C=3, D=4), list("CBD"))
     assert {c: v["won"] for c, v in s.items()} == {"B": -1, "C": 1, "D": 0}
     assert sum(v["won"] for v in s.values()) == 0
+
+
+def test_an_empty_place_on_the_grid_keeps_the_numbers_of_the_fia_and_wins_nobody_a_place():
+    whole, gap = K.starts(dict(A=1, B=2, C=3, D=4), list("BADC")), K.starts(dict(D=5, A=1, C=4, B=2), list("BADC"))  # place 3 is empty
+    assert {c: v["grid"] for c, v in gap.items()} == dict(A=1, B=2, C=4, D=5)
+    assert {c: v["won"] for c, v in gap.items()} == {c: v["won"] for c, v in whole.items()} == dict(A=-1, B=1, C=-1, D=1)
+
+
+def test_at_sao_paulo_verstappen_started_17th_because_7th_was_empty():
+    s = read(WEB / "2024-sao-paulo-racecraft.json")["starts"]
+    assert s["VER"]["grid"] == 17 and 7 not in {v["grid"] for v in s.values()} and sum(v["won"] for v in s.values()) == 0
 
 
 def test_the_labels_are_older_than_the_feature_and_not_from_a_person():
@@ -115,13 +126,84 @@ def test_following_is_measured_against_the_same_car_on_a_clear_road():
     assert field == pytest.approx(0.5) and own == pytest.approx(0.75)  # the same team under another name
 
 
+def changes(*rows):
+    return pd.DataFrame([dict(drv=c, lap=n, kind=k, changed=True) for c, n, k in rows], columns=["drv", "lap", "kind", "changed"])
+
+
+SLOWED = dict(flag=[(c, n, "safety car") for c in "ABCD" for n in (4, 5)])
+
+
 def test_places_in_a_safety_car_period_add_up_to_zero():
-    d = race(["ABCD", "ABCD", "ABCD", "BCAD", "BCAD", "BCAD", "BCAD"], in_lap=[("A", 4, True)], flag=[(c, n, "safety car") for c in "ABCD" for n in (4, 5)])
+    d, stops = race(["ABCD", "ABCD", "ABCD", "BCAD", "BCAD", "BCAD", "BCAD"], **SLOWED), changes(("A", 4, "stop"))
     (p,) = Z.periods(d)
-    assert (p["before"], p["first"], p["last"]) == (3, 4, 5)
-    q = {r["drv"]: r for r in Z.luck(d, p)}
-    assert q["A"]["places"] == -2 and q["A"]["stopped"] and sum(r["places"] for r in q.values()) == 0
-    assert Z.official(d, p) == (8, 8)
+    assert (p["before"], p["first"], p["last"], Z.end_of(d, p, stops)) == (3, 4, 5, 5)
+    q = {r["drv"]: r for r in Z.luck(d, p, stops)}
+    assert q["A"]["places"] == -2 and q["A"]["stopped"] and not q["A"]["on_last_lap"] and sum(r["places"] for r in q.values()) == 0
+
+
+def test_a_stop_on_the_last_lap_of_a_period_costs_its_places_one_lap_later():
+    d, stops = race(["ABCD", "ABCD", "ABCD", "ABCD", "ABCD", "BCAD", "BCAD", "BCAD"], **SLOWED), changes(("A", 5, "stop"))
+    (p,) = Z.periods(d)
+    assert Z.end_of(d, p, stops) == 6
+    q = {r["drv"]: r for r in Z.luck(d, p, stops)}
+    assert q["A"]["places"] == -2 and q["A"]["on_last_lap"] and sum(r["places"] for r in q.values()) == 0
+
+
+def test_a_stop_is_measured_in_the_same_way_under_a_safety_car_and_on_a_clear_track():
+    order = ["ABCD", "ABCD", "ABCD", "ABCD", "ABCD", "BCAD", "BCAD", "BCAD"]
+    d, clear, stops = race(order, **SLOWED), race(order), changes(("A", 5, "stop"))
+    assert Z.costs(d, stops, Z.periods(d)) == ([-2], []) and Z.costs(clear, stops, []) == ([], [-2])
+
+
+def test_a_tyre_change_under_a_red_flag_is_free_and_not_a_stop():
+    d = race(["ABCD"] * 8, flag=[(c, n, "red flag") for c in "ABCD" for n in (4, 5)])
+    stops, (p,) = changes(("A", 5, "red flag"), ("B", 5, "red flag"), ("B", 3, "stop")), Z.periods(d)
+    q = {r["drv"]: r for r in Z.luck(d, p, stops)}
+    assert Z.end_of(d, p, stops) == 5 and Z.costs(d, stops, [p]) == ([], []) and not any(r["stopped"] for r in q.values())
+    assert [(c, r["free"], r["just_before"]) for c, r in q.items()] == [("A", True, False), ("B", True, True), ("C", False, False), ("D", False, False)]
+
+
+def test_the_places_are_checked_against_another_source_than_our_own_times():
+    d = race(["ABCD", "ABCD"], pos=[("A", 2, 4.0)])  # the pos column plays no part
+    theirs = pd.DataFrame([dict(drv=c, lap=2, place=i + 1) for i, c in enumerate("BACD")])
+    assert Z.published(d, 2, theirs) == (2, 4)
+    for f in ("safety_check.json", "racecraft_check.json"):
+        assert '"source": "Jolpica"' in (RESULTS / f).read_text(encoding="utf-8")
+    code = "".join((g.ROOT / p).read_text(encoding="utf-8") for p in ("src/f1ri/safety.py", "scripts/82_chain_checks.py", "scripts/25_replay_data.py"))
+    assert ".pos" not in code and '["pos"]' not in code
+
+
+def test_at_sao_paulo_russell_and_norris_lose_their_places_on_the_lap_out_of_the_pits():
+    p, red, _ = read(WEB / "2024-sao-paulo-safety.json")["periods"]
+    q = {c["drv"]: c for c in p["cars"]}
+    assert p["end"] == 29 and (q["RUS"]["after"], q["NOR"]["after"]) == (4, 5) and (q["RUS"]["places"], q["NOR"]["places"]) == (-3, -3)
+    assert red["stops"] == 0 and all(c["free"] and not c["stopped"] for c in red["cars"])
+    assert {c["drv"] for c in red["cars"] if not c["just_before"]} == {"OCO", "VER", "GAS", "LEC", "BOT"}
+
+
+# --- Turning points: the list made after the race ---
+
+def test_a_swing_that_is_undone_within_two_laps_is_left_out_with_its_way_back():
+    lap = range(1, 9)
+    p = pd.DataFrame(dict(A=[0.6, 0.3, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], B=[0.1, 0.1, 0.1, 0.5, 0.5, 0.4, 0.4, 0.4], C=[0.5, 0.2, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9]), index=lap)
+    kept, undone = C.turning_points(p, 0.2)
+    assert undone == [(2, "A"), (2, "C"), (3, "A")]  # into the pits and out again
+    assert kept == [(3, "C"), (4, "B")]  # C came back to far above where it had been, B stayed
+
+
+def test_a_new_leader_is_shown_with_the_stops_that_made_it():
+    order = ["ABCD", "ABCD", "ABCD", "ABCD", "CABD"]
+    d = race(order, in_lap=[("A", 4, True), ("B", 4, True)], out_lap=[("A", 5, True), ("B", 5, True)])
+    by = {n: list(o) for n, o in enumerate(order, 1)}
+    f = C.facts(d, by, pd.Series("g", index=range(1, 6)), 5, "C")
+    assert [x["who"] for x in f if x["what"] == "stopped before"] == ["A", "B"] and dict(what="lead", who="C") in f
+
+
+def test_the_app_names_the_stops_behind_a_new_leader():
+    for name, lap, who in (("2024-sao-paulo", 29, {"RUS", "NOR"}), ("2025-abu-dhabi", 24, {"VER"})):
+        d = read(WEB / f"{name}-turning.json")
+        facts = [f for t in d["points"] if t["lap"] == lap for f in t["facts"]]
+        assert {f["who"] for f in facts if f["what"] == "stopped before"} == who
 
 
 # --- Chances: what is learned, and what is known ---

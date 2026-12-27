@@ -63,7 +63,23 @@ export const TEAMS_ALIKE = "No difference between teams could be shown.";
 
 // --- Safety car luck ---
 export const periodName = (p: { first: number; last: number; kinds: string[] }) => `${p.first === p.last ? `Lap ${p.first}` : `Laps ${p.first} to ${p.last}`}, ${list(p.kinds)}`;
-const why = (c: Lucky, just: number) => (c.stopped ? "stopped during it" : c.just_before ? `had stopped in the ${just} laps before it` : "did not stop");
+type Period = Safety["periods"][number];
+const why = (c: Lucky, just: number) => (c.stopped ? `stopped ${c.on_last_lap ? "on its last lap" : "during it"}${c.free ? ", with a free tyre change under the red flag as well" : ""}` : c.free ? `changed tyres for free under the red flag${c.just_before ? `, but had paid for a stop in the ${just} laps before that` : ""}` : c.just_before ? `had stopped in the ${just} laps before it` : "did not stop");
+/** A few words beside each car. */
+export const stopNote = (c: Lucky) => (c.stopped ? (c.on_last_lap ? "stopped on its last lap" : "stopped during it") : c.free ? (c.just_before ? "free change, had just paid" : "free tyre change") : c.just_before ? "stopped just before" : "");
+/** Who changed tyres while the race was stopped, and who had paid for a stop shortly before. */
+export function freeSay(p: Period, just: number, last: Name): string | null {
+  const free = p.cars.filter((c) => c.free), names = (q: Lucky[]) => list(q.map((c) => last(c.drv)));
+  if (!free.length) return null;
+  const paid = free.filter((c) => c.just_before), rest = free.filter((c) => !c.just_before);
+  const who = free.length === p.cars.length ? `All ${free.length} cars` : names(free);
+  return `${who} changed tyres for free while the race was stopped: that costs no pit stop, so it is not counted as one. ${paid.length ? `${names(paid)} had already paid for a stop in the ${just} laps before that.${rest.length ? ` ${names(rest)} had not.` : ""}` : `Nobody had paid for a stop in the ${just} laps before that.`}`;
+}
+/** Why the places are taken one lap after the end of a period. */
+export function lateSay(p: Period, last: Name): string | null {
+  const late = p.cars.filter((c) => c.on_last_lap);
+  return p.end > p.last ? `${late.length ? list(late.map((c) => last(c.drv))) : "A car"} stopped on the last lap of it. Such a stop costs its places one lap later, so for every car the order after lap ${p.end} is used, with the lap out of the pits.` : null;
+}
 export function safetySay(d: Safety, period: number, code: string | null, last: Name): string {
   const p = d.periods[period], c = p?.cars.find((x) => x.drv === code), usual = d.usual_stop.places;
   const { under, clear } = chainScores.safety;
@@ -72,21 +88,22 @@ export function safetySay(d: Safety, period: number, code: string | null, last: 
   if (!c) return `${code ? `${last(code)} was not running at both ends of this period.` : ""} ${costs}`.trim();
   const places = c.places === 0 ? `kept ${ordinal(c.before)} place` : `went from ${ordinal(c.before)} to ${ordinal(c.after)}, ${n(Math.abs(c.places), "place")} ${c.places > 0 ? "gained" : "lost"}`;
   const lead = (at: number, v: number) => (at === 1 ? "in the lead" : `${secs(v, 1)} behind the leader`);
-  return `${last(code!)} ${places} between the last lap before it and the end of it, and ${why(c, d.just)}. Before it, ${last(code!)} was ${lead(c.before, c.gap_before)}, and after it ${lead(c.after, c.gap_after)}. ${costs}`;
+  return `${last(code!)} ${places} between the last lap before it and ${p.end > p.last ? `lap ${p.end}, one lap after it,` : "the end of it,"} and ${why(c, d.just)}. Before it, ${last(code!)} was ${lead(c.before, c.gap_before)}, and after it ${lead(c.after, c.gap_after)}. ${costs}`;
 }
 
 // --- Turning points ---
 const STATE: Record<string, string> = { g: "the track was clear again", y: "a yellow flag was shown", v: "the virtual safety car came out", s: "the safety car came out", r: "the race was stopped with a red flag" };
 export function factsOf(t: Turn, last: Name): string {
-  const said = t.facts.map((f) => {
+  const early = t.facts.flatMap((f) => (f.what === "stopped before" ? [last(f.who)] : [])), said = t.facts.filter((f) => f.what !== "stopped before").map((f) => {
     if (f.what === "state") return "gy".includes(f.to) && "svr".includes(f.was) ? "racing began again" : STATE[f.to];
     if ("on" in f) return `${last(f.who)} got in front of ${last(f.on)}`;
     return `${last(f.who)} ${f.what === "stop" ? "went into the pits" : f.what === "lead" ? "took the lead" : "dropped out"}`;
   });
-  return said.length ? `On that lap, ${list(said)}.` : "Nothing that the timing data names happened on that lap: the gaps and the pace moved it.";
+  const pits = early.length ? ` ${list(early)} had gone into the pits on the lap before.` : "";
+  return said.length ? `On that lap, ${list(said)}.${pits}` : "Nothing that the timing data names happened on that lap: the gaps and the pace moved it.";
 }
 export function turningSay(d: Turning, lap: number, last: Name): string {
   const now = Object.entries(d.chance).flatMap(([c, v]) => (v[lap - 1] === null || v[lap - 1] === undefined ? [] : [[c, v[lap - 1]!] as [string, number]])).sort((a, b) => b[1] - a[1]), t = d.points.filter((p) => p.lap === lap).sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before))[0];
   const said = `When lap ${lap} ended, ${last(now[0][0])} had ${chanceOf(now[0][1])} chance to win${now[1] && now[1][1] >= 0.01 ? `, then ${last(now[1][0])} with ${pct(now[1][1])}` : ""}. Only what was known on that lap is used.`;
-  return t ? `${said} This was a turning point: the chance of ${last(t.code)} went from ${pct(t.before)} to ${pct(t.after)}. ${factsOf(t, last)}` : said;
+  return t ? `${said} On this lap the chance of ${last(t.code)} went from ${pct(t.before)} to ${pct(t.after)}. ${factsOf(t, last)}` : said;
 }

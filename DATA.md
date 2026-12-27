@@ -11,6 +11,7 @@ No raw data, FIA document or document text is stored in this repository. The scr
 | TracingInsights/2019 to 2024 | Same | MIT |
 | TracingInsights/2025 and 2026 | Same | Apache-2.0 |
 | [TracingInsights/DDocs](https://github.com/TracingInsights/DDocs) | FIA decision documents as text: **labels only, read locally, not republished** | None found |
+| [Jolpica](https://github.com/jolpica/jolpica-f1) | Published lap times, positions on every lap and results: **checks only, kept outside this repository** | CC BY-NC-SA 4.0 |
 | [fia.com documents](https://www.fia.com/documents) | The original of each decision. Linked, never hosted | Site terms: personal, non-commercial use with credit |
 
 Thanks to TracingInsights for collecting and sharing this data.
@@ -39,5 +40,6 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
 - Some documents are only partly turned into text. Ones without a readable decision are not used.
 - **Links to FIA documents.** The app links to fia.com where the document was found under its usual address, which worked for every document it needs up to 2024 and for few of 2025. The others link to the copy in the document repo, and the app says so.
 - **Deleted lap times** come from race control messages, which name car, turn and time from 2020. The FIA's own lists are read only to check them.
+- **The positions in the lap data are not an official source.** FastF1 works them out from the same finishing times that we use. So the order of the cars is checked against the positions that Jolpica publishes, never against that column.
 - **Starting grids** are the FIA's own documents, from the document repo, for 2020 to 2025. Only car numbers and places are read from them. A car that starts from the pit lane has no place.
 - **2026 is locked.** Only lists of file names have been fetched, and the 2026 names were not read.

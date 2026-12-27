@@ -28,6 +28,11 @@ def table(name):
     return d
 
 
+def published(y, e):
+    """The position of every car on every lap, as Jolpica publishes it. Our own order comes from the times at the line, so the two have different sources."""
+    return pd.DataFrame(json.loads((g.DATA / "reference" / f"laps-{y}-{e}.json").read_text()), columns=["drv", "lap", "time", "place"])
+
+
 def names(d):
     return d.year.astype(str) + " " + d.event
 
@@ -59,7 +64,7 @@ def unseen(d):
 
 
 def grids():
-    """Final starting grids of the FIA by race, as driver codes in order of their place."""
+    """Final starting grids of the FIA by race, with the grid number of each driver. A place that stayed empty is missing."""
     laps = table("laps")
     laps = laps[(laps.session == "Race") & laps.year.between(2020, 2025)]
     number = {k: {int(a): b for a, b in zip(q.dNum, q.drv)} for k, q in laps.drop_duplicates(["year", "event", "drv"]).groupby(["year", "event"])}
@@ -72,7 +77,7 @@ def grids():
         if k in number:
             order = K.grid(b.decode("utf-8", "ignore"), number[k])
             if len(order) >= 15:
-                out[k] = [number[k][order[i]] for i in sorted(order)]
+                out[k] = {number[k][order[i]]: i for i in sorted(order)}
     return out
 
 
@@ -86,13 +91,13 @@ def racecraft():
 
     laps = laps[(laps.session == "Race") & laps.year.isin(YEARS)]
     same = every = 0
-    for _, d in laps.groupby(["year", "event"]):
-        q = Z.crossing(d, 1)
-        q = q[q.official.notna()]
-        same, every = same + int((q.official.rank(method="first").to_numpy() == np.arange(1, len(q) + 1)).sum()), every + len(q)
+    for (y, e), d in laps.groupby(["year", "event"]):
+        a, b = Z.published(d, 1, published(y, e))
+        same, every = same + a, every + b
     write("racecraft_check.json", dict(labelled_by=labels["labelled_by"], unseen=one([e for e in done if e["group"] == "unseen"]), needed=27,
                                        differ=[{k: e[k] for k in ("number", "race", "lap", "back", "front", "label", "reason", "why")} for e in done if not e["same"]],
-                                       lap_1_places=dict(same=same, all=every), grids=len(grids()), app_races={r: one([e for e in done if e["race"] == r]) for r in APP}))
+                                       lap_1_places=dict(source="Jolpica", races=laps.groupby(["year", "event"]).ngroups, same=same, all=every),
+                                       grids=len(grids()), app_races={r: one([e for e in done if e["race"] == r]) for r in APP}))
 
 
 def overtake():
@@ -139,27 +144,26 @@ def following():
 
 
 def safety():
-    laps, out, stops, app = table("laps"), [], [], {}
+    laps, tyres, out, stops, app = table("laps"), table("pit_stops"), [], [], {}
     laps = laps[(laps.session == "Race") & laps.year.isin(YEARS)]
     for (y, e), d in laps.groupby(["year", "event"]):
         name = next((r for r, k in APP.items() if k == (y, e)), None)
-        found = [(p, Z.official(d, p), Z.luck(d, p)) for p in Z.periods(d)]
-        rows = [dict(same=a[0], all=a[1], under=[x["places"] for x in v if x["stopped"]], other=[x["places"] for x in v if not x["stopped"]]) for _, a, v in found]
-        usual = Z.usual_stops(d)
+        found, changes, theirs = Z.periods(d), tyres[(tyres.year == y) & (tyres.event == e) & (tyres.session == "Race")], published(y, e)
+        both = [[Z.published(d, n, theirs) for n in (p["before"], Z.end_of(d, p, changes))] for p in found]
+        rows = [dict(same=a[0] + b[0], all=a[1] + b[1]) for a, b in both]
+        under, usual = Z.costs(d, changes, found)
         if name:
-            under = [x for r in rows for x in r["under"]]
             app[name] = dict(periods=len(rows),
                              places=sum(r["all"] for r in rows), official=sum(r["same"] for r in rows), stops_under=len(under), under=round(float(np.mean(under)), 2) if under else None,
                              stops_clear=len(usual), clear=round(float(np.mean(usual)), 2) if usual else None)
             continue
         out += rows
-        under = [x for r in rows for x in r["under"]]
         if under and usual:
-            stops.append(dict(under=np.mean(under), clear=np.mean(usual)))
+            stops.append(dict(made=len(under), under=np.mean(under), clear=np.mean(usual)))
     s = pd.DataFrame(stops)
     same, every = sum(r["same"] for r in out), sum(r["all"] for r in out)
-    write("safety_check.json", dict(periods=len(out), places=every, official=same, share=round(same / every, 5),
-                                    stops=dict(races=len(s), under=ranged(s.under, 2), clear=ranged(s.clear, 2), cheaper_by=ranged(s.under - s.clear, 2)),
+    write("safety_check.json", dict(periods=len(out), places=every, source="Jolpica", official=same, share=round(same / every, 5),
+                                    stops=dict(races=len(s), made_under=int(s.made.sum()), under=ranged(s.under, 2), clear=ranged(s.clear, 2), cheaper_by=ranged(s.under - s.clear, 2)),
                                     app_races=app))
 
 
@@ -191,10 +195,17 @@ def turning():
     lead = d[d.place == 1].groupby("race").won.mean()
     q, w = d[unseen(d)], won[unseen(won)].groupby("race")[["gain", "loss", "usual_loss"]].mean()
     keep = w.index
+    swings = {k: [len(v) for v in C.turning_points(x.pivot(index="lap", columns="drv", values="p"), C.SWING)] for k, x in d.groupby("race")}
+
+    def of_swings(races):
+        return dict(swings=sum(sum(swings[r]) for r in races), left_out=sum(swings[r][1] for r in races), turning_points=sum(swings[r][0] for r in races))
+
     write("turning_check.json", dict(races=len(w), log_loss=round(float(w.loss.mean()), 4), usual_log_loss=round(float(w.usual_loss.mean()), 4), better_than_the_place=ranged(w.gain),
                                      favourite_won=ranged(top[keep], 3), leader_won=ranged(lead[keep], 3), favourite_better_than_leader=ranged(top[keep] - lead[keep], 3),
                                      seventy=seventy(q.p.to_numpy(), q.won.to_numpy(bool), q.race), said_and_happened=C.bands(q.p.to_numpy(), q.won.to_numpy(bool)),
+                                     swings=of_swings(keep),
                                      app_races={r: dict(laps=int(d[d.race == f"{y} {e}"].lap.nunique()), favourite_won=round(float(top[f"{y} {e}"]), 3), leader_won=round(float(lead[f"{y} {e}"]), 3),
+                                                        swings=of_swings([f"{y} {e}"]),
                                                         log_loss=round(float(won[won.race == f"{y} {e}"].loss.mean()), 3),
                                                         usual_log_loss=round(float(won[won.race == f"{y} {e}"].usual_loss.mean()), 3))
                                                 for r, (y, e) in APP.items()}))

@@ -19,11 +19,14 @@ def grid(text: str, cars) -> dict[int, int]:
     return out
 
 
-def starts(grid_order: list[str], after_lap_1: list[str]) -> dict[str, dict]:
-    """Places won on lap 1 among the cars that were on the grid and finished the lap, so that nobody gains one because another car stopped."""
-    left = [c for c in grid_order if c in after_lap_1]
+def starts(grid: dict[str, int], after_lap_1: list[str]) -> dict[str, dict]:
+    """Places won on lap 1 among the cars that were on the grid and finished the lap, so that nobody gains one because another car stopped, or because a place on the grid was empty.
+
+    `grid` has the FIA's own grid number of each car, also behind an empty place.
+    """
+    left = [c for c in sorted(grid, key=grid.get) if c in after_lap_1]
     now = [c for c in after_lap_1 if c in left]
-    return {c: dict(grid=grid_order.index(c) + 1, after=after_lap_1.index(c) + 1, won=left.index(c) - now.index(c)) for c in left}
+    return {c: dict(grid=grid[c], after=after_lap_1.index(c) + 1, won=left.index(c) - now.index(c)) for c in left}
 
 
 def passes_of(swaps: pd.DataFrame) -> pd.DataFrame:

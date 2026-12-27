@@ -258,113 +258,113 @@
   }
  },
  "loading": {
+  "home": {
+   "title_ms": 2420,
+   "circuit_visible_ms": 2535
+  },
   "teammates": {
-   "title_ms": 1834,
-   "circuit_visible_ms": 2524
+   "title_ms": 1728,
+   "circuit_visible_ms": 2633
   },
   "car strengths": {
-   "title_ms": 1747,
-   "circuit_visible_ms": 2660
-  },
-  "home": {
-   "title_ms": 2508,
-   "circuit_visible_ms": 2831
+   "title_ms": 1699,
+   "circuit_visible_ms": 2633
   },
   "replay": {
-   "title_ms": 1742,
-   "circuit_visible_ms": 3615
+   "title_ms": 1760,
+   "circuit_visible_ms": 3671
   },
   "race pace": {
-   "title_ms": 1697,
-   "circuit_visible_ms": 2004
+   "title_ms": 1676,
+   "circuit_visible_ms": 1991
   },
   "tyres": {
-   "title_ms": 1688,
-   "circuit_visible_ms": 2068
+   "title_ms": 1686,
+   "circuit_visible_ms": 2152
   },
   "ghost lap": {
-   "title_ms": 1678,
-   "circuit_visible_ms": 2518
+   "title_ms": 1651,
+   "circuit_visible_ms": 2440
   },
   "forecast": {
-   "title_ms": 1920,
-   "circuit_visible_ms": 2240
+   "title_ms": 1773,
+   "circuit_visible_ms": 2260
   },
   "pit lane": {
-   "title_ms": 1746,
-   "circuit_visible_ms": 2105
+   "title_ms": 1829,
+   "circuit_visible_ms": 2054
   },
   "what if": {
-   "title_ms": 1999,
-   "circuit_visible_ms": 2415
+   "title_ms": 1823,
+   "circuit_visible_ms": 2295
   },
   "strategist": {
-   "title_ms": 1843,
-   "circuit_visible_ms": 2169
+   "title_ms": 1819,
+   "circuit_visible_ms": 2113
   },
   "steward agent": {
-   "title_ms": 1816,
-   "circuit_visible_ms": 2334
+   "title_ms": 1698,
+   "circuit_visible_ms": 2402
   },
   "consistency": {
-   "title_ms": 1904,
-   "circuit_visible_ms": 2478
+   "title_ms": 2002,
+   "circuit_visible_ms": 2432
   },
   "mistakes": {
-   "title_ms": 1697,
-   "circuit_visible_ms": 2520
+   "title_ms": 1703,
+   "circuit_visible_ms": 2522
   },
   "why slow": {
-   "title_ms": 1714,
-   "circuit_visible_ms": 2732
+   "title_ms": 1693,
+   "circuit_visible_ms": 2710
   },
   "track limits": {
-   "title_ms": 2256,
-   "circuit_visible_ms": 2546
+   "title_ms": 1916,
+   "circuit_visible_ms": 2299
   },
   "fingerprint": {
-   "title_ms": 1695,
-   "circuit_visible_ms": 2466
+   "title_ms": 1736,
+   "circuit_visible_ms": 2486
   },
   "perfect lap": {
-   "title_ms": 1708,
-   "circuit_visible_ms": 2617
+   "title_ms": 1874,
+   "circuit_visible_ms": 2572
   },
   "progress": {
-   "title_ms": 1703,
-   "circuit_visible_ms": 2653
-  },
-  "similar laps": {
-   "title_ms": 1765,
-   "circuit_visible_ms": 3715
-  },
-  "pressure": {
-   "title_ms": 1705,
+   "title_ms": 1772,
    "circuit_visible_ms": 2552
   },
+  "similar laps": {
+   "title_ms": 1911,
+   "circuit_visible_ms": 3734
+  },
+  "pressure": {
+   "title_ms": 1688,
+   "circuit_visible_ms": 2568
+  },
   "racecraft": {
-   "title_ms": 1884,
-   "circuit_visible_ms": 2533
+   "title_ms": 1865,
+   "circuit_visible_ms": 2480
   },
   "overtake chance": {
-   "title_ms": 1848,
-   "circuit_visible_ms": 2620
+   "title_ms": 1878,
+   "circuit_visible_ms": 2564
   },
   "following": {
-   "title_ms": 1761,
-   "circuit_visible_ms": 2284
+   "title_ms": 1758,
+   "circuit_visible_ms": 2285
   },
   "safety car luck": {
-   "title_ms": 1702,
-   "circuit_visible_ms": 2318
+   "title_ms": 1680,
+   "circuit_visible_ms": 2228
   },
   "turning points": {
-   "title_ms": 1662,
-   "circuit_visible_ms": 2269
+   "title_ms": 1670,
+   "circuit_visible_ms": 2159
   }
  },
  "behaviour": {
-  "what if: milliseconds until the answer changes, on a processor 4 times slower": 389,
+  "what if: milliseconds until the answer changes, on a processor 4 times slower": 533,
   "the chosen race and driver stay when moving between features": true,
   "steward agent: no outcome before the visitor has decided, then every step and the real one": true,
   "why is this car slow: a visitor can open a check, and the questions open as many as it says and stop": true,
@@ -389,8 +389,8 @@
    "compressed_kb": 4.6
   },
   "assets/chain.js": {
-   "kb": 5.6,
-   "compressed_kb": 2.6
+   "kb": 7,
+   "compressed_kb": 3
   },
   "assets/Consistency.js": {
    "kb": 3.1,
@@ -425,8 +425,8 @@
    "compressed_kb": 9.9
   },
   "assets/index.js": {
-   "kb": 335.5,
-   "compressed_kb": 109.5
+   "kb": 335.9,
+   "compressed_kb": 109.7
   },
   "assets/Mistakes.js": {
    "kb": 4.4,
@@ -457,16 +457,16 @@
    "compressed_kb": 2.1
   },
   "assets/RacecraftPage.js": {
-   "kb": 4.7,
-   "compressed_kb": 2.1
+   "kb": 4.8,
+   "compressed_kb": 2.2
   },
   "assets/Replay.js": {
    "kb": 7.3,
    "compressed_kb": 3
   },
   "assets/SafetyCarLuck.js": {
-   "kb": 4.9,
-   "compressed_kb": 2.2
+   "kb": 5.4,
+   "compressed_kb": 2.4
   },
   "assets/SimilarLaps.js": {
    "kb": 4.6,
@@ -505,8 +505,8 @@
    "compressed_kb": 1.7
   },
   "assets/TurningPoints.js": {
-   "kb": 5.4,
-   "compressed_kb": 2.4
+   "kb": 6.3,
+   "compressed_kb": 2.7
   },
   "assets/Tyres.js": {
    "kb": 5.2,
@@ -539,6 +539,10 @@
   "data/circuits/2024-abu-dhabi.json": {
    "kb": 11.6,
    "compressed_kb": 4.8
+  },
+  "data/circuits/2024-mexico-city.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.9
   },
   "data/circuits/2024-monaco.json": {
    "kb": 11.3,
@@ -579,6 +583,10 @@
   "data/circuits/2025-chinese.json": {
    "kb": 11.6,
    "compressed_kb": 4.6
+  },
+  "data/circuits/2025-emilia-romagna.json": {
+   "kb": 11.8,
+   "compressed_kb": 4.8
   },
   "data/circuits/2025-hungarian.json": {
    "kb": 11.8,
@@ -681,8 +689,8 @@
    "compressed_kb": 1
   },
   "data/races/2024-sao-paulo-safety.json": {
-   "kb": 6,
-   "compressed_kb": 1.1
+   "kb": 7.6,
+   "compressed_kb": 1.2
   },
   "data/races/2024-sao-paulo-similar.json": {
    "kb": 34.6,
@@ -697,8 +705,8 @@
    "compressed_kb": 275.1
   },
   "data/races/2024-sao-paulo-turning.json": {
-   "kb": 12.9,
-   "compressed_kb": 2.6
+   "kb": 13.2,
+   "compressed_kb": 2.7
   },
   "data/races/2024-sao-paulo-tyres.json": {
    "kb": 2.3,
@@ -761,8 +769,8 @@
    "compressed_kb": 152.8
   },
   "data/races/2025-abu-dhabi-turning.json": {
-   "kb": 11.6,
-   "compressed_kb": 2.5
+   "kb": 11.8,
+   "compressed_kb": 2.6
   },
   "data/races/2025-abu-dhabi-tyres.json": {
    "kb": 24.3,
@@ -825,8 +833,8 @@
    "compressed_kb": 240.2
   },
   "data/races/2025-monaco-turning.json": {
-   "kb": 15.8,
-   "compressed_kb": 3.2
+   "kb": 16,
+   "compressed_kb": 3.3
   },
   "data/races/2025-monaco-tyres.json": {
    "kb": 26.5,
@@ -841,5 +849,5 @@
    "compressed_kb": 0.5
   }
  },
- "total_kb": 5702
+ "total_kb": 5731
 }

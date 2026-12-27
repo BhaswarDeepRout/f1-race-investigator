@@ -38,6 +38,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Racecraft;
         <div>
           <p>An overtake: a car that began a lap behind another one on the same lap crosses the line in front of it, on a lap with a clear track. The race simulation uses the same rule. Two cars that swap places twice on one lap count as none.</p>
           <p>Not counted here: {out.length ? out.map(([w, v]) => `${v} ${v === 1 ? "change" : "changes"} of order (${w})`).join(", ") : "nothing"}. A teammate who lost at least a second on the lap may have been asked to move over. A pass in the first corners after a safety car is missed when a yellow flag was shown later on that lap.</p>
+          <p>The grid place is the FIA's own number, also when a place in front stayed empty. Places won at the start are counted only among the cars that got through lap 1.</p>
           <table>
             <thead><tr><th scope="col">Driver</th><th scope="col">Grid</th><th scope="col">After lap 1</th><th scope="col">Made</th><th scope="col">Lost</th><th scope="col">Laps under attack</th><th scope="col">Still ahead</th></tr></thead>
             <tbody>{codes.map((c) => { const d = data.drivers[c], g = data.starts[c]; return <tr key={c}><th scope="row">{last(c)}</th><td>{g ? ordinal(g.grid) : "–"}</td><td>{g ? ordinal(g.after) : "–"}</td><td>{d.made}</td><td>{d.lost}</td><td>{d.defending.laps}</td><td>{d.defending.held}</td></tr>; })}</tbody>

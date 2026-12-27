@@ -135,8 +135,8 @@ export type Following = {
   least: { such: number; clear: number }; earlier: { close: number; near: number }; teams: Record<string, { close?: Loss; near?: Loss }>; kinds: Kind[]; sections: Cars["sections"]; around: number;
   speeds: Record<string, Speeds>; all: Speeds | null;
 };
-export type Lucky = { drv: string; before: number; after: number; places: number; gap_before: number; gap_after: number; stopped: boolean; just_before: boolean };
-export type Safety = { just: number; lap_time: number; periods: { first: number; last: number; kinds: string[]; cars: Lucky[] }[]; usual_stop: { stops: number; places: number | null } };
-export type TurnFact = { what: "stop" | "out" | "lead"; who: string } | { what: "ahead"; who: string; on: string } | { what: "state"; to: string; was: string };
+export type Lucky = { drv: string; before: number; after: number; places: number; gap_before: number; gap_after: number; stopped: boolean; on_last_lap: boolean; free: boolean; just_before: boolean };
+export type Safety = { just: number; lap_time: number; periods: { first: number; last: number; end: number; kinds: string[]; stops: number; cars: Lucky[] }[]; usual_stop: { stops: number; places: number | null } };
+export type TurnFact = { what: "stop" | "out" | "lead" | "stopped before"; who: string } | { what: "ahead"; who: string; on: string } | { what: "state"; to: string; was: string };
 export type Turn = { lap: number; code: string; before: number; after: number; facts: TurnFact[] };
-export type Turning = { learned: [number, number]; swing: number; total: number; winner: string; chance: Record<string, (number | null)[]>; order: string[][]; gaps: number[][]; states: string; points: Turn[]; lap_times: number[] };
+export type Turning = { learned: [number, number]; swing: number; back: number; turns: [number, string][]; undone: [number, string][]; total: number; winner: string; chance: Record<string, (number | null)[]>; order: string[][]; gaps: number[][]; states: string; points: Turn[]; lap_times: number[] };
