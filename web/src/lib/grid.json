@@ -20,6 +20,11 @@
     "last": "Bottas",
     "number": 77
    },
+   "HAM": {
+    "name": "Lewis Hamilton",
+    "last": "Hamilton",
+    "number": 44
+   },
    "VER": {
     "name": "Max Verstappen",
     "last": "Verstappen",
@@ -306,6 +311,11 @@
     "name": "Franco Colapinto",
     "last": "Colapinto",
     "number": 43
+   },
+   "DOO": {
+    "name": "Jack Doohan",
+    "last": "Doohan",
+    "number": 7
    },
    "GAS": {
     "name": "Pierre Gasly",

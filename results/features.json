@@ -529,7 +529,7 @@
   },
   "question": "What happened in this race?",
   "least": "The results of the race, the timing data of every lap and the saved results of the other pages.",
-  "check": "Checked on 172 races of 2018 to 2025. Every number, name and lap in 2,156 sentences was read again from its saved result, and none did not match. Compared with results published elsewhere, 172 of 172 podiums are right. The order in which the cars crossed the line, without penalties, gives 158. The leader is right on 3,284 of 3,284 laps, and the laps of the winner's stops are the same in 159 races.",
+  "check": "Checked on 172 races of 2018 to 2025. Every number, name and lap in 2,156 sentences was read again from its saved result, with no mismatches. Compared with results published elsewhere, 172 of 172 podiums are right. The order in which the cars crossed the line, without penalties, gives 158. The leader is right on 3,284 of 3,284 laps, and the laps of the winner's stops are the same in 159 races.",
   "weakness": "It only tells what the data holds, in the same few sentences for every race. It does not know why something happened, and it cannot tell which moment people will remember.",
   "in_the_app": {
    "2024-sao-paulo": "The report's plain facts take 18 sentences here. The winner and the podium are right, the leader is right on 69 of 69 laps, and the laps of the winner's stops are the same as the published ones.",

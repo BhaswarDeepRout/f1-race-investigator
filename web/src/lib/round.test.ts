@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { ReportFile, Sentence } from "./ask";
 import type { Limits, Pace, Racecraft, Safety, Stewards, Turning } from "./data";
 import features from "./features.json";
+import { personOf, teamOf } from "./grid";
 import names from "./last-names.json";
 import { changeOfTyres, extraPoint, rulesOf, seasonSay, splitSay, splitWarn, switchSay, textOf, type DriverCar, type Rain } from "./round";
 import type { Reliability } from "./season";
@@ -27,6 +28,11 @@ describe.each(YEARS)("the season of %i", (year) => {
   it("notices one wrong point", () => {
     const winner = s.races[0].cars.find((c) => c[2] === 1)!, wrong: SeasonFile = { ...s, races: s.races.map((r, i) => (i ? r : { ...r, cars: r.cars.map((c) => (c === winner ? [c[0], c[1], 2] : c)) as typeof r.cars })) };
     expect(standings(wrong, realRules(year), "drivers").map((r) => r.points)).not.toEqual(standings(s, realRules(year), "drivers").map((r) => r.points));
+  });
+  it("knows the helmet, number and team colours of everyone it draws", () => {
+    if (year < 2024) return;
+    for (const d of Object.values(s.drivers)) expect(personOf(year, d.code)?.number, d.name).toBeGreaterThan(0);
+    for (const r of s.races) for (const [, t] of r.cars) expect(teamOf(year, s.teams[t])?.main, s.teams[t]).toMatch(/^#/);
   });
   it("says whole sentences for every set of rules, and lists every rule", () => {
     for (const table of ["real", 2003, 1991, "wins"] as Table[]) for (const sprints of [true, false]) for (const fastest of [true, false]) {

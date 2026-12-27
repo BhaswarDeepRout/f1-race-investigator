@@ -20,6 +20,7 @@ for y in range(2018, 2026):
     tree = g.tree(str(y))
     for d in tel.read_json(str(y), tree, [p for p in tree if p.endswith("/Race/drivers.json")]).values():
         names |= {x["driver"]: f"{x['fn']} {x['ln']}" for x in d["drivers"] if x.get("ln") and x["driver"] not in own["names"]}
+order = {y: {r["event"]: i for i, r in enumerate(json.loads((WEB / "public" / "data" / "seasons" / f"{y}.json").read_text(encoding="utf-8"))["races"])} for y in (2024, 2025)}
 need = {}  # season -> driver -> events shown in the app
 for r in json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8")):
     race, ghosts = (json.loads((WEB / "public" / "data" / k / f"{r['id']}.json").read_text(encoding="utf-8")) for k in ("races", "ghosts"))
@@ -28,7 +29,12 @@ for r in json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encodin
             need.setdefault(d["year"], {}).setdefault(c, set()).add(t.event_key(d["year"], d["event"]))
 for f in (WEB / "public" / "data" / "circuits").glob("*.json"):
     d = json.loads(f.read_text(encoding="utf-8"))
+    if str(d["year"]) not in own:  # only a map on the rain page, without a driver
+        continue
     need.setdefault(d["year"], {}).setdefault(d["lap"]["driver"], set()).add(t.event_key(d["year"], d["event"]))
+for y in (2024, 2025):  # the season what-if draws everyone who raced, with the number of the last race
+    for c, q in laps[laps.year == y].groupby("drv"):
+        need[y].setdefault(c, {q.sort_values("event", key=lambda e: e.map(order[y])).event.iloc[-1]})
 out = {}
 for y in sorted(need):
     drivers = {}
