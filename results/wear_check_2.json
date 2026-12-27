@@ -1,0 +1,44 @@
+{
+ "settings": {
+  "spread": {
+   "driver": 0.05,
+   "car": 0.05,
+   "season": 0.0
+  },
+  "noise": 0.5
+ },
+ "races": 38,
+ "drivers_and_races": 669,
+ "miss_s_for_10_laps": {
+  "value": 0.1668,
+  "low": 0.1469,
+  "high": 0.1893
+ },
+ "miss_same_line": {
+  "value": 0.1656,
+  "low": 0.1439,
+  "high": 0.1896
+ },
+ "better_by": {
+  "value": -0.0012,
+  "low": -0.0055,
+  "high": 0.0028
+ },
+ "better_than_a_shared_line": {
+  "value": 0.0029,
+  "low": -0.0002,
+  "high": 0.0059
+ },
+ "app_races": {
+  "2025-abu-dhabi": {
+   "drivers": 20,
+   "miss_s_for_10_laps": 0.146,
+   "same_line": 0.157
+  },
+  "2025-monaco": {
+   "drivers": 18,
+   "miss_s_for_10_laps": 0.433,
+   "same_line": 0.427
+  }
+ }
+}

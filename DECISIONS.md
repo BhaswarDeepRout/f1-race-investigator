@@ -797,3 +797,21 @@ Seasons 2018 to 2023 were used to build and choose. **Unseen: the races of 2024 
 
 - **Beyond the plan, still on 2018 to 2023:** one more weight was tried for the similar cases (the chance counts three times). For the slow-lap reader, adding real laps gained three noted laps and four wrong ones, which is chance, so a change was only allowed if it gains at least 5 points. The plan had not said that. The scatter of a corner in the mistake finder now comes from the good laps alone, so that single laps can be looked at.
 - **What the numbers above are not:** the limits of the mistake finder and the settings were picked as the best on these seasons, so they flatter a little. Only leaving out a season at a time guards against that.
+- **Found when fetching 2024 and 2025, before any score of theirs was read:** race control stopped sending "and continued" messages early in 2024. There are 2 in the races of 2024 and 2025, and neither lap can be used. So the check that was planned for the mistake finder and for "why is this car slow?" has 0 cases, where at least 10 are needed. The limit stays. **On unseen seasons both remain without an answer.** What can be said comes from 2018 to 2023, and is marked so everywhere: the mistake finder with each season left out while its limits are set on the others, and the slow-lap reader on 30 real laps that it never learned from. This is weaker than a check on new seasons, because the measurements themselves were designed on some of these races. Neither feature is called passed because of it.
+
+### 2026-12-27, round 2, part 1: the results
+
+2024 and 2025 were scored once with the choices above (`results/*_check_2.json`). The results of round 1 stay in their own files.
+
+| Feature | Round 1 | Round 2 | Outcome |
+| --- | --- | --- | --- |
+| Steward agent | Learned model 71.1% of pairs, usual outcome 68.5% (gain 2.5 points, −0.1 to 5.7) | New model 67.5% (−1.0 points, −5.2 to 3.1), 570 incidents | Not better. The page keeps the usual outcome |
+| Penalty consistency | Similar cases 62.7%, any with the same offence 61.5% (−0.7 to 3.3 points) | 62.6% against 61.5% (−0.8 to 3.2), 519 incidents | Not better. The page keeps the old distance and says that the offence alone tells as much |
+| Why is this car slow? | Artificial faults only: 80% right, rule 66% | No unseen real laps. On 30 real laps of 2018 to 2023, new to the reader: 21 named rightly, the rule 10 (44 points more, 22 to 65, each race the same weight); wrongly on 5 of 56 others, the rule 1 | One of six kinds holds on real laps. Not called passed |
+| Mistake finder | 2 mistakes among 60 laps, picked 2, both right | No unseen noted laps. 2018 to 2023, each season left out: 49 of 68 found, 8 of 137 others picked; sorts better than the time lost by 0.07 (0.02 to 0.12). The 60 old laps: 4 picked, both mistakes among them, one of the other two was labelled "unsure" | Too few cases on unseen seasons. Much better than before on 2018 to 2023, and the page uses the new limits |
+| Tyre management | 0.17 s, one line 0.17 s | 0.167 s against 0.166 s (gain −0.001, −0.006 to 0.003), 38 races | Not better. The page keeps one line for everybody |
+| Pressure and rain | Car behind 0.223 s, no change 0.228 s | Car behind: 0.216 s against 0.219 s for no change (−0.008 to 0.014) and 0.225 s for the field (0.005 to 0.014 better). Last laps: could be chance. Rain: 7 weekends, no difference | Not better than both. The page shows what happened and predicts nothing |
+| Driver progress | Line 0.24%, shuffled 0.27%, plain average 0.19% | **0.115%, shuffled 0.145% (0.030 better, 0.004 to 0.057), plain average 0.186%** (0.071 better, 0.013 to 0.134), 17 drivers, 30 seasons | **Passes.** Without Monaco 2025 the same |
+
+- **What did not hold up:** the new steward model gained 3 points when weekends of 2022 and 2023 were left out, and lost 1 on later seasons. The wear of drivers gained 0.005 s on 2021 to 2023 and lost 0.001 s after. Both are what chance gains look like.
+- **Is driver progress too good?** Checked: a season is predicted from earlier seasons only, each pair of teammates counts once, and the shuffled seasons go through the same model. What helps is counting how strong each teammate was, and trusting later seasons more.

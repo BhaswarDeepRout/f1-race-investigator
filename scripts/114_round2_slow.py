@@ -1,7 +1,7 @@
 """Round 2 of "why is this car slow?": the reader also learns from real laps that race control noted as a spin or a car off the track.
 
     python scripts/114_round2_slow.py choose   2018 to 2023 only. Writes results/round2_slow_choice.json
-    python scripts/114_round2_slow.py check    the noted laps of 2024 and 2025 and the unseen artificial faults, once. Writes results/slow_check_2.json
+    python scripts/114_round2_slow.py check    real laps of 2018 to 2023, which the reader never learned from. Writes results/slow_check_2.json
 """
 
 import importlib
@@ -20,13 +20,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from f1ri import faults as F
 from f1ri import gitstore as g
-from f1ri import laps as L
 from f1ri import looks as K
 from f1ri import noted as D
-from f1ri import text as t
 
 Q = importlib.import_module("68_slow_looks")
-APP = {(r["year"], t.event_key(r["year"], r["event"])): r["id"] for r in L.races("replay_races")}
 CHOICE, MISTAKE, WEIGHTS = g.ROOT / "results" / "round2_slow_choice.json", F.CAUSES.index("driver mistake"), (0, 1, 3, 10, 30)
 
 
@@ -94,37 +91,21 @@ def choose():
 
 
 def check():
-    """The reader exactly as chosen, on real laps of 2024 and 2025 and on the artificial faults of the unseen races and the app's."""
+    """Race control stopped these messages early in 2024, so real laps come from 2018 to 2023. The reader learned from artificial faults only, so every one of them is new to it."""
     pick = json.loads(CHOICE.read_text(encoding="utf-8"))
-    faults = Q.load(Q.M.years(2018, 2019, 2020, 2021, 2022))
-    _, x, can, _ = real("2018-2023")
-    noted = _noted("2018-2023")
-    tree = grow(faults, (x[noted], can[noted]), pick["weight"])
-    d, x, can, out = real("2024-2025")
-    app = np.array([(y, e) in APP for y, e in zip(d.year, d.event)])
-    said = dict(reader=names(chances(tree, x, can, out), pick["limit"]), rule=names(K.by_rule(x, can, out), 1))
-    something = {"reader": chances(tree, x, can, out), "rule": K.by_rule(x, can, out)}
-    noted = (d.label == "noted").to_numpy()
-
-    def one(i):
-        n, o = noted & i, ~noted & i
-        return dict(noted_laps=int(n.sum()), other_laps=int(o.sum()), **{f"{k}_names_noted": int((v & n).sum()) for k, v in said.items()},
-                    **{f"{k}_names_others": int((v & o).sum()) for k, v in said.items()},
-                    reader_names_another_kind=int(((something["reader"].max(1) >= pick["limit"]) & ~np.isin(something["reader"].argmax(1), (MISTAKE, K.NONE)) & n).sum()))
-
-    unseen, race = ~app, np.array([f"{y} {e}" for y, e in zip(d.year, d.event)])
-    i = unseen & noted
-    gain = Q.M.ranged(said["reader"][i].astype(float) - said["rule"][i], race[i]) if i.any() else None
-    test = Q.load([Q.CASES / f"{r}.npz" for r in Q.S.RACES["unseen"]])
-    new, old = ((chances(q, test[0], test[1], test[3]).argmax(1) == test[2]).mean() for q in (tree, grow(faults, (x[:0], can[:0]), 0)))
-    Q.M.write("slow_check_2.json", dict(labels="race control: spun or off track, and continued", unseen=one(unseen), named_more_often_than_by_the_rule=gain,
-                                        races_with_noted_laps=len(set(race[i])),
-                                        artificial_faults_right=dict(before=round(float(old), 4), now=round(float(new), 4)),
-                                        app_races={r: one((d.year == y).to_numpy() & (d.event == e).to_numpy()) for (y, e), r in APP.items()}))
-
-
-def _noted(name):
-    return (real(name)[0].label == "noted").to_numpy()
+    assert pick["weight"] == 0, "with real laps in its training each season would have to be left out"
+    tree = grow(Q.load(Q.M.years(2018, 2019, 2020, 2021, 2022)), (), 0)
+    d, x, can, out = real("2018-2023")
+    noted, race = (d.label == "noted").to_numpy(), np.array([f"{y} {e}" for y, e in zip(d.year, d.event)])
+    p = chances(tree, x, can, out)
+    said = dict(reader=names(p, pick["limit"]), rule=names(K.by_rule(x, can, out), 1))
+    another = (p.max(1) >= pick["limit"]) & ~np.isin(p.argmax(1), (MISTAKE, K.NONE))
+    late = D.messages([2024, 2025])
+    Q.M.write("slow_check_2.json", dict(labels="race control: spun or off track, and continued", messages_in_2024_and_2025=len(late), usable_in_2024_and_2025=0, seasons="2018 to 2023",
+                                        noted_laps=int(noted.sum()), other_laps=int((~noted).sum()), races=len(set(race[noted])),
+                                        named={k: dict(noted=int((v & noted).sum()), others=int((v & ~noted).sum())) for k, v in said.items()},
+                                        reader_names_another_kind=int((another & noted).sum()), reader_says_nothing=int((noted & ~said["reader"] & ~another).sum()),
+                                        named_more_often_than_by_the_rule=Q.M.ranged(said["reader"][noted].astype(float) - said["rule"][noted], race[noted])))
 
 
 if __name__ == "__main__":

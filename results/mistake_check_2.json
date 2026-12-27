@@ -1,0 +1,74 @@
+{
+ "labels": "race control: spun or off track, and continued",
+ "messages_in_2024_and_2025": 2,
+ "usable_in_2024_and_2025": 0,
+ "seasons": "2018 to 2023, each read with limits set on the others",
+ "races": 37,
+ "held_out": {
+  "noted": 68,
+  "found": 49,
+  "other_laps": 137,
+  "others_picked": 8
+ },
+ "old_limits": {
+  "noted": 68,
+  "found": 18,
+  "other_laps": 137,
+  "others_picked": 9
+ },
+ "lap_at_least_0_7_slow": {
+  "noted": 68,
+  "found": 60,
+  "other_laps": 137,
+  "others_picked": 85
+ },
+ "same_corner": 33,
+ "sorted_rightly": {
+  "finder": 0.892,
+  "lap_loss": 0.823
+ },
+ "sorts_better_by": {
+  "value": 0.069,
+  "low": 0.023,
+  "high": 0.117
+ },
+ "labelled_by_eye": {
+  "unseen": {
+   "laps": 60,
+   "mistakes": 2,
+   "picked": 4,
+   "both": 2,
+   "both_with_unsure": 3
+  },
+  "app": {
+   "laps": 30,
+   "mistakes": 5,
+   "picked": 4,
+   "both": 3,
+   "both_with_unsure": 3
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "laps": 10,
+    "mistakes": 4,
+    "picked": 3,
+    "both": 2,
+    "both_with_unsure": 2
+   },
+   "2025-abu-dhabi": {
+    "laps": 10,
+    "mistakes": 0,
+    "picked": 0,
+    "both": 0,
+    "both_with_unsure": 0
+   },
+   "2025-monaco": {
+    "laps": 10,
+    "mistakes": 1,
+    "picked": 1,
+    "both": 1,
+    "both_with_unsure": 1
+   }
+  }
+ }
+}

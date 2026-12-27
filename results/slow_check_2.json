@@ -1,0 +1,26 @@
+{
+ "labels": "race control: spun or off track, and continued",
+ "messages_in_2024_and_2025": 2,
+ "usable_in_2024_and_2025": 0,
+ "seasons": "2018 to 2023",
+ "noted_laps": 30,
+ "other_laps": 56,
+ "races": 13,
+ "named": {
+  "reader": {
+   "noted": 21,
+   "others": 5
+  },
+  "rule": {
+   "noted": 10,
+   "others": 1
+  }
+ },
+ "reader_names_another_kind": 1,
+ "reader_says_nothing": 8,
+ "named_more_often_than_by_the_rule": {
+  "value": 0.436,
+  "low": 0.224,
+  "high": 0.654
+ }
+}

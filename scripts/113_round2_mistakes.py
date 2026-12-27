@@ -1,8 +1,8 @@
-"""Round 2 of the mistake finder: its limits are set on the laps that race control noted in 2018 to 2023, and scored once on those of 2024 and 2025.
+"""Round 2 of the mistake finder: its limits are set on the laps that race control noted in 2018 to 2023, each season with limits set on the others.
 
     python scripts/113_round2_mistakes.py measure 2018 2019 2020 2021 2022 2023   what is seen on each lap, kept outside the repo
     python scripts/113_round2_mistakes.py choose                                  Writes results/round2_mistakes_choice.json
-    python scripts/113_round2_mistakes.py check                                   2024 and 2025 with those limits. Writes results/mistake_check_2.json
+    python scripts/113_round2_mistakes.py check                                   each season left out in turn, and the laps labelled by eye in round 1. Writes results/mistake_check_2.json
 """
 
 import importlib
@@ -21,14 +21,12 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from f1ri import gitstore as g
-from f1ri import laps as L
 from f1ri import mistakes as M
 from f1ri import noted as D
 from f1ri import slow as S
-from f1ri import text as t
 
 R1 = importlib.import_module("65_mistake_check")
-LABELS, APP = R1.LABELS, {(r["year"], t.event_key(r["year"], r["event"])): r["id"] for r in L.races("replay_races")}
+LABELS = R1.LABELS
 CHOICE = g.ROOT / "results" / "round2_mistakes_choice.json"
 OLD = dict(lost=0.45, alone=1.8, times=4.0, slower=8.0, early=20.0, yellow=False)  # the limits of round 1
 MOST = 0.10  # of the other laps may be picked
@@ -96,28 +94,32 @@ def old_labels(race):
 
 
 def check():
-    pick, d = json.loads(CHOICE.read_text(encoding="utf-8")), pd.read_pickle(D.OUT / "seen-2024-2025.pkl")
-    rule, slow = pick["rule"], (d.loss >= D.SLOW).to_numpy()
-    app = np.array([(y, e) in APP for y, e in zip(d.year, d.event)])
-    said, noted, race = picked(d, rule), (d.label == "noted").to_numpy(), (d.year.astype(str) + " " + d.event).to_numpy()
-    clear = np.array([M.strength(x, rule) for x in d.to_dict("records")])
-    u, rng = np.flatnonzero(~app), np.random.default_rng(0)
-    groups = [np.flatnonzero(~app & (race == r)) for r in np.unique(race[u])]
+    """Race control stopped these messages early in 2024, so there is nothing to score on the unseen seasons. Instead each season of 2018 to 2023 is read with limits set on the others."""
+    d, every, late = pd.read_pickle(D.OUT / "seen-2018-2023.pkl"), rules(), D.messages([2024, 2025])
+    said, clear, year = np.zeros(len(d), bool), np.zeros(len(d)), d.year.to_numpy()
+    for y in np.unique(year):
+        rule, i = best(d[year != y], every), year == y
+        said[i], clear[i] = picked(d[i], rule), [M.strength(x, rule) for x in d[i].to_dict("records")]
+    noted, loss, race = (d.label == "noted").to_numpy(), d.loss.to_numpy(), (d.year.astype(str) + " " + d.event).to_numpy()
+    rng, groups = np.random.default_rng(0), [np.flatnonzero(race == r) for r in np.unique(race)]
 
     def gain(i):
-        return R1.auc(noted[i], clear[i]) - R1.auc(noted[i], d.loss.to_numpy()[i])
+        return R1.auc(noted[i], clear[i]) - R1.auc(noted[i], loss[i])
 
     v = [gain(np.concatenate([groups[k] for k in rng.integers(len(groups), size=len(groups))])) for _ in range(4000)]
     with ProcessPoolExecutor(5) as ex:
         old = pd.DataFrame([r for q in ex.map(old_labels, S.RACES["unseen"] + S.RACES["app"]) for r in q])
-    mine = old[old.race.isin(S.RACES["unseen"])]
-    out = dict(labels="race control: spun or off track, and continued", races=len(groups), unseen=result(d[~app], said[~app]), old_limits=result(d[~app], picked(d, OLD)[~app]),
-               lap_at_least_0_7_slow=result(d[~app], slow[~app]), same_corner=int((said & noted & ~app & (d.corner == d.turn)).sum()),
-               sorted_rightly=dict(finder=round(R1.auc(noted[u], clear[u]), 3), lap_loss=round(R1.auc(noted[u], d.loss.to_numpy()[u]), 3)),
-               sorts_better_by=dict(value=round(gain(u), 3), low=round(float(np.nanquantile(v, 0.025)), 3), high=round(float(np.nanquantile(v, 0.975)), 3)),
-               app_races={r: result(d[(d.year == y) & (d.event == e)], said[(d.year == y) & (d.event == e)]) for (y, e), r in APP.items()},
-               old_labels=dict(laps=len(mine), mistakes=int((mine.label == "yes").sum()), picked=int(mine.found.sum()), both=int((mine.found & (mine.label == "yes")).sum()),
-                               both_with_unsure=int((mine.found & mine.label.isin(["yes", "unsure"])).sum())))
+    mine, app = old[old.race.isin(S.RACES["unseen"])], old[old.race.isin(S.RACES["app"])]
+
+    def eye(q):
+        return dict(laps=len(q), mistakes=int((q.label == "yes").sum()), picked=int(q.found.sum()), both=int((q.found & (q.label == "yes")).sum()),
+                    both_with_unsure=int((q.found & q.label.isin(["yes", "unsure"])).sum()))
+
+    out = dict(labels="race control: spun or off track, and continued", messages_in_2024_and_2025=len(late), usable_in_2024_and_2025=0, seasons="2018 to 2023, each read with limits set on the others",
+               races=len(groups), held_out=result(d, said), old_limits=result(d, picked(d, OLD)), lap_at_least_0_7_slow=result(d, loss >= 0.7),
+               same_corner=int((said & noted & (d.corner == d.turn).to_numpy()).sum()), sorted_rightly=dict(finder=round(R1.auc(noted, clear), 3), lap_loss=round(R1.auc(noted, loss), 3)),
+               sorts_better_by=dict(value=round(gain(np.arange(len(d))), 3), low=round(float(np.quantile(v, 0.025)), 3), high=round(float(np.quantile(v, 0.975)), 3)),
+               labelled_by_eye=dict(unseen=eye(mine), app=eye(app), app_races={r: eye(q) for r, q in app.groupby("race")}))
     (g.ROOT / "results" / "mistake_check_2.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))
 

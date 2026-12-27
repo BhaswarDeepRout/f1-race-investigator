@@ -1,0 +1,30 @@
+{
+ "nearest": 5,
+ "distance": "chance and old distance, chance counts three times",
+ "cases": 519,
+ "similar_agree": 0.626,
+ "old_distance_agree": 0.627,
+ "random_agree": 0.615,
+ "better_by": {
+  "value": 0.012,
+  "low": -0.008,
+  "high": 0.032
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "cases": 10,
+   "similar_agree": 0.54,
+   "random_agree": 0.454
+  },
+  "2025-abu-dhabi": {
+   "cases": 16,
+   "similar_agree": 0.688,
+   "random_agree": 0.645
+  },
+  "2025-monaco": {
+   "cases": 13,
+   "similar_agree": 0.585,
+   "random_agree": 0.591
+  }
+ }
+}

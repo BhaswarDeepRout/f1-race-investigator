@@ -1,0 +1,43 @@
+{
+ "settings": {
+  "base": 0.2,
+  "drift": 0.1,
+  "noise": 0.5
+ },
+ "drivers": 17,
+ "seasons_predicted": 30,
+ "miss_percent": {
+  "order": 0.115,
+  "shuffled": 0.145,
+  "average": 0.1855
+ },
+ "better_than_shuffled": {
+  "value": 0.03,
+  "low": 0.0041,
+  "high": 0.057
+ },
+ "better_than_average": {
+  "value": 0.0706,
+  "low": 0.0133,
+  "high": 0.1344
+ },
+ "without_monaco_2025": {
+  "drivers": 17,
+  "seasons_predicted": 30,
+  "miss_percent": {
+   "order": 0.114,
+   "shuffled": 0.1432,
+   "average": 0.1832
+  },
+  "better_than_shuffled": {
+   "value": 0.0292,
+   "low": 0.003,
+   "high": 0.0566
+  },
+  "better_than_average": {
+   "value": 0.0692,
+   "low": 0.0117,
+   "high": 0.1334
+  }
+ }
+}

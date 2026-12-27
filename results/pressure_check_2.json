@@ -1,0 +1,163 @@
+{
+ "kinds": {
+  "behind": {
+   "settings": {
+    "spread": {
+     "driver": 0.1,
+     "car": 0.05,
+     "season": 0.0
+    },
+    "one": 1.0,
+    "noise": 0.1
+   },
+   "races": 45,
+   "figures": 751,
+   "miss_s": {
+    "own_laps": 0.2193,
+    "field": 0.2253,
+    "driver": 0.2158
+   },
+   "driver_better_than": {
+    "own_laps": {
+     "value": 0.0035,
+     "low": -0.0076,
+     "high": 0.0144
+    },
+    "field": {
+     "value": 0.0095,
+     "low": 0.0051,
+     "high": 0.0138
+    }
+   },
+   "drivers_differ": false
+  },
+  "last": {
+   "settings": {
+    "spread": {
+     "driver": 0.05,
+     "car": 0.0,
+     "season": 0.05
+    },
+    "one": 1.0,
+    "noise": 0.1
+   },
+   "races": 45,
+   "figures": 801,
+   "miss_s": {
+    "own_laps": 0.2471,
+    "field": 0.2473,
+    "driver": 0.2457
+   },
+   "driver_better_than": {
+    "own_laps": {
+     "value": 0.0015,
+     "low": -0.0019,
+     "high": 0.0049
+    },
+    "field": {
+     "value": 0.0017,
+     "low": -0.0017,
+     "high": 0.0051
+    }
+   },
+   "drivers_differ": false
+  },
+  "rain": {
+   "settings": {
+    "spread": {
+     "driver": 0.0,
+     "car": 0.1,
+     "season": 0.0
+    },
+    "one": 1.0,
+    "noise": 0.3
+   },
+   "races": 7,
+   "figures": 112,
+   "miss_s": {
+    "own_laps": 0.7093,
+    "field": 0.7093,
+    "driver": 0.7093
+   },
+   "driver_better_than": {
+    "own_laps": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "field": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "drivers_differ": false
+  }
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "behind": {
+    "drivers": 16,
+    "miss_s": {
+     "own_laps": 0.17,
+     "field": 0.148,
+     "driver": 0.145
+    }
+   },
+   "last": {
+    "drivers": 15,
+    "miss_s": {
+     "own_laps": 0.243,
+     "field": 0.242,
+     "driver": 0.256
+    }
+   },
+   "rain": {
+    "drivers": 22,
+    "miss_s": {
+     "own_laps": 0.554,
+     "field": 0.554,
+     "driver": 0.554
+    }
+   }
+  },
+  "2025-abu-dhabi": {
+   "behind": {
+    "drivers": 18,
+    "miss_s": {
+     "own_laps": 0.256,
+     "field": 0.173,
+     "driver": 0.167
+    }
+   },
+   "last": {
+    "drivers": 20,
+    "miss_s": {
+     "own_laps": 0.208,
+     "field": 0.208,
+     "driver": 0.192
+    }
+   },
+   "rain": null
+  },
+  "2025-monaco": {
+   "behind": {
+    "drivers": 19,
+    "miss_s": {
+     "own_laps": 0.626,
+     "field": 0.559,
+     "driver": 0.557
+    }
+   },
+   "last": {
+    "drivers": 18,
+    "miss_s": {
+     "own_laps": 0.831,
+     "field": 0.832,
+     "driver": 0.817
+    }
+   },
+   "rain": null
+  }
+ }
+}
