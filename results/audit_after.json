@@ -88,9 +88,11 @@
  "ask": {
   "n": 19,
   "lost": false,
-  "put_right": {},
-  "old_check_holds": false,
-  "passed_now": false
+  "put_right": {
+   "4": true
+  },
+  "old_check_holds": true,
+  "passed_now": true
  },
  "report": {
   "n": 20,

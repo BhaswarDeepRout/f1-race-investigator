@@ -57,7 +57,7 @@ function Page({ race, homes }: Shown & { homes: HomeRace[] }) {
     <Feature id="ask" race={race.id} title={TITLE} say="Ask in your own words, in English. The answer comes from the saved results of one of the pages, and links to it. No question leaves your browser."
       facts={[{ value: `${latest.answered} of ${latest.questions}`, label: "Outside questions answered right in the last test" }, { value: `${latest.wrong} of ${latest.questions}`, label: `Wrong answers in the last test. In the first there were ${scores.outside[0].wrong}` }, { value: `${latest.refused} of ${latest.questions}`, label: `Refused in the last test. ${latest.no_answer} of them have no answer in our data` }]}
       notes={<details>
-        <summary>How a question is matched, and the three tests with outside questions</summary>
+        <summary>How a question is matched, and the four tests with outside questions</summary>
         <div>
           <p>The page looks for a race, names of drivers and teams, and words that belong to one of {scores.kinds} kinds of answers. Small spelling mistakes are allowed. Each kind of answer has a list of the words it uses. If any other word is left over, except plain grammar such as "the" or "in", the page refuses, because a wrong answer is worse than none. There is no language model and no service behind it.</p>
           <p>The AI assistant that built this page wrote {scores.can + scores.cannot} test questions with their answers before building the matching. On those it did well. That proves little, because the questions were close to what it understands.</p>
@@ -65,8 +65,8 @@ function Page({ race, homes }: Shown & { homes: HomeRace[] }) {
             <thead><tr><th scope="col">Questions from outside</th><th scope="col">Right</th><th scope="col">Wrong</th><th scope="col">Unclear</th><th scope="col">Refused</th></tr></thead>
             <tbody>{scores.outside.map((t, i) => <tr key={i}><th scope="row">{NTH[i]} test, {t.questions} questions</th><td>{t.answered}</td><td>{t.wrong}</td><td>{t.unclear}</td><td>{t.refused}</td></tr>)}</tbody>
           </table>
-          <p>Another assistant wrote all three sets. For the first one it had read the matching and looked for weak spots. The strict rule came after it. The other two were written without looking at the matching. In the third test no answer was wrong, but only {latest.answered} of the {latest.questions - latest.no_answer} questions that have an answer in our data got one. That is less than half, so the check does not count as passed.</p>
-          <p>After each test we added kinds of answers for the questions that were refused. So all three sets are practice questions now, and only new ones can show whether the page is better.</p>
+          <p>Another AI assistant wrote all four sets. No real visitor has tested this page yet. For the first set the assistant had read the matching and looked for weak spots. The strict rule came after it. The other three were written without looking at the matching, the last one by an assistant that knew the earlier questions.</p>
+          <p>After each of the first three tests we added kinds of answers for questions that were refused. In the fourth, {latest.answered} of the {latest.questions - latest.no_answer} questions that have an answer in our data got one, and {latest.wrong || "none"} got a wrong one. The rule for a pass was at least half, and at most 3 wrong. Nothing was added after it, so this is the score of the page as it is.</p>
         </div>
       </details>}>
       <div className="chase ask">

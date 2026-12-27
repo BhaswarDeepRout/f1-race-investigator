@@ -1127,3 +1127,9 @@ These are not new results. 2025 was seen before, and one season says less than t
 | The list itself, `configs/frozen.json` | `6c3d40bc077450973febe049be82560e7eaaaf627e88e11cabf5e9c84543d123` |
 
 2026 opens only when `configs/locked_test_opened.json` exists. It is written after the owner has said yes, and not before.
+
+### 2026-12-28: "Ask about a race" passes with the fourth set of outside questions
+
+The fourth set was asked of the matching of commit `e9ae38b`: 36 right, none wrong, 24 refused (`results/ask_outside_4.json`). Four of the refused ones have no answer in our data, so 36 of 56, 64%, got one. The rule was written after the second set: in the newest set at most 3 wrong answers, and at least half of the questions with an answer answered right. So the state is now "passed". Asked again on this laptop, the page gives the same count. No kind of answer was added after it, so the score is that of what the page runs.
+
+What it does not show: all four sets were written by another AI assistant, and the one that wrote the fourth knew the first three. No real visitor has tested the page. It says so itself.

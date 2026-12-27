@@ -32,6 +32,14 @@
    "unclear": 0,
    "refused": 34,
    "no_answer": 4
+  },
+  {
+   "questions": 60,
+   "answered": 36,
+   "wrong": 0,
+   "unclear": 0,
+   "refused": 24,
+   "no_answer": 4
   }
  ]
 }

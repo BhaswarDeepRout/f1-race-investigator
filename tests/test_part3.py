@@ -46,7 +46,7 @@ def test_a_feature_gets_passed_back_only_with_every_failed_question_put_right():
         if a["passed_now"]:
             assert a["old_check_holds"] and all(a["put_right"][q] for q in failed), k
         assert (state[v["n"]]["passed_its_check"] is True) == a["passed_now"], k
-    assert not AFTER["ask"]["passed_now"]
+    assert AFTER["ask"]["passed_now"]  # only since the fourth set of outside questions
 
 
 def test_every_gain_that_counts_has_ten_cases():

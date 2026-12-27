@@ -186,13 +186,15 @@ def test_the_first_score_is_kept_and_its_questions_are_the_committed_ones():
 
 
 def test_own_questions_alone_are_not_a_pass():
-    tests, page = [read(RESULTS / f"{n}.json") for n in ("ask_outside", "ask_outside_2", "ask_outside_3")], read(ROOT / "web" / "src" / "lib" / "ask-score.json")["outside"]
+    tests, page = [read(RESULTS / f"{n}.json") for n in ("ask_outside", "ask_outside_2", "ask_outside_3", "ask_outside_4")], read(ROOT / "web" / "src" / "lib" / "ask-score.json")["outside"]
     for outside, shown in zip(tests, page, strict=True):
         assert outside["answered"] + outside["wrong"] + outside["unclear"] + outside["refused"] == outside["questions"] == 60
         assert all(outside.get(k, 0) == v for k, v in shown.items())
     row = next(f for f in read(RESULTS / "features.json") if f["n"] == 19)
     assert tests[0]["wrong"] > 3 >= tests[1]["wrong"] >= tests[2]["wrong"] == 0 and tests[2]["answered"] < (60 - tests[2]["no_answer"]) / 2
-    assert row["passed_its_check"] is False and row["state"].endswith("rarely wrong, but refuses most outside questions")
+    assert tests[3]["wrong"] <= 3 and tests[3]["answered"] >= (60 - tests[3]["no_answer"]) / 2  # the newest set decides, by the rule that was written before it
+    assert row["passed_its_check"] is True and row["state"].endswith(", passed")
+    assert "another AI assistant" in row["check"] and "No real visitor" in row["check"]
 
 
 # --- Race report ---
