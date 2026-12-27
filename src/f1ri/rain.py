@@ -21,6 +21,7 @@ BESIDE = 2  # laps before those with both tyres that may still hold the switch p
 START = 0.10  # the difference may start this far from zero
 SURE = 0.8  # how sure the laps so far must make it
 ROUNDS = 2000
+BEHIND = 1.0  # how much larger the error of a lap is when the car was less than two seconds behind another one
 
 
 def tyre(compound: pd.Series) -> pd.Series:
@@ -50,7 +51,7 @@ def enough(d: pd.DataFrame, old: str, new: str) -> dict:
     return n | dict(ok=min(n["old"], n["new"]) >= LEAST and min(n["old_cars"], n["new_cars"]) >= CARS and n["both"] >= BOTH)
 
 
-def fit(d: pd.DataFrame, new: str, laps: np.ndarray, move: float = MOVE, noise: float = NOISE, driver: float = DRIVER) -> dict:
+def fit(d: pd.DataFrame, new: str, laps: np.ndarray, move: float = MOVE, noise: float = NOISE, driver: float = DRIVER, behind: float = BEHIND) -> dict:
     """The new tyre minus the old one on every lap, as a share of the lap time: the most likely value and how sure it is. Every lap has its own level, so whatever changes for all cars drops out."""
     middle, k, n = float(d.time.median()), np.searchsorted(laps, d.lap), len(laps)
     y, on, (who, code) = d.time.to_numpy(float) / middle - 1, (d.kind == new).to_numpy(float), np.unique(d.drv, return_inverse=True)
@@ -60,10 +61,11 @@ def fit(d: pd.DataFrame, new: str, laps: np.ndarray, move: float = MOVE, noise: 
     hold[:n, :n] = np.eye(n) / 0.5**2  # the level of a lap is as good as free
     hold[n:2 * n, n:2 * n] = step.T @ step / move**2 + np.eye(n) / (n * START**2)
     hold[2 * n:, 2 * n:] = np.eye(len(who)) / driver**2
-    a = m.T @ m / noise**2 + hold
+    e = noise * (np.where(d.ahead_s < CLEAR, behind, 1.0) if "ahead_s" in d else np.ones(len(d)))  # the error of each lap
+    a = (m.T / e**2) @ m + hold
     cov = np.linalg.inv(a)
-    b = cov @ (m.T @ y) / noise**2
-    evidence = 0.5 * (np.linalg.slogdet(hold)[1] - np.linalg.slogdet(a)[1] - y @ y / noise**2 + b @ a @ b) - len(y) * np.log(noise)
+    b = cov @ (m.T @ (y / e**2))
+    evidence = 0.5 * (np.linalg.slogdet(hold)[1] - np.linalg.slogdet(a)[1] - (y / e) @ (y / e) + b @ a @ b) - np.log(e).sum()
     return dict(laps=laps, middle=middle, level=b[:n], diff=b[n:2 * n], cov=cov[n:2 * n, n:2 * n], driver=dict(zip(who, b[2 * n:])), evidence=float(evidence))
 
 
@@ -114,7 +116,7 @@ def switch(race: pd.DataFrame, at: int, old: str, new: str, clear: float = CLEAR
     return out
 
 
-def held_out(race: pd.DataFrame, clear: float = CLEAR, driver: float = DRIVER) -> pd.DataFrame:
+def held_out(race: pd.DataFrame, clear: float = CLEAR, driver: float = DRIVER, behind: float = BEHIND) -> pd.DataFrame:
     """The check: for every two cars on different tyres on the same lap, which tyre is quicker, worked out without these two cars. Each pair counts once, at the change of tyres nearest to it."""
     laps, rows, done = fair(race, clear), [], set()
     share = laps.time / laps.groupby(["lap", "kind"]).time.transform("median") - 1
@@ -135,7 +137,7 @@ def held_out(race: pd.DataFrame, clear: float = CLEAR, driver: float = DRIVER) -
         done.add(frozenset((i, j)))
         d, a, b = data[at], laps.loc[i], laps.loc[j]
         span = np.arange(max(1, at - AROUND), min(int(race.lap.max()), at + AROUND) + 1)
-        says = quicker(fit(d[~d.drv.isin([a.drv, b.drv])], new, span, driver=driver))[lap - span[0]] > 0.5
+        says = quicker(fit(d[~d.drv.isin([a.drv, b.drv])], new, span, driver=driver, behind=behind))[lap - span[0]] > 0.5
         rows.append(dict(at=at, lap=int(lap), old=a.drv, new=b.drv, says=bool(says), most=bool(cars.get((lap, new), 0) > cars.get((lap, old), 0)),
                          real=bool(b.time / (1 + usual(b)) < a.time / (1 + usual(a)))))
     return pd.DataFrame(rows)

@@ -25,6 +25,18 @@ def table(pace: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
+def quali_table(times: pd.DataFrame) -> pd.DataFrame:
+    """Qualifying as a table like the one of races: one figure a car, each part of qualifying compared with itself because the track gets faster."""
+    out = []
+    for _, d in times.assign(pct=100 * np.log(times.time)).groupby(["year", "event"]):
+        car = d.groupby("drv").pct.mean()
+        for _ in range(30):
+            part = (d.pct - d.drv.map(car)).groupby(d.part).median()
+            car = (d.pct - d.part.map(part)).groupby(d.drv).mean()
+        out.append(d.drop_duplicates("drv").assign(pace=lambda x, c=car: x.drv.map(c), wet=False))
+    return table(pd.concat(out))
+
+
 def sums(d: pd.DataFrame) -> dict:
     """What each race adds to the calculation. A drawn set of races is then a sum, not a new calculation."""
     names, cars, both = sorted(d.drv.unique()), sorted(d.car.unique()), sorted(set(zip(d.drv, d.car)))

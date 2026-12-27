@@ -1,0 +1,1803 @@
+{
+ "chosen_on": "2018 to 2023; ranges use for each season the setting chosen without it",
+ "development": {
+  "setting": {
+   "half": 4.0,
+   "quali": 0.25
+  },
+  "nothing_develops": {
+   "half": 1000000.0,
+   "quali": 0.25
+  },
+  "miss": 0.2785,
+  "miss_nothing_develops": 0.2853,
+  "gain": {
+   "value": 0.0068,
+   "low": 0.0029,
+   "high": 0.011,
+   "cases": 79
+  },
+  "with_a_trend": {
+   "setting": {
+    "half": 4.0,
+    "quali": 0.25,
+    "carry": 0.25,
+    "calm": 50.0
+   },
+   "miss": 0.2784,
+   "gain_on_none": {
+    "value": -0.0009,
+    "low": -0.002,
+    "high": 0.0002,
+    "cases": 79
+   }
+  }
+ },
+ "fit": {
+  "setting": {
+   "half": 4.0,
+   "quali": 0.25,
+   "pull": 100.0,
+   "hold": 0
+  },
+  "without_circuit": {
+   "half": 4.0,
+   "quali": 0.25
+  },
+  "miss": 0.2782,
+  "miss_without_circuit": 0.2785,
+  "gain": {
+   "value": -0.0009,
+   "low": -0.0023,
+   "high": 0.0004,
+   "cases": 79
+  },
+  "tried": [
+   {
+    "pull": 0,
+    "hold": 1.0,
+    "miss": 0.3046
+   },
+   {
+    "pull": 0,
+    "hold": 3.0,
+    "miss": 0.2882
+   },
+   {
+    "pull": 0,
+    "hold": 10.0,
+    "miss": 0.2808
+   },
+   {
+    "pull": 0,
+    "hold": 30.0,
+    "miss": 0.2787
+   },
+   {
+    "pull": 10.0,
+    "hold": 0,
+    "miss": 0.2805
+   },
+   {
+    "pull": 10.0,
+    "hold": 1.0,
+    "miss": 0.3059
+   },
+   {
+    "pull": 10.0,
+    "hold": 3.0,
+    "miss": 0.2895
+   },
+   {
+    "pull": 10.0,
+    "hold": 10.0,
+    "miss": 0.2818
+   },
+   {
+    "pull": 10.0,
+    "hold": 30.0,
+    "miss": 0.2804
+   },
+   {
+    "pull": 30.0,
+    "hold": 0,
+    "miss": 0.2782
+   },
+   {
+    "pull": 30.0,
+    "hold": 1.0,
+    "miss": 0.3047
+   },
+   {
+    "pull": 30.0,
+    "hold": 3.0,
+    "miss": 0.2884
+   },
+   {
+    "pull": 30.0,
+    "hold": 10.0,
+    "miss": 0.2805
+   },
+   {
+    "pull": 30.0,
+    "hold": 30.0,
+    "miss": 0.2785
+   },
+   {
+    "pull": 100.0,
+    "hold": 0,
+    "miss": 0.2782
+   },
+   {
+    "pull": 100.0,
+    "hold": 1.0,
+    "miss": 0.3044
+   },
+   {
+    "pull": 100.0,
+    "hold": 3.0,
+    "miss": 0.2882
+   },
+   {
+    "pull": 100.0,
+    "hold": 10.0,
+    "miss": 0.2805
+   },
+   {
+    "pull": 100.0,
+    "hold": 30.0,
+    "miss": 0.2785
+   }
+  ],
+  "average": 0.2891,
+  "last": 0.3533
+ },
+ "turning": {
+  "setting": "one power for all chances of a lap, learned from the earlier seasons",
+  "power": {
+   "2021": 0.922,
+   "2022": 0.974,
+   "2023": 1.056
+  },
+  "races": 65,
+  "log_loss": {
+   "corrected": 0.678,
+   "as_it_was": 0.68,
+   "place_only": 0.9465
+  },
+  "correction_helps": {
+   "value": 0.0019,
+   "low": -0.0054,
+   "high": 0.0097,
+   "cases": 65
+  },
+  "better_than_the_place": {
+   "value": 0.2685,
+   "low": 0.194,
+   "high": 0.3465,
+   "cases": 65
+  },
+  "as_it_was_better_than_the_place": {
+   "value": 0.2666,
+   "low": 0.1928,
+   "high": 0.3427,
+   "cases": 65
+  },
+  "seventy": {
+   "corrected": {
+    "laps": 1037,
+    "races": 65,
+    "said": 0.706,
+    "happened": 0.775,
+    "low": 0.669,
+    "high": 0.873,
+    "holds": true
+   },
+   "as_it_was": {
+    "laps": 1040,
+    "races": 65,
+    "said": 0.704,
+    "happened": 0.763,
+    "low": 0.651,
+    "high": 0.865,
+    "holds": true
+   }
+  }
+ },
+ "reliability": {
+  "setting": {
+   "seasons_before": 2,
+   "hold": 100
+  },
+  "log_loss": 0.25909,
+  "field": 0.25983,
+  "gain": {
+   "value": 0.0007,
+   "low": -0.0016,
+   "high": 0.0028,
+   "cases": 104
+  },
+  "reasons_compared": {
+   "stops": 323,
+   "same": 303,
+   "different": [
+    {
+     "year": 2018,
+     "event": "bahrain-grand-prix",
+     "drv": "VER",
+     "published": "Puncture",
+     "f1db": "Transmission"
+    },
+    {
+     "year": 2018,
+     "event": "chinese-grand-prix",
+     "drv": "HAR",
+     "published": "Collision damage",
+     "f1db": "Gearbox"
+    },
+    {
+     "year": 2018,
+     "event": "belgian-grand-prix",
+     "drv": "RAI",
+     "published": "Brakes",
+     "f1db": "Collision damage"
+    },
+    {
+     "year": 2018,
+     "event": "italian-grand-prix",
+     "drv": "HAR",
+     "published": "Brakes",
+     "f1db": "Collision"
+    },
+    {
+     "year": 2019,
+     "event": "bahrain-grand-prix",
+     "drv": "RIC",
+     "published": "Out of fuel",
+     "f1db": "Power loss"
+    },
+    {
+     "year": 2019,
+     "event": "bahrain-grand-prix",
+     "drv": "SAI",
+     "published": "Collision damage",
+     "f1db": "Gearbox"
+    },
+    {
+     "year": 2019,
+     "event": "monaco-grand-prix",
+     "drv": "LEC",
+     "published": "Collision",
+     "f1db": "Puncture"
+    },
+    {
+     "year": 2019,
+     "event": "russian-grand-prix",
+     "drv": "KUB",
+     "published": "Brakes",
+     "f1db": "Withdrew"
+    },
+    {
+     "year": 2019,
+     "event": "japanese-grand-prix",
+     "drv": "VER",
+     "published": "Brakes",
+     "f1db": "Collision damage"
+    },
+    {
+     "year": 2020,
+     "event": "british-grand-prix",
+     "drv": "KVY",
+     "published": "Accident",
+     "f1db": "Puncture"
+    },
+    {
+     "year": 2020,
+     "event": "tuscan-grand-prix",
+     "drv": "STR",
+     "published": "Puncture",
+     "f1db": "Accident"
+    },
+    {
+     "year": 2020,
+     "event": "emilia-romagna-grand-prix",
+     "drv": "MAG",
+     "published": "Illness",
+     "f1db": "Gearbox"
+    },
+    {
+     "year": 2021,
+     "event": "azerbaijan-grand-prix",
+     "drv": "VER",
+     "published": "Accident",
+     "f1db": "Tyre"
+    },
+    {
+     "year": 2021,
+     "event": "azerbaijan-grand-prix",
+     "drv": "STR",
+     "published": "Accident",
+     "f1db": "Tyre"
+    },
+    {
+     "year": 2021,
+     "event": "austrian-grand-prix",
+     "drv": "VET",
+     "published": "Collision",
+     "f1db": ""
+    },
+    {
+     "year": 2021,
+     "event": "qatar-grand-prix",
+     "drv": "BOT",
+     "published": "Damage",
+     "f1db": "Puncture damage"
+    },
+    {
+     "year": 2022,
+     "event": "japanese-grand-prix",
+     "drv": "ALB",
+     "published": "Hydraulics",
+     "f1db": "Collision damage"
+    },
+    {
+     "year": 2023,
+     "event": "dutch-grand-prix",
+     "drv": "SAR",
+     "published": "Accident",
+     "f1db": "Hydraulics"
+    },
+    {
+     "year": 2023,
+     "event": "japanese-grand-prix",
+     "drv": "PER",
+     "published": "Retired",
+     "f1db": "Withdrew"
+    },
+    {
+     "year": 2023,
+     "event": "japanese-grand-prix",
+     "drv": "BOT",
+     "published": "Retired",
+     "f1db": "Undertray"
+    }
+   ]
+  }
+ },
+ "drivercar": {
+  "setting": {
+   "qualifying": 1,
+   "believed": 0.5
+  },
+  "pairs": 19,
+  "miss": {
+   "new": 0.205,
+   "round_1": 0.254,
+   "old_gaps": 0.56,
+   "equal": 0.248
+  },
+  "gain_on_equal": {
+   "value": 0.043,
+   "low": -0.005,
+   "high": 0.092,
+   "cases": 19
+  },
+  "gain_on_old_gaps": {
+   "value": 0.355,
+   "low": 0.198,
+   "high": 0.518,
+   "cases": 19
+  },
+  "each": [
+   {
+    "a": "ALB",
+    "b": "LAT",
+    "year": 2022,
+    "team": "Williams",
+    "races": 16,
+    "real": -0.578,
+    "miss": 0.485,
+    "says": -0.025,
+    "quali": -0.241,
+    "old": 0.751
+   },
+   {
+    "a": "ALB",
+    "b": "VER",
+    "year": 2019,
+    "team": "Red Bull Racing",
+    "races": 8,
+    "real": 0.221,
+    "miss": 0.048,
+    "says": 0.63,
+    "quali": 0.537,
+    "old": 1.211
+   },
+   {
+    "a": "ALO",
+    "b": "OCO",
+    "year": 2021,
+    "team": "Alpine",
+    "races": 17,
+    "real": -0.082,
+    "miss": 0.218,
+    "says": -0.162,
+    "quali": 0.272,
+    "old": -0.764
+   },
+   {
+    "a": "ALO",
+    "b": "STR",
+    "year": 2023,
+    "team": "Aston Martin",
+    "races": 20,
+    "real": -0.313,
+    "miss": 0.163,
+    "says": -0.105,
+    "quali": -0.367,
+    "old": -0.228
+   },
+   {
+    "a": "GAS",
+    "b": "KVY",
+    "year": 2019,
+    "team": "Toro Rosso",
+    "races": 9,
+    "real": 0.008,
+    "miss": 0.088,
+    "says": 0.268,
+    "quali": -0.16,
+    "old": 1.211
+   },
+   {
+    "a": "GAS",
+    "b": "OCO",
+    "year": 2023,
+    "team": "Alpine",
+    "races": 18,
+    "real": -0.147,
+    "miss": 0.038,
+    "says": -0.047,
+    "quali": -0.276,
+    "old": -0.393
+   },
+   {
+    "a": "GAS",
+    "b": "VER",
+    "year": 2019,
+    "team": "Red Bull Racing",
+    "races": 11,
+    "real": 0.984,
+    "miss": 0.964,
+    "says": 0.106,
+    "quali": 0.039,
+    "old": 0.116
+   },
+   {
+    "a": "HAM",
+    "b": "RUS",
+    "year": 2022,
+    "team": "Mercedes",
+    "races": 16,
+    "real": -0.06,
+    "miss": 0.027,
+    "says": -0.284,
+    "quali": -0.136,
+    "old": -0.399
+   },
+   {
+    "a": "HUL",
+    "b": "MAG",
+    "year": 2023,
+    "team": "Haas F1 Team",
+    "races": 19,
+    "real": -0.214,
+    "miss": 0.336,
+    "says": 0.085,
+    "quali": 0.297,
+    "old": 0.088
+   },
+   {
+    "a": "HUL",
+    "b": "RIC",
+    "year": 2019,
+    "team": "Renault",
+    "races": 20,
+    "real": 0.065,
+    "miss": 0.01,
+    "says": -0.129,
+    "quali": 0.109,
+    "old": -0.441
+   },
+   {
+    "a": "LEC",
+    "b": "SAI",
+    "year": 2021,
+    "team": "Ferrari",
+    "races": 17,
+    "real": -0.15,
+    "miss": 0.002,
+    "says": -0.278,
+    "quali": -0.296,
+    "old": -0.383
+   },
+   {
+    "a": "LEC",
+    "b": "VET",
+    "year": 2019,
+    "team": "Ferrari",
+    "races": 18,
+    "real": 0.067,
+    "miss": 0.035,
+    "says": 0.042,
+    "quali": 0.063,
+    "old": -0.349
+   },
+   {
+    "a": "MAG",
+    "b": "MSC",
+    "year": 2022,
+    "team": "Haas F1 Team",
+    "races": 16,
+    "real": -0.005,
+    "miss": 0.096,
+    "says": 0.112,
+    "quali": 0.204,
+    "old": 0.437
+   },
+   {
+    "a": "NOR",
+    "b": "RIC",
+    "year": 2021,
+    "team": "McLaren",
+    "races": 18,
+    "real": -0.39,
+    "miss": 0.442,
+    "says": 0.223,
+    "quali": 0.105,
+    "old": 0.461
+   },
+   {
+    "a": "OCO",
+    "b": "RIC",
+    "year": 2020,
+    "team": "Renault",
+    "races": 15,
+    "real": 0.348,
+    "miss": 0.328,
+    "says": 0.025,
+    "quali": 0.038,
+    "old": 0.117
+   },
+   {
+    "a": "PER",
+    "b": "STR",
+    "year": 2019,
+    "team": "Racing Point",
+    "races": 20,
+    "real": -0.253,
+    "miss": 0.268,
+    "says": 0.009,
+    "quali": 0.029,
+    "old": 0.085
+   },
+   {
+    "a": "PER",
+    "b": "VER",
+    "year": 2021,
+    "team": "Red Bull Racing",
+    "races": 16,
+    "real": 0.504,
+    "miss": 0.21,
+    "says": 0.409,
+    "quali": 0.589,
+    "old": 0.737
+   },
+   {
+    "a": "RIC",
+    "b": "TSU",
+    "year": 2023,
+    "team": "AlphaTauri",
+    "races": 7,
+    "real": -0.201,
+    "miss": 0.129,
+    "says": -0.2,
+    "quali": -0.124,
+    "old": 0.67
+   },
+   {
+    "a": "STR",
+    "b": "VET",
+    "year": 2021,
+    "team": "Aston Martin",
+    "races": 18,
+    "real": 0.128,
+    "miss": 0.007,
+    "says": 0.182,
+    "quali": 0.271,
+    "old": -0.345
+   }
+  ]
+ },
+ "setup": {
+  "setting": {
+   "straights": 0.8
+  },
+  "spread": {
+   "trap": 3.9251,
+   "slow": 1.786,
+   "straight": 3.2764,
+   "corner": 3.734
+  },
+  "races": 118,
+  "agrees": {
+   "0.0": 0.147,
+   "0.2": 0.276,
+   "0.3": 0.339,
+   "0.4": 0.396,
+   "0.5": 0.436,
+   "0.6": 0.453,
+   "0.7": 0.464,
+   "0.8": 0.473,
+   "1.0": 0.473
+  },
+  "gain_on_straights": {
+   "value": 0.0,
+   "low": -0.018,
+   "high": 0.018,
+   "cases": 118
+  },
+  "gain_on_corners": {
+   "value": 0.327,
+   "low": 0.264,
+   "high": 0.391,
+   "cases": 118
+  }
+ },
+ "upgrades": {
+  "setting": {
+   "circuit_out": true,
+   "by_laps": false
+  },
+  "tried": {
+   "(True, False)": {
+    "team_seasons": 59,
+    "reported": 7,
+    "shuffled_share": 0.0411,
+    "same_way_in_qualifying": 7,
+    "explains_qualifying": {
+     "found": 0.158,
+     "middle": 0.149
+    },
+    "better_than_middle": {
+     "value": 0.01,
+     "low": -0.062,
+     "high": 0.087,
+     "cases": 7
+    }
+   },
+   "(True, True)": {
+    "team_seasons": 59,
+    "reported": 8,
+    "shuffled_share": 0.0411,
+    "same_way_in_qualifying": 7,
+    "explains_qualifying": {
+     "found": 0.14,
+     "middle": 0.139
+    },
+    "better_than_middle": {
+     "value": 0.0,
+     "low": -0.062,
+     "high": 0.07,
+     "cases": 8
+    }
+   },
+   "(False, False)": {
+    "team_seasons": 59,
+    "reported": 7,
+    "shuffled_share": 0.0415,
+    "same_way_in_qualifying": 7,
+    "explains_qualifying": {
+     "found": 0.167,
+     "middle": 0.149
+    },
+    "better_than_middle": {
+     "value": 0.019,
+     "low": -0.047,
+     "high": 0.088,
+     "cases": 7
+    }
+   },
+   "(False, True)": {
+    "team_seasons": 59,
+    "reported": 8,
+    "shuffled_share": 0.0414,
+    "same_way_in_qualifying": 7,
+    "explains_qualifying": {
+     "found": 0.148,
+     "middle": 0.139
+    },
+    "better_than_middle": {
+     "value": 0.008,
+     "low": -0.052,
+     "high": 0.073,
+     "cases": 8
+    }
+   }
+  },
+  "team_seasons": 59,
+  "reported": 7,
+  "shuffled_share": 0.0411,
+  "same_way_in_qualifying": 7,
+  "explains_qualifying": {
+   "found": 0.158,
+   "middle": 0.149
+  },
+  "better_than_middle": {
+   "value": 0.01,
+   "low": -0.062,
+   "high": 0.087,
+   "cases": 7
+  },
+  "each": [
+   {
+    "year": 2018,
+    "team": "Ferrari",
+    "event": "austrian-grand-prix",
+    "p": 0.3208,
+    "size": -0.478,
+    "quali": -0.061,
+    "found": 0.004,
+    "middle": 0.0,
+    "shuffled": 0.044,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "Haas F1 Team",
+    "event": "italian-grand-prix",
+    "p": 0.992,
+    "size": 0.101,
+    "quali": 0.109,
+    "found": 0.023,
+    "middle": 0.122,
+    "shuffled": 0.032,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "McLaren",
+    "event": "russian-grand-prix",
+    "p": 0.1599,
+    "size": 0.374,
+    "quali": 0.458,
+    "found": 0.324,
+    "middle": 0.39,
+    "shuffled": 0.03,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "Mercedes",
+    "event": "british-grand-prix",
+    "p": 0.6817,
+    "size": -0.261,
+    "quali": -0.164,
+    "found": 0.082,
+    "middle": 0.111,
+    "shuffled": 0.054,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "Red Bull Racing",
+    "event": "united-states-grand-prix",
+    "p": 0.1939,
+    "size": -0.596,
+    "quali": 0.252,
+    "found": 0.106,
+    "middle": 0.142,
+    "shuffled": 0.052,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "Renault",
+    "event": "austrian-grand-prix",
+    "p": 0.1289,
+    "size": 0.323,
+    "quali": 0.053,
+    "found": 0.005,
+    "middle": 0.009,
+    "shuffled": 0.024,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "Sauber",
+    "event": "austrian-grand-prix",
+    "p": 0.1664,
+    "size": -0.413,
+    "quali": -0.338,
+    "found": 0.25,
+    "middle": 0.107,
+    "shuffled": 0.038,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "Toro Rosso",
+    "event": "canadian-grand-prix",
+    "p": 0.5492,
+    "size": -0.319,
+    "quali": -0.171,
+    "found": 0.07,
+    "middle": 0.017,
+    "shuffled": 0.042,
+    "reported": false
+   },
+   {
+    "year": 2018,
+    "team": "Williams",
+    "event": "canadian-grand-prix",
+    "p": 0.5502,
+    "size": 0.309,
+    "quali": 0.337,
+    "found": 0.064,
+    "middle": 0.021,
+    "shuffled": 0.04,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Alfa Romeo Racing",
+    "event": "spanish-grand-prix",
+    "p": 0.4878,
+    "size": 0.306,
+    "quali": -0.03,
+    "found": 0.003,
+    "middle": 0.003,
+    "shuffled": 0.046,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Ferrari",
+    "event": "british-grand-prix",
+    "p": 0.941,
+    "size": 0.143,
+    "quali": -0.332,
+    "found": 0.209,
+    "middle": 0.222,
+    "shuffled": 0.036,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Haas F1 Team",
+    "event": "canadian-grand-prix",
+    "p": 0.1859,
+    "size": 0.446,
+    "quali": 0.337,
+    "found": 0.195,
+    "middle": 0.162,
+    "shuffled": 0.034,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "McLaren",
+    "event": "canadian-grand-prix",
+    "p": 0.6172,
+    "size": -0.2,
+    "quali": -0.188,
+    "found": 0.189,
+    "middle": 0.137,
+    "shuffled": 0.064,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Mercedes",
+    "event": "russian-grand-prix",
+    "p": 0.4638,
+    "size": -0.228,
+    "quali": -0.009,
+    "found": 0.0,
+    "middle": 0.004,
+    "shuffled": 0.04,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Racing Point",
+    "event": "mexican-grand-prix",
+    "p": 0.9315,
+    "size": 0.1,
+    "quali": -0.199,
+    "found": 0.169,
+    "middle": 0.159,
+    "shuffled": 0.038,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Red Bull Racing",
+    "event": "mexican-grand-prix",
+    "p": 0.2104,
+    "size": -0.409,
+    "quali": -0.39,
+    "found": 0.191,
+    "middle": 0.353,
+    "shuffled": 0.038,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Renault",
+    "event": "monaco-grand-prix",
+    "p": 0.5762,
+    "size": -0.137,
+    "quali": -0.283,
+    "found": 0.27,
+    "middle": 0.039,
+    "shuffled": 0.038,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Toro Rosso",
+    "event": "monaco-grand-prix",
+    "p": 0.6667,
+    "size": 0.121,
+    "quali": 0.053,
+    "found": 0.026,
+    "middle": 0.006,
+    "shuffled": 0.052,
+    "reported": false
+   },
+   {
+    "year": 2019,
+    "team": "Williams",
+    "event": "monaco-grand-prix",
+    "p": 0.1424,
+    "size": -0.466,
+    "quali": -0.469,
+    "found": 0.179,
+    "middle": 0.471,
+    "shuffled": 0.042,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Alfa Romeo Racing",
+    "event": "spanish-grand-prix",
+    "p": 0.5832,
+    "size": -0.175,
+    "quali": -0.552,
+    "found": 0.205,
+    "middle": 0.095,
+    "shuffled": 0.024,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "AlphaTauri",
+    "event": "70th-anniversary-grand-prix",
+    "p": 0.0765,
+    "size": -0.395,
+    "quali": 0.091,
+    "found": 0.009,
+    "middle": 0.075,
+    "shuffled": 0.058,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Ferrari",
+    "event": "belgian-grand-prix",
+    "p": 0.1729,
+    "size": 0.408,
+    "quali": -0.058,
+    "found": 0.015,
+    "middle": 0.181,
+    "shuffled": 0.04,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Haas F1 Team",
+    "event": "emilia-romagna-grand-prix",
+    "p": 0.2469,
+    "size": 0.471,
+    "quali": 0.515,
+    "found": 0.247,
+    "middle": 0.093,
+    "shuffled": 0.04,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "McLaren",
+    "event": "russian-grand-prix",
+    "p": 0.8911,
+    "size": 0.125,
+    "quali": 0.228,
+    "found": 0.095,
+    "middle": 0.151,
+    "shuffled": 0.03,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Mercedes",
+    "event": "emilia-romagna-grand-prix",
+    "p": 0.5297,
+    "size": 0.296,
+    "quali": 0.497,
+    "found": 0.332,
+    "middle": 0.239,
+    "shuffled": 0.048,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Racing Point",
+    "event": "tuscan-grand-prix",
+    "p": 0.8566,
+    "size": -0.143,
+    "quali": 0.006,
+    "found": 0.0,
+    "middle": 0.0,
+    "shuffled": 0.048,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Red Bull Racing",
+    "event": "tuscan-grand-prix",
+    "p": 0.9175,
+    "size": -0.144,
+    "quali": -0.555,
+    "found": 0.09,
+    "middle": 0.09,
+    "shuffled": 0.05,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Renault",
+    "event": "belgian-grand-prix",
+    "p": 0.1769,
+    "size": -0.282,
+    "quali": -0.105,
+    "found": 0.052,
+    "middle": 0.039,
+    "shuffled": 0.04,
+    "reported": false
+   },
+   {
+    "year": 2020,
+    "team": "Williams",
+    "event": "70th-anniversary-grand-prix",
+    "p": 0.6017,
+    "size": -0.235,
+    "quali": 0.424,
+    "found": 0.058,
+    "middle": 0.047,
+    "shuffled": 0.046,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Alfa Romeo Racing",
+    "event": "azerbaijan-grand-prix",
+    "p": 0.5342,
+    "size": 0.173,
+    "quali": 0.261,
+    "found": 0.058,
+    "middle": 0.135,
+    "shuffled": 0.038,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "AlphaTauri",
+    "event": "mexico-city-grand-prix",
+    "p": 0.6957,
+    "size": -0.169,
+    "quali": -0.179,
+    "found": 0.117,
+    "middle": 0.086,
+    "shuffled": 0.054,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Alpine",
+    "event": "hungarian-grand-prix",
+    "p": 0.1939,
+    "size": -0.233,
+    "quali": 0.135,
+    "found": 0.068,
+    "middle": 0.068,
+    "shuffled": 0.048,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Aston Martin",
+    "event": "united-states-grand-prix",
+    "p": 0.3778,
+    "size": 0.254,
+    "quali": 0.168,
+    "found": 0.172,
+    "middle": 0.223,
+    "shuffled": 0.034,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Ferrari",
+    "event": "british-grand-prix",
+    "p": 0.7811,
+    "size": -0.19,
+    "quali": -0.077,
+    "found": 0.05,
+    "middle": 0.033,
+    "shuffled": 0.036,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Haas F1 Team",
+    "event": "mexico-city-grand-prix",
+    "p": 0.9085,
+    "size": 0.154,
+    "quali": -0.055,
+    "found": 0.004,
+    "middle": 0.028,
+    "shuffled": 0.026,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "McLaren",
+    "event": "italian-grand-prix",
+    "p": 0.8376,
+    "size": -0.173,
+    "quali": -0.049,
+    "found": 0.008,
+    "middle": 0.014,
+    "shuffled": 0.052,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Mercedes",
+    "event": "sao-paulo-grand-prix",
+    "p": 0.9345,
+    "size": -0.211,
+    "quali": -0.15,
+    "found": 0.066,
+    "middle": 0.147,
+    "shuffled": 0.024,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Red Bull Racing",
+    "event": "united-states-grand-prix",
+    "p": 0.0805,
+    "size": -0.64,
+    "quali": -0.104,
+    "found": 0.033,
+    "middle": 0.002,
+    "shuffled": 0.034,
+    "reported": false
+   },
+   {
+    "year": 2021,
+    "team": "Williams",
+    "event": "mexico-city-grand-prix",
+    "p": 0.1504,
+    "size": 0.404,
+    "quali": 0.141,
+    "found": 0.04,
+    "middle": 0.024,
+    "shuffled": 0.05,
+    "reported": false
+   },
+   {
+    "year": 2022,
+    "team": "Alfa Romeo",
+    "event": "british-grand-prix",
+    "p": 0.0245,
+    "size": 0.346,
+    "quali": 0.186,
+    "found": 0.061,
+    "middle": 0.075,
+    "shuffled": 0.04,
+    "reported": true
+   },
+   {
+    "year": 2022,
+    "team": "AlphaTauri",
+    "event": "british-grand-prix",
+    "p": 0.4313,
+    "size": 0.211,
+    "quali": 0.025,
+    "found": 0.002,
+    "middle": 0.015,
+    "shuffled": 0.036,
+    "reported": false
+   },
+   {
+    "year": 2022,
+    "team": "Alpine",
+    "event": "canadian-grand-prix",
+    "p": 0.069,
+    "size": -0.192,
+    "quali": -0.19,
+    "found": 0.063,
+    "middle": 0.006,
+    "shuffled": 0.046,
+    "reported": false
+   },
+   {
+    "year": 2022,
+    "team": "Aston Martin",
+    "event": "azerbaijan-grand-prix",
+    "p": 0.031,
+    "size": -0.547,
+    "quali": -0.266,
+    "found": 0.061,
+    "middle": 0.186,
+    "shuffled": 0.028,
+    "reported": true
+   },
+   {
+    "year": 2022,
+    "team": "Ferrari",
+    "event": "austrian-grand-prix",
+    "p": 0.0005,
+    "size": 0.56,
+    "quali": 0.171,
+    "found": 0.067,
+    "middle": 0.143,
+    "shuffled": 0.046,
+    "reported": true
+   },
+   {
+    "year": 2022,
+    "team": "Haas F1 Team",
+    "event": "hungarian-grand-prix",
+    "p": 0.003,
+    "size": 0.394,
+    "quali": 0.163,
+    "found": 0.034,
+    "middle": 0.011,
+    "shuffled": 0.042,
+    "reported": true
+   },
+   {
+    "year": 2022,
+    "team": "McLaren",
+    "event": "british-grand-prix",
+    "p": 0.5442,
+    "size": -0.216,
+    "quali": -0.066,
+    "found": 0.018,
+    "middle": 0.038,
+    "shuffled": 0.048,
+    "reported": false
+   },
+   {
+    "year": 2022,
+    "team": "Mercedes",
+    "event": "canadian-grand-prix",
+    "p": 0.2199,
+    "size": -0.36,
+    "quali": -0.377,
+    "found": 0.291,
+    "middle": 0.056,
+    "shuffled": 0.048,
+    "reported": false
+   },
+   {
+    "year": 2022,
+    "team": "Red Bull Racing",
+    "event": "british-grand-prix",
+    "p": 0.1424,
+    "size": 0.447,
+    "quali": 0.124,
+    "found": 0.024,
+    "middle": 0.097,
+    "shuffled": 0.034,
+    "reported": false
+   },
+   {
+    "year": 2022,
+    "team": "Williams",
+    "event": "british-grand-prix",
+    "p": 0.076,
+    "size": -0.406,
+    "quali": -0.436,
+    "found": 0.182,
+    "middle": 0.164,
+    "shuffled": 0.044,
+    "reported": false
+   },
+   {
+    "year": 2023,
+    "team": "Alfa Romeo",
+    "event": "united-states-grand-prix",
+    "p": 0.2314,
+    "size": 0.296,
+    "quali": -0.2,
+    "found": 0.09,
+    "middle": 0.059,
+    "shuffled": 0.044,
+    "reported": false
+   },
+   {
+    "year": 2023,
+    "team": "AlphaTauri",
+    "event": "austrian-grand-prix",
+    "p": 0.8811,
+    "size": 0.192,
+    "quali": -0.315,
+    "found": 0.252,
+    "middle": 0.35,
+    "shuffled": 0.058,
+    "reported": false
+   },
+   {
+    "year": 2023,
+    "team": "Alpine",
+    "event": "italian-grand-prix",
+    "p": 0.1444,
+    "size": 0.169,
+    "quali": 0.025,
+    "found": 0.003,
+    "middle": 0.104,
+    "shuffled": 0.032,
+    "reported": false
+   },
+   {
+    "year": 2023,
+    "team": "Aston Martin",
+    "event": "austrian-grand-prix",
+    "p": 0.0015,
+    "size": 0.554,
+    "quali": 0.379,
+    "found": 0.495,
+    "middle": 0.362,
+    "shuffled": 0.036,
+    "reported": true
+   },
+   {
+    "year": 2023,
+    "team": "Ferrari",
+    "event": "british-grand-prix",
+    "p": 0.1744,
+    "size": 0.397,
+    "quali": 0.104,
+    "found": 0.062,
+    "middle": 0.009,
+    "shuffled": 0.032,
+    "reported": false
+   },
+   {
+    "year": 2023,
+    "team": "Haas F1 Team",
+    "event": "canadian-grand-prix",
+    "p": 0.0015,
+    "size": 0.448,
+    "quali": 0.147,
+    "found": 0.062,
+    "middle": 0.105,
+    "shuffled": 0.042,
+    "reported": true
+   },
+   {
+    "year": 2023,
+    "team": "McLaren",
+    "event": "british-grand-prix",
+    "p": 0.0005,
+    "size": -0.675,
+    "quali": -0.385,
+    "found": 0.329,
+    "middle": 0.159,
+    "shuffled": 0.044,
+    "reported": true
+   },
+   {
+    "year": 2023,
+    "team": "Mercedes",
+    "event": "austrian-grand-prix",
+    "p": 0.3528,
+    "size": 0.216,
+    "quali": -0.058,
+    "found": 0.03,
+    "middle": 0.101,
+    "shuffled": 0.038,
+    "reported": false
+   },
+   {
+    "year": 2023,
+    "team": "Red Bull Racing",
+    "event": "miami-grand-prix",
+    "p": 0.2279,
+    "size": 0.374,
+    "quali": 0.115,
+    "found": 0.039,
+    "middle": 0.016,
+    "shuffled": 0.03,
+    "reported": false
+   },
+   {
+    "year": 2023,
+    "team": "Williams",
+    "event": "japanese-grand-prix",
+    "p": 0.3878,
+    "size": 0.265,
+    "quali": 0.093,
+    "found": 0.012,
+    "middle": 0.013,
+    "shuffled": 0.05,
+    "reported": false
+   }
+  ]
+ },
+ "rain": {
+  "setting": {
+   "clear": 1.0,
+   "behind": 1.5
+  },
+  "tried": {
+   "(2.0, 1.0)": {
+    "races": 14,
+    "races_measured": 6,
+    "changes_measured": 8,
+    "pairs": 364,
+    "right": {
+     "value": 0.701,
+     "low": 0.52,
+     "high": 0.859,
+     "cases": 6
+    },
+    "most": {
+     "value": 0.576,
+     "low": 0.379,
+     "high": 0.77,
+     "cases": 6
+    },
+    "better_than_most": {
+     "value": 0.125,
+     "low": -0.139,
+     "high": 0.365,
+     "cases": 6
+    }
+   },
+   "(1.5, 1.5)": {
+    "races": 14,
+    "races_measured": 7,
+    "changes_measured": 9,
+    "pairs": 472,
+    "right": {
+     "value": 0.722,
+     "low": 0.543,
+     "high": 0.886,
+     "cases": 7
+    },
+    "most": {
+     "value": 0.651,
+     "low": 0.464,
+     "high": 0.829,
+     "cases": 7
+    },
+    "better_than_most": {
+     "value": 0.071,
+     "low": -0.12,
+     "high": 0.25,
+     "cases": 7
+    }
+   },
+   "(1.0, 1.0)": {
+    "races": 14,
+    "races_measured": 7,
+    "changes_measured": 9,
+    "pairs": 600,
+    "right": {
+     "value": 0.728,
+     "low": 0.559,
+     "high": 0.884,
+     "cases": 7
+    },
+    "most": {
+     "value": 0.656,
+     "low": 0.483,
+     "high": 0.826,
+     "cases": 7
+    },
+    "better_than_most": {
+     "value": 0.072,
+     "low": -0.093,
+     "high": 0.226,
+     "cases": 7
+    }
+   },
+   "(1.0, 1.5)": {
+    "races": 14,
+    "races_measured": 7,
+    "changes_measured": 9,
+    "pairs": 600,
+    "right": {
+     "value": 0.74,
+     "low": 0.574,
+     "high": 0.895,
+     "cases": 7
+    },
+    "most": {
+     "value": 0.656,
+     "low": 0.483,
+     "high": 0.826,
+     "cases": 7
+    },
+    "better_than_most": {
+     "value": 0.084,
+     "low": -0.092,
+     "high": 0.253,
+     "cases": 7
+    }
+   },
+   "(1.0, 2.5)": {
+    "races": 14,
+    "races_measured": 7,
+    "changes_measured": 9,
+    "pairs": 600,
+    "right": {
+     "value": 0.723,
+     "low": 0.556,
+     "high": 0.882,
+     "cases": 7
+    },
+    "most": {
+     "value": 0.656,
+     "low": 0.483,
+     "high": 0.826,
+     "cases": 7
+    },
+    "better_than_most": {
+     "value": 0.068,
+     "low": -0.099,
+     "high": 0.225,
+     "cases": 7
+    }
+   },
+   "(0.5, 1.0)": {
+    "races": 14,
+    "races_measured": 7,
+    "changes_measured": 9,
+    "pairs": 910,
+    "right": {
+     "value": 0.653,
+     "low": 0.478,
+     "high": 0.833,
+     "cases": 7
+    },
+    "most": {
+     "value": 0.651,
+     "low": 0.49,
+     "high": 0.807,
+     "cases": 7
+    },
+    "better_than_most": {
+     "value": 0.001,
+     "low": -0.205,
+     "high": 0.208,
+     "cases": 7
+    }
+   },
+   "(0.5, 1.5)": {
+    "races": 14,
+    "races_measured": 7,
+    "changes_measured": 9,
+    "pairs": 910,
+    "right": {
+     "value": 0.705,
+     "low": 0.54,
+     "high": 0.86,
+     "cases": 7
+    },
+    "most": {
+     "value": 0.651,
+     "low": 0.49,
+     "high": 0.807,
+     "cases": 7
+    },
+    "better_than_most": {
+     "value": 0.053,
+     "low": -0.111,
+     "high": 0.226,
+     "cases": 7
+    }
+   },
+   "(0.5, 2.5)": {
+    "races": 14,
+    "races_measured": 7,
+    "changes_measured": 9,
+    "pairs": 910,
+    "right": {
+     "value": 0.709,
+     "low": 0.537,
+     "high": 0.863,
+     "cases": 7
+    },
+    "most": {
+     "value": 0.651,
+     "low": 0.49,
+     "high": 0.807,
+     "cases": 7
+    },
+    "better_than_most": {
+     "value": 0.057,
+     "low": -0.107,
+     "high": 0.227,
+     "cases": 7
+    }
+   }
+  },
+  "races": 14,
+  "races_measured": 6,
+  "changes_measured": 8,
+  "pairs": 746,
+  "right": {
+   "value": 0.679,
+   "low": 0.512,
+   "high": 0.839,
+   "cases": 6
+  },
+  "most": {
+   "value": 0.621,
+   "low": 0.461,
+   "high": 0.773,
+   "cases": 6
+  },
+  "better_than_most": {
+   "value": 0.058,
+   "low": -0.131,
+   "high": 0.258,
+   "cases": 6
+  },
+  "each": [
+   {
+    "year": 2018,
+    "event": "german-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   },
+   {
+    "year": 2019,
+    "event": "german-grand-prix",
+    "way": "(2.0, 1.0)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   },
+   {
+    "year": 2020,
+    "event": "hungarian-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   },
+   {
+    "year": 2020,
+    "event": "turkish-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 1,
+    "pairs": 132,
+    "right": 0.773,
+    "most": 0.856
+   },
+   {
+    "year": 2021,
+    "event": "emilia-romagna-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 1,
+    "pairs": 119,
+    "right": 0.756,
+    "most": 0.311
+   },
+   {
+    "year": 2021,
+    "event": "hungarian-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   },
+   {
+    "year": 2021,
+    "event": "russian-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   },
+   {
+    "year": 2021,
+    "event": "turkish-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   },
+   {
+    "year": 2022,
+    "event": "emilia-romagna-grand-prix",
+    "way": "(0.5, 2.5)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   },
+   {
+    "year": 2022,
+    "event": "japanese-grand-prix",
+    "way": "(0.5, 2.5)",
+    "changes": 1,
+    "pairs": 41,
+    "right": 1.0,
+    "most": 0.854
+   },
+   {
+    "year": 2022,
+    "event": "monaco-grand-prix",
+    "way": "(0.5, 2.5)",
+    "changes": 2,
+    "pairs": 281,
+    "right": 0.448,
+    "most": 0.58
+   },
+   {
+    "year": 2022,
+    "event": "singapore-grand-prix",
+    "way": "(0.5, 2.5)",
+    "changes": 1,
+    "pairs": 22,
+    "right": 0.364,
+    "most": 0.636
+   },
+   {
+    "year": 2023,
+    "event": "dutch-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 2,
+    "pairs": 151,
+    "right": 0.735,
+    "most": 0.49
+   },
+   {
+    "year": 2023,
+    "event": "monaco-grand-prix",
+    "way": "(1.0, 1.5)",
+    "changes": 0,
+    "pairs": 0,
+    "right": null,
+    "most": null
+   }
+  ]
+ }
+}

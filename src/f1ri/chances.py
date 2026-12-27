@@ -2,7 +2,7 @@
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import minimize
+from scipy.optimize import minimize, minimize_scalar
 from sklearn.linear_model import LogisticRegression
 
 from .passing import on_lap, passed, raced
@@ -121,6 +121,22 @@ class Winning:
         by = [d.year, d.event, d.lap]
         e = np.exp(z - z.groupby(by).transform("max"))
         return (e / e.groupby(by).transform("sum")).to_numpy()
+
+
+def sharper(p: pd.Series, by: list, power: float) -> pd.Series:
+    """All chances of a lap to one power, shared to 100% again. Above 1 the favourite gets more, below 1 less."""
+    e = p.clip(1e-9) ** power
+    return e / e.groupby(by).transform("sum")
+
+
+def power_of(old: pd.DataFrame) -> float:
+    """The power that would have fitted earlier seasons best, every race counted alike. `old` has the chances `p` that were given without knowing the season."""
+    won, by = old.won.astype(bool), [old.year, old.event, old.lap]
+
+    def loss(x):
+        return -np.log(sharper(old.p, by, float(np.exp(x)))[won]).groupby([old.year[won], old.event[won]]).mean().mean()
+
+    return float(np.exp(minimize_scalar(loss, bounds=(-1, 1), method="bounded").x))
 
 
 def facts(laps: pd.DataFrame, order: dict, state: pd.Series, n: int, code: str) -> list[dict]:

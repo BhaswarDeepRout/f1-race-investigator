@@ -39,6 +39,22 @@ def kind(status: str, place: str, noted: bool) -> str:
     return "crash" if noted else "unknown"
 
 
+# F1DB's reasons are free words, so they are sorted by what is in them. Contact comes first: "accident damage" is a crash, whatever broke.
+CONTACT = ("accident", "collision", "spun", "crash", "debris", "contact")
+NEITHER = ("puncture", "tyre", "illness", "unwell", "injur", "out of fuel", "disqualified")
+PART = ("engine", "power", "gearbox", "transmission", "hydraulic", "brake", "suspension", "electr", "battery", "oil", "water", "coolant", "cooling", "fuel", "heating", "turbo", "exhaust", "clutch", "wheel",
+        "steering", "driveshaft", "halfshaft", "differential", "undertray", "floor", "wing", "radiator", "mechanical", "technical", "vibration", "throttle", "pneumatic", "bodywork", "software", "sensor")
+
+
+def named(reason: str) -> str:
+    """What F1DB's reason says: a failure of the car, a crash, neither, or nothing known. A failure counts only if a part of the car, or "mechanical", is named."""
+    s = reason.strip().lower()
+    for kind, words in (("crash", CONTACT), ("other", NEITHER), ("mechanical", PART)):
+        if any(w in s for w in words):
+            return kind
+    return "unknown"
+
+
 def unexplained(end: str, noted: bool) -> bool:
     """The car stopped and the race director noted no incident with it. The same rule for every season, because the published causes end with 2023."""
     return end in ("mechanical", "crash", "other", "unknown") and not noted
