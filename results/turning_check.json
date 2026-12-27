@@ -1,0 +1,115 @@
+{
+ "races": 45,
+ "log_loss": 0.7336,
+ "usual_log_loss": 0.8263,
+ "better_than_the_place": {
+  "value": 0.0927,
+  "low": 0.0149,
+  "high": 0.169
+ },
+ "favourite_won": {
+  "value": 0.794,
+  "low": 0.709,
+  "high": 0.871
+ },
+ "leader_won": {
+  "value": 0.776,
+  "low": 0.698,
+  "high": 0.851
+ },
+ "favourite_better_than_leader": {
+  "value": 0.018,
+  "low": -0.009,
+  "high": 0.044
+ },
+ "seventy": {
+  "cases": 639,
+  "races": 45,
+  "said": 0.707,
+  "happened": 0.825,
+  "low": 0.71,
+  "high": 0.923,
+  "holds": false
+ },
+ "said_and_happened": [
+  {
+   "low": 0,
+   "high": 0.05,
+   "cases": 42414,
+   "said": 0.004,
+   "happened": 0.004
+  },
+  {
+   "low": 0.05,
+   "high": 0.1,
+   "cases": 1764,
+   "said": 0.071,
+   "happened": 0.055
+  },
+  {
+   "low": 0.1,
+   "high": 0.2,
+   "cases": 1347,
+   "said": 0.142,
+   "happened": 0.087
+  },
+  {
+   "low": 0.2,
+   "high": 0.3,
+   "cases": 519,
+   "said": 0.242,
+   "happened": 0.177
+  },
+  {
+   "low": 0.3,
+   "high": 0.4,
+   "cases": 251,
+   "said": 0.349,
+   "happened": 0.367
+  },
+  {
+   "low": 0.4,
+   "high": 0.6,
+   "cases": 763,
+   "said": 0.484,
+   "happened": 0.626
+  },
+  {
+   "low": 0.6,
+   "high": 0.8,
+   "cases": 639,
+   "said": 0.707,
+   "happened": 0.825
+  },
+  {
+   "low": 0.8,
+   "high": 1,
+   "cases": 1234,
+   "said": 0.907,
+   "happened": 0.88
+  }
+ ],
+ "app_races": {
+  "2024-sao-paulo": {
+   "laps": 68,
+   "favourite_won": 0.382,
+   "leader_won": 0.382,
+   "log_loss": 1.862,
+   "usual_log_loss": 2.407
+  },
+  "2025-abu-dhabi": {
+   "laps": 57,
+   "favourite_won": 0.982,
+   "leader_won": 0.702,
+   "log_loss": 0.503,
+   "usual_log_loss": 0.832
+  },
+  "2025-monaco": {
+   "laps": 77,
+   "favourite_won": 0.818,
+   "leader_won": 0.532,
+   "log_loss": 0.873,
+   "usual_log_loss": 1.288
+  }
+ }
+}

@@ -529,6 +529,54 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .ends-of { display: flex; justify-content: space-between; padding: 0 92px 8px 104px; font-size: 14px; font-weight: 650; color: #cfccce; }
 .close-laps { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
 
+/* Races, batch 5 */
+.moves-list { padding-top: 24px; }
+.moves-list .cta { margin-top: 16px; }
+.duels button > b { white-space: nowrap; }
+.moves-list > ol:not(.win) { max-height: 366px; overflow-y: auto; margin-top: 8px; scrollbar-width: thin; scrollbar-color: #44444c transparent; }
+.moves-list li button, .turns-list button { width: 100%; display: grid; grid-template-columns: 34px 36px minmax(0, 1fr) 34px; gap: 12px; align-items: center; min-height: 56px; padding: 6px 12px; border-top: 1px solid var(--line); transition: background-color 0.15s; }
+.moves-list li button:hover, .turns-list button:hover, .duels button:hover, .lucky button:hover { background: var(--panel2); }
+.moves-list li button[aria-pressed="true"], .turns-list button[aria-pressed="true"], .duels button[aria-pressed="true"], .lucky button[aria-pressed="true"] { background: var(--red); }
+:is(.moves-list li, .turns-list, .duels, .lucky, .odds) button:focus-visible { outline-offset: -3px; }
+.moves-list .hm { width: 36px; height: 32px; }
+.moves-list .n, .turns-list .n, .duels .n, .lucky .n { font-weight: 850; font-stretch: 75%; font-size: 20px; color: #ff4a38; }
+:is(.moves-list, .turns-list, .duels, .lucky) small { display: block; font-size: 14px; line-height: 1.35; color: #cfccce; }
+:is(.moves-list, .turns-list, .duels, .lucky) [aria-pressed="true"] :is(.n, small) { color: #fff; }
+.won, .lost { text-align: right; font-weight: 850; font-size: 18px; }
+.lost { color: #cfccce; }
+[aria-pressed="true"] .lost { color: #fff; }
+.odds { display: flex; gap: 3px; height: 210px; overflow-x: auto; margin: 12px 0 8px; scrollbar-width: thin; scrollbar-color: #44444c transparent; }
+.odds button { flex: 1 0 38px; max-width: 74px; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; align-items: end; background: var(--panel2); padding: 6px 2px 4px; }
+.odds button[aria-pressed="true"] { background: var(--red3); box-shadow: inset 0 -3px #fff; }
+.odds i { width: 60%; align-self: end; background: #ff3b2e; }
+.odds i.hit { background: #fff; }
+.odds b { font-size: 14px; font-stretch: 80%; }
+.odds small { font-size: 13px; color: #cfccce; }
+.duels { columns: 2; column-gap: 26px; padding: 8px 26px 0; }
+.duels li { break-inside: avoid; }
+.duels button { width: 100%; height: 42px; display: grid; grid-template-columns: 62px 140px minmax(0, 1fr) 44px 58px; gap: 12px; align-items: center; padding: 0 10px; }
+.duels .axis i { background: #ff3b2e; }
+.duels [aria-pressed="true"] .axis i { background: #fff; }
+.duels button > b:last-child { text-align: right; font-size: 15px; }
+.duels button > small { text-align: right; }
+.speeds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 10px 0; }
+.speeds div { background: var(--panel2); border-top: 6px solid; padding: 12px 14px; }
+.speeds b { display: block; font-size: 28px; font-stretch: 72%; font-weight: 850; line-height: 1.1; }
+.speeds span { font-size: 14px; }
+.lucky { position: relative; margin: 24px 0 10px; }
+.lucky li { position: absolute; inset: 0 0 auto; height: 38px; transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.lucky button { width: 100%; height: 38px; display: grid; grid-template-columns: 28px 30px 48px minmax(0, 1fr) 40px; gap: 12px; align-items: center; padding: 0 12px; }
+.lucky .hm { width: 30px; height: 26px; }
+.none-here { padding-top: 24px; }
+.tilt svg { height: 320px; }
+.lap-slider { display: block; margin: 4px 0 0; }
+.win li { display: grid; grid-template-columns: 36px minmax(0, 1fr) 120px 48px; gap: 12px; align-items: center; min-height: 46px; }
+.win i { height: 10px; background: var(--line); }
+.win em { display: block; height: 100%; transition: width 0.3s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.win b:last-child { text-align: right; }
+.turns-list { padding: 8px 26px 0; }
+.turns-list button { grid-template-columns: 40px minmax(0, 1fr); }
+
 /* Words */
 .notes summary { padding: 16px 0; min-height: 52px; font-weight: 700; cursor: pointer; }
 .notes summary::marker { color: #ff4a38; }
@@ -544,6 +592,7 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 
 @media (max-width: 1240px) { .bar .swap { display: none; } }
 @media (max-width: 1100px) {
+  .duels { columns: 1; }
   .left-over { columns: 1; }
   .checks { grid-template-columns: 1fr 1fr; }
   .diagnose { grid-template-columns: minmax(0, 1fr); }
@@ -556,6 +605,12 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 @media (max-width: 1180px) { .strip .mark { display: none; } }
 @media (max-width: 900px) { .strip .hm { display: none; } }
 @media (max-width: 720px) {
+  .duels { padding: 8px 16px 0; }
+  .duels button { grid-template-columns: 50px minmax(0, 1fr) 40px 58px; gap: 8px; padding: 0 6px; }
+  .duels .axis { display: none; }
+  .speeds { grid-template-columns: 1fr 1fr; }
+  .turns-list { padding: 8px 16px 0; }
+  .win li { grid-template-columns: 34px minmax(0, 1fr) 70px 44px; }
   .pad { padding: 18px 16px 0; }
   .alike { padding: 10px 0 0; }
   .alike button, .alike .usual { grid-template-columns: 18px 34px minmax(0, 1fr) 22px 74px; gap: 10px; }

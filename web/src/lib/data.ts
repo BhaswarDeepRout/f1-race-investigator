@@ -120,3 +120,23 @@ export type Pressure = {
   close: number; last: number; such: number; races: number; rainy: number; field: Record<"behind" | "last", { here: number | null; season: number }>;
   drivers: Record<string, { mate: string | null; kinds: Record<PressureKind, Change>; close: [number, string, number, number][] }>;
 };
+export type Pass = { lap: number; by: string; on: string; gap: number; after: number; at: number | null };
+export type Tally = { made: number; lost: number; defending: { laps: number; held: number }; attacking: { laps: number; passed: number } };
+export type Racecraft = { starts: Record<string, { grid: number; after: number; won: number }>; not_on_grid: string[]; passes: Pass[]; not_counted: Record<string, number>; drivers: Record<string, Tally> };
+export type Push = Record<"usual" | "pace" | "gap" | "tyres" | "queue", number>;
+export type Duel = {
+  lap: number; front: string; back: string; gap: number; edge: number | null; front_age: number | null; back_age: number | null; front_kind: string; back_kind: string; queue: boolean;
+  chance: number; usual: number; passed: boolean; push: Push;
+};
+export type Overtake = { learned: [number, number]; close: number; laps: Duel[] };
+export type Loss = { lost: number; held: number; laps: number; cars: number };
+export type Speeds = { laps: number; change: number[] };
+export type Following = {
+  least: { such: number; clear: number }; earlier: { close: number; near: number }; teams: Record<string, { close?: Loss; near?: Loss }>; kinds: Kind[]; sections: Cars["sections"]; around: number;
+  speeds: Record<string, Speeds>; all: Speeds | null;
+};
+export type Lucky = { drv: string; before: number; after: number; places: number; gap_before: number; gap_after: number; stopped: boolean; just_before: boolean };
+export type Safety = { just: number; lap_time: number; periods: { first: number; last: number; kinds: string[]; cars: Lucky[] }[]; usual_stop: { stops: number; places: number | null } };
+export type TurnFact = { what: "stop" | "out" | "lead"; who: string } | { what: "ahead"; who: string; on: string } | { what: "state"; to: string; was: string };
+export type Turn = { lap: number; code: string; before: number; after: number; facts: TurnFact[] };
+export type Turning = { learned: [number, number]; swing: number; total: number; winner: string; chance: Record<string, (number | null)[]>; order: string[][]; gaps: number[][]; states: string; points: Turn[]; lap_times: number[] };

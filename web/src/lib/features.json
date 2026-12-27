@@ -138,6 +138,26 @@
    "2025-monaco": "The season so far predicts a driver's wear here to 0.43 s for 10 laps, against 0.43 s for one line for everybody."
   }
  },
+ "racecraft": {
+  "n": 8,
+  "name": "Racecraft: starts, overtakes, defending",
+  "group": "Drivers",
+  "path": "drivers/racecraft",
+  "question": "Who won places on the track, at the start, by overtaking and by defending?",
+  "related": [
+   "overtake",
+   "replay"
+  ],
+  "state": "passed",
+  "least": "For the start, a place on the FIA's grid and a finished lap 1. A share of laps defended needs at least ten laps that began with another car less than a second behind.",
+  "check": "Before it was run, 30 changes of order and close fights from three unseen races were picked by a written rule and labelled from drawings, by the AI assistant and not by a person. It agrees with 28 of 30; at least 27 were asked for. 11 of the 13 events labelled as overtakes are counted as one. The order at the end of lap 1 agrees with the official places for all 930 cars in 2024 and 2025.",
+  "weakness": "Passes in the first corners after a safety car are missed when a yellow flag was shown on that lap, which happens in wild races such as São Paulo 2024. Two cars that swap places twice on one lap count as no overtake.",
+  "here": {
+   "2024-sao-paulo": "It agrees with 7 of 10 events labelled in this race. 1 of the 4 labelled overtakes are counted. The others fell on laps with a yellow flag or right after a restart, so here it misses passes.",
+   "2025-abu-dhabi": "It agrees with 10 of 10 events labelled in this race. 5 of the 5 labelled overtakes are counted.",
+   "2025-monaco": "It agrees with 9 of 9 events labelled in this race. 2 of the 2 labelled overtakes are counted."
+  }
+ },
  "pressure": {
   "n": 9,
   "name": "Pressure and rain",
@@ -377,6 +397,46 @@
    "2025-monaco": "For 9 pairs of teammates, the season so far misses the gap in this race by 0.55% of the lap time, against 0.67% for calling them level."
   }
  },
+ "following": {
+  "n": 27,
+  "name": "Following another car",
+  "group": "Constructors",
+  "path": "constructors/following",
+  "question": "How much time does a car lose behind another one?",
+  "related": [
+   "strengths",
+   "overtake"
+  ],
+  "state": "passed",
+  "least": "Five laps close behind another car and five on a clear road by the same car in one race, on tyres for the dry.",
+  "check": "In 43 unseen races, a car less than a second behind another one lost 0.34 s a lap on average (95% range 0.27 to 0.40), against its own laps on a clear road. The average loss of earlier seasons predicts a team's loss in a race to 0.27 s, against 0.38 s for assuming no loss. A team's own earlier loss does no better than the average of all teams (0.27 s), so no difference between teams could be shown.",
+  "weakness": "It cannot tell why time is lost. The pace of the slower car ahead alone would explain 0.55 s a lap, more than the whole loss, so what the air behind another car costs cannot be measured this way.",
+  "here": {
+   "2024-sao-paulo": "The race was driven on tyres for the wet, so nothing is compared.",
+   "2025-abu-dhabi": "The average team lost 0.43 s a lap less than a second behind another car. The average of earlier seasons misses a team's loss here by 0.14 s, no loss by 0.43 s.",
+   "2025-monaco": "The average team lost 1.70 s a lap less than a second behind another car. The average of earlier seasons misses a team's loss here by 1.28 s, no loss by 1.70 s."
+  }
+ },
+ "turning": {
+  "n": 30,
+  "name": "Turning points",
+  "group": "Races",
+  "path": "races/turning",
+  "question": "When did the race tilt towards its winner?",
+  "related": [
+   "replay",
+   "safety"
+  ],
+  "state": "beat its baseline, but its chances are too low",
+  "least": "A race with at least one lap on a clear track. Chances are given for every car that is still running.",
+  "check": "The chances predict the winner of 45 unseen races better than the place and the stage of the race do (log loss 0.73 against 0.83, lower is better). The favourite won on 79% of the laps and the leader on 78%, so no difference between the two could be shown. A chance of 60% to 80%, 71% on average, came true in 82% (95% range 71 to 92%). So the chances of a favourite are too low, and this part of the check failed.",
+  "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. It also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
+  "here": {
+   "2024-sao-paulo": "The favourite was the later winner on 38% of the laps, the leader on 38%. Log loss 1.86, against 2.41 for place and stage.",
+   "2025-abu-dhabi": "The favourite was the later winner on 98% of the laps, the leader on 70%. Log loss 0.50, against 0.83 for place and stage.",
+   "2025-monaco": "The favourite was the later winner on 82% of the laps, the leader on 53%. Log loss 0.87, against 1.29 for place and stage."
+  }
+ },
  "strategist": {
   "n": 31,
   "name": "Beat the strategist",
@@ -395,6 +455,46 @@
    "2024-sao-paulo": "9 of 15 cars finish within the range of their real plan, and the middle of it is 1.4 places off, against 3.4 for keeping the places at the start of the game. No place is shown for 6 cars that cannot be simulated.",
    "2025-abu-dhabi": "20 of 20 cars finish within the range of their real plan, and the middle of it is 1.1 places off, against 2.6 for keeping the places at the start of the game. No place is shown for 10 cars that cannot be simulated.",
    "2025-monaco": "16 of 18 cars finish within the range of their real plan, and the middle of it is 1.8 places off, against 1.5 for keeping the places at the start of the game. Here it is no better than that. No place is shown for 3 cars that cannot be simulated."
+  }
+ },
+ "overtake": {
+  "n": 32,
+  "name": "Overtake chance",
+  "group": "Races",
+  "path": "races/overtake",
+  "question": "How likely is this car to get past on this lap?",
+  "related": [
+   "racecraft",
+   "what-if"
+  ],
+  "state": "passed",
+  "least": "A lap on a clear track that a car begins less than a second behind the next one, without a stop by either.",
+  "check": "In 45 unseen races, 9,470 such laps were predicted from earlier seasons only, and 1,077 ended with a pass. The chances are better than the usual rate for that gap and circuit (log loss 0.220 against 0.293, lower is better). When a chance of 60% to 80% was given, 70% on average, a pass followed in 67% (95% range 59 to 75%).",
+  "weakness": "Where nobody can pass, it still expects a few passes: at Monaco 2025 the chances add up to 5.4, and there was one. It does not know about damage, orders from the pit wall or drivers who save their tyres.",
+  "here": {
+   "2024-sao-paulo": "The chances add up to 11.1 passes on 221 laps, and there were 13. Log loss 0.215, against 0.199 for the usual rate. Here it is no better than that.",
+   "2025-abu-dhabi": "The chances add up to 52.3 passes on 287 laps, and there were 50. Log loss 0.250, against 0.453 for the usual rate.",
+   "2025-monaco": "The chances add up to 5.4 passes on 331 laps, and there was 1. Log loss 0.020, against 0.019 for the usual rate. Here it is no better than that."
+  }
+ },
+ "safety": {
+  "n": 33,
+  "name": "Safety car luck",
+  "group": "Races",
+  "path": "races/safety",
+  "question": "Who gained or lost places while the safety car was out?",
+  "related": [
+   "turning",
+   "strategist"
+  ],
+  "state": "passed",
+  "least": "A safety car, virtual safety car or red flag that began after lap 2 and ended before the flag, and a car that ended the laps before and after it.",
+  "check": "In 2024 and 2025, the order before and after 27 unseen periods agrees with the official places for 979 of 979 cars. A stop cost 1.6 places during such a period and 4.6 on a clear track, 3.0 fewer (95% range 1.7 to 4.1, 17 races).",
+  "weakness": "It shows places at the end of the period, not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
+  "here": {
+   "2024-sao-paulo": "The places before and after 3 periods agree with the official ones for 101 of 101 cars.",
+   "2025-abu-dhabi": "There was no period that can be measured in this race.",
+   "2025-monaco": "There was no period that can be measured in this race."
   }
  }
 }

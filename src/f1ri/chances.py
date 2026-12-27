@@ -5,11 +5,13 @@ import pandas as pd
 from scipy.optimize import minimize
 from sklearn.linear_model import LogisticRegression
 
+from .passing import on_lap, passed, raced
 from .racecraft import rate
 
 BINS = (0.0, 0.3, 0.5, 0.7, 0.85, 1.0)  # seconds behind when the lap began
 SHARED = 20  # laps: how strongly a circuit's own rate is pulled towards the usual one
 SOFT = {"SOFT": 2, "MEDIUM": 1, "HARD": 0}
+MOST = 1.0  # seconds a lap: a larger difference in pace comes from too few laps, and counts as this much. Chosen on 2021 to 2023
 STOP_S = 22.0  # seconds: about what a stop costs, for a car that still has to make one
 
 
@@ -74,9 +76,9 @@ def win_inputs(d: pd.DataFrame) -> np.ndarray:
     g = d.groupby(["year", "event", "lap"])
     left, share = d.left.to_numpy(float), (d.left / d.total).to_numpy(float)
     pace = d.pace - g.pace.transform("min")
-    pace = pace.fillna(g.pace.transform("median") - g.pace.transform("min")).fillna(0).clip(0, 4).to_numpy(float)
+    pace = pace.fillna(g.pace.transform("median") - g.pace.transform("min")).fillna(0).clip(0, MOST).to_numpy(float)
     owed = d.must_stop.to_numpy(float) * STOP_S * (left > 0)
-    end = d.gap.to_numpy(float) + owed + left * np.minimum(pace, 1.5) * 0.5  # half of today's difference in pace, because it rarely lasts
+    end = d.gap.to_numpy(float) + owed + left * pace * 0.5  # half of today's difference in pace, because it rarely lasts
     end = end - pd.Series(end, index=d.index).groupby([d.year, d.event, d.lap]).transform("min").to_numpy()
     room, first = 3 + 0.5 * left, (d.place == 1).to_numpy(float)
     place = np.log(d.place.to_numpy(float))
@@ -118,6 +120,34 @@ class Winning:
         by = [d.year, d.event, d.lap]
         e = np.exp(z - z.groupby(by).transform("max"))
         return (e / e.groupby(by).transform("sum")).to_numpy()
+
+
+def facts(laps: pd.DataFrame, order: dict, state: pd.Series, n: int, code: str) -> list[dict]:
+    """What the timing data shows on lap n that has to do with this car or the lead, from laps up to n only. Whether a car retired later is not known yet, so nothing is called an overtake."""
+    q, front, was, now = laps[laps.lap == n], order[n - 1][:3], order[n - 1][0], order[n][0]
+    pits = set(q.drv[q.in_lap])
+    out = [dict(what="stop", who=c) for c in dict.fromkeys([code, *front]) if c in pits]
+    out += [dict(what="out", who=c) for c in front if c not in order[n]]
+    cars = [a for a in on_lap(laps, n) if raced(a)] if state[n] in "gy" else []
+    out += [dict(what="ahead", who=c.drv, on=a.drv) for i, a in enumerate(cars) for c in cars[i + 1 :] if passed(a, c) and (code in (a.drv, c.drv) or c.drv == now)]
+    if now != was:
+        out.append(dict(what="lead", who=now))
+    if state[n] != state[n - 1]:
+        out.append(dict(what="state", to=state[n], was=state[n - 1]))
+    return out
+
+
+def story(d: pd.DataFrame, laps: pd.DataFrame, swing: float) -> dict:
+    """Everything the turning points page shows for each lap. `d` has the chances `p` of one race. Entry n comes from laps up to n only."""
+    p, total = d.pivot(index="lap", columns="drv", values="p"), int(d.lap.max())
+    order = {n: q.sort_values("place").drv.tolist() for n, q in d.groupby("lap")}
+    state, points, took = d.groupby("lap").state.first(), [], laps.sesT - laps.lST
+    for n in range(2, total + 1):
+        a, b = p.loc[n - 1], p.loc[n].fillna(0)
+        points += [dict(lap=n, code=c, before=float(a[c]), after=float(b[c]), facts=facts(laps, order, state, n, c)) for c in p.columns if a[c] == a[c] and abs(b[c] - a[c]) >= swing]
+    return dict(chance={c: [None if v != v else float(v) for v in p[c]] for c in p.columns}, order=[order[n][:6] for n in range(1, total + 1)],
+                gaps=[d[d.lap == n].sort_values("place").gap.head(6).tolist() for n in range(1, total + 1)], states="".join(state), points=points,
+                lap_times=[float(took[(laps.lap <= n) & laps.finished].median()) for n in range(1, total + 1)])
 
 
 def bands(p: np.ndarray, y: np.ndarray, edges=(0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0001)) -> list[dict]:

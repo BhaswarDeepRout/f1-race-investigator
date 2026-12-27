@@ -1,0 +1,94 @@
+{
+ "close": {
+  "races": 43,
+  "teams_in_races": 395,
+  "lost_s": {
+   "value": 0.3379,
+   "low": 0.2719,
+   "high": 0.4002
+  },
+  "car_ahead_explains_s": {
+   "value": 0.5531,
+   "low": 0.3941,
+   "high": 0.7207
+  },
+  "miss_s": {
+   "none": 0.3777,
+   "field": 0.2661,
+   "team": 0.2672
+  },
+  "better_than_no_loss": {
+   "value": 0.1115,
+   "low": 0.0478,
+   "high": 0.171
+  },
+  "team_better_than_field": {
+   "value": -0.001,
+   "low": -0.0056,
+   "high": 0.0035
+  },
+  "app_races": {
+   "2024-sao-paulo": null,
+   "2025-abu-dhabi": {
+    "lost": 0.429,
+    "held": 0.762,
+    "none": 0.429,
+    "field": 0.142,
+    "team": 0.168
+   },
+   "2025-monaco": {
+    "lost": 1.696,
+    "held": 0.386,
+    "none": 1.696,
+    "field": 1.28,
+    "team": 1.283
+   }
+  }
+ },
+ "near": {
+  "races": 42,
+  "teams_in_races": 376,
+  "lost_s": {
+   "value": 0.19,
+   "low": 0.1519,
+   "high": 0.2278
+  },
+  "car_ahead_explains_s": {
+   "value": 0.0607,
+   "low": -0.0324,
+   "high": 0.1488
+  },
+  "miss_s": {
+   "none": 0.2282,
+   "field": 0.1655,
+   "team": 0.1674
+  },
+  "better_than_no_loss": {
+   "value": 0.0627,
+   "low": 0.0355,
+   "high": 0.0877
+  },
+  "team_better_than_field": {
+   "value": -0.0018,
+   "low": -0.0045,
+   "high": 0.0007
+  },
+  "app_races": {
+   "2024-sao-paulo": null,
+   "2025-abu-dhabi": {
+    "lost": 0.297,
+    "held": -0.282,
+    "none": 0.298,
+    "field": 0.137,
+    "team": 0.138
+   },
+   "2025-monaco": {
+    "lost": 1.015,
+    "held": 0.251,
+    "none": 1.015,
+    "field": 0.813,
+    "team": 0.81
+   }
+  }
+ }
+}

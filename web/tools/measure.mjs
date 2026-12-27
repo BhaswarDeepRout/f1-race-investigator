@@ -10,7 +10,8 @@ const SIMULATED = JSON.parse(readFileSync("src/lib/simulated.json", "utf8"));
 const part = process.argv[2] ?? "all", RESULT = "../results/site_checks.json", before = JSON.parse(readFileSync(RESULT, "utf8"));
 const rate = {}, loading = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost", "drivers/tyres", "races/forecast", "constructors/pits", "races/what-if", "races/strategist",
   "incidents/stewards", "incidents/consistency", "incidents/slow", "incidents/mistakes", "incidents/limits",
-  "drivers/fingerprint", "drivers/similar", "drivers/perfect", "drivers/progress", "drivers/pressure"], began = Date.now();
+  "drivers/fingerprint", "drivers/similar", "drivers/perfect", "drivers/progress", "drivers/pressure",
+  "drivers/racecraft", "races/overtake", "constructors/following", "races/safety", "races/turning"], began = Date.now();
 const real = part === "behaviour" ? null : await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
 const press = (page, name) => page.getByRole("button", { name, exact: typeof name === "string" }).first().click();
 
@@ -84,7 +85,8 @@ const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport:
 // Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
 const LOADS = [["home", ""], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
   ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"],
-  ["fingerprint", "#/drivers/fingerprint/2025-monaco"], ["similar laps", "#/drivers/similar/2025-monaco"], ["perfect lap", "#/drivers/perfect/2025-monaco"], ["progress", "#/drivers/progress/2025-monaco"], ["pressure", "#/drivers/pressure/2025-monaco"]];
+  ["fingerprint", "#/drivers/fingerprint/2025-monaco"], ["similar laps", "#/drivers/similar/2025-monaco"], ["perfect lap", "#/drivers/perfect/2025-monaco"], ["progress", "#/drivers/progress/2025-monaco"], ["pressure", "#/drivers/pressure/2025-monaco"],
+  ["racecraft", "#/drivers/racecraft/2025-abu-dhabi"], ["overtake chance", "#/races/overtake/2025-abu-dhabi"], ["following", "#/constructors/following/2025-abu-dhabi"], ["safety car luck", "#/races/safety/2024-sao-paulo"], ["turning points", "#/races/turning/2024-sao-paulo"]];
 const one = async ([name, hash]) => {
   const ctx = await hidden.newContext(phone), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
   await cdp.send("Network.enable");
@@ -100,6 +102,8 @@ const one = async ([name, hash]) => {
 };
 await Promise.all(Array.from({ length: 4 }, async () => { while (LOADS.length) await one(LOADS.shift()); }));
 
+// Pages that rightly say there is nothing to compare, so there is little to press.
+const EMPTY = ["races/forecast 2024-sao-paulo", "constructors/following 2024-sao-paulo", "races/safety 2025-abu-dhabi", "races/safety 2025-monaco"];
 /** Every team, driver, step and ghost of a feature in one race: no error, and never a half-filled sentence or number. */
 async function through(page, id) {
   const ctx = await hidden.newContext({ viewport: { width: 1440, height: 900 }, ...(page.startsWith("incidents") ? { reducedMotion: "reduce" } : {}) }), p = await ctx.newPage(), bad = [];
@@ -111,11 +115,11 @@ async function through(page, id) {
     const wait = () => new Promise((r) => setTimeout(r, 25)), out = [], set = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
     const look = () => out.push(document.querySelector(".said").innerText, document.querySelector(".feature").innerText, document.querySelector(".strip")?.innerText ?? "");
     look();
-    for (const b of document.querySelectorAll(".split > .rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button, .sets li button, .list button, .checks button, .alike button, .left-over button, .chase .choose .zoom button, .close-laps button")) { b.click(); await wait(); look(); }
+    for (const b of document.querySelectorAll(".split > .rail button, .bars button, .paces li button, .paces .zoom button, .ribbon button, .sets li button, .list button, .checks button, .alike button, .left-over button, .chase .choose .zoom button, .close-laps button, .moves-list li button, .odds button, .duels button, .lucky button, .turns-list button, .who > .zoom button, .field .zoom button")) { b.click(); await wait(); look(); }
     const picks = document.querySelectorAll(".chase select");
     for (const s of picks) for (const o of [...s.querySelectorAll("option")]) { set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); await wait(); look(); }
     // Every fifth lap of a slider, and every kind of tyre.
-    for (const bar of document.querySelectorAll(".forecast input[type=range], .whatif input[type=range]")) for (let v = Number(bar.min); v <= Number(bar.max); v += 5) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(bar, String(v)); bar.dispatchEvent(new Event("input", { bubbles: true })); await wait(); look(); }
+    for (const bar of document.querySelectorAll(".forecast input[type=range], .whatif input[type=range], .lap-slider input")) for (let v = Number(bar.min); v <= Number(bar.max); v += 5) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(bar, String(v)); bar.dispatchEvent(new Event("input", { bubbles: true })); await wait(); look(); }
     for (let i = 0; i < document.querySelectorAll(".stops-edit .zoom button").length; i++) { document.querySelectorAll(".stops-edit .zoom button")[i].click(); await wait(); look(); }
     // The game to the flag: stay out as long as it is offered, and otherwise take the first call.
     for (let i = 0; i < 90 && document.querySelector(".calls"); i++) { const b = [...document.querySelectorAll(".calls button")], go = b.find((x) => /5 laps/.test(x.textContent)) ?? b[0]; if (/again/.test(go.textContent)) break; go.click(); await wait(); look(); }
@@ -123,7 +127,7 @@ async function through(page, id) {
     return { tried: out.length / 3, odd: out.filter((t) => /undefined|NaN|null|Infinity/.test(t)).slice(0, 3) };
   });
   await ctx.close();
-  return bad.length || seen.odd.length || (seen.tried < 10 && !(id === "2024-sao-paulo" && page === "races/forecast") && page !== "incidents/limits") ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
+  return bad.length || seen.odd.length || (seen.tried < 10 && !EMPTY.includes(`${page} ${id}`) && page !== "incidents/limits") ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
 }
 /** Steps through the three races at both sizes. The words are measured on the page itself, not taken from the map. */
 async function labels() {

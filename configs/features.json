@@ -123,7 +123,17 @@
   "name": "Racecraft: starts, overtakes, defending",
   "group": "Drivers",
   "starts_with": "Calculation",
-  "checked_against": "30 events checked by hand"
+  "checked_against": "30 events labelled by the AI assistant before it was run",
+  "id": "racecraft",
+  "path": "drivers/racecraft",
+  "question": "Who won places on the track, at the start, by overtaking and by defending?",
+  "least": "For the start, a place on the FIA's grid and a finished lap 1. A share of laps defended needs at least ten laps that began with another car less than a second behind.",
+  "check": "Before it was run, 30 changes of order and close fights from three unseen races were picked by a written rule and labelled from drawings, by the AI assistant and not by a person. It agrees with {raagree} of {raevents}; at least {raneed} were asked for. {rafound} of the {ralabel} events labelled as overtakes are counted as one. The order at the end of lap 1 agrees with the official places for all {ralap} cars in 2024 and 2025.",
+  "weakness": "Passes in the first corners after a safety car are missed when a yellow flag was shown on that lap, which happens in wild races such as São Paulo 2024. Two cars that swap places twice on one lap count as no overtake.",
+  "related": [
+   "overtake",
+   "replay"
+  ]
  },
  {
   "n": 9,
@@ -376,7 +386,17 @@
   "name": "Following another car",
   "group": "Constructors",
   "starts_with": "Regression",
-  "checked_against": "The same car's laps in clear air"
+  "checked_against": "The same car's laps in clear air",
+  "id": "following",
+  "path": "constructors/following",
+  "question": "How much time does a car lose behind another one?",
+  "least": "Five laps close behind another car and five on a clear road by the same car in one race, on tyres for the dry.",
+  "check": "In {foraces} unseen races, a car less than a second behind another one lost {folost} s a lap on average (95% range {folow} to {fohigh}), against its own laps on a clear road. The average loss of earlier seasons predicts a team's loss in a race to {fofield} s, against {fonone} s for assuming no loss. A team's own earlier loss does no better than the average of all teams ({foteam} s), so no difference between teams could be shown.",
+  "weakness": "It cannot tell why time is lost. The pace of the slower car ahead alone would explain {foheld} s a lap, more than the whole loss, so what the air behind another car costs cannot be measured this way.",
+  "related": [
+   "strengths",
+   "overtake"
+  ]
  },
  {
   "n": 28,
@@ -397,7 +417,17 @@
   "name": "Turning points",
   "group": "Races",
   "starts_with": "Logistic regression",
-  "checked_against": "The current leader wins"
+  "checked_against": "The current leader wins",
+  "id": "turning",
+  "path": "races/turning",
+  "question": "When did the race tilt towards its winner?",
+  "least": "A race with at least one lap on a clear track. Chances are given for every car that is still running.",
+  "check": "The chances predict the winner of {turaces} unseen races better than the place and the stage of the race do (log loss {tuloss} against {tuusual}, lower is better). The favourite won on {tufav}% of the laps and the leader on {tulead}%{tuclear}. A chance of 60% to 80%, {tusaid}% on average, came true in {tuhappened}% (95% range {tulow} to {tuhigh}%). So the chances of a favourite are too low, and this part of the check failed.",
+  "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. It also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
+  "related": [
+   "replay",
+   "safety"
+  ]
  },
  {
   "n": 31,
@@ -421,14 +451,34 @@
   "name": "Overtake chance",
   "group": "Races",
   "starts_with": "Logistic regression",
-  "checked_against": "Usual pass rate for that gap and circuit"
+  "checked_against": "Usual pass rate for that gap and circuit",
+  "id": "overtake",
+  "path": "races/overtake",
+  "question": "How likely is this car to get past on this lap?",
+  "least": "A lap on a clear track that a car begins less than a second behind the next one, without a stop by either.",
+  "check": "In {ovraces} unseen races, {ovlaps} such laps were predicted from earlier seasons only, and {ovpasses} ended with a pass. The chances are better than the usual rate for that gap and circuit (log loss {ovloss} against {ovusual}, lower is better). When a chance of 60% to 80% was given, {ovsaid}% on average, a pass followed in {ovhappened}% (95% range {ovlow} to {ovhigh}%).",
+  "weakness": "Where nobody can pass, it still expects a few passes: at Monaco 2025 the chances add up to {ovmonaco}, and there {ovreal}. It does not know about damage, orders from the pit wall or drivers who save their tyres.",
+  "related": [
+   "racecraft",
+   "what-if"
+  ]
  },
  {
   "n": 33,
   "name": "Safety car luck",
   "group": "Races",
   "starts_with": "Calculation",
-  "checked_against": "Official positions before and after"
+  "checked_against": "Official positions before and after",
+  "id": "safety",
+  "path": "races/safety",
+  "question": "Who gained or lost places while the safety car was out?",
+  "least": "A safety car, virtual safety car or red flag that began after lap 2 and ended before the flag, and a car that ended the laps before and after it.",
+  "check": "In {saraces}, the order before and after {saperiods} unseen periods agrees with the official places for {sasame} of {saplaces} cars. A stop cost {saunder} places during such a period and {saclear} on a clear track, {sacheap} fewer (95% range {salow} to {sahigh}, {sastops} races).",
+  "weakness": "It shows places at the end of the period, not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
+  "related": [
+   "turning",
+   "strategist"
+  ]
  },
  {
   "n": 34,

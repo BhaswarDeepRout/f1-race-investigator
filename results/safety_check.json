@@ -1,0 +1,53 @@
+{
+ "periods": 27,
+ "places": 979,
+ "official": 979,
+ "share": 1.0,
+ "stops": {
+  "races": 17,
+  "under": {
+   "value": -1.61,
+   "low": -2.33,
+   "high": -0.99
+  },
+  "clear": {
+   "value": -4.56,
+   "low": -5.48,
+   "high": -3.72
+  },
+  "cheaper_by": {
+   "value": 2.95,
+   "low": 1.73,
+   "high": 4.12
+  }
+ },
+ "app_races": {
+  "2024-sao-paulo": {
+   "periods": 3,
+   "places": 101,
+   "official": 101,
+   "stops_under": 28,
+   "under": -0.36,
+   "stops_clear": 1,
+   "clear": -8.0
+  },
+  "2025-abu-dhabi": {
+   "periods": 0,
+   "places": 0,
+   "official": 0,
+   "stops_under": 0,
+   "under": null,
+   "stops_clear": 27,
+   "clear": -6.52
+  },
+  "2025-monaco": {
+   "periods": 0,
+   "places": 0,
+   "official": 0,
+   "stops_under": 0,
+   "under": null,
+   "stops_clear": 35,
+   "clear": -1.94
+  }
+ }
+}

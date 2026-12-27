@@ -39,4 +39,5 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
 - Some documents are only partly turned into text. Ones without a readable decision are not used.
 - **Links to FIA documents.** The app links to fia.com where the document was found under its usual address, which worked for every document it needs up to 2024 and for few of 2025. The others link to the copy in the document repo, and the app says so.
 - **Deleted lap times** come from race control messages, which name car, turn and time from 2020. The FIA's own lists are read only to check them.
+- **Starting grids** are the FIA's own documents, from the document repo, for 2020 to 2025. Only car numbers and places are read from them. A car that starts from the pit lane has no place.
 - **2026 is locked.** Only lists of file names have been fetched, and the 2026 names were not read.

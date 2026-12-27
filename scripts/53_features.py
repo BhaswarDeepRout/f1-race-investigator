@@ -9,11 +9,14 @@ from f1ri.gitstore import ROOT
 
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
 FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
-         "slow_looks", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check")
+         "slow_looks", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check",
+         "racecraft_check", "overtake_check", "following_check", "safety_check", "turning_check")
 R = {n: json.loads((ROOT / "results" / f"{n}.json").read_text(encoding="utf-8")) for n in FILES}
 C, P, W, F, B, S = (R[n] for n in ("compare_checks", "pace_check", "wear_check", "forecast_check", "pit_check", "strategy_check"))
 ST, CO, LI, MI, SL = (R[n] for n in ("steward_check", "consistency_check", "limits_check", "mistake_check", "slow_looks"))
 FI, SI, PE, PR, PU = (R[n] for n in ("fingerprint", "similar_check", "perfect_check", "progress_check", "pressure_check"))
+RA, OV, FO, SA, TU = (R[f"{n}_check"] for n in ("racecraft", "overtake", "following", "safety", "turning"))
+SEV, TSE, AT_MONACO = OV["seventy"], TU["seventy"], OV["app_races"]["2025-monaco"]
 WIN = {n: FI["scores"][n]["100%"] for n in (FI["winner"], "LightGBM on hand-made features")}
 unseen = [r["published_positions"] for r in R["replay_checks"]["unseen_races"].values()]
 total = sum(r["positions"] for r in unseen)
@@ -71,6 +74,20 @@ NUMBERS = {
                      pbown=f"{PU['kinds']['behind']['miss_s']['own_laps']:.3f}", pblow=f"−{abs(PU['kinds']['behind']['driver_better_than']['own_laps']['low']):.3f}",
                      pbhigh=f"+{PU['kinds']['behind']['driver_better_than']['own_laps']['high']:.3f}", pldriver=f"{PU['kinds']['last']['miss_s']['driver']:.3f}",
                      plown=f"{PU['kinds']['last']['miss_s']['own_laps']:.3f}", prraces=PU["kinds"]["rain"]["races"]),
+    "racecraft": dict(raagree=RA["unseen"]["agree"], raevents=RA["unseen"]["events"], raneed=RA["needed"], rafound=RA["unseen"]["overtakes_found"], ralabel=RA["unseen"]["overtakes_labelled"],
+                      ralap=f"{RA['lap_1_places']['all']:,}"),
+    "overtake": dict(ovraces=OV["races"], ovlaps=f"{OV['laps']:,}", ovpasses=f"{OV['passes']:,}", ovloss=f"{OV['log_loss']:.3f}", ovusual=f"{OV['usual_log_loss']:.3f}",
+                     **{f"ov{k}": round(100 * SEV[k]) for k in ("said", "happened", "low", "high")}, ovmonaco=f"{AT_MONACO['expected']:.1f}",
+                     ovreal="was none" if not AT_MONACO["passes"] else "was one" if AT_MONACO["passes"] == 1 else f"were {AT_MONACO['passes']}"),
+    "following": dict(foraces=FO["close"]["races"], folost=f"{FO['close']['lost_s']['value']:.2f}", folow=f"{FO['close']['lost_s']['low']:.2f}", fohigh=f"{FO['close']['lost_s']['high']:.2f}",
+                      **{f"fo{k}": f"{v:.2f}" for k, v in FO["close"]["miss_s"].items()}, foheld=f"{FO['close']['car_ahead_explains_s']['value']:.2f}"),
+    "safety": dict(saraces="2024 and 2025", saperiods=SA["periods"], sasame=f"{SA['official']:,}", saplaces=f"{SA['places']:,}", saunder=f"{abs(SA['stops']['under']['value']):.1f}",
+                   saclear=f"{abs(SA['stops']['clear']['value']):.1f}", sacheap=f"{SA['stops']['cheaper_by']['value']:.1f}", salow=f"{SA['stops']['cheaper_by']['low']:.1f}",
+                   sahigh=f"{SA['stops']['cheaper_by']['high']:.1f}", sastops=SA["stops"]["races"]),
+    "turning": dict(turaces=TU["races"], tuloss=f"{TU['log_loss']:.2f}", tuusual=f"{TU['usual_log_loss']:.2f}", tufav=round(100 * TU["favourite_won"]["value"]),
+                    tulead=round(100 * TU["leader_won"]["value"]),
+                    tuclear="" if TU["favourite_better_than_leader"]["low"] > 0 else ", so no difference between the two could be shown",
+                    **{f"tu{k}": round(100 * TSE[k]) for k in ("said", "happened", "low", "high")}),
 }
 BEATS = {"tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_line"]["low"] > 0, "pits": B["better_by_s"]["low"] > 0,
          "what-if": min(STOPS[k]["better_than_nothing_changes"]["low"] for k in ("every_stop_judged_from_the_whole_race", "every_stop_judged_before_it", "what_the_page_shows")) > 0,
@@ -81,6 +98,8 @@ BEATS = {"tyres": W["better_by"]["low"] > 0, "forecast": F["winner_better_than_l
          "fingerprint": FI["differences_in_driver_right"][f"{FI['winner']} minus LightGBM on hand-made features"]["100%"]["low"] > 0 and FI["more_than_the_team"][FI["winner"]]["low"] > 0,
          "similar": SI["better_than_random_s"]["low"] > 0, "perfect": PE["share"] >= 0.99, "progress": PR["better_than_shuffled"]["low"] > 0,
          "pressure": any(v["drivers_differ"] for v in PU["kinds"].values()),
+         "racecraft": RA["unseen"]["agree"] >= RA["needed"], "overtake": OV["better_than_usual_rate"]["low"] > 0 and SEV["holds"], "following": FO["close"]["better_than_no_loss"]["low"] > 0,
+         "safety": SA["share"] >= 0.99, "turning": TU["better_than_the_place"]["low"] > 0 and TSE["holds"],
          "replay": total > 0 and sum(r["wrong"] for r in unseen) / total < 0.01, "teammates": C["teammates"]["better_by_s"]["low"] > 0, "ghost": C["ghost"]["better_by_s"]["low"] > 0,
          "strengths": C["strengths"]["halves"]["better_by_s"]["low"] > 0 and C["strengths"]["trap_agreement"]["low"] > 0,
          "pace": P["better_than_plain_s"]["low"] > 0 and P["better_than_moved_s"]["low"] > 0}
@@ -162,7 +181,27 @@ for i, r in ((k, v) for k, v in R["replay_checks"].items() if "published_positio
                           f"A driver's earlier figure misses this by {v['behind']['miss_s']['driver']:.2f} s, "\
                           f"no change by {v['behind']['miss_s']['own_laps']:.2f} s. For the last 10 laps it is {v['last']['miss_s']['driver']:.2f} s and {v['last']['miss_s']['own_laps']:.2f} s"
     HERE[i]["pressure"] += f", and in the rain {v['rain']['miss_s']['driver']:.2f} s and {v['rain']['miss_s']['own_laps']:.2f} s." if v["rain"] else ". It did not rain."
+    v = RA["app_races"][i]
+    HERE[i]["racecraft"] = f"It agrees with {v['agree']} of {v['events']} events labelled in this race. "\
+                           f"{v['overtakes_found']} of the {v['overtakes_labelled']} labelled overtakes are counted."
+    HERE[i]["racecraft"] += " The others fell on laps with a yellow flag or right after a restart, so here it misses passes." if v["overtakes_found"] < v["overtakes_labelled"] else ""
+    v = OV["app_races"][i]
+    HERE[i]["overtake"] = f"The chances add up to {v['expected']:.1f} passes on {v['laps']} laps, and there {'was' if v['passes'] == 1 else 'were'} {v['passes'] or 'none'}. "\
+                          f"Log loss {v['log_loss']:.3f}, "\
+                          f"against {v['usual_log_loss']:.3f} for the usual rate." + (" Here it is no better than that." if v["log_loss"] >= v["usual_log_loss"] else "")
+    v = FO["close"]["app_races"][i]
+    HERE[i]["following"] = "The race was driven on tyres for the wet, so nothing is compared." if v is None else \
+        f"The average team lost {v['lost']:.2f} s a lap less than a second behind another car. "\
+        f"The average of earlier seasons misses a team's loss here by {v['field']:.2f} s, no loss by {v['none']:.2f} s."
+    v = SA["app_races"][i]
+    HERE[i]["safety"] = "There was no period that can be measured in this race." if not v["periods"] else \
+        f"The places before and after {v['periods']} periods agree with the official ones for {v['official']} of {v['places']} cars."
+    v = TU["app_races"][i]
+    HERE[i]["turning"] = f"The favourite was the later winner on {100 * v['favourite_won']:.0f}% of the laps, the leader on {100 * v['leader_won']:.0f}%. "\
+                         f"Log loss {v['log_loss']:.2f}, against {v['usual_log_loss']:.2f} for place and stage."
 
+# What failed, where it was not the comparison with the baseline.
+SHORT = {"turning": "beat its baseline, but its chances are too low"} if TU["better_than_the_place"]["low"] > 0 and not TSE["holds"] and TSE["happened"] > TSE["said"] else {}
 ENOUGH = 10  # real positive cases that a check needs before it can pass or fail
 POSITIVES = {"mistakes": MI["unseen"]["finder"]["labelled"], "stewards": ST["all"]["penalties"]}
 ARTIFICIAL = {"slow"}  # no real case can be checked, so the check neither passes nor fails
@@ -179,7 +218,7 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
                     points={p: "done" for p in POINTS} | dict(page="works on a phone; its full animation comes in round 3"),
                     question=f["question"], least=least, check=check, weakness=weakness, in_the_app=here)
         app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "related")} | dict(
-            state="too few cases to tell" if few else "checked on artificial faults only" if made else "passed" if ok else "did not beat its baseline",
+            state="too few cases to tell" if few else "checked on artificial faults only" if made else "passed" if ok else SHORT.get(f["id"], "did not beat its baseline"),
             least=least, check=check, weakness=weakness, here=here)
     else:
         row |= dict(state="not started", points={p: "to do" for p in POINTS})
@@ -187,6 +226,8 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
 (ROOT / "results" / "features.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "features.json").write_text(json.dumps(app, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 shown = dict(what_if={i: v["what_if"] for i, v in S["app_races"].items()}, game={i: v["game"] for i, v in S["app_races"].items()}, forecast=F["app_races"])
+(ROOT / "web" / "src" / "lib" / "chain-scores.json").write_text(
+    json.dumps(dict(safety={k: SA["stops"][k]["value"] for k in ("under", "clear")}), indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "looks.json").write_text(json.dumps(LOOKS, indent=1) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "simulated.json").write_text(json.dumps(shown, indent=1) + "\n", encoding="utf-8", newline="\n")
 for f in app.values():

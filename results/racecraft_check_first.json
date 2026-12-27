@@ -1,0 +1,97 @@
+{
+ "labelled_by": "the AI assistant (Claude), not a person",
+ "unseen": {
+  "events": 30,
+  "agree": 28,
+  "overtakes_labelled": 13,
+  "overtakes_found": 11
+ },
+ "needed": 27,
+ "differ": [
+  {
+   "number": 10,
+   "race": "2025-monaco",
+   "lap": 76,
+   "back": "STR",
+   "front": "HUL",
+   "label": "overtake",
+   "reason": "passed on the track",
+   "why": "car failing"
+  },
+  {
+   "number": 29,
+   "race": "2024-sao-paulo",
+   "lap": 34,
+   "back": "PIA",
+   "front": "TSU",
+   "label": "overtake",
+   "reason": "passed on the track",
+   "why": "flag"
+  },
+  {
+   "number": 30,
+   "race": "2024-monaco",
+   "lap": 3,
+   "back": "BOT",
+   "front": "SAR",
+   "label": "overtake",
+   "reason": "passed on the track",
+   "why": "flag"
+  },
+  {
+   "number": 39,
+   "race": "2024-sao-paulo",
+   "lap": 43,
+   "back": "PER",
+   "front": "ALO",
+   "label": "overtake",
+   "reason": "passed early on a lap with a yellow flag, then the other car lost 20 seconds",
+   "why": "flag"
+  },
+  {
+   "number": 43,
+   "race": "2024-sao-paulo",
+   "lap": 43,
+   "back": "VER",
+   "front": "OCO",
+   "label": "overtake",
+   "reason": "passed in the first corners after the safety car, on a lap with a yellow flag",
+   "why": "flag"
+  },
+  {
+   "number": 47,
+   "race": "2025-sao-paulo",
+   "lap": 6,
+   "back": "PIA",
+   "front": "ANT",
+   "label": "overtake",
+   "reason": "passed in the first corners after the safety car, on a lap with a yellow flag",
+   "why": "flag"
+  }
+ ],
+ "lap_1_places": {
+  "same": 930,
+  "all": 930
+ },
+ "grids": 129,
+ "app_races": {
+  "2024-sao-paulo": {
+   "events": 10,
+   "agree": 7,
+   "overtakes_labelled": 4,
+   "overtakes_found": 1
+  },
+  "2025-abu-dhabi": {
+   "events": 10,
+   "agree": 10,
+   "overtakes_labelled": 5,
+   "overtakes_found": 5
+  },
+  "2025-monaco": {
+   "events": 9,
+   "agree": 8,
+   "overtakes_labelled": 2,
+   "overtakes_found": 1
+  }
+ }
+}

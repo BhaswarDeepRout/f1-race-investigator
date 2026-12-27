@@ -49,8 +49,9 @@ def swaps(d: pd.DataFrame, states: list[str], lost) -> pd.DataFrame:
 
     `lost(row)` gives the seconds a car lost on a lap against its own clear lap, or None when it is not known.
     """
-    end, rows = d.groupby("drv").lap.max(), []
-    last = int(d.lap.max())
+    end, rows, last = d.groupby("drv").lap.max(), [], int(d.lap.max())
+    flag = d.sesT[d.finished & (d.lap == last)].min()  # when the winner took the flag: a lapped car whose last lap ended after it finished the race
+    finished = set(d.drv[d.finished & (d.sesT >= flag)])
     for m in range(2, last + 1):
         q = [a for a in on_lap(d, m) if bool(a.finished) and np.isfinite(a.sesT)]
         for i, a in enumerate(q):
@@ -62,7 +63,7 @@ def swaps(d: pd.DataFrame, states: list[str], lost) -> pd.DataFrame:
                     why = "pit stop"
                 elif states[m - 1] != "g":
                     why = "flag"
-                elif end[a.drv] < min(last, m + LAST) or late is not None and late >= FAILING:
+                elif a.drv not in finished and end[a.drv] < min(last, m + LAST) or late is not None and late >= FAILING:
                     why = "car failing"
                 elif a.team == c.team and late is not None and late >= LET_BY:
                     why = "teammate moved over"

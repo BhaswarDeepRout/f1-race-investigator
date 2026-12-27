@@ -556,3 +556,30 @@ ahead explains: a car stuck behind a slower one can at best do its lap time.
 - **Nothing later is used.** The race distance is the one announced before the start, the flag is that of the lap itself, and a lap is not left out because later laps show that it was slow. A test changes everything after a lap and checks that nothing shown for that lap changes.
 - **Baseline:** "the current leader wins", as the share of cars in that place and tenth of the race that won in earlier seasons. **Check:** the log loss for the winner must be lower than the baseline's, with a range above zero, and the group of 60% to 80% must pass the same test as above. Also reported: how often the favourite won, against the leader.
 - **A turning point** is a lap on which a car's chance moved by at least 20 points. The page says what happened on that lap. It does not say who caused it.
+
+### 2026-12-27, Milestone 5, batch 5: results, and what was changed after the first checks
+
+All on 2024 and 2025. "Unseen" leaves out the three races of the app, which are reported alone.
+
+| Feature | Unseen races | Baseline | Result |
+| --- | --- | --- | --- |
+| Racecraft | 28 of 30 labelled events agree | at least 27 | holds |
+| Overtake chance | log loss 0.220 on 9,470 laps; said 70%, happened 67% (59 to 75) | 0.293 | holds |
+| Following another car | misses a team's loss by 0.27 s | 0.38 s for no loss | holds; teams do not differ |
+| Safety car luck | 979 of 979 places agree | at least 99% | holds |
+| Turning points | log loss 0.734; said 71%, happened 82% (71 to 92) | 0.826 | the test of 60% to 80% fails |
+
+**Changed after a check had been run:**
+
+- **A lapped car that takes the flag was called "car failing".** The labels of the app's Monaco race showed it (event 10). The rule now knows when the winner took the flag. No unseen label changed. The app's Monaco went from 8 to 9 of 9, and the unseen overtake laps from 9,463 to 9,470. The first result is kept in `results/racecraft_check_first.json`.
+- **Turning points believed wild differences in pace.** On the app's Monaco page, Bearman went from 0% to 86% on lap 7 while in 19th place: the pace of a few laps made that car 3.4 s a lap quicker than the leader. Counting pace less in early laps did not help on 2021 to 2023. A limit on the difference did: 4, 3, 2, 1.5, 1 and 0.7 s gave
+  a log loss of 0.692, 0.690, 0.685, 0.680, 0.673 and 0.676, and from 1.5 s down no favourite was outside the first ten. So 1 s was taken. On the unseen races it is slightly worse than the first version: 0.734 against 0.720, and the favourite is no longer clearly better than the leader (79% against 78%; before, 80%). It stays, because going back
+  would be a choice made on the unseen races. The first result is kept in `results/turning_check_first.json`.
+- **The facts beside a turning point knew the future.** A test that changes every later lap found it: "overtook" depended on whether the other car retired within the next 2 laps, the places of the cars on the circuit on the median lap of the whole race, and which cars were drawn on their later chances. Everything on that page is now made from laps up to
+  that one, and it says "got in front of". The chances and their check were not affected.
+- **Which laps count as clear is settled after the race.** The same test showed that a lap is called slow, and so not clear, against the usual lap of the whole race. This rule is shared with the race simulation, so it stays. It decides which laps the overtake page lists, not their chances: the inputs were the same for all 28,640 laps found both ways. With laps up to that
+  one only, 1.6% of the laps change, the log loss is 0.220 against 0.292, and 70% happened 65% of the time (58 to 73). The page says so.
+
+**Weak points that stay:** two of 30 unseen labels and three of the app's São Paulo race disagree, all passes right after a restart or on a lap with a yellow flag or a slow field. Overtake chance is no better than the usual rate at São Paulo and Monaco. For following, the pace of the car ahead alone would explain more than the whole loss, so the
+cost of its air cannot be measured this way. Abu Dhabi and Monaco had no safety car period that can be measured. The chance of a favourite is too low; this is left for round 2 and not adjusted with the races it was checked on.
+

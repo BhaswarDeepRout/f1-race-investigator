@@ -151,3 +151,13 @@ Original drawings in our own colours for each team (`configs/teams.json`). Names
 - **Perfect lap:** the best official time of each sector in one session, added up. Sectors that end or begin in the pit lane are left out, because the pit lane can be shorter than the track.
 - **Driver progress:** the difference in true race pace to the teammate, in percent of the lap time. A race counts once. A season's figure is the middle of its races, and its range comes from drawing whole races again.
 - **Pressure:** what true race pace leaves over on laps that began with a car less than a second behind, or on the last 10 laps, against the same driver's other laps of the race. **Rain:** the gap to the teammate on shared laps on tyres for the wet, minus their usual gap in dry races of the season.
+
+## Overtakes, safety cars and turning points
+
+- **A pass, for every page and for the race simulation:** on a lap with a clear track, a car that began the lap behind another one on the same lap crosses the line in front of it. Neither was in the pits, and both finish the lap. A clear road means that the car ahead began the lap more than 2 seconds earlier (`src/f1ri/passing.py`).
+- **Not an overtake:** the other car stops within 2 laps or loses at least 5 seconds on that lap, or it is a teammate who loses at least 1 second on it. A lapped car that takes the flag has not stopped.
+- **Racecraft, start:** the FIA's starting grid against the order at the end of lap 1, among the cars that finished it. **Defending:** laps on a clear track that began with another car less than a second behind, and how many ended with the driver still ahead.
+- **Overtake chance:** a logistic regression on the usual rate for that gap and circuit, both cars' pace so far, the gap, tyres, whether the car ahead is held up itself, the first laps and rain tyres. Learned from earlier seasons.
+- **Following another car:** what true race pace leaves over on laps that began less than 1 second, or 1 to 2 seconds, behind another car, minus the same on a clear road. At least 5 laps of each kind. Speeds are compared with the driver's clear laps on the same kind of tyre within 10 laps.
+- **Safety car luck:** the order at the end of the last lap before a safety car, virtual safety car or red flag, against the order at the end of its last lap, among the cars that ended both.
+- **Turning points:** after each lap, a regression shares 100% between the running cars. It reads gaps, places, pace so far, stops still owed, laps to go and the flag on that lap. A chance that moves by at least 20 points on one lap is a turning point. A test changes every later lap and checks that nothing shown for a lap changes: not the chances, the order, the gaps or the facts beside them.

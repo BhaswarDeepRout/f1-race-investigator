@@ -1,0 +1,103 @@
+{
+ "races": 45,
+ "laps": 9470,
+ "passes": 1077,
+ "expected": 1265.5,
+ "log_loss": 0.2195,
+ "usual_log_loss": 0.2932,
+ "better_than_usual_rate": {
+  "value": 0.0747,
+  "low": 0.0576,
+  "high": 0.091
+ },
+ "seventy": {
+  "cases": 282,
+  "races": 42,
+  "said": 0.698,
+  "happened": 0.67,
+  "low": 0.589,
+  "high": 0.747,
+  "holds": true
+ },
+ "said_and_happened": [
+  {
+   "low": 0,
+   "high": 0.05,
+   "cases": 4965,
+   "said": 0.02,
+   "happened": 0.014
+  },
+  {
+   "low": 0.05,
+   "high": 0.1,
+   "cases": 1508,
+   "said": 0.072,
+   "happened": 0.041
+  },
+  {
+   "low": 0.1,
+   "high": 0.2,
+   "cases": 1172,
+   "said": 0.142,
+   "happened": 0.115
+  },
+  {
+   "low": 0.2,
+   "high": 0.3,
+   "cases": 566,
+   "said": 0.242,
+   "happened": 0.216
+  },
+  {
+   "low": 0.3,
+   "high": 0.4,
+   "cases": 267,
+   "said": 0.349,
+   "happened": 0.311
+  },
+  {
+   "low": 0.4,
+   "high": 0.6,
+   "cases": 430,
+   "said": 0.492,
+   "happened": 0.381
+  },
+  {
+   "low": 0.6,
+   "high": 0.8,
+   "cases": 282,
+   "said": 0.698,
+   "happened": 0.67
+  },
+  {
+   "low": 0.8,
+   "high": 1,
+   "cases": 280,
+   "said": 0.9,
+   "happened": 0.896
+  }
+ ],
+ "app_races": {
+  "2024-sao-paulo": {
+   "laps": 221,
+   "passes": 13,
+   "expected": 11.1,
+   "log_loss": 0.215,
+   "usual_log_loss": 0.1986
+  },
+  "2025-abu-dhabi": {
+   "laps": 287,
+   "passes": 50,
+   "expected": 52.3,
+   "log_loss": 0.2496,
+   "usual_log_loss": 0.453
+  },
+  "2025-monaco": {
+   "laps": 331,
+   "passes": 1,
+   "expected": 5.4,
+   "log_loss": 0.0198,
+   "usual_log_loss": 0.0191
+  }
+ }
+}

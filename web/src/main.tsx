@@ -11,6 +11,7 @@ const FEATURES = { teammates: lazy(() => import("./pages/Teammates")), strengths
   tyres: lazy(() => import("./pages/Tyres")), forecast: lazy(() => import("./pages/Forecast")), pits: lazy(() => import("./pages/Pits")), "what-if": lazy(() => import("./pages/WhatIf")), strategist: lazy(() => import("./pages/Strategist")),
   stewards: lazy(() => import("./pages/Stewards")), consistency: lazy(() => import("./pages/Consistency")), slow: lazy(() => import("./pages/WhySlow")), mistakes: lazy(() => import("./pages/Mistakes")), limits: lazy(() => import("./pages/TrackLimits")),
   fingerprint: lazy(() => import("./pages/Fingerprint")), similar: lazy(() => import("./pages/SimilarLaps")), perfect: lazy(() => import("./pages/PerfectLap")), progress: lazy(() => import("./pages/DriverProgress")), pressure: lazy(() => import("./pages/PressureRain")),
+  racecraft: lazy(() => import("./pages/RacecraftPage")), overtake: lazy(() => import("./pages/OvertakeChance")), following: lazy(() => import("./pages/FollowingCar")), safety: lazy(() => import("./pages/SafetyCarLuck")), turning: lazy(() => import("./pages/TurningPoints")),
 };
 
 function App() {
