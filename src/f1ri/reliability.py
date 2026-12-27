@@ -42,8 +42,9 @@ def kind(status: str, place: str, noted: bool) -> str:
 # F1DB's reasons are free words, so they are sorted by what is in them. Contact comes first: "accident damage" is a crash, whatever broke.
 CONTACT = ("accident", "collision", "spun", "crash", "debris", "contact")
 NEITHER = ("puncture", "tyre", "illness", "unwell", "injur", "out of fuel", "disqualified")
-PART = ("engine", "power", "gearbox", "transmission", "hydraulic", "brake", "suspension", "electr", "battery", "oil", "water", "coolant", "cooling", "fuel", "heating", "turbo", "exhaust", "clutch", "wheel",
-        "steering", "driveshaft", "halfshaft", "differential", "undertray", "floor", "wing", "radiator", "mechanical", "technical", "vibration", "throttle", "pneumatic", "bodywork", "software", "sensor")
+PART = ("engine", "power", "gearbox", "transmission", "hydraulic", "brake", "suspension", "electr", "battery", "oil", "water", "coolant", "cooling", "fuel", "heating", "turbo", "exhaust",
+        "clutch", "wheel", "steering", "driveshaft", "halfshaft", "differential", "undertray", "floor", "wing", "radiator", "mechanical", "technical", "vibration", "throttle", "pneumatic",
+        "bodywork", "software", "sensor")
 
 
 def named(reason: str) -> str:
@@ -53,6 +54,13 @@ def named(reason: str) -> str:
         if any(w in s for w in words):
             return kind
     return "unknown"
+
+
+def record(k: int, n: int, pair: float = PAIR) -> tuple[float, float, float]:
+    """A team's own share and its exact 95% range, pulled towards nothing."""
+    few = 1 + max(0.0, pair)
+    a, b = k / few, (n - k) / few
+    return k / n, float(beta.ppf(0.025, a, b + 1)) if k else 0.0, float(beta.ppf(0.975, a + 1, b)) if k < n else 1.0
 
 
 def unexplained(end: str, noted: bool) -> bool:

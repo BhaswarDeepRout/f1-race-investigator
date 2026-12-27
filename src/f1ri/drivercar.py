@@ -14,6 +14,9 @@ DRIVER, CAR, SUITS, DAY, REST = 0.239, 0.706, 0.118, 0.299, 0.299  # usual sizes
 KNOWN = 5  # dry races before a driver is known
 SHARED = 3  # dry races together before a pair counts in the check
 ROUNDS = 400
+# Round 2: a driver's part comes from qualifying, and half of it is believed. Between two new teammates the season then still lands about this much away from it, in percent of the lap time,
+# beyond what the calculation and the season's own races explain. Both were chosen on 2019 to 2023 ("ranges" in results/round2_part2_doubts.json).
+BELIEVED, BEYOND = 0.5, 0.25
 
 
 def table(pace: pd.DataFrame) -> pd.DataFrame:
@@ -87,6 +90,29 @@ def ranges(d: pd.DataFrame, rounds: int = ROUNDS, seed: int = 0) -> dict:
 
 def told_apart(low: float, high: float) -> bool:
     return (high - low) / 2 <= DRIVER
+
+
+def own_part(quali: pd.DataFrame) -> dict:
+    """Round 2: each driver's part from qualifying alone, with the 95% range in which a season beside a new teammate should show it."""
+    s = sums(quali)
+    f, out = solve(s), {}
+    for name, v, sure in zip(s["names"], f["driver"], f["sure"]):
+        v, wide = BELIEVED * float(v), 1.96 * float(np.hypot(BELIEVED * sure, BEYOND / np.sqrt(2)))
+        out[name] = (v, v - wide, v + wide)
+    return out
+
+
+def car_part(race: pd.DataFrame, own: dict, year: int) -> dict:
+    """What is left of a team's race pace this season once its drivers' parts are taken out, against the middle car. Its range holds what is not known about the two drivers."""
+    d = race[(race.year == year) & race.drv.isin(own)]
+    day = d.assign(left=d.y - d.drv.map(lambda c: own[c][0])).groupby(["team", "race"]).left.mean()
+    usual, out = (DAY**2 + REST**2 / 2 + SUITS**2 / 2), {}
+    for team, v in day.groupby(level=0):
+        known = CAR**2 / (CAR**2 + usual / len(v))  # pulled towards the middle car while there are few races
+        two = [(own[c][2] - own[c][1]) / 3.92 for c in d[d.team == team].drv.unique()]
+        out[team] = (known * float(v.mean()), float(np.sqrt((1 - known) * CAR**2 + (known * np.mean(two)) ** 2 / min(2, len(two)))))
+    middle = float(np.median([v for v, _ in out.values()]))
+    return {t: (v - middle, v - middle - 1.96 * s, v - middle + 1.96 * s) for t, (v, s) in out.items()}
 
 
 def line_of(team: str) -> str:

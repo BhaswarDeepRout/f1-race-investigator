@@ -34,14 +34,14 @@ function Page({ race, circuit, people, data, query }: Shown & { data: DriverCar;
   return (
     <Feature id="driver-or-car" race={race.id} title={TITLE} say={splitSay(data, code, last)} warn={splitWarn(data)}
       facts={[{ value: val(me.driver), label: me.driver ? `${last(code)}'s own part, ${word(me.driver)}` : `${last(code)}: too few races` }, { value: val(me.car), label: me.car ? `The part of the car, ${me.team}: ${word(me.car)}` : "No part for the car" },
-        { value: data.links.changed, label: "Drivers who changed teams tell driver and car apart" }, { value: `${known.filter((d) => d.apart).length} of ${data.drivers.length}`, label: "Drivers here whose range is narrow enough" }]}
+        { value: data.links.changed, label: "Drivers who changed teams, which tells driver and car apart" }, { value: `${known.filter((d) => d.apart).length} of ${data.drivers.length}`, label: "Drivers here who can be told apart from a usual driver" }]}
       notes={<details>
         <summary>How driver and car are told apart, and all drivers as a table</summary>
         <div>
-          <p>Every dry race before this one gives a pace for each car: true race pace against the middle car, in percent of the lap time. The model writes it as a sum: the driver, the car of that season, how the driver suits that car, how the car's day went, and the rest. It follows the idea of van Kesteren and Bergkamp (2023), who used finishing places. Ours uses pace, starts in 2018, and is not a copy.</p>
+          <p>The driver's part comes from qualifying. Every lap time before this race is written as a sum: the driver, the car of that season, how the driver suits that car, how the car's day went, and the rest. Only half of a difference between drivers is believed, because that foretold the gaps between new teammates best. It follows the idea of van Kesteren and Bergkamp (2023), who used finishing places. Ours uses lap times, starts in 2018, and is not a copy.</p>
           <p>{linksSay(data)} Without a driver who changes teams, a quick car and two quick drivers look the same. Not every teammate pair helps: a pair that never meets anyone else says nothing about the rest.</p>
-          <p>The ranges come from drawing whole races again. A driver and a car count as "cannot be separated" when the driver's range is too wide compared with how much drivers differ. A driver needs at least {data.least} dry races.</p>
-          <p>The car's part is an average of its season so far. The driver's part is the average over all seasons since 2018, so it cannot show someone getting better or worse.</p>
+          <p>The ranges are wide, because a season beside a new teammate often turns out differently: {data.checked[0]} of {data.checked[1]} new pairs since 2019 were inside such a range. A driver whose range includes the usual driver "cannot be told apart". A driver needs at least {data.least} dry races.</p>
+          <p>The car's part is what is left of its race pace this season, once the parts of its drivers are taken out. The driver's part is the average over all seasons since 2018, so it cannot show someone getting better or worse.</p>
           <table>
             <thead><tr><th scope="col">Driver</th><th scope="col">Driver's part</th><th scope="col">Range</th><th scope="col">Car's part</th><th scope="col">Range</th></tr></thead>
             <tbody>{data.drivers.map((d) => <tr key={d.code}><th scope="row">{last(d.code)}</th>{d.driver && d.car ? <><td>{val(d.driver)} {word(d.driver)}</td><td>{span(d.driver[1], d.driver[2])}</td><td>{val(d.car)} {word(d.car)}</td><td>{span(d.car[1], d.car[2])}</td></> : <td colSpan={4}>{d.races} dry {d.races === 1 ? "race" : "races"}: too few</td>}</tr>)}</tbody>
@@ -65,7 +65,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: DriverCar;
                 <span className={of === "car" || d.apart ? "range" : "range vague"}><u style={{ left: "50%" }} /><i style={{ left: `${at(p[2])}%`, width: `${at(p[1]) - at(p[2])}%` }} /><em style={{ left: `${at(p[0])}%` }} /></span><b>{signed(p[0])}</b>
               </button></li>
             ); })}</ol>
-            <p className="cap">In percent of a lap time, against the usual {of === "driver" ? "driver" : "car"}. A minus is quicker, a plus is slower. The dot is the best guess, the bar its 95% range.{of === "driver" && known.some((d) => !d.apart) ? " A hollow dot: cannot be separated from the car." : ""}</p>
+            <p className="cap">In percent of a lap time, against the usual {of === "driver" ? "driver" : "car"}. A minus is quicker, a plus is slower. The dot is the best guess, the bar its 95% range.{of === "driver" && known.some((d) => !d.apart) ? " A hollow dot: cannot be told apart from a usual driver." : ""}</p>
           </div>
         </div>
       </div>

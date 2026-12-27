@@ -73,12 +73,24 @@ def test_a_wet_race_is_not_used_for_driver_or_car():
     assert "r03" not in set(D.table(d).event)
 
 
-def test_driver_or_car_says_too_few_cases_and_the_app_races_stand_alone():
-    c = read(RESULTS / "drivercar_check.json")
-    assert c["pairs"] == len(c["list"]) < c["least"] == 10 and set(c["app"]) == set(APP) and c["app"]["2024-sao-paulo"] == dict(wet=True)
-    assert "fingerprint" not in (ROOT / "scripts" / "98_driver_and_rain_checks.py").read_text(encoding="utf-8").lower()
-    state = {f.get("n"): f for f in read(RESULTS / "features.json")}
-    assert "too few cases" in state[15]["state"] and "too few cases" in state[34]["state"]
+def test_driver_or_car_is_judged_on_all_pairs_and_keeps_the_first_result():
+    first, now = read(RESULTS / "drivercar_check.json"), read(RESULTS / "drivercar_check_2.json")
+    assert first["pairs"] == len(first["list"]) < first["least"] == 10 <= now["pairs"]
+    assert min(now["gain_on_equal"]["low"], now["gain_on_old_gaps"]["low"]) > 0
+    assert "fingerprint" not in (ROOT / "scripts" / "120_round2_part2.py").read_text(encoding="utf-8").lower()
+    check = {f["n"]: f for f in read(RESULTS / "features.json")}[15]["check"]
+    assert "only 4 of the pairs are from 2024 and 2025" in check and "the old gaps came closer" in check
+
+
+def test_a_driver_part_reads_qualifying_only_and_a_car_is_what_is_left():
+    timed = pd.concat([pd.DataFrame([dict(year=2023, event=f"r{i:02}", date=f"2023-01-{i + 1:02}", drv=d, team=t, y=y, race=f"2023 r{i:02}", car=f"{t} 2023")
+                                     for d, t, y in (("A", "X", -0.4), ("B", "X", 0.4), ("C", "Y", 0.0), ("E", "Y", 0.0))]) for i in range(12)], ignore_index=True)
+    own = D.own_part(timed)
+    assert own["A"][0] < own["C"][0] < own["B"][0] and -0.4 < own["A"][0] - own["B"][0] < -0.25  # at most half of the gap of 0.8 is believed
+    assert all(hi - lo > 2 * 1.96 * D.BEYOND / np.sqrt(2) for _, lo, hi in own.values())
+    race = timed.assign(y=timed.y + np.where(timed.team == "X", 1.0, 0.0))
+    car = D.car_part(race, own, 2023)
+    assert car["X"][0] - car["Y"][0] == pytest.approx(1.0, abs=0.1) and all(lo < v < hi for v, lo, hi in car.values())
 
 
 # --- Rain switch point ---
@@ -127,11 +139,26 @@ def test_too_few_laps_give_no_switch_point():
     assert W.enough(W.near(d, 20, "I", "S"), "I", "S")["ok"]
 
 
-def test_no_unseen_or_app_race_is_given_a_switch_point_that_the_check_does_not_list():
-    c, page = read(RESULTS / "rain_check.json"), read(DATA / "rain.json")
-    assert c["changes_measured"] < c["least"] == 10
-    shown = {f"{r['year']} {r['event']}": sum(x["point"] is not None for x in r["changes"]) for r in page["races"] if r["year"] >= 2024}
-    assert sum(shown.values()) == c["with_switch_point"] and set(page["app"]) == set(APP)
+def test_the_rain_page_shows_what_was_driven_and_names_no_best_lap():
+    now, rain = read(RESULTS / "rain_check_2.json"), read(DATA / "rain.json")
+    assert now["changes_measured"] >= now["least"] == 10 and now["better_than_most"]["low"] < 0
+    assert rain["clear"] == read(RESULTS / "round2_part2_choices.json")["rain"]["setting"]["clear"] and set(rain["app"]) == set(APP)
+    seen = [c for r in rain["races"] for c in r["changes"]]
+    assert all(("lines" in c) is c["laps"]["ok"] and not {"point", "known", "low", "high"} & set(c) for c in seen)
+    for c in seen:
+        for line in c.get("lines", []):  # the middle of the dots
+            for k, new in (("old", 0), ("new", 1)):
+                times = [t for lap, kind, t, _ in c["dots"] if lap == line["lap"] and kind == new]
+                assert (line[k] is None) == (not times) and (not times or line[k] == pytest.approx(np.median(times), abs=0.011))
+
+
+def test_a_lap_close_behind_another_car_counts_less():
+    d = drying()
+    odd = d.assign(ahead_s=np.where(d.drv == "D00", 1.2, 5.0), time=np.where(d.drv == "D00", d.time + 3 * (d.lap % 2), d.time))
+    span = np.arange(int(d.lap.min()), int(d.lap.max()) + 1)
+    plain, less = (W.fit(odd, "S", span, behind=b)["diff"] for b in (1.0, 5.0))
+    clean = W.fit(d, "S", span)["diff"]
+    assert np.abs(less - clean).sum() < np.abs(plain - clean).sum()
 
 
 # --- Season what-if ---

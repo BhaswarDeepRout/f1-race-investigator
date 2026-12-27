@@ -11,6 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+from f1ri import ahead
 from f1ri import parts as Q
 from f1ri import reliability as Y
 from f1ri import season as N
@@ -71,6 +72,13 @@ def test_the_baselines_are_the_last_race_and_the_average():
     assert f["fit"]["A"] == pytest.approx(f["fit"]["A"]) and f["fit"]["B"] == pytest.approx(0)
 
 
+def test_the_level_follows_the_newest_races_and_qualifying_counts_for_its_share():
+    v, u = np.array([0.0] * 8 + [1.0]), np.array([2.0, 2.0, 2.0])
+    assert ahead.moving(v, u, ahead.ALWAYS) == pytest.approx(1 / 9, abs=1e-4) and ahead.moving(v, u, 2.0) > 0.25
+    assert ahead.moving(v, u, 4.0, 0.25) == pytest.approx(0.75 * ahead.moving(v, u, 4.0) + 0.5)
+    assert ahead.moving(v, u[:1], 4.0, 0.25) == ahead.moving(v, u, 4.0)  # one qualifying is too few
+
+
 def test_a_race_four_races_ago_counts_half():
     w = N.recent(9)
     assert w[-1] == 1 and w[-5] == pytest.approx(0.5) and w[-9] == pytest.approx(0.25)
@@ -112,11 +120,16 @@ def test_monaco_2025_is_warned_about_where_it_is_used():
         assert {t["team"] for t in d["teams"] if t["reported"]} == {t for t, v in shown.items() if v["reported"]}
 
 
-def test_a_page_and_its_check_show_the_same_size_of_a_change():
+def test_the_page_names_the_changes_of_the_check_and_compares_two_halves():
+    found = {(f["year"], f["team"]) for f in read("upgrades_check_2")["found"] if f["reported"]}
     for r in ("2024-sao-paulo", "2025-monaco"):
-        for f in read("upgrades_check")["found"]:
-            if str(f["year"]) == r[:4]:
-                assert f"{page(r, 'upgrades')['teams'][f['team']]['change']['size']:.2f}" == f"{f['percent']:.2f}"
+        teams = page(r, "upgrades")["teams"]
+        assert {t for t, v in teams.items() if v["reported"]} == {t for y, t in found if y == int(r[:4])}
+        for t in teams.values():
+            v = [x for x in t["pace"] if x is not None]
+            half = len(v) // 2
+            assert t["change"]["size"] == pytest.approx(np.mean(v[half:]) - np.mean(v[:half]), abs=0.002)
+            assert set(t["change"]) == {"at", "size", "before", "after", "qualifying"}  # no first and last race: which one it was is not known
 
 
 def test_every_race_has_the_name_of_a_place():
@@ -180,12 +193,13 @@ def test_the_map_colours_only_what_is_measured():
         assert sum(x["end"] - x["start"] for x in s) < 0.25
 
 
-def test_the_guess_is_compared_with_each_of_its_two_speeds_alone():
-    trap = read("setup_check")["speed_trap"]
-    beats = min(trap["order_agrees"]["low"], trap["better_than_usual"]["low"], -trap["straights_only_better_by"]["high"]) > 0
+def test_the_set_up_page_shows_two_speeds_and_no_guess():
+    d = read("round2_part2_doubts")["setup"]
+    beats = min(d["better_than_straights"]["low"], d["better_than_corners"]["low"]) > 0
     state = next(f for f in read("features") if f["n"] == 28)
-    assert state["passed_its_check"] is beats and not beats
-    assert "corners_only" in trap and "not a set-up" in state["check"]
+    assert state["passed_its_check"] is beats and not beats and "no longer guesses" in state["check"]
+    for r in APP:
+        assert all(set(t) == {"straight", "slow", "fast", "laps"} for t in page(r, "setup")["teams"].values())
 
 
 def test_the_usual_guess_never_contains_the_race_itself():
@@ -211,10 +225,26 @@ def test_a_cause_is_only_named_when_a_source_names_it(status, place, noted, end)
     assert Y.kind(status, place, noted) == end
 
 
-def test_no_stop_of_2024_or_2025_is_called_mechanical():
+@pytest.mark.parametrize("reason, kind", [
+    ("Engine", "mechanical"), ("Collision damage", "crash"), ("Accident", "crash"), ("Front wing damage", "mechanical"), ("Puncture damage", "other"), ("Out of fuel", "other"),
+        ("Fuel pressure", "mechanical"),
+    ("Brakes", "mechanical"), ("Illness", "other"), ("Withdrew", "unknown"), ("", "unknown")])
+def test_a_failure_needs_a_part_of_the_car(reason, kind):
+    assert Y.named(reason) == kind
+
+
+def test_the_reliability_page_and_the_race_report_give_the_same_reasons():
     for r in APP:
-        assert {c["end"] for c in page(r, "reliability")["cars"]} <= {"finished", "unknown", "crash", "disqualified", "did not start"}
-    assert "mechanical" not in read("reliability_check")["ends"]
+        cars = {c["drv"]: c for c in page(r, "reliability")["cars"]}
+        record = {c["code"]: c for c in page(r, "report")["cars"]}
+        assert {k for k, c in cars.items() if c["end"] in ("mechanical", "crash", "other", "unknown")} == {k for k, c in record.items() if c["end"] == "DNF"}
+        assert all(c["why"] == record[k]["why"] for k, c in cars.items() if "why" in c)
+
+
+def test_a_record_is_not_pulled_and_a_team_without_failures_has_a_range():
+    assert Y.record(0, 40)[:2] == (0, 0) and 0.05 < Y.record(0, 40)[2] < 0.12
+    s, low, high = Y.record(5, 100)
+    assert s == 0.05 and low < s < high and Y.record(50, 1000)[2] < high
 
 
 def test_a_share_is_pulled_to_the_field_and_its_range_holds_it():
@@ -248,9 +278,20 @@ def test_changes_are_reported_by_chance_in_at_most_5_percent():
 
 
 def test_the_page_uses_the_circuit_only_if_it_helped():
-    helps = read("fit_check")["circuit_helps"]["low"] > 0
+    helps = read("fit_check_2")["better_than_without_circuit"]["low"] > 0
     for r in APP:
-        assert page(r, "fit")["uses_circuit"] is helps
+        assert page(r, "fit")["uses_circuit"] is helps and not helps
+
+
+def test_the_pages_forecast_with_the_settings_that_were_checked():
+    s = read("round2_part2_choices")
+    for r in APP:
+        fit, dev = page(r, "fit"), page(r, "development")
+        assert dict(half=fit["half"], quali=fit["quali"]) == dict(half=dev["half"], quali=dev["quali"]) == s["development"]["setting"]
+        # Recent form after the race before is what the page on the circuit expects of this one.
+        i = max(k for k, d in enumerate(dev["days"]) if not d["here"] and k < next(j for j, d in enumerate(dev["days"]) if d["here"]))
+        for t in fit["teams"]:
+            assert t["forecast"] == pytest.approx(dev["teams"][t["team"]]["form"][i], abs=0.0011)
 
 
 def test_the_app_races_are_reported_alone_and_2026_is_nowhere():

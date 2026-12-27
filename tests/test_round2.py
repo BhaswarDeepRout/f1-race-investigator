@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from f1ri import chances
 from f1ri import gitstore as g
 from f1ri import levels as V
 from f1ri import mistakes as M
@@ -167,6 +168,24 @@ def test_what_the_app_says_follows_the_second_check():
     assert ok == dict(stewards=False, consistency=False, tyres=False, pressure=False, progress=False)
     for k in ("mistakes", "slow"):  # no real case in an unseen season, so neither passed nor failed
         assert f[name[k]]["passed_its_check"] is None and two[dict(mistakes="mistake", slow="slow")[k]]["usable_in_2024_and_2025"] == 0
+
+
+def test_the_eight_features_of_part_2_follow_their_checks():
+    f = {x["n"]: x for x in read(RESULTS / "features.json")}
+    name = {x["id"]: x["n"] for x in read(g.ROOT / "configs" / "features.json") if "id" in x}
+    got = {k: f[name[k]]["passed_its_check"] for k in ("fit", "upgrades", "development", "setup", "reliability", "driver-or-car", "rain-switch", "turning")}
+    assert got == {k: k in ("development", "driver-or-car") for k in got}
+    assert all(f[name[k]]["state"].startswith("round 2 tried") for k in got)
+    for k in ("fit", "upgrades", "development", "setup", "reliability", "drivercar", "rain", "turning"):
+        assert (RESULTS / f"{k}_check.json").exists() and (RESULTS / f"{k}_check_2.json").exists()  # the first result stays beside the new one
+    assert "2018 to 2023" in read(RESULTS / "round2_part2_choices.json")["chosen_on"]
+
+
+def test_one_power_makes_chances_sharper_or_leaves_them():
+    p, lap = pd.Series([0.6, 0.3, 0.1, 0.5, 0.5]), pd.Series([0, 0, 0, 1, 1])
+    assert list(chances.sharper(p, [lap], 1.0)) == pytest.approx(list(p))
+    q = list(chances.sharper(p, [lap], 1.5))
+    assert q[0] > 0.6 and sum(q[:3]) == pytest.approx(1) and q[3:] == pytest.approx([0.5, 0.5])
 
 
 def test_choices_were_made_on_old_seasons_only():

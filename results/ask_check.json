@@ -7,7 +7,7 @@
  "cannot": 15,
  "cannot_right": 15,
  "cannot_wrong": 0,
- "baseline_right": 12,
+ "baseline_right": 13,
  "baseline_cannot_right": 2,
  "kinds": 53,
  "app": {
@@ -556,9 +556,9 @@
     "race": "2024-sao-paulo",
     "who": "Red Bull Racing",
     "page": "upgrades",
-    "say": "Red Bull Racing's pace changed during the season: later the car was 0.40% of a lap slower against the middle team than before. The clearest start is Italy, but it could have started anywhere from Miami to Mexico City. Only 1.9% of random orders of the same races show a change as clear."
+    "say": "Red Bull Racing's pace changed during the season. In the second half of its dry races the car was 0.38% of a lap slower against the middle team than in the first half. Only 1.9% of random orders of the same races show a change as clear. After which race it changed cannot be told."
    },
-   "baseline": false
+   "baseline": true
   },
   {
    "q": "kick sauber upgrade",
@@ -570,7 +570,7 @@
     "race": "2025-abu-dhabi",
     "who": "Kick Sauber",
     "page": "upgrades",
-    "say": "Kick Sauber's pace changed during the season: later the car was 0.43% of a lap quicker against the middle team than before. The clearest start is Monaco, but it could have started anywhere from Miami to Austria. Without Monaco, Spain is the clearest. Only 2.1% of random orders of the same races show a change as clear."
+    "say": "Kick Sauber's pace changed during the season. In the second half of its dry races the car was 0.18% of a lap quicker against the middle team than in the first half. Only 2.1% of random orders of the same races show a change as clear. After which race it changed cannot be told."
    },
    "baseline": true
   },

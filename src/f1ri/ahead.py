@@ -20,6 +20,16 @@ def seen_there(level: pd.DataFrame) -> pd.DataFrame:
     return d.assign(away=d.v - d.groupby(["year", "line"]).v.transform("mean"))
 
 
+def moving(v: np.ndarray, u: np.ndarray, half: float, quali: float = 0) -> float:
+    """A team's level after these races (`v`) and qualifyings (`u`): the newest count most, and qualifying counts for a share of it once there are enough of them."""
+    w = recent(len(v), half)
+    base = float((v * w).sum() / w.sum())
+    if quali and len(u) >= LEARN:
+        w = recent(len(u), half)
+        base = (1 - quali) * base + quali * float((u * w).sum() / w.sum())
+    return base
+
+
 def of_race(level: pd.DataFrame, quali: pd.DataFrame, circuits: Circuits, old: pd.DataFrame, year: int, event: str, date: str, settings: list[dict]) -> pd.DataFrame:
     """One row a team and setting. `old` comes from `seen_there` and is read for earlier seasons only."""
     d, q, there, out = level[(level.year == year) & (level.date < date)], quali[(quali.year == year) & (quali.date < date)], circuits.before(date, event), []
@@ -34,10 +44,7 @@ def of_race(level: pd.DataFrame, quali: pd.DataFrame, circuits: Circuits, old: p
         total, n = past.loc[SAME.get(team, team)] if SAME.get(team, team) in past.index else (0.0, 0)
         for i, s in enumerate(settings):
             w = recent(len(v), s["half"])
-            base = float((v * w).sum() / w.sum())
-            if s.get("quali") and len(u) >= LEARN:
-                wu = recent(len(u), s["half"])
-                base = (1 - s["quali"]) * base + s["quali"] * float((u * wu).sum() / wu.sum())
+            base = moving(v, u, s["half"], s.get("quali", 0))
             if s.get("carry"):
                 t = np.arange(len(v)) - (len(v) - 1)
                 mid = (w * t).sum() / w.sum()

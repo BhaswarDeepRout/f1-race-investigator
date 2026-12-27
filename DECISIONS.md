@@ -885,7 +885,7 @@ Two things were tried that the plan did not name. For the winning chances, a cor
 | Driver or car | 4 pairs, too few, and worse than old gaps | 23 pairs since 2019: misses by 0.209%, "teammates are equal" by 0.274% (gain 0.064, 0.018 to 0.112), old gaps by 0.489% (gain 0.280, 0.129 to 0.441). Only 4 of the pairs are from 2024 and 2025, and there old gaps missed by less (0.151% against 0.230%) | Beats its baselines |
 | Set-up guess | 0.31 agreement, the straights alone 0.41 | The lean against official times: 0.46, straights alone 0.41, corners alone 0.15. In 2024 and 2025 the gain on the straights is 0.047 (0.008 to 0.082); see below | Did not beat a simpler baseline |
 | Development race | Recent form 0.261% against 0.266%, could be chance | Next race: 0.254% against 0.264% if nothing develops: 0.0096 (0.0038 to 0.0155), and 0.266% for the season average: 0.0117 (0.0029 to 0.0207). The gain is about a twenty-fifth of the miss | Beats its baselines |
-| Turning points | Where 70% was said, 83% won | The correction does not help: -0.0013 (-0.0325 to 0.0230), and still 83% won where 71% was said. The older seasons did not show the error, so it could not be learned from them. The chances stay as they were | Beats its baseline, but its chances are too low |
+| Turning points | Where 71% was said, 82% won | The correction does not help: -0.0013 (-0.0325 to 0.0230), and still 82% won where 71% was said. The older seasons did not show the error, so it could not be learned from them. The chances stay as they were | Beats its baseline, but its chances are too low |
 | Rain switch point | 2 changes, too few | 10 changes in 8 races since 2018: right for 76% of the pairs against 64% for "the tyre of most cars": 0.121 (-0.068 to 0.320) | Did not beat a simpler baseline |
 
 **Asked after the results were seen** (`scripts/121_round2_doubts.py`, `results/round2_part2_doubts.json`):
@@ -894,3 +894,14 @@ Two things were tried that the plan did not name. For the winning chances, a cor
 - Driver or car. Old gaps believed in full are an easy opponent. Believed in part (a tenth, chosen without the season), they miss by 0.268%. The new version still beats them: 0.058 (0.015 to 0.100). Without any one driver the gain on "equal" stays at 0.035 or more.
 
 In the four words that F1DB uses and our list does not sort (chassis, handling, pit stop issue, withdrew), the reason stays "unknown". The list was not changed after the look.
+
+### 2026-12-27, round 2, part 2: choices made for the pages, after the results were seen
+
+No score above was worked out again with these.
+
+- **Upgrade tracker:** the race of a change was found no better than by taking the middle of the season, so the page takes the middle. It compares the second half of a season with the first and names no race. Whether a change stands out is still asked in the same way.
+- **Driver or car, ranges:** the calculation alone gives ranges that are too narrow. On the 19 pairs of 2019 to 2023, seasons between new teammates land about 0.25% further away than it says, so the ranges hold that too. With them, 21 of all 23 pairs are inside, and 17 without (`ranges` in `results/round2_part2_doubts.json`). They are so wide that nearly no driver can be told apart from a usual one, and the page says so.
+- **Driver or car, the car's part:** what is left of a team's race pace this season once its drivers' parts are taken out. This was not checked on its own.
+- **Reliability:** each team's own record is shown as what happened, with its exact range, and every car gets the same chance to fail.
+- **Set-up guess:** the page keeps its name in the list, but shows two measured speeds and no guess.
+- **Rain switch point:** the page shows the lap from which most cars were on the other tyre, and the middle lap times as they were driven. It names no best lap.

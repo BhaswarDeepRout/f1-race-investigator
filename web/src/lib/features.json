@@ -208,14 +208,14 @@
    "development",
    "strengths"
   ],
-  "state": "beat the last race, but not the season average",
+  "state": "did not beat a simpler baseline",
   "least": "Three dry races of the season before this one, and an older race at the circuit. For the check, a dry race.",
-  "check": "On 35 unseen dry races, the expected pace misses a team's race pace by 0.26% of a lap, against 0.34% for last race's result and 0.27% for the average of the season so far. It clearly beats the last race, but not the average. The kind of circuit, which was the idea of this page, made the forecast slightly worse and is not used. Leaving out Monaco 2025, where some cars drove slowly on purpose, does not change this.",
-  "weakness": "Ten teams and some 20 races a season are too few to learn what each car likes. So the page shows how the circuits differ, but the expected order is mostly the order of the season so far.",
+  "check": "The kind of circuit, which was the idea of this page, does not help. On 35 unseen dry races, a forecast that counts the circuit misses a team's race pace by 0.256% of a lap, and the same forecast without it by 0.254%. So the page uses the one without. That one clearly beats the last race's result (0.343%) and the average of the season so far (0.266%), but because it follows recent races and qualifying, not because of the circuit. In round 1 it was the same: 0.27% with the circuit and 0.26% without.",
+  "weakness": "It cannot say which team a circuit suits. Ten teams and some 20 races a season are too few to learn that, and what a team gained at a circuit hardly came back a year later. The expected order is the order of the season so far.",
   "here": {
    "2024-sao-paulo": "It rained, so there is no race pace to check the expected order with.",
-   "2025-abu-dhabi": "The expected pace misses a team by 0.23% of a lap, against 0.38% for the last race and 0.21% for the season so far. Here it is not better than both.",
-   "2025-monaco": "The expected pace misses a team by 0.59% of a lap, against 0.56% for the last race and 0.58% for the season so far. Here it is not better than both."
+   "2025-abu-dhabi": "The expected pace misses a team by 0.21% of a lap, against 0.38% for the last race and 0.21% for the season so far. With the circuit it would be 0.21%.",
+   "2025-monaco": "The expected pace misses a team by 0.60% of a lap, against 0.56% for the last race and 0.58% for the season so far. With the circuit it would be 0.60%. Here it is not better than both."
   }
  },
  "upgrades": {
@@ -223,19 +223,19 @@
   "name": "Upgrade tracker",
   "group": "Constructors",
   "path": "constructors/upgrades",
-  "question": "Did a team's pace change, and after which race?",
+  "question": "Did a team's pace change during a season?",
   "related": [
    "development",
    "fit"
   ],
-  "state": "too few cases to tell",
+  "state": "found changes, but not the race they began",
   "least": "Twelve dry races of a season, with four on each side of a change.",
-  "check": "In 2024 and 2025, ten teams each, 4 of 20 team seasons have a change that stands out. With the same races in random order it would be 0.8. A team is wrongly named in 3.8% of random orders, and the limit is 5%. 4 of the 4 go the same way in qualifying, but that is too few to tell. Without Monaco 2025, where some cars drove slowly on purpose, 5 stand out. After weekends with three or more kinds of new part, pace against the others changed by −0.04% over three races, and after weekends without any by −0.02%: no difference could be shown.",
-  "weakness": "It says during which races pace changed, not why, and the range of possible starts is often half a season long. The others change too, and a gain spread over many races looks like a step or like nothing.",
+  "check": "Since 2018, 11 of 79 team seasons have a change of pace that stands out, and all 11 go the same way in qualifying, which was never used. In random orders of the races a change is reported in 4.1% of cases (limit 5%). But the race after which it changed is not found: it explains 20% of the differences in qualifying, and simply taking the middle of the season explains 15% (95% range of the gain −2 to +12 points). So the page compares the two halves of a season and names no race. Without Monaco 2025, where some cars drove slowly on purpose, it is the same with 12 changes. Round 1 had only 4 changes in 20 team seasons, too few to tell.",
+  "weakness": "It says that pace changed, not when and not why. After weekends with three or more kinds of new part, pace changed by −0.04% over three races, and after weekends without any by −0.02%: no difference could be shown. The others change too, and most seasons show no clear change.",
   "here": {
-   "2024-sao-paulo": "The whole season of 2024 is used, not this race alone. In it, 3 teams have a change that stands out: Aston Martin (+0.40%, in qualifying +0.31%), Mercedes (−0.37%, in qualifying −0.23%), Red Bull Racing (+0.40%, in qualifying +0.19%).",
-   "2025-abu-dhabi": "The whole season of 2025 is used, not this race alone. In it, 1 team has a change that stands out: Kick Sauber (−0.43%, in qualifying −0.27%). Without Monaco: Ferrari (+0.62%), Kick Sauber (−0.43%).",
-   "2025-monaco": "The whole season of 2025 is used, not this race alone. In it, 1 team has a change that stands out: Kick Sauber (−0.43%, in qualifying −0.27%). Without Monaco: Ferrari (+0.62%), Kick Sauber (−0.43%)."
+   "2024-sao-paulo": "The whole season of 2024 is used, not this race alone. In it, 3 teams have a change that stands out, second half against first: Aston Martin (+0.14%, in qualifying +0.14%), Mercedes (−0.10%, in qualifying −0.02%), Red Bull Racing (+0.38%, in qualifying +0.16%).",
+   "2025-abu-dhabi": "The whole season of 2025 is used, not this race alone. In it, 1 team has a change that stands out, second half against first: Kick Sauber (−0.18%, in qualifying −0.13%). Without Monaco: Ferrari, Kick Sauber.",
+   "2025-monaco": "The whole season of 2025 is used, not this race alone. In it, 1 team has a change that stands out, second half against first: Kick Sauber (−0.18%, in qualifying −0.13%). Without Monaco: Ferrari, Kick Sauber."
   }
  },
  "pits": {
@@ -263,19 +263,19 @@
   "name": "Reliability",
   "group": "Constructors",
   "path": "constructors/reliability",
-  "question": "How often do a team's cars stop before the end?",
+  "question": "How often does a team's car break down?",
   "related": [
    "replay",
    "pits"
   ],
-  "state": "did not beat its baseline",
-  "least": "One race of this season or the one before. A cause is only given if a source names it.",
-  "check": "For 894 starts in 45 unseen races, a team's own record predicts who stops no better than the average of all teams (log loss 0.308 against 0.310, 95% range of the gain −0.003 to +0.006). Our own count of laps agrees with the published one for 947 of 952 cars.",
-  "weakness": "The results of 2024 and 2025 give no cause, and the race director's messages name only few crashes. So \"stopped, reason unknown\" holds crashes and failures together, and no team can be called more reliable than another.",
+  "state": "did not beat a simpler baseline",
+  "least": "One race of this season or the two before. A failure only counts if F1DB names a part of the car or something mechanical.",
+  "check": "For 894 starts in 45 unseen races, 30 of which ended with a failure, a team's own record foretells failures no better than the average of all teams (log loss 0.153 against 0.154, 95% range of the gain −0.001 to +0.004). So every car gets the same chance on this page. Failures and crashes are now apart in every season: F1DB's reasons agree with the published ones for 303 of 323 stops up to 2023. Round 1 had to count both together for 2024 and 2025, and did no better (0.308 against 0.310). Our own count of laps agrees with the published one for 947 of 952 cars.",
+  "weakness": "No team can be called more reliable than another. Failures are rare, so three seasons of one team hold only a few. The reasons are short words from one source, and a team may give another reason than the real one.",
   "here": {
-   "2024-sao-paulo": "Of 18 cars that started, 2 stopped without a noted collision. The teams' records gave 1.7, the average of all teams 1.7.",
-   "2025-abu-dhabi": "Of 20 cars that started, none stopped without a noted collision. The teams' records gave 1.8, the average of all teams 1.8.",
-   "2025-monaco": "Of 20 cars that started, 2 stopped without a noted collision. The teams' records gave 1.8, the average of all teams 1.8."
+   "2024-sao-paulo": "Of 18 cars that started, none stopped because the car failed. The average of all teams gave 1.2.",
+   "2025-abu-dhabi": "Of 20 cars that started, none stopped because the car failed. The average of all teams gave 0.9.",
+   "2025-monaco": "Of 20 cars that started, 1 stopped because the car failed. The average of all teams gave 1.0."
   }
  },
  "driver-or-car": {
@@ -288,14 +288,14 @@
    "teammates",
    "progress"
   ],
-  "state": "too few cases to tell",
+  "state": "passed",
   "least": "A dry race, and a driver with at least 5 dry races before it. Only teammates and drivers who changed teams tell the two apart.",
-  "check": "When two known drivers become teammates, the difference of their parts, learned from earlier races only, should predict the gap between them. In 2024 and 2025 there are only 4 such pairs, and 10 are needed to tell. In those, it missed by 0.24% of a lap, against 0.39% for \"teammates are equal\" and 0.15% for the gaps to their old teammates. So the simpler old gaps came closer. On 2019 to 2023, it was no better than \"teammates are equal\". Not part of this check: over 41 unseen dry races, the gaps between all teammates, most of whom had raced together before, were missed by 0.28%, against 0.34% if teammates were equal.",
-  "weakness": "Few drivers change teams, so most drivers are only compared through a chain of teammates. How a driver suits one car cannot be told from how good the car is. It says nothing about who is better in the rain, in qualifying or in a fight.",
+  "check": "When two known drivers become teammates, the difference of their parts, learned from earlier qualifyings only, should predict their gap in the races of that season. For the 23 such pairs since 2019 it misses by 0.21% of a lap. \"Teammates are equal\" misses by 0.27% (95% range of the gain 0.02% to 0.11%), and the gaps to old teammates by 0.49%, or by 0.27% if only a tenth of them is believed. But only 4 of the pairs are from 2024 and 2025. In those, the old gaps came closer (0.15% against 0.23%). The other 19 are older, each with a setting that was chosen without its season. Round 1 had 4 pairs, too few to tell.",
+  "weakness": "Most of a gap between new teammates still comes as a surprise. So the ranges are wide, and nearly no driver can be told apart from a usual one. Few drivers change teams, so most are only compared through a chain of teammates. It says nothing about who is better in the rain or in a fight.",
   "here": {
-   "2024-sao-paulo": "It rained, so the pace of this day is not split. The parts come from the dry races before it.",
-   "2025-abu-dhabi": "From the races before it, the gaps between 10 pairs of teammates on this day are missed by 0.25%, against 0.31% if teammates were equal.",
-   "2025-monaco": "From the races before it, the gaps between 9 pairs of teammates on this day are missed by 0.60%, against 0.67% if teammates were equal. Some cars drove slowly on purpose here, so these gaps are not normal ones."
+   "2024-sao-paulo": "It rained, so the pace of this day is not split. The parts come from the races and qualifyings before it.",
+   "2025-abu-dhabi": "The gaps between 10 pairs of teammates on this day are missed by 0.25%, against 0.31% if teammates were equal.",
+   "2025-monaco": "The gaps between 9 pairs of teammates on this day are missed by 0.61%, against 0.67% if teammates were equal. Some cars drove slowly on purpose here, so these gaps are not normal ones."
   }
  },
  "replay": {
@@ -542,19 +542,19 @@
   "name": "Set-up guess",
   "group": "Constructors",
   "path": "constructors/setup",
-  "question": "Did a team lean towards straight-line speed or grip in corners?",
+  "question": "Which teams were fast on the straights, and which in corners?",
   "related": [
    "strengths",
    "fit"
   ],
   "state": "did not beat a simpler baseline",
   "least": "Four laps on a clear road by a team, in a dry race.",
-  "check": "The order of the guess agrees with the official speed trap in qualifying, which the page never uses, with a rank correlation of 0.31 in 42 unseen races (1 is the same order, 0 is chance). But the speed on the straights alone reaches 0.41, and on 2021 to 2023 it was clearly better too, 0.41 against 0.30. The speed in corners alone gives 0.03. So only the straight-line speed could be confirmed, not a set-up. For the twistiest sector of the lap the guess reaches 0.33, and the corners alone 0.30.",
-  "weakness": "Nothing shows that the guess says more than its straight-line speed. Engine, drag and grip of the car itself look the same as a set-up, and teams do not publish theirs.",
+  "check": "The page no longer guesses a set-up. A lean, made from the speed on the straights and the speed in corners, should agree with official times better than either speed alone. In 42 unseen races of 2024 and 2025 it did: a rank correlation of 0.46, against 0.41 for the straights and 0.15 for the corners (1 is the same order, 0 is chance). But over all 160 races since 2018 the gain on the straights is only 0.013 (95% range −0.004 to +0.028), so it can be chance. We count the stricter answer. In round 1 the guess was worse than the straights alone (0.31 against 0.41).",
+  "weakness": "The two speeds are measured, but they do not show a choice of the team. Engine, drag and grip of the car itself look the same as a set-up, and teams do not publish theirs.",
   "here": {
-   "2024-sao-paulo": "It rained, so there is no guess.",
-   "2025-abu-dhabi": "The guess agrees with the speed trap at −0.18, its speed on the straights alone at +0.07, and with the twistiest sector at +0.60 (1 is the same order, 0 is chance). So here the speed trap says the opposite of the guess.",
-   "2025-monaco": "The guess agrees with the speed trap at +0.39, its speed on the straights alone at +0.35, and with the twistiest sector at +0.32 (1 is the same order, 0 is chance)."
+   "2024-sao-paulo": "It rained, so there is nothing to compare.",
+   "2025-abu-dhabi": "The order on the straights agrees with the official speed trap in qualifying at +0.07 (1 is the same order, 0 is chance).",
+   "2025-monaco": "The order on the straights agrees with the official speed trap in qualifying at +0.35 (1 is the same order, 0 is chance)."
   }
  },
  "development": {
@@ -567,14 +567,14 @@
    "upgrades",
    "fit"
   ],
-  "state": "found trends, but they do not predict the next race",
+  "state": "passed",
   "least": "Twelve dry races of a season.",
-  "check": "In 2024 and 2025, ten teams each, 3 of 20 team seasons have a clear trend. With the same races in random order it would be 0.8, and a team is wrongly named in 3.9% of random orders (limit 5%). But recent form does not predict the next race better than the average of the season so far: it misses by 0.261% of a lap against 0.266% on 35 unseen races (95% range of the gain −0.001 to +0.012). Without Monaco 2025, where some cars drove slowly on purpose, 3 trends stand out.",
-  "weakness": "Most teams move less over a season than from one race to the next, so the order after each race is mostly noise. Everything is against the middle team, which changes too.",
+  "check": "Teams do move over a season, and counting that helps to foretell the next race. On 35 unseen races, recent form misses a team's race pace by 0.254% of a lap. The same forecast in which nothing develops misses by 0.264% (95% range of the gain 0.004 to 0.015), the plain season average by 0.266%, and the last race by 0.343%. The gain is small, about a twenty-fifth of the miss. In round 1, without qualifying, it could still be chance (0.261% against 0.266%). A clear trend over a whole season was found in 3 of 20 team seasons, where random orders would give 0.8, and is wrongly named in 3.9% of them (limit 5%).",
+  "weakness": "Most teams move less over a season than from one race to the next, so the order after each race is mostly noise. Carrying a trend on into the next race did not help. Everything is against the middle team, which changes too.",
   "here": {
    "2024-sao-paulo": "The whole season of 2024 is used, not this race alone. In it, 2 teams have a clear trend: Aston Martin (+0.43%, in qualifying +0.38%), Red Bull Racing (+0.72%, in qualifying +0.40%). It rained in this race, so it cannot test recent form.",
-   "2025-abu-dhabi": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.23%, the season so far by 0.21%.",
-   "2025-monaco": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.59%, the season so far by 0.58%."
+   "2025-abu-dhabi": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.21%, a form in which nothing develops by 0.21%. So here it does not help.",
+   "2025-monaco": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.60%, a form in which nothing develops by 0.59%. So here it does not help."
   }
  },
  "turning": {
@@ -589,8 +589,8 @@
   ],
   "state": "beat its baseline, but its chances are too low",
   "least": "A race with at least one lap on a clear track. Chances are given for every car that is still running.",
-  "check": "The chances predict the winner of 45 unseen races better than the place and the stage of the race do (log loss 0.73 against 0.83, lower is better). The favourite won on 79% of the laps and the leader on 78%, so no difference between the two could be shown. A chance of 60% to 80%, 71% on average, came true in 82% (95% range 71 to 92%). So the chances of a favourite are too low, and this part of the check failed. Of 269 moves of 20 points or more, 110 were mostly undone within two laps and are not called turning points.",
-  "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. It also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
+  "check": "The chances predict the winner of 45 unseen races better than the place and the stage of the race do (log loss 0.73 against 0.83, lower is better). The favourite won on 79% of the laps and the leader on 78%, so no difference between the two could be shown. But the chances of a favourite are too low, so this part of the check failed: a chance of 60% to 80%, 71% on average, came true in 82% (95% range 71 to 92%). Round 2 tried to correct that with one number learned from earlier seasons. It did not help: log loss 0.735 against 0.734, and where 71% was said, 82% won. So the chances are shown as they were. Of 269 moves of 20 points or more, 110 were mostly undone within two laps and are not called turning points.",
+  "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. The seasons up to 2023 did not show that error clearly, so it could not be learned from them. The page also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
   "here": {
    "2024-sao-paulo": "The favourite was the later winner on 38% of the laps, the leader on 38%. Log loss 1.86, against 2.41 for place and stage. None of 5 moves of 20 points or more were mostly undone and left out.",
    "2025-abu-dhabi": "The favourite was the later winner on 98% of the laps, the leader on 70%. Log loss 0.50, against 0.83 for place and stage. 6 of 9 moves of 20 points or more were mostly undone and left out.",
@@ -662,19 +662,19 @@
   "name": "Rain switch point",
   "group": "Races",
   "path": "races/rain-switch",
-  "question": "When did the other tyre become quicker, and when could it be known?",
+  "question": "When did the field change tyres, and which tyre was quicker then?",
   "related": [
    "pressure",
    "strategist"
   ],
-  "state": "too few cases to tell",
-  "least": "At least 5 laps by 3 cars on each kind of tyre, on a clear road and without flags, around the lap on which most cars had changed. Both kinds together on at least 2 laps.",
-  "check": "Two cars on different tyres on the same lap are left out, and the page says which tyre was quicker. Only 2 changes of tyres in 2024 and 2025 have enough laps for that, and 10 are needed to tell. In those, it was right in 67% of pairs, exactly as often as the tyre that most cars were on. On 2018 to 2023, with 8 changes, it was right in 70% against 58%, a gain that could be chance.",
-  "weakness": "When the track dries, most cars change within a few laps, often behind a safety car. So there are seldom enough laps on both tyres. The three races of the app have no switch point at all.",
+  "state": "did not beat a simpler baseline",
+  "least": "At least 5 laps by 3 cars on each kind of tyre, without flags and not close behind another car, around the lap on which most cars had changed. Both kinds together on at least 2 laps.",
+  "check": "Our own calculation should say which of two cars on different tyres was quicker, without having seen them. For 10 changes of tyres in 8 races since 2018 it was right in 76% of the pairs. \"The tyre that most cars are on\" was right in 64%. The gain can be chance (95% range −6.8 to +32.0 points). So the page uses the simpler sign: it shows the lap from which most cars were on the other tyre, and the lap times on both, and names no best lap. Only 2 of the changes are from 2024 and 2025. Round 1 had just those 2, too few to tell.",
+  "weakness": "When the track dries, most cars change within a few laps, often behind a safety car. So there are seldom enough laps on both tyres. The field can also be late: most cars on a tyre does not prove that it was the quicker one. The three races of the app have no such change.",
   "here": {
-   "2024-sao-paulo": "There is no switch point in this race, so there is nothing to check.",
-   "2025-abu-dhabi": "There is no switch point in this race, so there is nothing to check.",
-   "2025-monaco": "There is no switch point in this race, so there is nothing to check."
+   "2024-sao-paulo": "Most cars never changed to another kind of tyre in this race, so there is nothing to check.",
+   "2025-abu-dhabi": "Most cars never changed to another kind of tyre in this race, so there is nothing to check.",
+   "2025-monaco": "Most cars never changed to another kind of tyre in this race, so there is nothing to check."
   }
  },
  "season": {

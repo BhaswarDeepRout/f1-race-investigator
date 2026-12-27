@@ -6,7 +6,7 @@ import type { HomeRace, Limits, Pace, Racecraft, Safety, Stewards, Turning } fro
 import features from "./features.json";
 import { personOf, teamOf } from "./grid";
 import names from "./last-names.json";
-import { changeOfTyres, extraPoint, rulesOf, seasonSay, splitSay, splitWarn, switchSay, textOf, type DriverCar, type Rain } from "./round";
+import { changeOfTyres, extraPoint, gaps, rulesOf, seasonSay, splitSay, splitWarn, switchSay, textOf, TYRE, type DriverCar, type Rain } from "./round";
 import type { Reliability } from "./season";
 import { hadFastest, hadSprints, racePoints, realRules, standings, TABLES, withTable, type Rules, type SeasonFile, type Table } from "./standings";
 
@@ -77,7 +77,8 @@ describe.each(ids)("driver or car, %s", (id) => {
       expect(x.driver === null).toBe(x.races < d.least);
       if (!x.driver || !x.car) { expect(say).toContain("are needed"); continue; }
       for (const p of [x.driver, x.car]) { expect(p[1]).toBeLessThanOrEqual(p[0]); expect(p[2]).toBeGreaterThanOrEqual(p[0]); }
-      expect(say.includes("cannot be separated")).toBe(!x.apart);
+      expect(say.includes("cannot be told apart")).toBe(!x.apart);
+      expect(x.apart).toBe(x.driver[1] * x.driver[2] > 0);
       expect(say.match(/range|anything from/g)!.length).toBeGreaterThanOrEqual(2);
     }
     // Two teammates have the same car part.
@@ -93,17 +94,16 @@ describe.each(ids)("driver or car, %s", (id) => {
 
 describe("rain switch point", () => {
   const d = read<Rain>("rain.json"), all = [...d.races, ...Object.values(d.app)].flatMap((r) => r.changes);
-  it("gives a lap only with enough laps, a range, and never a later lap than both tyres were seen on", () => {
+  it("compares two tyres only with enough laps, and names no best lap", () => {
     expect(all.length).toBeGreaterThan(20);
     for (const c of all) {
       whole(changeOfTyres(c));
-      expect(c.point === null).toBe(c.why_not !== null);
-      if (c.point === null) { expect(changeOfTyres(c)).toContain("No switch point"); continue; }
+      expect(changeOfTyres(c)).toContain(`Most cars were on ${TYRE[c.new]} tyres from lap ${c.at}.`);
+      expect(!!c.lines).toBe(c.laps.ok);
+      if (!c.laps.ok) { expect(changeOfTyres(c)).toContain("too few to compare"); continue; }
       expect(c.laps.old).toBeGreaterThanOrEqual(d.least[0]); expect(c.laps.new).toBeGreaterThanOrEqual(d.least[0]);
       expect(Math.min(c.laps.old_cars, c.laps.new_cars)).toBeGreaterThanOrEqual(d.least[1]); expect(c.laps.both).toBeGreaterThanOrEqual(d.least[2]);
-      expect(c.low!).toBeLessThanOrEqual(c.point); expect(c.high!).toBeGreaterThanOrEqual(c.point); expect(c.high! - c.low!).toBeLessThanOrEqual(6);
-      // The lines cross there: the new tyre is the quicker one on that lap.
-      expect(c.lines!.find((l) => l.lap === c.point)!.gap[0]).toBeLessThan(0);
+      expect(gaps(c).length).toBe(c.laps.both);
     }
   });
   it("keeps to the kinds of tyre in the race for the three races of the app", () => {

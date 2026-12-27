@@ -14,6 +14,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from f1ri import ahead as A
+from f1ri import f1db as F
 from f1ri import gitstore as g
 from f1ri import reliability as Y
 from f1ri import season as N
@@ -22,6 +24,7 @@ from f1ri import windows as W
 place = N.place
 save = importlib.import_module("66_incident_data").write
 ROUNDS = 2000
+CHOSEN = json.loads((g.ROOT / "results" / "round2_part2_choices.json").read_text(encoding="utf-8"))  # round 2, on 2018 to 2023
 
 
 def table(name, year):
@@ -43,10 +46,16 @@ def normal(d):
     return d[(d.year != N.SLOWED[0]) | (d.event != N.SLOWED[1])]
 
 
-def fit(year, event, date, level, circuits, raw, rain, uses_circuit):
-    f, less = N.forecast(level, circuits, year, event, date), N.forecast(normal(level), circuits, year, event, date).set_index("team")
-    col = "fit" if uses_circuit else "recent"
-    slowed = (year, event) == N.SLOWED or bool(len(f) and (f.set_index("team")[col] - less[col]).abs().max() > 0)
+def fit(year, event, date, level, quali, circuits, raw, rain, uses_circuit):
+    """The pace that recent races and qualifying foretell, and what the kind of circuit would have changed. Only what is used is in `forecast`."""
+    s = CHOSEN["fit"]["setting"]
+
+    def ahead(a, b):
+        f = A.of_race(a, b, circuits, A.seen_there(a), year, event, date, [s])
+        return f.assign(forecast=f.forecast - (0 if uses_circuit else f.suits)).sort_values("forecast")
+
+    f, less = ahead(level, quali), ahead(normal(level), normal(quali)).set_index("team").forecast
+    slowed = (year, event) == N.SLOWED or bool(len(f) and (f.set_index("team").forecast - less).abs().max() > 0)
     real = level[(level.year == year) & (level.event == event)].set_index("team").v
     old = raw[(raw.event == event) & (raw.date < date)].sort_values("date").iloc[-1]
     before = raw[(raw.year == year) & (raw.date < date)].sort_values("date").iloc[-1]
@@ -55,11 +64,11 @@ def fit(year, event, date, level, circuits, raw, rain, uses_circuit):
     def shares(r):
         return {k: num(r[k]) for k in N.TRAITS}
 
-    return dict(slowed=slowed, uses_circuit=uses_circuit, wet=rain, last_dry=place(last), previous=dict(name=place(before.event), event=before.event, year=int(before.year), **shares(before)),
+    return dict(slowed=slowed, uses_circuit=uses_circuit, half=s["half"], quali=s["quali"], wet=rain, last_dry=place(last),
+        previous=dict(name=place(before.event), event=before.event, year=int(before.year), **shares(before)),
                 here=dict(name=place(event), year=int(old.year), **shares(old)),
-                teams=[dict(team=r.team, last=num(r.last), average=num(r.average), forecast=num(r.fit if uses_circuit else r.recent),
-                            suits=num(r.suits), without=num(less[col].get(r.team)) if slowed else None, races=int(r.races), real=num(real.get(r.team)))
-                       for r in f.sort_values("fit" if uses_circuit else "recent").itertuples()])
+                teams=[dict(team=r.team, last=num(r.last), average=num(r.average), forecast=num(r.forecast),
+                            suits=num(r.suits), without=num(less.get(r.team)) if slowed else None, races=int(r.races), real=num(real.get(r.team))) for r in f.itertuples()])
 
 
 def of_races(d, team, days, digits=3):
@@ -68,14 +77,14 @@ def of_races(d, team, days, digits=3):
 
 
 def clearest(m, days):
-    """The clearest change in one team's season, the races at which it could have started, and whether it stands out."""
+    """Whether a change in one team's season stands out, and how the second half of it compares with the first.
+
+    The race of a change is not given: round 2 found it no better than by taking the middle."""
     m = m.sort_values("date")
     v = m.v.to_numpy(float)
-    _, k, size = (x[0] for x in N.step(v[None]))
-    p = N.chance_of(v, "step", ROUNDS)
-    place = {r["event"]: i for i, r in enumerate(days)}
-    at, first, last = (place[m.event.iloc[int(i)]] for i in (k, *N.starts(v)))
-    return dict(chance=num(p, 4), reported=bool(p <= N.SURE), change=dict(at=at, first=first, last=last, size=num(size, 6), before=num(v[:k].mean()), after=num(v[k:].mean()))), m.date.iloc[int(k)]
+    p, k = N.chance_of(v, "step", ROUNDS), len(v) // 2
+    at = {r["event"]: i for i, r in enumerate(days)}[m.event.iloc[k]]
+    return dict(chance=num(p, 4), reported=bool(p <= N.SURE), change=dict(at=at, size=num(v[k:].mean() - v[:k].mean(), 6), before=num(v[:k].mean()), after=num(v[k:].mean()))), m.date.iloc[k]
 
 
 def upgrades(year, days, done, less, quali, parts):
@@ -94,17 +103,15 @@ def upgrades(year, days, done, less, quali, parts):
     return dict(sure=N.SURE, least=N.LEAST, slowed=less is not None, days=days, links=[parts.get(f"{year}/{r['event']}", {}).get("link") for r in days], teams=teams)
 
 
-def development(days, done, less, quali):
-    teams = {}
+def development(days, level, quali_level, done, less, quali):
+    """Recent form is the level that round 2 checked: races as they were, the newest ones most, and a share from qualifying. The trend is looked for with the kind of circuit taken out."""
+    teams, s = {}, CHOSEN["development"]["setting"]
     for team, m in done.groupby("team"):
         m = m.sort_values("date")
-        v, seen, form = m.v.to_numpy(float), dict(zip(m.event, m.v)), []
-        have = []
+        v, form, ran, timed = m.v.to_numpy(float), [], level[level.team == team], quali_level[quali_level.team == team]
         for r in days:
-            if r["event"] in seen:
-                have.append(seen[r["event"]])
-            w = N.recent(len(have))
-            form.append(num((np.array(have) * w).sum() / w.sum()) if have else None)
+            a, b = (d.v[d.date <= r["date"]].to_numpy(float) for d in (ran, timed))
+            form.append(num(A.moving(a, b, s["half"], s["quali"])) if len(a) else None)
         q = quali[quali.team == team].sort_values("date").v.to_numpy(float)
         p = N.chance_of(v, "trend", ROUNDS) if N.enough(len(v)) else None
         teams[team] = dict(form=form, races=len(v), trend=num(N.trend(v[None])[0], 6) if p is not None else None, chance=num(p, 4), reported=p is not None and p <= N.SURE,
@@ -113,30 +120,43 @@ def development(days, done, less, quali):
             w = less[less.team == team].sort_values("date").v.to_numpy(float)
             p = N.chance_of(w, "trend", ROUNDS)
             teams[team]["without"] = dict(trend=num(N.trend(w[None])[0], 6), chance=num(p, 4), reported=p <= N.SURE)
-    return dict(slowed=less is not None, sure=N.SURE, half=N.HALF, days=days, teams=teams)
+    return dict(slowed=less is not None, sure=N.SURE, half=s["half"], quali=s["quali"], days=days, teams=teams)
 
 
 def setup(year, event, lean, race):
+    """The two speeds side by side. Their difference was the guess of round 1; it says no more than the speed on the straights alone."""
     here = lean[(lean.year == year) & (lean.event == event)]
     speed = N.usual_speed(W.unpack(np.load(g.DATA / "points" / str(year) / f"{event}.npz")["points"]))
     parts = N.measured(speed)  # the same points that the speeds are read at, and nothing else
     return dict(least=N.CLEAR_LAPS, sections=[dict(start=num(a, 5), end=num(b, 5), kind=k) for k, p in parts.items() for a, b in N.stretches(p, len(speed))],
-                teams={r.team: dict(guess=num(r.guess), usual=num(r.usual), straight=num(r.straight, 1), slow=num(r.slow, 1), fast=num(r.fast, 1), laps=int(r.laps)) for r in here.itertuples()})
+                teams={r.team: dict(straight=num(r.straight, 1), slow=num(r.slow, 1), fast=num(r.fast, 1), laps=int(r.laps)) for r in here.itertuples()})
+
+
+def with_reasons(cars):
+    """How each race ended for each car, by F1DB's reason in every season. Whether a car took the flag comes from the published results."""
+    why = {(y, r["event"], F.codes().get((y, c["driverId"]))): c.get("reasonRetired") or "" for y in sorted(set(cars.year)) for r in F.season(y) for c in r["race"]}
+    said = [why.get(k, "") for k in zip(cars.year, cars.event, cars.drv)]
+    return cars.assign(why=said, end=[e if e in ("did not start", "disqualified", "finished") else Y.named(w) for e, w in zip(cars.end, said)])
 
 
 def reliability(year, event, date, cars):
-    cars = cars.assign(key=cars.team.map(lambda x: Y.SAME.get(x, x)), stop=[Y.unexplained(e, n) for e, n in zip(cars.end, cars.noted)])
-    here, ran = cars[(cars.year == year) & (cars.event == event)], cars[(cars.date < date) & (cars.year >= year - 1) & (cars.end != "did not start")]
+    """Failures of the car only. Every team gets the field's share as its chance, because the teams' own records foretold no better; the records are shown beside it."""
+    since = year - CHOSEN["reliability"]["setting"]["seasons_before"]
+    cars = with_reasons(cars.assign(key=cars.team.map(lambda x: Y.SAME.get(x, x))))
+    cars["stop"] = cars.end == "mechanical"
+    here, ran = cars[(cars.year == year) & (cars.event == event)], cars[(cars.date < date) & (cars.year >= since) & (cars.end != "did not start")]
     field, teams = float(ran.stop.mean()), {}
     for team, key in here.drop_duplicates("team")[["team", "key"]].itertuples(index=False):
         q = ran[ran.key == key]
         now = q[q.year == year]
-        s, low, high = Y.share(int(q.stop.sum()), len(q), field)
-        teams[team] = dict(starts=len(q), stops=int(q.stop.sum()), share=num(s), low=num(low), high=num(high), season=dict(starts=len(now), **{k: int((now.end == k).sum()) for k in Y.ENDS[:-1]}))
-    named = cars[(cars.year >= 2019) & (cars.year <= 2023)].end.value_counts()
+        s, low, high = Y.record(int(q.stop.sum()), len(q))
+        teams[team] = dict(starts=len(q), failures=int(q.stop.sum()), crashes=int((q.end == "crash").sum()), share=num(s), low=num(low), high=num(high),
+                           season=dict(starts=len(now), **{k: int((now.end == k).sum()) for k in Y.ENDS[:-1]}))
+    seen = CHOSEN["reliability"]["reasons_compared"]
     done = int(here.race_laps.max())
-    return dict(laps=done, since=year - 1, field=num(field), hold=Y.HOLD, named={k: int(named.get(k, 0)) for k in ("mechanical", "crash", "other", "unknown")}, teams=teams,
-                cars=[dict(drv=r.drv, team=r.team, laps=int(r.laps), end=r.end) for r in here.sort_values("laps", ascending=False).itertuples()])
+    return dict(laps=done, since=since, field=num(field), reasons=dict(stops=seen["stops"], same=seen["same"]), teams=teams,
+                cars=[dict(drv=r.drv, team=r.team, laps=int(r.laps), end=r.end) | (dict(why=r.why.lower()) if r.why and r.end not in ("finished", "did not start",
+                    "disqualified") else {}) for r in here.sort_values("laps", ascending=False).itertuples()])
 
 
 def outline_before(race, year, event):
@@ -150,19 +170,17 @@ def one(race, year, event, write):
     pace, circuits, cars = table("pace", year), table("circuits", year), table("cars", year)
     level, wet = N.race_level(pace), pace.groupby(["year", "event"]).wet.any()
     date, C, season = cars[(cars.year == year) & (cars.event == event)].date.iloc[0], N.Circuits(circuits), level[level.year == year]
-    days, check = calendar(cars, wet, year, event), g.ROOT / "results" / "fit_check.json"
-    done, quali = N.without_circuit(season, C), N.without_circuit(N.qualifying_level(table("qualifying", year).query("year == @year")), C)
+    days, check = calendar(cars, wet, year, event), json.loads((g.ROOT / "results" / "fit_check_2.json").read_text(encoding="utf-8"))
+    timed = N.qualifying_level(table("qualifying", year))
+    done, quali = N.without_circuit(season, C), N.without_circuit(timed[timed.year == year], C)
     less = N.without_circuit(normal(season), C) if year == N.SLOWED[0] else None
-    lean, spread = N.leaning(table("telemetry", year)), json.loads((g.ROOT / "results" / "season_settings.json").read_text(encoding="utf-8"))["spread_kmh"]
-    lean["guess"] = N.guess(lean, (spread["straight"], spread["corner"]))
-    lean["usual"] = N.usual_before(lean, "guess")
-    helps = check.exists() and json.loads(check.read_text(encoding="utf-8"))["circuit_helps"]["low"] > 0
+    lean, helps = N.leaning(table("telemetry", year)), check["better_than_without_circuit"]["low"] > 0
     parts = json.loads((g.DATA / "shared" / "season_parts.json").read_text(encoding="utf-8"))
-    write(race, "fit", fit(year, event, date, level, C, circuits, bool(wet.get((year, event), False)), helps))
+    write(race, "fit", fit(year, event, date, level, timed, C, circuits, bool(wet.get((year, event), False)), helps))
     if write is save:
         outline_before(race, year, circuits[(circuits.year == year) & (circuits.date < date)].sort_values("date").event.iloc[-1])
     write(race, "upgrades", upgrades(year, days, done, less, quali, parts), 6)  # six digits, so that the page rounds only once
-    write(race, "development", development(days, done, less, quali), 6)
+    write(race, "development", development(days, season, timed[timed.year == year], done, less, quali), 6)
     write(race, "setup", setup(year, event, lean, race))
     write(race, "reliability", reliability(year, event, date, cars))
 

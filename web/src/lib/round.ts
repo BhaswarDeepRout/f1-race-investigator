@@ -11,53 +11,46 @@ export const span = (lo: number, hi: number) => (lo * hi > 0 ? `${pc(Math.abs(lo
 
 // --- Driver or car ---
 export type Part = [number, number, number];
-export type Split = { code: string; team: string; races: number; driver: Part | null; car: Part | null; day: number | null; apart: boolean; rest?: number };
-export type DriverCar = { dry: boolean; usual: number; least: number; links: { pairs: number; changed: number; drivers: number; races: number }; slowed: boolean; without_monaco: number | null; drivers: Split[] };
-export const linksSay = (d: DriverCar) => `In the ${d.links.races} dry races before this one, ${d.links.pairs} pairs of teammates and ${d.links.changed} drivers who changed teams tell the drivers and the cars apart.`;
+/** `apart` is true when the range of the driver's part leaves out the usual driver. */
+export type Split = { code: string; team: string; races: number; driver: Part | null; car: Part | null; day: number | null; apart: boolean };
+export type DriverCar = { dry: boolean; least: number; checked: [number, number]; links: { pairs: number; changed: number; drivers: number; races: number }; slowed: boolean; without_monaco: number | null; drivers: Split[] };
+export const linksSay = (d: DriverCar) => `In the ${d.links.races} qualifyings before this race, ${d.links.pairs} pairs of teammates and ${d.links.changed} drivers who changed teams tell the drivers and the cars apart.`;
 export function splitSay(d: DriverCar, code: string | null, last: Name): string {
   const s = d.drivers.find((x) => x.code === code);
   if (!s) return linksSay(d);
   const who = last(s.code), wet = d.dry ? "" : " This race was wet, so its own pace is not split.";
   if (!s.driver || !s.car) return `${who} had only ${s.races} dry ${s.races === 1 ? "race" : "races"} before this one, and ${d.least} are needed.${wet}`;
   const driver = s.apart ? `${who}'s own part is ${pc(s.driver[0])} of a lap ${way(s.driver[0])} than the usual driver, with a range from ${span(s.driver[1], s.driver[2])}.`
-    : `${who} and the car cannot be separated. The driver's part could be anything from ${span(s.driver[1], s.driver[2])} than the usual driver.`;
+    : `${who} cannot be told apart from a usual driver. The best guess for the driver's own part is ${pc(s.driver[0])} of a lap ${way(s.driver[0])}, but it could be anything from ${span(s.driver[1], s.driver[2])}.`;
   const car = ` The car's part this season is ${pc(s.car[0])} ${way(s.car[0])} than the middle car, with a range from ${span(s.car[1], s.car[2])}.`;
   const day = s.day === null ? (d.dry ? ` ${who} has too few clean laps in this race to split its pace.` : wet) : ` On this day, driver and car together were ${pc(s.day)} ${way(s.day)} than the middle car.`;
   return driver + car + day;
 }
-export const splitWarn = (d: DriverCar) => (d.slowed ? "At Monaco 2025 some cars drove slowly on purpose. So the pace of this day is not a normal one. The parts of driver and car come only from the races before it."
-  : d.without_monaco === null ? undefined : `Monaco 2025, where some cars drove slowly on purpose, is one of the races behind these parts. Without it, no driver's part moves by more than ${pc(Math.max(0.01, d.without_monaco))}.`);
+export const splitWarn = (d: DriverCar) => (d.slowed ? "At Monaco 2025 some cars drove slowly on purpose. So the pace of this day is not a normal one. The parts of driver and car come only from the races and qualifyings before it."
+  : d.without_monaco === null ? undefined : `Monaco 2025, where some cars drove slowly on purpose, is one of the races behind the parts of the cars. Without it, no car's part moves by more than ${pc(Math.max(0.01, d.without_monaco))}.`);
 
 // --- Rain switch point ---
 export type Change = {
-  at: number; old: string; new: string; point: number | null; low: number | null; high: number | null; known: number | null; why_not: string | null; laps: { old: number; new: number; old_cars: number; new_cars: number; both: number; ok: boolean }; both?: [number, number];
-  lines?: { lap: number; old: number | null; new: number | null; gap: Part }[]; dots?: [number, 0 | 1, number, string][];
+  at: number; old: string; new: string; laps: { old: number; new: number; old_cars: number; new_cars: number; both: number; ok: boolean };
+  lines?: { lap: number; old: number | null; new: number | null }[]; dots?: [number, 0 | 1, number, string][];
 };
 export type Wet = { year: number; event: string; name: string; total: number; kinds: Record<string, { laps: number; cars: number; fair: number }>; changes: Change[]; circuit: string | null };
-export type Rain = { around: number; least: [number, number, number]; sure: number; races: Wet[]; app: Record<string, Wet> };
+export type Rain = { around: number; least: [number, number, number]; clear: number; races: Wet[]; app: Record<string, Wet> };
 export const TYRE: Record<string, string> = { S: "slick", I: "intermediate", W: "full wet" };
 const laps = (n: number) => `${n} ${n === 1 ? "lap" : "laps"}`;
+/** The middle lap times on both tyres, on the laps that have both. Below zero, the new tyre was quicker. */
+export const gaps = (c: Change) => (c.lines ?? []).flatMap((l) => (l.old === null || l.new === null ? [] : [{ lap: l.lap, gap: l.new - l.old }]));
 export function changeOfTyres(c: Change): string {
   const now = TYRE[c.new], old = TYRE[c.old], most = `Most cars were on ${now} tyres from lap ${c.at}.`;
-  if (c.point !== null) {
-    const range = c.low === c.high ? "" : ` (95% range: lap ${c.low} to lap ${c.high})`;
-    const known = c.known === null ? "The laps driven at the time never made that clear." : `The laps driven until then showed it from the end of lap ${c.known}.`;
-    return `Seen afterwards, the ${now} tyre was quicker from lap ${c.point} on${range}. ${known} ${most}`;
-  }
-  const why: Record<string, string> = {
-    "too few laps": `Only ${laps(c.laps.old)} on ${old} and ${laps(c.laps.new)} on ${now} tyres were on a clear road around that time, and both were seen together on ${c.laps.both ? laps(c.laps.both) : "none of them"}. That is too few to compare.`,
-    "quicker before both were seen": `The ${now} tyre was already quicker on the first lap on which both can be compared, so the moment itself was not seen.`,
-    "never quicker": `On the last lap on which both can be compared, the ${old} tyre was still quicker. The moment itself was not seen.`,
-    "only for a while": `The ${now} tyre was quicker for some laps, but no longer on the last lap on which both can be compared.`,
-    "range too wide": "The laps do not fix the moment well enough: its range covers too many laps.",
-  };
-  return `No switch point. ${why[c.why_not!]} ${most}`;
+  if (!c.laps.ok) return `${most} Only ${laps(c.laps.old)} on ${old} and ${laps(c.laps.new)} on ${now} tyres were on a clear road around that time, and both were seen together on ${c.laps.both ? laps(c.laps.both) : "none of them"}. That is too few to compare the two tyres.`;
+  const g = gaps(c), quick = g.filter((x) => x.gap < 0).length;
+  return `${most} The ${now} tyre was the quicker one on ${quick || "none"} of the ${laps(g.length)} on which both can be compared.`;
 }
 export function switchSay(r: Wet): string {
   if (r.changes.length) return r.changes.map(changeOfTyres).join(" ");
   const kinds = Object.entries(r.kinds).sort((a, b) => b[1].laps - a[1].laps), rest = kinds.slice(1);
-  if (kinds.length === 1) return kinds[0][0] === "S" ? "Every car drove on slick tyres from start to finish. A dry race has no switch point." : `Every car drove on ${TYRE[kinds[0][0]]} tyres from start to finish. So there is no switch point.`;
-  return `No switch point. Most cars stayed on ${TYRE[kinds[0][0]]} tyres. ${rest.map(([k, v]) => `${v.cars} ${v.cars === 1 ? "car" : "cars"} tried ${TYRE[k]} tyres for ${laps(v.laps)} in all, and ${v.fair ? `only ${v.fair} of them` : "none of them"} was on a clear road without flags.`).join(" ")} So the two tyres cannot be compared.`;
+  if (kinds.length === 1) return kinds[0][0] === "S" ? "Every car drove on slick tyres from start to finish. A dry race has no such moment." : `Every car drove on ${TYRE[kinds[0][0]]} tyres from start to finish. So nobody changed to another kind.`;
+  return `There was no such moment. Most cars stayed on ${TYRE[kinds[0][0]]} tyres. ${rest.map(([k, v]) => `${v.cars} ${v.cars === 1 ? "car" : "cars"} tried ${TYRE[k]} tyres for ${laps(v.laps)} in all, and ${v.fair ? `only ${v.fair} of them` : "none of them"} was on a clear road without flags.`).join(" ")} So the two tyres cannot be compared.`;
 }
 
 // --- Season what-if ---

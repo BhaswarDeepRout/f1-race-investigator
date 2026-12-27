@@ -28,12 +28,12 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Developmen
   return (
     <Feature id="development" race={race.id} title={TITLE} say={growthSay(data, team)} warn={growthWarn(data)}
       facts={[{ value: t.trend === null ? "–" : `${signed(t.trend)}%`, label: `Of a lap: ${team} over the season${t.reported ? "" : ", not clear"}` }, { value: `${ordinal(start)} → ${ordinal(names.indexOf(team) + 1)}`, label: `${team} in recent form, first race and last` },
-        { value: t.qualifying === null ? "–" : `${signed(t.qualifying)}%`, label: "The same trend in qualifying, which the page does not use" }, { value: found.length, label: `Teams of ${year} with a clear trend` }]}
+        { value: t.qualifying === null ? "–" : `${signed(t.qualifying)}%`, label: "The same trend in qualifying alone" }, { value: found.length, label: `Teams of ${year} with a clear trend` }]}
       notes={<details>
         <summary>How it is worked out, and all teams as a table</summary>
         <div>
-          <p>Every dry race gives one figure for each team: its true race pace against the middle team, in percent of the lap time, without what this kind of circuit usually changes for it. Recent form is the average so far, in which a race {data.half} races ago counts half. The whole season is used, also the races after this weekend.</p>
-          <p>The trend is a straight line through the season. It is only called clear when at most {Math.round(100 * data.sure)}% of random orders of the same races have one as steep. Everything is measured against the middle team, so a team that stands still goes backwards when the others improve.</p>
+          <p>Every dry race gives one figure for each team: its true race pace against the middle team, in percent of the lap time. Recent form is the average so far, in which a race {data.half} races ago counts half, and {Math.round(100 * data.quali)}% of it comes from the qualifyings in the same way. It foretells the next race a little better than a plain average does. The whole season is used, also the races after this weekend.</p>
+          <p>The trend is a straight line through the races of the season, without what the kind of circuit usually changes for the team. It is only called clear when at most {Math.round(100 * data.sure)}% of random orders of the same races have one as steep. Everything is measured against the middle team, so a team that stands still goes backwards when the others improve.</p>
           <table>
             <thead><tr><th scope="col">Team</th><th scope="col">Trend</th><th scope="col">In random orders</th><th scope="col">In qualifying</th><th scope="col">Dry races</th></tr></thead>
             <tbody>{names.map((n) => { const q = data.teams[n]; return <tr key={n}><th scope="row">{n}</th><td>{q.trend === null ? "–" : `${signed(q.trend)}%`}</td><td>{q.chance === null ? "–" : `${(100 * q.chance).toFixed(1)}%`}</td><td>{q.qualifying === null ? "–" : `${signed(q.qualifying)}%`}</td><td>{q.races}</td></tr>; })}</tbody>

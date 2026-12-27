@@ -46,5 +46,14 @@
    "cases": 23
   },
   "smallest_gain_on_equal_without_one_driver": 0.035
+ },
+ "ranges": {
+  "beyond": 0.25,
+  "chosen_on": "2019 to 2023",
+  "pairs": 23,
+  "inside": 21,
+  "inside_without_it": 17,
+  "inside_in_2024_and_2025": 3,
+  "pairs_in_2024_and_2025": 4
  }
 }

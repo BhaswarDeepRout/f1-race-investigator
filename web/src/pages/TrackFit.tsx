@@ -22,12 +22,12 @@ function Page({ race, circuit, people, data, before, query }: Shown & { data: Fi
   return (
     <Feature id="fit" race={race.id} title={TITLE} say={fitSay(data, team)} warn={fitWarn(data)}
       facts={[{ value: ordinal(place), label: `${team}, expected here` }, { value: ordinal(was), label: `${team} in the last dry race, ${data.last_dry}` }, { value: me.real === null ? "–" : ordinal(orderBy(data, "real").indexOf(me) + 1), label: data.wet ? "It rained, so race pace cannot be compared" : `${team}'s race pace here` },
-        { value: `${signed(me.suits)}%`, label: "What this kind of circuit seems to change for this team, not proved" }]}
+        { value: `${signed(me.suits)}%`, label: "What this kind of circuit would change for this team. Not used, because it made the forecast worse" }]}
       notes={<details>
         <summary>How it is worked out, and all teams as a table</summary>
         <div>
-          <p>A team's pace is the average true race pace of its cars, with tyres, fuel and traffic taken out, in percent of the lap time against the middle team. The expected pace is the average of this season's dry races before this one. A race four races ago counts half as much as the last one.</p>
-          <p>The kind of circuit is the share of the lap at full throttle, in slow corners and in fast corners. For this weekend it comes from the {data.here.year} race here, so nothing from the weekend itself is used. {data.uses_circuit ? "It is part of the expected pace." : "A version that also learns which kind of circuit each team likes was no better on unseen races, so the expected pace does not use it. What it would change is shown in the last column."}</p>
+          <p>A team's pace is the average true race pace of its cars, with tyres, fuel and traffic taken out, in percent of the lap time against the middle team. The expected pace comes from this season's dry races before this one. A race {data.half} races ago counts half as much as the last one. {Math.round(100 * data.quali)}% of it comes from the qualifyings, in the same way.</p>
+          <p>The kind of circuit is the share of the lap at full throttle, in slow corners and in fast corners. For this weekend it comes from the {data.here.year} race here, so nothing from the weekend itself is used. {data.uses_circuit ? "It is part of the expected pace." : "A version that also learns which kind of circuit each team likes was slightly worse on unseen races, so the expected pace does not use it. What it would change is shown in the last column."}</p>
           <table>
             <thead><tr><th scope="col">Team</th><th scope="col">Last dry race</th><th scope="col">Season so far</th><th scope="col">Expected here</th><th scope="col">In the race</th><th scope="col">Circuit</th></tr></thead>
             <tbody>{orderBy(data, "forecast").map((t) => <tr key={t.team}><th scope="row">{t.team}</th>{[t.last, t.average, t.forecast, t.real, t.suits].map((v, i) => <td key={i}>{v === null ? "–" : signed(v)}</td>)}</tr>)}</tbody>

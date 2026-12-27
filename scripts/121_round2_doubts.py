@@ -9,6 +9,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -60,7 +61,26 @@ def drivercar():
     )
 
 
+def ranges():
+    """How wide the range of a driver's part has to be, so that 95% of new pairs land inside: chosen on 2019 to 2023, then read on every pair."""
+    z = B.pairs(range(2019, 2026))
+    race, quali = D.table(B.read("season_pace")), D.quali_table(B.read("season_qualifying"))
+    G, rows = D.gaps(race), []
+    for r in z.itertuples():
+        q = G[(G.a == r.a) & (G.b == r.b)]
+        s = D.sums(quali[quali.date < q.date.min()])
+        sure, gap = dict(zip(s["names"], D.solve(s)["sure"])), q[q.year == r.year].gap
+        rows.append(dict(year=r.year, away=r.real - D.BELIEVED * r.quali, season=gap.std() / np.sqrt(len(gap)), known=D.BELIEVED * np.hypot(sure.get(r.a, D.DRIVER), sure.get(r.b, D.DRIVER))))
+    d = pd.DataFrame(rows)
+    early, square = d[d.year <= 2023], lambda q, more: q.away**2 / (q.season**2 + q.known**2 + more**2)
+    # The width whose misses are as large as it says, in steps of 0.05.
+    best = min((0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35), key=lambda m: abs(square(early, m).mean() - 1))
+    assert best == D.BEYOND
+    return dict(beyond=best, chosen_on="2019 to 2023", pairs=len(d), inside=int((square(d, best) <= 1.96**2).sum()), inside_without_it=int((square(d, 0) <= 1.96**2).sum()),
+                inside_in_2024_and_2025=int((square(d[d.year > 2023], best) <= 1.96**2).sum()), pairs_in_2024_and_2025=int((d.year > 2023).sum()))
+
+
 if __name__ == "__main__":
-    out = dict(setup=setup(), drivercar=drivercar())
+    out = dict(setup=setup(), drivercar=drivercar(), ranges=ranges())
     print(json.dumps(out, indent=1))
     (g.ROOT / "results" / "round2_part2_doubts.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")

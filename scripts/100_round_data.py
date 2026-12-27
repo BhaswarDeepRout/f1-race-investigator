@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -43,30 +42,36 @@ def num(x, digits=3):
     return None if x is None or x != x else round(float(x), digits)
 
 
+CHOSEN = json.loads((g.ROOT / "results" / "round2_part2_choices.json").read_text(encoding="utf-8"))  # round 2, on 2018 to 2023
+
+
 def drivercar():
+    """The driver's part comes from qualifying, as checked in round 2, and the car's part is what is left of the race pace of this season."""
+    assert CHOSEN["drivercar"]["setting"] == dict(qualifying=1, believed=D.BELIEVED)
+    timed = D.quali_table(pd.read_parquet(g.DATA / "shared" / "season_qualifying.parquet").query("year <= 2025"))
+    checked = json.loads((g.ROOT / "results" / "round2_part2_doubts.json").read_text(encoding="utf-8"))["ranges"]
     pace = pd.read_parquet(g.DATA / "shared" / "season_pace.parquet")
     pace = pace[pace.year <= 2025]
     for race, (y, e) in APP.items():
         date = pace[(pace.year == y) & (pace.event == e)].date.iloc[0] if ((pace.year == y) & (pace.event == e)).any() else read(DATA / "races" / f"{race}.json")["date"]
         everything = D.table(pace[pace.date <= date])
         before, today = everything[everything.date < date].reset_index(drop=True), everything[everything.race == f"{y} {e}"].set_index("drv")
-        f, whole = D.ranges(before), D.parts(before)
-        clean = D.parts(before[before.race != MONACO].reset_index(drop=True))["driver"]
+        earlier = timed[timed.date < date].reset_index(drop=True)
+        own = D.own_part(earlier)
+        cars, clean = D.car_part(before, own, y), D.car_part(before[before.race != MONACO], own, y)
         rows = []
         teams = next(r["teams"] for r in read(DATA / "home.json") if r["id"] == race)
         for c, team in teams.items():
-            d, car = f["driver"].get(c), f["car"].get(f"{team} {y}")
+            d, car = own.get(c), cars.get(team)
             races = int(before[before.drv == c].race.nunique())
             row = dict(code=c, team=team, races=races, driver=[num(v) for v in d] if d and races >= D.KNOWN else None,
-                       car=[num(v + whole["level"]) for v in car] if car else None,
+                       car=[num(v) for v in car] if car else None,
                        day=num(today.y.get(c)) if c in today.index else None)
-            row["apart"] = bool(row["driver"] and D.told_apart(d[1], d[2]))
-            if row["driver"] and row["car"] and row["day"] is not None:
-                row["rest"] = num(today.y[c] - d[0] - car[0] - whole["level"])
+            row["apart"] = bool(row["driver"] and d[1] * d[2] > 0)  # the range leaves out "the same as the usual driver"
             rows.append(row)
-        moved = max((abs(clean[c] - v) for c, v in whole["driver"].items() if c in clean), default=0) if (before.race == MONACO).any() else None
+        moved = max(abs(clean[t][0] - v[0]) for t, v in cars.items()) if (before.race == MONACO).any() else None
         write(DATA / "races" / f"{race}-drivercar.json", dict(dry=len(today) > 0,
-              usual=D.DRIVER, least=D.KNOWN, links=D.links(before), slowed=(y, e) == N.SLOWED, without_monaco=num(moved), drivers=rows))
+              least=D.KNOWN, checked=[checked["inside"], checked["pairs"]], links=D.links(earlier), slowed=(y, e) == N.SLOWED, without_monaco=num(moved), drivers=rows))
     seasons = D.table(pace[pace.year <= 2021])
     top = sorted(D.parts(seasons)["driver"].items(), key=lambda x: x[1])
     share = D.CAR**2 / (D.CAR**2 + D.DRIVER**2 + D.SUITS**2)
@@ -75,20 +80,16 @@ def drivercar():
     print(out)
 
 
-def lines(race, c):
-    """Both tyres lap by lap where both can be told, in seconds, and every fair lap without its driver."""
-    f, d = c["fit"], R.near(R.fair(race), c["at"], c["old"], c["new"])
-    m, sd = f["middle"], np.sqrt(np.diag(f["cov"]))
-    seen = {k: set(d.lap[d.kind == c[k]]) for k in ("old", "new")}
-    low, high = min(seen["old"] | seen["new"]), max(seen["old"] | seen["new"])
-    out = [dict(lap=int(lap), old=num(m * (1 + f["level"][i]), 2) if min(seen["old"]) <= lap <= max(seen["old"]) else None,
-                new=num(m * (1 + f["level"][i] + f["diff"][i]), 2) if min(seen["new"]) <= lap <= max(seen["new"]) else None,
-                gap=[num(m * (f["diff"][i] + k * sd[i]), 2) for k in (0, -1.96, 1.96)]) for i, lap in enumerate(f["laps"]) if low <= lap <= high]
-    dots = [[int(r.lap), int(r.kind == c["new"]), num(r.time - m * f["driver"][r.drv], 2), r.drv] for r in d.itertuples()]
-    return dict(lines=out, dots=dots)
+def lines(d, old, new):
+    """What was driven around a change of tyres: the middle lap time on each tyre, lap by lap, and every lap behind it. No model."""
+    middle = d.groupby(["lap", "kind"]).time.median().unstack().reindex(columns=[old, new])
+    out = [dict(lap=int(lap), old=num(a, 2), new=num(b, 2)) for lap, a, b in middle.reindex(range(d.lap.min(), d.lap.max() + 1)).itertuples()]
+    return dict(lines=out, dots=[[int(r.lap), int(r.kind == new), num(r.time, 2), r.drv] for r in d.itertuples()])
 
 
 def rain():
+    """The lap from which most cars were on another kind of tyre. In round 2 that said which tyre was quicker about as well as our own calculation, so the page uses it."""
+    clear = CHOSEN["rain"]["setting"]["clear"]
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
     laps = laps[(laps.session == "Race") & (laps.year <= 2025)]
     out, app = [], {}
@@ -98,23 +99,18 @@ def rain():
         if (kinds != "S").sum() < 20 and not mine:
             continue
         q = q.reset_index(drop=True)
-        changes = []
+        fair, changes = R.fair(q, clear), []
         for at, old, new in R.changes(q):
-            c = R.switch(q, at, old, new)
-            row = {k: c[k] for k in ("at", "old", "new", "point", "low", "high", "known", "why_not", "laps")} | (dict(both=c["both"]) if "both" in c else {})
-            if c["why_not"]:
-                row |= dict(point=None, low=None, high=None, known=None)
-            if "fit" in c:
-                row |= lines(q, c)
-            changes.append(row)
-        fair = R.fair(q)
+            d = R.near(fair, at, old, new)
+            n = R.enough(d, old, new)
+            changes.append(dict(at=at, old=old, new=new, laps=n) | (lines(d, old, new) if n["ok"] else {}))
         have = {k: dict(laps=int((kinds.values == k).sum()), cars=int(q.drv[kinds.values == k].nunique()), fair=int((fair.kind == k).sum())) for k in ("S", "I", "W") if (kinds.values == k).any()}
         one = dict(year=int(y), event=e, name=N.place(e), total=int(q.lap.max()), kinds=have, changes=changes, circuit=f"{y}-{e.replace('-grand-prix', '')}" if (str(y), e) in CIRCUITS else None)
         if mine:
             app[mine[0]] = one
         if (kinds != "S").sum() >= 20:
             out.append(one)
-    write(DATA / "rain.json", dict(around=R.AROUND, least=[R.LEAST, R.CARS, R.BOTH], sure=R.SURE, races=out, app=app))
+    write(DATA / "rain.json", dict(around=R.AROUND, least=[R.LEAST, R.CARS, R.BOTH], clear=clear, races=out, app=app))
 
 
 def report():
