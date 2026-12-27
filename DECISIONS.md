@@ -1016,3 +1016,10 @@ Features 18 and 31 are added below when their run is done. 16, 19, 20, 24 and 35
 5. *Racecraft* needs fewer mistakes than "every change without a pit stop is an overtake". On the older races it hardly had fewer, so it may well fail. *Track limits*: the named turn must stand out more often than by chance, and the messages with laps given back and named twice sorted out must have fewer mistakes than the messages as they are.
 6. *Ask about a race* cannot get "passed" from us.
 7. The look is made once. What it says stays, also where it is bad.
+
+**18 and 31, chosen on 39 dry races of 2022 and 2023:** the full tyre effects, as now. "What if": 1.25 places off, against 1.44 without tyres (gain 0.09 to 0.28) and 2.40 if nothing changes. The game: 1.38 against 1.69 (gain 0.20 to 0.43) and 2.71. Half the effects do about as well as all (1.27 and 1.41). For these two, "simpler" means without tyres and "nothing changes"; half is not simpler. Written before their look.
+
+**Two corrections after the look had begun (both found in the check, not in a feature):**
+
+- *Teammates:* the first run of the look had left the app's three races in. They are taken out and the look is repeated with the same setting.
+- *Car strengths:* the look says that "every team is average" (0.080 s) beats the split (0.131 s), after the split had won clearly on 122 older races. For 2024 and 2025 only six laps of each car and the 40 fastest laps of a race are saved, so a car is compared with hardly any others on the same lap. The test of that: 2018 to 2023, thinned to the same mix. With all their saved laps the split is 0.140 s off and "average" 0.258 s. Thinned, the same method gives 0.184 against 0.107, the same false defeat. So this check cannot tell. The figures stay in `results/round2_part3_look.json`, the feature does not get "passed" back, and the page keeps its present way. A real check needs all laps of more races of 2024 and 2025, which is a large download.

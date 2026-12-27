@@ -133,6 +133,7 @@ def mates_race(k):
 def teammates(years):
     """One case is a pair of teammates in a season."""
     d = pd.concat(pooled(mates_race, files(years)), ignore_index=True)
+    d = d[~d.race.isin(APP)]  # the app's races have their own figures in compare_checks.json
     n = d.groupby("pair").size()
     d = d[d.pair.map(n) >= 10]
     return d.groupby(["year", "pair"])[list(BELIEVE)].mean().reset_index().assign(laps=n[n >= 10].reindex(sorted(n[n >= 10].index)).to_numpy() // 2)

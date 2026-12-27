@@ -1,0 +1,555 @@
+{
+ "following": {
+  "chosen": "air",
+  "cases": 43,
+  "miss": {
+   "air": 0.1767,
+   "no loss": 0.3511,
+   "pace ahead": 0.3714,
+   "pace ahead in part": 0.2305
+  },
+  "better_than": {
+   "no loss": {
+    "value": 0.1743,
+    "low": 0.0916,
+    "high": 0.2537,
+    "cases": 43
+   },
+   "pace ahead": {
+    "value": 0.1946,
+    "low": 0.0733,
+    "high": 0.3385,
+    "cases": 43
+   },
+   "pace ahead in part": {
+    "value": 0.0537,
+    "low": -0.0125,
+    "high": 0.1194,
+    "cases": 43
+   }
+  },
+  "page_before_better_than": {
+   "no loss": {
+    "value": 0.1743,
+    "low": 0.0916,
+    "high": 0.2537,
+    "cases": 43
+   },
+   "pace ahead": {
+    "value": 0.1946,
+    "low": 0.0733,
+    "high": 0.3385,
+    "cases": 43
+   },
+   "pace ahead in part": {
+    "value": 0.0537,
+    "low": -0.0125,
+    "high": 0.1194,
+    "cases": 43
+   }
+  },
+  "app_races": {
+   "2025-abu-dhabi": {
+    "air": 0.014,
+    "no loss": 0.4294,
+    "pace ahead": 0.3322,
+    "pace ahead in part": 0.1194
+   },
+   "2025-monaco": {
+    "air": 1.2804,
+    "no loss": 1.6958,
+    "pace ahead": 1.3095,
+    "pace ahead in part": 1.5386
+   }
+  }
+ },
+ "overtake": {
+  "chosen": "all",
+  "cases": 45,
+  "miss": {
+   "all": 0.2369,
+   "usual": 0.3115,
+   "only pace": 0.2955,
+   "only gap": 0.3159,
+   "only tyres": 0.3202,
+   "only queue": 0.3506
+  },
+  "better_than": {
+   "usual": {
+    "value": 0.0747,
+    "low": 0.0579,
+    "high": 0.0911,
+    "cases": 45
+   },
+   "only pace": {
+    "value": 0.0586,
+    "low": 0.0414,
+    "high": 0.0754,
+    "cases": 45
+   },
+   "only gap": {
+    "value": 0.0791,
+    "low": 0.061,
+    "high": 0.0971,
+    "cases": 45
+   },
+   "only tyres": {
+    "value": 0.0833,
+    "low": 0.0641,
+    "high": 0.1028,
+    "cases": 45
+   },
+   "only queue": {
+    "value": 0.1138,
+    "low": 0.0906,
+    "high": 0.1365,
+    "cases": 45
+   }
+  },
+  "page_before_better_than": {
+   "usual": {
+    "value": 0.0747,
+    "low": 0.0579,
+    "high": 0.0911,
+    "cases": 45
+   },
+   "only pace": {
+    "value": 0.0586,
+    "low": 0.0414,
+    "high": 0.0754,
+    "cases": 45
+   },
+   "only gap": {
+    "value": 0.0791,
+    "low": 0.061,
+    "high": 0.0971,
+    "cases": 45
+   },
+   "only tyres": {
+    "value": 0.0833,
+    "low": 0.0641,
+    "high": 0.1028,
+    "cases": 45
+   },
+   "only queue": {
+    "value": 0.1138,
+    "low": 0.0906,
+    "high": 0.1365,
+    "cases": 45
+   }
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "all": 0.215,
+    "usual": 0.1986,
+    "only pace": 0.2495,
+    "only gap": 0.2074,
+    "only tyres": 0.238,
+    "only queue": 0.2772
+   },
+   "2025-abu-dhabi": {
+    "all": 0.2496,
+    "usual": 0.453,
+    "only pace": 0.2808,
+    "only gap": 0.4474,
+    "only tyres": 0.3091,
+    "only queue": 0.435
+   },
+   "2025-monaco": {
+    "all": 0.0198,
+    "usual": 0.0191,
+    "only pace": 0.2205,
+    "only gap": 0.131,
+    "only tyres": 0.1764,
+    "only queue": 0.1284
+   }
+  }
+ },
+ "safety": {
+  "chosen": "each",
+  "cases": 18,
+  "miss": {
+   "each": 1.8298,
+   "one": 1.9246,
+   "clear": 2.7594
+  },
+  "better_than": {
+   "one": {
+    "value": 0.0948,
+    "low": -0.0186,
+    "high": 0.2063,
+    "cases": 18
+   },
+   "clear": {
+    "value": 0.9296,
+    "low": 0.3371,
+    "high": 1.4575,
+    "cases": 18
+   }
+  },
+  "page_before_better_than": {
+   "clear": {
+    "value": 0.8347,
+    "low": 0.1573,
+    "high": 1.4226,
+    "cases": 18
+   }
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "each": 1.0778,
+    "clear": 2.3519,
+    "one": 1.1141
+   }
+  }
+ },
+ "pits": {
+  "chosen": "last season counts 1",
+  "cases": 42,
+  "miss": {
+   "last season counts 1": 0.4346,
+   "last season counts 0": 0.4398,
+   "average": 0.481
+  },
+  "better_than": {
+   "last season counts 0": {
+    "value": 0.0052,
+    "low": -0.0057,
+    "high": 0.0162,
+    "cases": 42
+   },
+   "average": {
+    "value": 0.0463,
+    "low": 0.0282,
+    "high": 0.0644,
+    "cases": 42
+   }
+  },
+  "page_before_better_than": {
+   "average": {
+    "value": 0.0412,
+    "low": 0.0288,
+    "high": 0.0531,
+    "cases": 42
+   }
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "last season counts 1": 0.6151,
+    "average": 0.6608,
+    "last season counts 0": 0.6136
+   },
+   "2025-abu-dhabi": {
+    "last season counts 1": 0.3272,
+    "average": 0.3492,
+    "last season counts 0": 0.2943
+   },
+   "2025-monaco": {
+    "last season counts 1": 0.3447,
+    "average": 0.3875,
+    "last season counts 0": 0.3114
+   }
+  }
+ },
+ "fingerprint": {
+  "chosen": "mix 0.3",
+  "cases": 45,
+  "miss": {
+   "mix 0.3": 0.479,
+   "mix 0": 0.4792,
+   "mix 1": 0.735,
+   "chance": 0.9451
+  },
+  "better_than": {
+   "mix 0": {
+    "value": 0.0002,
+    "low": -0.0015,
+    "high": 0.0019,
+    "cases": 45
+   },
+   "mix 1": {
+    "value": 0.2559,
+    "low": 0.2384,
+    "high": 0.2727,
+    "cases": 45
+   },
+   "chance": {
+    "value": 0.4661,
+    "low": 0.4463,
+    "high": 0.4855,
+    "cases": 45
+   }
+  },
+  "page_before_better_than": {
+   "mix 1": {
+    "value": 0.2557,
+    "low": 0.2379,
+    "high": 0.2727,
+    "cases": 45
+   },
+   "chance": {
+    "value": 0.4659,
+    "low": 0.4458,
+    "high": 0.4855,
+    "cases": 45
+   }
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "mix 0.3": 0.6479,
+    "mix 1": 0.8743,
+    "mix 0": 0.6446,
+    "chance": 0.9524
+   },
+   "2025-abu-dhabi": {
+    "mix 0.3": 0.5091,
+    "mix 1": 0.7078,
+    "mix 0": 0.5117,
+    "chance": 0.9375
+   },
+   "2025-monaco": {
+    "mix 0.3": 0.4837,
+    "mix 1": 0.7376,
+    "mix 0": 0.4837,
+    "chance": 0.9375
+   }
+  }
+ },
+ "forecast": {
+  "chosen": "all",
+  "cases": 40,
+  "miss": {
+   "all": 0.4414,
+   "same": 0.4821,
+   "line": 0.8111,
+   "without tyres": 0.4478
+  },
+  "better_than": {
+   "same": {
+    "value": 0.0407,
+    "low": 0.0289,
+    "high": 0.054,
+    "cases": 40
+   },
+   "line": {
+    "value": 0.3697,
+    "low": 0.3225,
+    "high": 0.4225,
+    "cases": 40
+   },
+   "without tyres": {
+    "value": 0.0064,
+    "low": -0.0066,
+    "high": 0.0236,
+    "cases": 40
+   }
+  },
+  "page_before_better_than": {
+   "same": {
+    "value": 0.0407,
+    "low": 0.0289,
+    "high": 0.054,
+    "cases": 40
+   },
+   "line": {
+    "value": 0.3697,
+    "low": 0.3225,
+    "high": 0.4225,
+    "cases": 40
+   },
+   "without tyres": {
+    "value": 0.0064,
+    "low": -0.0066,
+    "high": 0.0236,
+    "cases": 40
+   }
+  },
+  "app_races": {
+   "2025-abu-dhabi": {
+    "all": 0.4132,
+    "same": 0.4485,
+    "line": 0.6895,
+    "without tyres": 0.429
+   },
+   "2025-monaco": {
+    "all": 1.0127,
+    "same": 1.099,
+    "line": 1.5539,
+    "without tyres": 1.024
+   }
+  }
+ },
+ "ghost": {
+  "chosen": "1.0",
+  "cases": 45,
+  "miss": {
+   "1.0": 0.03,
+   "0.0": 0.1629
+  },
+  "better_than": {
+   "0.0": {
+    "value": 0.1329,
+    "low": 0.1073,
+    "high": 0.1611,
+    "cases": 45
+   }
+  },
+  "page_before_better_than": {
+   "0.0": {
+    "value": 0.1329,
+    "low": 0.1073,
+    "high": 0.1611,
+    "cases": 45
+   }
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "1.0": 0.027,
+    "0.0": 0.1703
+   },
+   "2025-abu-dhabi": {
+    "1.0": 0.0468,
+    "0.0": 0.343
+   },
+   "2025-monaco": {
+    "1.0": 0.0336,
+    "0.0": 0.133
+   }
+  }
+ },
+ "teammates": {
+  "chosen": "1.0",
+  "cases": 24,
+  "miss": {
+   "1.0": 0.0448,
+   "0.0": 0.2028
+  },
+  "better_than": {
+   "0.0": {
+    "value": 0.158,
+    "low": 0.1385,
+    "high": 0.1826,
+    "cases": 24
+   }
+  },
+  "page_before_better_than": {
+   "0.0": {
+    "value": 0.158,
+    "low": 0.1385,
+    "high": 0.1826,
+    "cases": 24
+   }
+  },
+  "app_races": {}
+ },
+ "strengths": {
+  "chosen": "0.75",
+  "cases": 38,
+  "miss": {
+   "0.75": 0.1314,
+   "1.0": 0.1357,
+   "0.0": 0.1362,
+   "average": 0.0795
+  },
+  "better_than": {
+   "1.0": {
+    "value": 0.0043,
+    "low": 0.0021,
+    "high": 0.0066,
+    "cases": 38
+   },
+   "0.0": {
+    "value": 0.0048,
+    "low": -0.0014,
+    "high": 0.0127,
+    "cases": 38
+   },
+   "average": {
+    "value": -0.0519,
+    "low": -0.0761,
+    "high": -0.0294,
+    "cases": 38
+   }
+  },
+  "page_before_better_than": {
+   "0.0": {
+    "value": 0.0005,
+    "low": -0.0065,
+    "high": 0.0084,
+    "cases": 38
+   },
+   "average": {
+    "value": -0.0562,
+    "low": -0.0807,
+    "high": -0.0334,
+    "cases": 38
+   }
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "0.75": 0.2282,
+    "0.0": 0.2281,
+    "average": 0.0644
+   },
+   "2025-abu-dhabi": {
+    "0.75": 0.1387,
+    "0.0": 0.1387,
+    "average": 0.0443
+   }
+  }
+ },
+ "similar": {
+  "chosen": "speed 3",
+  "cases": 45,
+  "miss": {
+   "speed 3": 0.1538,
+   "same_lap_time": 0.1897,
+   "random": 0.2397
+  },
+  "better_than": {
+   "same_lap_time": {
+    "value": 0.0359,
+    "low": 0.0312,
+    "high": 0.0405,
+    "cases": 45
+   },
+   "random": {
+    "value": 0.0858,
+    "low": 0.0766,
+    "high": 0.096,
+    "cases": 45
+   }
+  },
+  "page_before_better_than": {
+   "same_lap_time": {
+    "value": 0.0359,
+    "low": 0.0312,
+    "high": 0.0405,
+    "cases": 45
+   },
+   "random": {
+    "value": 0.0858,
+    "low": 0.0766,
+    "high": 0.096,
+    "cases": 45
+   }
+  },
+  "app_races": {
+   "2024-sao-paulo": {
+    "speed 3": 0.1333,
+    "same_lap_time": 0.1518,
+    "random": 0.2035
+   },
+   "2025-abu-dhabi": {
+    "speed 3": 0.1863,
+    "same_lap_time": 0.2357,
+    "random": 0.3182
+   },
+   "2025-monaco": {
+    "speed 3": 0.2062,
+    "same_lap_time": 0.2365,
+    "random": 0.334
+   }
+  }
+ }
+}

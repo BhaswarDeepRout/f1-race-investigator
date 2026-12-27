@@ -231,9 +231,9 @@
     "cases": 42
    },
    "last season counts 0": {
-    "value": -0.0,
-    "low": -0.0,
-    "high": 0.0,
+    "value": 0,
+    "low": 0,
+    "high": 0,
     "cases": 42
    }
   },
@@ -425,9 +425,9 @@
   },
   "chosen_without_its_season_better_than": {
    "speed 3": {
-    "value": 0.0,
-    "low": 0.0,
-    "high": 0.0,
+    "value": 0,
+    "low": 0,
+    "high": 0,
     "cases": 122
    },
    "same_lap_time": {
@@ -701,6 +701,88 @@
    "periods": 0,
    "around_places": 0,
    "around_same": 0
+  }
+ },
+ "what-if": {
+  "seasons": [
+   2022,
+   2023
+  ],
+  "cases": 39,
+  "miss": {
+   "0": 1.4357,
+   "1": 1.2528,
+   "nothing": 2.4022,
+   "0.5": 1.2731
+  },
+  "page_now": "1",
+  "best": "1",
+  "best_better_than": {
+   "0": {
+    "value": 0.1829,
+    "low": 0.0888,
+    "high": 0.2785,
+    "cases": 39
+   },
+   "nothing": {
+    "value": 1.1494,
+    "low": 0.6498,
+    "high": 1.5156,
+    "cases": 39
+   },
+   "0.5": {
+    "value": 0.0204,
+    "low": -0.044,
+    "high": 0.0836,
+    "cases": 39
+   }
+  },
+  "full_better_than_none": {
+   "value": 0.1829,
+   "low": 0.0888,
+   "high": 0.2785,
+   "cases": 39
+  }
+ },
+ "strategist": {
+  "seasons": [
+   2022,
+   2023
+  ],
+  "cases": 39,
+  "miss": {
+   "0": 1.6865,
+   "1": 1.3802,
+   "nothing": 2.7055,
+   "0.5": 1.4149
+  },
+  "page_now": "1",
+  "best": "1",
+  "best_better_than": {
+   "0": {
+    "value": 0.3062,
+    "low": 0.1957,
+    "high": 0.4255,
+    "cases": 39
+   },
+   "nothing": {
+    "value": 1.3253,
+    "low": 0.8334,
+    "high": 1.6862,
+    "cases": 39
+   },
+   "0.5": {
+    "value": 0.0346,
+    "low": -0.0563,
+    "high": 0.1261,
+    "cases": 39
+   }
+  },
+  "full_better_than_none": {
+   "value": 0.3062,
+   "low": 0.1957,
+   "high": 0.4255,
+   "cases": 39
   }
  }
 }
