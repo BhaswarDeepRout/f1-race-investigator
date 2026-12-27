@@ -150,7 +150,7 @@ def new_pairs(d: pd.DataFrame, years, leave: tuple = ()) -> pd.DataFrame:
             f = parts(before)["driver"]
             row |= dict(real=q.gap.mean(), says=f[a] - f[b], old=last_gap(g, a, date) - last_gap(g, b, date))
         rows.append(row)
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["a", "b", "year", "team", "races", "known", "ok", "real", "says", "old"])
 
 
 def last_gap(g: pd.DataFrame, who: str, date: str) -> float:

@@ -51,7 +51,8 @@ def website():
 
 
 def in_repo():
-    choices = [f"results/{f.name}" for f in (ROOT / "results").glob("*.json") if "choice" in f.name] + ["results/slow_looks.json", "results/telemetry_test.json", "results/locked_2025_rehearsal.json"]
+    choices = [f"results/{f.name}" for f in (ROOT / "results").glob("*.json") if "choice" in f.name] + ["results/slow_looks.json", "results/telemetry_test.json",
+               "results/season_settings.json", "results/locked_2025_rehearsal.json"]
     configs = [f"configs/{f.name}" for f in (ROOT / "configs").glob("*.json") if f.name not in ("frozen.json", "locked_test_opened.json", "features.json", "audit.json")]
     return sorted({*scripts(), *website(), *choices, *configs, *(f"src/f1ri/{f.name}" for f in (ROOT / "src" / "f1ri").glob("*.py"))})
 

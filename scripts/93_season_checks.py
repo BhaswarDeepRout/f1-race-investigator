@@ -27,7 +27,7 @@ SPREAD = tuple(json.loads((g.ROOT / "results" / "season_settings.json").read_tex
 
 def table(name):
     d = pd.read_parquet(g.DATA / "shared" / f"season_{name}.parquet")
-    assert d.year.max() <= 2025, "2026 is locked"
+    assert d.year.max() <= g.LAST, "2026 is locked"
     return d[d.year <= max(YEARS)].reset_index(drop=True)
 
 

@@ -18,6 +18,7 @@ from f1ri import laps as L
 from f1ri import passing as R
 from f1ri import strategy as S
 from f1ri import text as t
+from f1ri.places import known_as
 
 OUT, WEB = g.DATA / "strategy", g.WEB / "races"
 NOTHING = dict(base={"SOFT": -0.1, "MEDIUM": 0.0, "HARD": 0.2}, wear={}, near=[0.0, 0.0])
@@ -74,6 +75,7 @@ def usual_before(past, y, e):
     base = {k: float(np.median([r[2]["kinds"][s][0] - r[2]["kinds"]["M"][0] for r in dry if s in r[2]["kinds"] and "M" in r[2]["kinds"]])) for k, s in S.SHORT.items() if s in "SMH"}
     wear = {k: float(np.median([v[1] for v in kinds[k]])) for k in ("SOFT", "MEDIUM", "HARD")}
     costs = pd.concat([r[3].assign(event=r[0][1]) for r in old])
+    e = known_as(y, e)
     here = costs[costs.event == e]
     usual_stop = costs.groupby("event")[["into", "out"]].median().median()
     stop = [float(here[c].median()) if len(here) >= 5 else float(usual_stop[c]) for c in ("into", "out")]

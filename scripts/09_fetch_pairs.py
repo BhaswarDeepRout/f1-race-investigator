@@ -47,7 +47,9 @@ def build(item):
             a = np.concatenate(parts) if parts else np.empty((0, 2 + len(tel.FIELDS)))
             a = a[np.isfinite(a[:, 0]) & np.isfinite(a[:, 2]) & (a[:, 0] <= s)]  # nothing after the note
             out[f"car{c}"] = a[np.argsort(a[:, 0], kind="stable")].astype(np.float64)
-        np.savez_compressed(tel.CACHE / f"{i}.npz", **out)
+        part = tel.CACHE / f"{i}.part.npz"
+        np.savez_compressed(part, **out)
+        part.replace(tel.CACHE / f"{i}.npz")
     return y, len(jobs), len(want), new
 
 

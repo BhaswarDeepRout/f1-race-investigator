@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import gitstore as g
 from f1ri import text as t
+from f1ri.places import named
 
 REF, HOUR, EACH, MOST_MB = g.DATA / "reference", 480, 0.8, 50
 sent, size = deque(), 0
@@ -60,10 +61,11 @@ def season(y):
     if not f.exists():
         out = {}
         for r in pages(f"{y}/results"):
-            q = out.setdefault(t.event_key(y, r["raceName"]), dict(round=int(r["round"]), date=r["date"], cars=[]))
+            q = out.setdefault(named(y, r["date"], t.event_key(y, r["raceName"])), dict(round=int(r["round"]), date=r["date"], cars=[]))
             q["cars"] += [dict(id=x["Driver"]["driverId"], code=x["Driver"].get("code"), number=x["number"], team=x["Constructor"]["name"], grid=x["grid"], place=x["positionText"], laps=x["laps"],
                                status=x["status"]) for x in r["Results"]]
-        f.write_text(json.dumps(out), encoding="utf-8")
+        f.with_suffix(".part").write_text(json.dumps(out), encoding="utf-8")
+        f.with_suffix(".part").replace(f)
         print(y, "results of", len(out), "races", flush=True)
     return json.loads(f.read_text(encoding="utf-8"))
 

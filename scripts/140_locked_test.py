@@ -15,15 +15,19 @@ import shutil
 import subprocess
 import sys
 import time
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "src"), str(HERE)]
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+from f1ri.power import wait_for_battery  # noqa: E402
+
 CIRCUITS = {"sao-paulo": "São Paulo Grand Prix", "abu-dhabi": "Abu Dhabi Grand Prix", "monaco": "Monaco Grand Prix"}  # full telemetry, for the artificial faults
 AGAIN = ("saudi-arabian-grand-prix", "japanese-grand-prix")  # the rehearsal fetches the telemetry of these two races again and takes the other races as saved
 LEAST = 10  # cases, races and weekends: the same limit as everywhere
 FAULTS = "artificial faults only"
+SEASONS, REASONS = Path("f1db/src/data/seasons"), ("race.yml", "race-results.yml")  # F1DB: how each car's race ended
 
 # What must hold for a pass. `better` names the baselines whose gain must have a 95% range above 0, over whole races or weekends. `also` names further conditions, worked out in the scores.
 RULES = {
@@ -32,10 +36,16 @@ RULES = {
     "fingerprint": dict(n=4, better=["lightgbm", "team_then_coin"], also=[]),
     "tyres": dict(n=7, better=["same_line"], also=[]),
     "fit": dict(n=11, better=["without_circuit"], also=[]),
+    "pits": dict(n=13, better=["average"], also=[]),
+    "reliability": dict(n=14, better=["field"], also=[]),
+    "driver-or-car": dict(n=15, better=["equal", "old_gaps", "a_tenth_of_the_old_gaps"], also=[]),
     "forecast": dict(n=17, better=["same", "line"], also=["knowing_the_tyres_helps"]),
     "what-if": dict(n=18, better=["nothing", "without_tyres"], also=[]),
     "mistakes": dict(n=21, better=[], also=["finds_half", "picks_fewer_others_than_slow_laps", "sorts_better_than_the_loss"]),
     "similar": dict(n=25, better=["same_lap_time", "random"], also=[]),
+    "progress": dict(n=26, better=["still", "shuffled", "average"], also=["also_without_monaco_2025"]),
+    "following": dict(n=27, better=["no loss", "pace ahead"], also=[]),
+    "development": dict(n=29, better=["nothing_develops", "average", "last"], also=["also_without_monaco_2025", "a_trend_by_chance_in_at_most_5_percent"]),
     "turning": dict(n=30, better=["place_only"], also=["chances_of_60_to_80_hold"]),
     "overtake": dict(n=32, better=["usual", "only pace", "only gap", "only tyres", "only queue"], also=["chances_of_60_to_80_hold"]),
     "telemetry": dict(n=None, better=[], also=["at_least_0.05", "range_above_0"]),
@@ -45,12 +55,43 @@ RULES = {
 def verdict(name, r):
     """passed, failed or too few cases, from the rules alone."""
     rule = RULES[name]
-    if r["cases"] < LEAST and "never" not in rule:
+    if min([r["cases"], *r.get("counts", {}).values()]) < LEAST and "never" not in rule:
         return "too few cases to tell"
     ok = all(r["better_than"][k]["low"] > 0 for k in rule["better"]) and all(r["also"][k] for k in rule["also"])
     if "never" in rule:
         return f"{'holds' if ok else 'does not hold'}, on {FAULTS}"
     return "passed" if ok else "failed"
+
+
+def settle(f):
+    """Makes sure that a file is on the disk and not only on its way there, in case the power fails."""
+    with open(f, "r+b") as q:
+        os.fsync(q.fileno())
+
+
+def save(f, text):
+    """Complete or not at all."""
+    part = f.with_name(f.name + ".part")
+    part.write_text(text, encoding="utf-8", newline="\n")
+    settle(part)
+    part.replace(f)
+
+
+def mend(to, since):
+    """After a sudden stop: files of the unfinished step that cannot be read are taken away, so that the step makes them again. Only in the test's own folder."""
+    gone = []
+    for f in to.rglob("*"):
+        if f.is_file() and f.suffix in (".npz", ".json") and f.stat().st_mtime >= since - 2:
+            try:
+                if f.suffix == ".json":
+                    json.loads(f.read_text(encoding="utf-8"))
+                else:
+                    with zipfile.ZipFile(f) as z:
+                        assert z.testzip() is None
+            except (ValueError, AssertionError, zipfile.BadZipFile, OSError, EOFError):
+                f.unlink()
+                gone.append(f.name)
+    return gone
 
 
 # --- Build --------------------------------------------------------------------------------------------------------------------------
@@ -66,6 +107,7 @@ def wanted(main, year):
     want += [f for y in range(2018, 2023) for f in sorted((main / "shared" / "slow").glob(f"{y}-*.npz"))]
     want += [f for y in range(2018, 2023) for f in sorted((main / "shared" / "slow" / "ages").glob(f"{y}-*.npy"))]
     want += [main / "reference" / f"results-{y}.json" for y in range(2018, min(year, 2026))]
+    want += [f for y in range(2018, year) for name in REASONS for f in sorted((main / SEASONS / str(y) / "races").glob(f"*/{name}"))]
     return want + [f for f in sorted((main / "pairs").glob("*.npz")) if int(f.name[:4]) < year]
 
 
@@ -79,6 +121,7 @@ def prepare(main, year):
         if not new.exists():
             new.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, new.with_name(new.name + ".part"))
+            settle(new.with_name(new.name + ".part"))
             new.with_name(new.name + ".part").replace(new)
             copied += 1
     for d in ("results", "web/races", "score", "done", "tables", "shared", "strategy", "races", "models/fingerprint"):
@@ -91,7 +134,8 @@ def steps(year):
     y = str(year)
     return [("small", ["01_fetch_small.py"]), ("tables", ["02_build_tables.py"]), ("incidents", ["03_build_incidents.py"]), ("laps", ["21_shared_tables.py"]),
         ("fia", ["22_fetch_references.py", "fia"]),
-            ("results", ["84_fetch_places.py", y]), ("stops", ["54_pit_lane.py", "rows"]), ("pairs", ["09_fetch_pairs.py", "--go", "--new"]), ("moments", ["10_find_incidents.py"]),
+            ("results", ["84_fetch_places.py", y]), ("reasons", ["140_locked_test.py", "reasons"]),
+                ("stops", ["54_pit_lane.py", "rows"]), ("pairs", ["09_fetch_pairs.py", "--go", "--new"]), ("moments", ["10_find_incidents.py"]),
             ("features", ["13_features.py"]), ("points", ["40_lap_points.py", "label", y]), ("corners", ["42_corner_windows.py", y]), ("season", ["90_season_tables.py"]),
                 ("form", ["70_driver_figures.py"]),
             ("strategy", ["55_strategy_data.py"]), ("forecasts", ["56_tyres.py", "rows"]), ("chain", ["80_chain_rows.py"]), ("races", ["140_locked_test.py", "races"]),
@@ -111,6 +155,12 @@ def build(main, year):
         done = to / "done" / name
         if done.exists():
             continue
+        wait_for_battery()
+        started = to / "done" / f"{name}.started"
+        if started.exists():
+            print(f"{name}: goes on after a stop, {len(mend(to, started.stat().st_mtime))} unreadable files made again", flush=True)
+        else:
+            save(started, "")
         began = time.time()
         line = ["node", str(HERE.parent / "web" / "tools" / command[1]), *command[2:]] if command[0] == "node" else [sys.executable, str(HERE / command[0]), *command[1:]]
         log = to / "done" / f"{name}.log"  # what a step prints is only looked at when it fails
@@ -124,13 +174,31 @@ def build(main, year):
         print(f"{name}: {time.time() - began:.0f} s" + (f", {len(failed)} races could not be read" if failed else "") + (f", FAILED, see {log}" if code else ""), flush=True)
         if code:
             sys.exit(1)
-        (to / "done" / f"{name}.left_out").write_text("\n".join(failed), encoding="utf-8")
-        done.write_text(f"{time.time() - began:.0f}\n")
+        for f in to.rglob("*"):
+            if f.is_file() and f.stat().st_mtime >= began - 2:
+                settle(f)
+        save(to / "done" / f"{name}.left_out", "\n".join(failed))
+        save(done, f"{time.time() - began:.0f}\n")
 
 
 def last():
     from f1ri import gitstore as g
     return g.LAST
+
+
+def reasons():
+    """F1DB's results of the tested season, at the commit that was pinned long before. Only these two files of each race are fetched, and from no other season."""
+    from f1ri import gitstore as g
+    store, sha, part = g.REPOS.parent / "f1db", g.CONFIG["f1db"], g.DATA / SEASONS / f"{last()}.part"
+    listed = subprocess.run(["git", "-C", str(store), "ls-tree", "-r", "-z", sha, "--", f"src/data/seasons/{last()}/races"], capture_output=True, check=True).stdout.decode()
+    files = {p: q.split()[2] for r in listed.split("\0") if r for q, p in [r.split("\t")] if Path(p).name in REASONS}
+    for p, blob in files.items():
+        f = part / Path(p).relative_to((SEASONS / str(last())).relative_to("f1db"))
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(subprocess.run(["git", "-C", str(store), "cat-file", "blob", blob], capture_output=True, check=True).stdout)
+    shutil.rmtree(part.with_suffix(""), ignore_errors=True)
+    part.rename(part.with_suffix(""))
+    print(len(files), "files", flush=True)
 
 
 def full_races():
@@ -276,6 +344,87 @@ def score_fit(y):
     P = part3()
     q = m[~m.race.isin(P.APP)]
     return shaped(m, "fit", ["without_circuit", "average", "last"], what="race pace in percent of a lap", page_better_than={k: P.ranged(q[k] - q.without_circuit) for k in ("average", "last")})
+
+
+def nothing(name, measure, unit):
+    """No case at all: too few to tell."""
+    return dict(measure=measure, unit=unit, cases=0, ours=None, baselines={}, better_than={}, also=dict.fromkeys(RULES[name]["also"], False))
+
+
+def score_pits(y):
+    d = part3().pits([y])
+    return shaped(d, "last season counts 0", ["average", "last season counts 1"], what="seconds in the pit lane against the middle stop", teams_a_race=round(float(d.teams.mean()), 1))
+
+
+def score_reliability(y):
+    """What the page runs is the field's share, so `field` is the page and `ours` is what was left out of it."""
+    B = round2(y)
+    s = B.settled("reliability")["setting"]
+    _, cars = B.failures()
+    now = cars[cars.year == y]
+    unknown = sorted(now.event[~now.found].unique())  # no reason can be looked up for a car of these races, and that is not "no failure"
+    m, said = B.failure_losses(cars[(cars.year != y) | ~cars.event.isin(unknown)], (y,), [(s["seasons_before"], s["hold"])])
+    m = m.rename(columns={str((s["seasons_before"], s["hold"])): "team", str(("field", s["seasons_before"])): "field"}).reset_index(names=["year", "event"])
+    m["race"] = m.year.astype(str) + " " + m.event
+    said = said[~(said.year.astype(str) + " " + said.event).isin(part3().APP)]
+    return shaped(m, "team", ["field"], what="log loss for a failure of the car", counts=dict(failures=int(said.failed.sum())), starts=int(said.starts.sum()), races_without_reasons=unknown)
+
+
+def score_driver_or_car(y):
+    import pandas as pd
+
+    B, measure = round2(y), "gap between two new teammates in percent of a lap"
+    s, z = B.settled("drivercar")["setting"], B.pairs((y,))
+    if z.empty:
+        return nothing("driver-or-car", measure, "pairs of teammates")
+    d = dict(ours=z.real - B.mixed(z, s["qualifying"], s["believed"]), equal=z.real, old_gaps=z.real - z.old, a_tenth_of_the_old_gaps=z.real - 0.1 * z.old)
+    return shaped(pd.DataFrame({k: v.astype(float).abs() for k, v in d.items()}).assign(race=z.a + " " + z.b), "ours", ["equal", "old_gaps", "a_tenth_of_the_old_gaps"], "pairs of teammates", measure)
+
+
+MOVES = "gap to the teammates of a season in percent of a lap"
+
+
+def score_progress(y):
+    """What the page runs is `still`: no driver ever changes. `ours` is the version with levels that move."""
+    import pandas as pd
+
+    from f1ri import form as F
+    from f1ri import season as N
+    D = importlib.import_module("111_round2_drivers")
+    b, pace = json.loads((HERE.parent / "results" / D.CHOICE).read_text(encoding="utf-8"))["progress"], pd.read_parquet(D.KEEP / "form_pace.parquet")
+    pace = pace[pace.year <= y]
+
+    def one(p):
+        s = F.seasons(p)
+        d = D.progress_ahead(s, p, (y,), b["base"], b["drift"], b["noise"])
+        if d.empty:
+            return nothing("progress", MOVES, "pairs of teammates")
+        d["still"] = D.progress_ahead(s, p, (y,), b["base"], 0.0, b["noise"]).order
+        return shaped(D.pairs_once(d, p).rename_axis("race").reset_index(), "order", RULES["progress"]["better"], "pairs of teammates", MOVES)
+
+    r, less = one(pace), one(pace[(pace.year != N.SLOWED[0]) | (pace.event != N.SLOWED[1])])
+    return r | dict(also=dict(also_without_monaco_2025=holds("progress", less)), without_monaco_2025=less)
+
+
+def holds(name, r):
+    return bool(r["better_than"]) and all(r["better_than"][k]["low"] > 0 for k in RULES[name]["better"])
+
+
+def score_following(y):
+    return shaped(part3().following([y]), "air", ["no loss", "pace ahead", "pace ahead in part"], what="seconds a lap")
+
+
+def score_development(y):
+    from f1ri import season as N
+    B, C = round2(y), importlib.import_module("93_season_checks")
+    s, C.YEARS = B.settled("development"), (y,)
+    m, r = B.forecast_check("development", dict(development=s["setting"], nothing_develops=s["nothing_develops"]))
+    m = m.reset_index(names=["year", "event"])
+    trends, by_chance, _ = C.reports(C.seasons(N.race_level(C.table("pace"))), "trend")
+    base, less = RULES["development"]["better"], r["without_monaco_2025"]
+    return shaped(m.assign(race=m.year.astype(str) + " " + m.event), "development", base, what="race pace in percent of a lap", without_monaco_2025=less,
+                  trends=dict(team_seasons=len(trends), found=int(trends.reported.sum()) if len(trends) else 0, by_chance=round(by_chance, 4)),
+                  also=dict(also_without_monaco_2025=all(less[f"better_than_{k}"]["low"] > 0 for k in base), a_trend_by_chance_in_at_most_5_percent=bool(by_chance <= 0.05)))
 
 
 def score_turning(y):
@@ -432,6 +581,7 @@ def score(main, year):
     """All features, a few at a time. Each is saved without being shown; the results are read together at the end."""
     to, env = place(main, year), environment(main, year)
     todo, running, bad = [k for k in RULES if not (to / "score" / f"{k}.json").exists()], {}, []
+    wait_for_battery()
     while todo or running:
         while todo and len(running) < 3:
             k = todo.pop(0)
@@ -459,12 +609,12 @@ def drops(old, new):
 
 def main():
     what = sys.argv[1]
-    if what in ("races", "faults", "noted", "networks"):
-        return dict(races=fetch_races, faults=faults, noted=noted, networks=networks)[what]()
+    if what in ("reasons", "races", "faults", "noted", "networks"):
+        return dict(reasons=reasons, races=fetch_races, faults=faults, noted=noted, networks=networks)[what]()
     if what == "score":
         from f1ri import gitstore as g
         r = SCORES[sys.argv[2]](g.LAST)
-        return (g.DATA / "score" / f"{sys.argv[2]}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        return save(g.DATA / "score" / f"{sys.argv[2]}.json", json.dumps(r, indent=1, ensure_ascii=False) + "\n")
     year = dict(rehearse=2025, run=2026)[what]
     root = Path(json.loads((HERE.parent / "configs" / "data.json").read_text(encoding="utf-8"))["data_dir"]).expanduser()
     out, old = HERE.parent / "results" / f"locked_{year}{'' if year > 2025 else '_rehearsal'}.json", HERE.parent / "results" / "locked_2025_rehearsal.json"
@@ -483,7 +633,7 @@ def main():
                 left_out={f.stem: f.read_text(encoding="utf-8").splitlines() for f in sorted((place(root, year) / "done").glob("*.left_out")) if f.stat().st_size}, features=result)
     if year > 2025:
         data["against_2025"] = drops(json.loads(old.read_text(encoding="utf-8"))["features"], result)
-    out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    save(out, json.dumps(data, indent=1, ensure_ascii=False) + "\n")
     for k, r in result.items():
         print(k, r["verdict"], r["cases"], r["ours"], r["baselines"], flush=True)
 

@@ -1,0 +1,127 @@
+{
+ "what": "A made-up season based on 2025. No figure of it says anything about Formula 1 or about how good a feature is",
+ "races": 23,
+ "most_cars": 22,
+ "races_with_22_cars": 22,
+ "most_teams": 11,
+ "names_that_do_not_meet": {
+  "documents": [
+   "emilia-romagna-grand-prix"
+  ],
+  "classifications": [
+   "emilia-romagna-grand-prix"
+  ],
+  "results": [],
+  "f1db": [],
+  "points": []
+ },
+ "known_as": {
+  "spanish-grand-prix": "spanish-grand-prix on a new circuit",
+  "barcelona-catalunya-grand-prix": "spanish-grand-prix",
+  "monaco-grand-prix": "monaco-grand-prix"
+ },
+ "new_circuit_gets_no_old_figures": {
+  "tyres": true,
+  "passing": true,
+  "speeds": true
+ },
+ "old_circuit_keeps_its_figures": {
+  "tyres": true,
+  "passing": true
+ },
+ "reasons": {
+  "cars": 501,
+  "not_found": 0,
+  "new_team_starts": 45
+ },
+ "new_team": {
+  "races_with_a_pace": 21,
+  "qualifyings": 21
+ },
+ "renamed_team_keeps_its_past": true,
+ "new_pairs": [
+  "ALB SAI",
+  "BOT PER",
+  "COL GAS",
+  "HAM LEC",
+  "TSU VER"
+ ],
+ "races_that_could_not_be_read": {},
+ "scored": {
+  "stewards": {
+   "cases": 21,
+   "has_a_figure": true
+  },
+  "slow": {
+   "cases": 2,
+   "has_a_figure": true
+  },
+  "fingerprint": {
+   "cases": 21,
+   "has_a_figure": true
+  },
+  "tyres": {
+   "cases": 17,
+   "has_a_figure": true
+  },
+  "fit": {
+   "cases": 16,
+   "has_a_figure": true
+  },
+  "pits": {
+   "cases": 19,
+   "has_a_figure": true
+  },
+  "reliability": {
+   "cases": 21,
+   "has_a_figure": true,
+   "counts": {
+    "failures": 12
+   }
+  },
+  "driver-or-car": {
+   "cases": 5,
+   "has_a_figure": true
+  },
+  "forecast": {
+   "cases": 18,
+   "has_a_figure": true
+  },
+  "what-if": {
+   "cases": 18,
+   "has_a_figure": true
+  },
+  "mistakes": {
+   "cases": 18,
+   "has_a_figure": true
+  },
+  "similar": {
+   "cases": 21,
+   "has_a_figure": true
+  },
+  "progress": {
+   "cases": 10,
+   "has_a_figure": true
+  },
+  "following": {
+   "cases": 19,
+   "has_a_figure": true
+  },
+  "development": {
+   "cases": 16,
+   "has_a_figure": true
+  },
+  "turning": {
+   "cases": 21,
+   "has_a_figure": true
+  },
+  "overtake": {
+   "cases": 21,
+   "has_a_figure": true
+  },
+  "telemetry": {
+   "cases": 22,
+   "has_a_figure": true
+  }
+ }
+}

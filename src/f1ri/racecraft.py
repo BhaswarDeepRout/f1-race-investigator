@@ -14,7 +14,7 @@ def grid(text: str, cars) -> dict[int, int]:
     out: dict[int, int] = {}
     for a, b in re.findall(r"(?<![\d.:])(\d{1,2})\s+(\d{1,2})\s+(?=[A-ZÀ-Ý][\w'’.-]*\s)", re.sub(r"[#*|_]", " ", text)):
         place, car = int(a), int(b)
-        if 1 <= place <= 20 and car in cars and place not in out and car not in out.values():
+        if 1 <= place <= max(20, len(cars)) and car in cars and place not in out and car not in out.values():
             out[place] = car
     return out
 

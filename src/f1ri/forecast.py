@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 
 from . import pace as P
+from .places import known_as
 
 FIRST = 4  # clean laps of a stint before there is a forecast
 FAR = 10  # laps ahead
@@ -26,7 +27,7 @@ def history(fits: dict) -> pd.DataFrame:
 def known_before(past: pd.DataFrame, year: int, event: str) -> tuple[float, float]:
     """Usual wear and fuel effect at this circuit from earlier seasons only, pulled halfway to the usual race."""
     old = past[past.year < year]
-    here = old[old.event == event]
+    here = old[old.event == known_as(year, event)]
     usual = old[["wear", "fuel"]].median()
     if here.empty:
         return float(usual.wear), float(usual.fuel)

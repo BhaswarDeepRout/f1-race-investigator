@@ -50,8 +50,48 @@ def test_the_verdict_comes_from_the_rules(name):
 
 
 def test_every_feature_of_the_plan_is_scored():
-    assert sorted(r["n"] for r in L.RULES.values() if r["n"]) == [1, 3, 4, 7, 11, 17, 18, 21, 25, 30, 32]
+    assert sorted(r["n"] for r in L.RULES.values() if r["n"]) == [1, 3, 4, 7, 11, 13, 14, 15, 17, 18, 21, 25, 26, 27, 29, 30, 32]
     assert set(L.SCORES) == set(L.RULES) and all(callable(f) for f in L.SCORES.values())
+
+
+def test_reliability_needs_ten_failures_too():
+    r = score("reliability") | dict(counts=dict(failures=9))
+    assert L.verdict("reliability", r) == "too few cases to tell"
+    assert L.verdict("reliability", r | dict(counts=dict(failures=10))) == "passed"
+
+
+def test_no_case_at_all_is_too_few():
+    assert L.verdict("driver-or-car", L.nothing("driver-or-car", "", "")) == "too few cases to tell"
+
+
+def test_a_trend_found_by_chance_fails_the_development_race():
+    assert L.verdict("development", score("development", a_trend_by_chance_in_at_most_5_percent=False)) == "failed"
+
+
+def test_a_file_is_complete_or_not_there(tmp_path, monkeypatch):
+    """The power fails while a result is written: the old file stays, and the next start does not take a half one for a finished one."""
+    f = tmp_path / "score.json"
+    monkeypatch.setattr(L, "settle", lambda _: (_ for _ in ()).throw(OSError("no power")))
+    with pytest.raises(OSError):
+        L.save(f, "{}")
+    assert not f.exists()
+    monkeypatch.undo()
+    L.save(f, "{}")
+    assert f.read_text(encoding="utf-8") == "{}"
+
+
+def test_unreadable_files_of_a_stopped_step_are_made_again(tmp_path):
+    import numpy as np
+    for n in ("good", "blank", "old"):
+        np.savez_compressed(tmp_path / f"{n}.npz", a=np.arange(1000))
+    size = (tmp_path / "blank.npz").stat().st_size
+    for n in ("blank", "old"):  # the right size and nothing in it, as after a power cut
+        (tmp_path / f"{n}.npz").write_bytes(bytes(size))
+    os.utime(tmp_path / "old.npz", (1, 1))
+    (tmp_path / "half.json").write_text('{"a": 1')
+    (tmp_path / "whole.json").write_text('{"a": 1}')
+    assert sorted(L.mend(tmp_path, (tmp_path / "good.npz").stat().st_mtime)) == ["blank.npz", "half.json"]
+    assert {f.name for f in tmp_path.iterdir()} == {"good.npz", "old.npz", "whole.json"}  # files from before the step are not its business
 
 
 def test_a_drop_is_worse_in_either_direction():

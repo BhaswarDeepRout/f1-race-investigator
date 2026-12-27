@@ -6,9 +6,10 @@ from functools import lru_cache
 import pandas as pd
 
 from . import gitstore as g
+from . import places as W
 
 PATH = g.DATA / "f1db" / "src" / "data" / "seasons"
-YEARS = range(2018, 2026)
+YEARS = range(2018, g.LAST + 1)
 PLACES = {"great-britain": "british", "austria": "austrian", "spain": "spanish", "hungary": "hungarian", "belgium": "belgian", "netherlands": "dutch", "italy": "italian", "china": "chinese",
           "japan": "japanese", "canada": "canadian", "australia": "australian", "russia": "russian", "turkey": "turkish", "france": "french", "germany": "german", "portugal": "portuguese",
           "mexico": "mexican", "brazil": "brazilian", "saudi-arabia": "saudi-arabian", "styria": "styrian", "tuscany": "tuscan"}
@@ -45,9 +46,11 @@ def season(year: int) -> list[dict]:
     assert year in YEARS, "2026 is locked"
     out = []
     for d in sorted((PATH / str(year) / "races").iterdir()):
-        r = read(d / "race.yml")[0]
-        out.append(dict(year=year, event=event(year, d.name[3:]), round=int(r["round"]), date=r["date"], laps=int(r["laps"]), planned=int(r.get("scheduledLaps") or r["laps"]),
-                        race=read(d / "race-results.yml"), sprint=read(d / "sprint-race-results.yml"), fastest=read(d / "fastest-laps.yml")))
+        r, race = read(d / "race.yml")[0], read(d / "race-results.yml")
+        if not race:  # a race that was not held, or that F1DB does not have yet
+            continue
+        out.append(dict(year=year, event=W.named(year, r["date"], event(year, d.name[3:])), round=int(r["round"]), date=r["date"], laps=int(r["laps"]),
+                        planned=int(r.get("scheduledLaps") or r["laps"]), race=race, sprint=read(d / "sprint-race-results.yml"), fastest=read(d / "fastest-laps.yml")))
     return out
 
 
@@ -60,7 +63,7 @@ def codes() -> dict[tuple[int, str], str]:
     for y in YEARS:
         for r in season(y):
             for c in r["race"]:
-                code = feed.get((y, r["event"], c["driverNumber"]))
+                code = feed.get((y, r["event"], c.get("driverNumber")))
                 if code:
                     assert out.setdefault((y, c["driverId"]), code) == code, (y, c)
     return out

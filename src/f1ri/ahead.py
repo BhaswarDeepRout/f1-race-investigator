@@ -8,6 +8,7 @@ import itertools
 import numpy as np
 import pandas as pd
 
+from .places import known_as
 from .reliability import SAME
 from .season import LEARN, Circuits, effect, recent
 
@@ -33,7 +34,7 @@ def moving(v: np.ndarray, u: np.ndarray, half: float, quali: float = 0) -> float
 def of_race(level: pd.DataFrame, quali: pd.DataFrame, circuits: Circuits, old: pd.DataFrame, year: int, event: str, date: str, settings: list[dict]) -> pd.DataFrame:
     """One row a team and setting. `old` comes from `seen_there` and is read for earlier seasons only."""
     d, q, there, out = level[(level.year == year) & (level.date < date)], quali[(quali.year == year) & (quali.date < date)], circuits.before(date, event), []
-    past = old[(old.event == event) & (old.year < year)].groupby("line").away.agg(["sum", "size"])
+    past = old[(old.event == known_as(year, event)) & (old.year < year)].groupby("line").away.agg(["sum", "size"])
     for team, m in d.groupby("team"):
         x = [circuits.of(year, e) for e in m.event]
         keep = [i for i, k in enumerate(x) if k is not None]

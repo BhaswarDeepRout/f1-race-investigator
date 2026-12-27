@@ -6,6 +6,7 @@ from scipy.optimize import minimize, minimize_scalar
 from sklearn.linear_model import LogisticRegression
 
 from .passing import on_lap, passed, raced
+from .places import known_as
 from .racecraft import rate
 
 BINS = (0.0, 0.3, 0.5, 0.7, 0.85, 1.0)  # seconds behind when the lap began
@@ -33,7 +34,7 @@ def usual_rate(old: pd.DataFrame, now: pd.DataFrame) -> np.ndarray:
     expected = pd.Series(by_gap[a]).groupby(old.event.to_numpy()).sum()
     seen = old.groupby("event").passed.sum()
     more = ((seen + SHARED * old.passed.mean()) / (expected + SHARED * old.passed.mean())).to_dict()  # a circuit's own factor, 1 when unknown
-    return np.clip(by_gap[b] * now.event.map(more).fillna(1.0).to_numpy(float), 1e-3, 0.97)
+    return np.clip(by_gap[b] * pd.Series([known_as(*k) for k in zip(now.year, now.event)]).map(more).fillna(1.0).to_numpy(float), 1e-3, 0.97)
 
 
 def pass_inputs(d: pd.DataFrame, usual: np.ndarray) -> np.ndarray:

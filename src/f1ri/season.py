@@ -10,6 +10,8 @@ Where the numbers come from:
 import numpy as np
 import pandas as pd
 
+from .places import known_as
+
 TRAITS = ("full", "slow", "fast")  # shares of the lap time at full throttle, in slow and in fast corners
 LEARN = 3  # races of a season before anything is said about the next one
 LEAST = 4  # races on each side of a change in pace
@@ -96,7 +98,7 @@ class Circuits:
 
     def before(self, date: str, event: str) -> np.ndarray | None:
         """From the latest race there before this date. None for a circuit that is new."""
-        q = self.rows[(self.rows.event == event) & (self.rows.date < date)]
+        q = self.rows[(self.rows.event == known_as(int(date[:4]), event)) & (self.rows.date < date)]
         return q[list(TRAITS)].iloc[-1].to_numpy(float) if len(q) else None
 
 

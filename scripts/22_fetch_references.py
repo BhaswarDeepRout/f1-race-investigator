@@ -47,11 +47,13 @@ if __name__ == "__main__":
     tree = g.tree("DDocs")
     want = {p: b for p, b in tree.items() if p.startswith("classification/20") and p.endswith("/classifications.json") and p.count("/") == 3 and int(p[15:19]) <= g.LAST}
     g.fetch("DDocs", list(want.values()))
-    fia = {}
+    fia, meant = {}, g.DATA / "tables" / "race_names.json"
+    meant = json.loads(meant.read_text(encoding="utf-8")) if meant.exists() else {}  # the last season's races that the documents spell in another way
     for p, body in g.read_many("DDocs", want):
         _, y, _, _ = p.split("/")
         d = json.loads(body)
-        fia[f"{y}/{t.event_key(int(y), d['slug'])}"] = {pg["key"]: {tb["name"]: tb["rows"] for tb in pg["tables"]} for pg in d["pages"]}
+        name = meant.get(d["slug"]) if int(y) == g.LAST else None
+        fia[f"{y}/{name or t.event_key(int(y), d['slug'])}"] = {pg["key"]: {tb["name"]: tb["rows"] for tb in pg["tables"]} for pg in d["pages"]}
     (REF / "fia.json").write_text(json.dumps(fia), encoding="utf-8")
     print("FIA tables for", len(fia), "events")
     if "fia" in sys.argv:

@@ -222,11 +222,16 @@ HOLDS, BACK = (10, 30, 100, 300, 1000, 1e6), (0, 1, 2)
 
 def failures():
     """Every car that started, with how its race ended by F1DB's reason."""
-    cars, why = read("season_cars"), {}
+    cars, why, numbers = read("season_cars"), {}, {}
     for y in range(2018, LAST + 1):
         for r in F.season(y):
             for c in r["race"]:
-                why[y, r["event"], F.codes().get((y, c["driverId"]))] = c.get("reasonRetired") or ""
+                why[y, r["event"], F.codes().get((y, c["driverId"]))] = numbers[y, r["event"], c.get("driverNumber")] = c.get("reasonRetired") or ""
+    if not {*zip(cars.year, cars.event, cars.drv)} <= {*why}:  # a driver whose letters differ between the sources is found by the car's number
+        for y in cars.year.unique():
+            for e, r in json.loads((g.DATA / "reference" / f"results-{y}.json").read_text(encoding="utf-8")).items():
+                why |= {(y, e, c["code"]): numbers[y, e, c["number"]] for c in r["cars"] if (y, e, c["code"]) not in why and (y, e, c["number"]) in numbers}
+    cars["found"] = [k in why for k in zip(cars.year, cars.event, cars.drv)]
     cars["why"] = [why.get(k, "") for k in zip(cars.year, cars.event, cars.drv)]
     cars["reason"] = [e if e in ("did not start", "disqualified", "finished") else Y.named(w) for e, w in zip(cars.end, cars.why)]
     return cars, cars[cars.end != "did not start"].assign(line=lambda d: d.team.map(lambda x: Y.SAME.get(x, x)), stop=lambda d: d.reason == "mechanical")
@@ -301,8 +306,8 @@ def pairs(years, less=()):
     race, quali = (d[~d.race.isin(less)].reset_index(drop=True) for d in (race, quali))
     app = tuple(f"{y} {e}" for y, e in APP.values())
     z = D.new_pairs(race, years, app)
-    z = z[z.ok].reset_index(drop=True)
-    G = D.gaps(race)
+    z = z[z.ok.astype(bool)].reset_index(drop=True)
+    z["quali"], G = np.nan, D.gaps(race)
     for i, r in z.iterrows():
         f = D.parts(quali[quali.date < G[(G.a == r.a) & (G.b == r.b)].date.min()])["driver"]
         z.loc[i, "quali"] = f.get(r.a, 0) - f.get(r.b, 0)

@@ -59,6 +59,7 @@ def ensure_repo(repo: str) -> None:
         ["git", "-C", str(path), "rev-parse", "-q", "--verify", "HEAD"], capture_output=True, text=True
     ).stdout.strip()
     if have != sha:
+        (path / ".git" / "shallow.lock").unlink(missing_ok=True)  # left behind when the power failed
         git(repo, "fetch", "-q", "--depth", "1", "--filter=blob:none", "--no-tags", "origin", sha)
         git(repo, "update-ref", "--no-deref", "HEAD", sha)
 
@@ -66,6 +67,8 @@ def ensure_repo(repo: str) -> None:
 def scratch(repo: str, name: str) -> str:
     """An empty store beside the others for the raw files of one race, so that they can be deleted again without touching anything else."""
     path = repo_dir(f"tmp-{name}")
+    if path.exists():  # left behind when the power failed
+        drop_scratch(path.name)
     path.mkdir(parents=True)
     git(path.name, "init", "-q")
     git(path.name, "remote", "add", "origin", f"https://github.com/TracingInsights/{repo}.git")
