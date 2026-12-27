@@ -1086,3 +1086,44 @@ The strategist game (31) uses the simulation of 18. It is scored in the same run
 **If a file is missing or a step fails.** A failed step is tried once more. A race whose telemetry still cannot be read is left out and named. A mistake in the code that only shows on 2026 (a column with another name, for example) may be repaired. The repair is described here, and no rule, setting or model may change with it.
 
 **The rehearsal.** The whole script runs on 2025 as if it were locked, in its own folder, with every table built again from the raw files. If the numbers are not the published ones for 2025, the script is wrong, not the numbers. The telemetry of two races is fetched again to test that part; the rest is taken as it is saved, since fetching everything again would be about 0.4 GB for nothing.
+
+### 2026-12-28: the rehearsal on 2025, and the freeze
+
+**The rehearsal gives the published numbers.** Every table was built again from the raw files in a folder of its own: 29 tables, 99 telemetry pairs and the two races that were fetched again are the same as the app's, and the six fingerprint models were trained again. All eleven scores that can be compared are the same to the last digit (`results/locked_rehearsal_check.json`). For 2025 alone, by the rules above, without Abu Dhabi and Monaco:
+
+| Feature | Measured in | Cases | Its score | Compared with | By the rules for 2026 |
+|---|---|---|---|---|---|
+| 1 Steward decisions | AUC, higher is better | 22 weekends | 0.7303 | usual 0.7124 | failed |
+| 3 Why is this car slow? | share of artificial faults named rightly, higher is better | 3 races | 0.7808 | rule 0.6597 | holds, on artificial faults only |
+| 4 Driver fingerprint | share of corners wrong, lower is better | 22 weekends | 0.4989 | lightgbm 0.729, team_then_coin 0.6509 | passed |
+| 7 Tyre wear | seconds over 10 laps, how far off, lower is better | 18 races | 0.1546 | same_line 0.1501, shared_line 0.1594 | failed |
+| 11 Track fit | race pace, percent of a lap off, lower is better | 17 races | 0.2689 | without_circuit 0.2671, average 0.2774, last 0.386 | failed |
+| 17 Wear forecast | seconds a lap off, lower is better | 19 races | 0.4061 | same 0.4458, line 0.8022, trees 0.4107 | failed |
+| 18 What if | places off, lower is better | 19 races | 0.9434 | nothing 2.3483, without_tyres 1.1088 | passed |
+| 21 Mistake finder | laps noted by race control that the finder picks | 0 noted laps | – | – | too few cases to tell |
+| 25 Similar laps | seconds apart, by sectors, lower is better | 22 races | 0.1519 | same_lap_time 0.185, random 0.2335 | passed |
+| 30 Turning point | log loss, lower is better | 22 races | 0.6272 | place_only 0.746, new 0.6107 | passed |
+| 32 Overtake chance | log loss, lower is better | 22 races | 0.2342 | usual 0.2977, only pace 0.2903, only gap 0.293, only tyres 0.3031, only queue 0.3333 | passed |
+| Milestone 2, second look | AUC, higher is better | 23 weekends | 0.6048 | text only 0.516 | passed |
+
+These are not new results. 2025 was seen before, and one season says less than two: the telemetry models of Milestone 2 clear their bar on 2025 alone (range 0.002 to 0.198) and did not on 2024 and 2025 together. The Milestone 2 result stays "fail". The turning point also passes on 2025 alone and not on both seasons. So one season can pass by luck, which is why a feature that failed on 2024 and 2025 does not get "passed" from 2026 alone.
+
+**Found by the rehearsal and put right before the freeze.** No rule, setting or model changed.
+
+- A season with nothing left to fetch made git stop. It is skipped now.
+- Race control sent no message about a mistake in 2025, so that part was tried on 2023 instead. It works (10 noted laps).
+- 2026 has a new team and a renamed one. That Audi takes over Sauber was announced years ago, so "Audi" now counts as Sauber when a team's past is looked up. A team without a past counts as average. Tried on 2025 with Sauber called Audi and Haas made into an unknown team with two unknown drivers: all steps run.
+- The disk guard stopped a step once, when another program had filled the drive for a moment. The test needs about 13.5 GB free on C: before it starts.
+
+**What the test will download**, judged from the same steps for 2025, without opening or listing 2026: about 0.55 GB if the season is as long as 2025. Two-car telemetry 0.14 GB, six laps a driver and race 0.20 GB (only the points are kept), three full races 0.20 GB, timing, messages and documents under 0.01 GB. It then needs about 1.2 GB on the drive for all together. The rehearsal took 52 minutes, 25 of them to train the fingerprint; the download comes on top.
+
+**Frozen.** `configs/frozen.json` has a checksum (SHA-256) for each of 109 files of code, settings and choices and 658 files of earlier seasons and models. The data and models stay outside the repo. `run` compares them all and stops if one differs, and `tests/test_locked.py` compares the ones in the repo.
+
+| What | SHA-256 |
+|---|---|
+| Test script, `scripts/140_locked_test.py` | `42f4525b645211dc055f7d0e1b7748acbbd055f1afe5d84c2762b793eeb82628` |
+| Code, settings and choices, all together | `7d92d9b2de250809a990501dbc0dd54775a24ac6b74d58e0e99e3fc8f4c99fe0` |
+| Data and models of earlier seasons, all together | `d8b0cf6aad54b1309caa5f62b98fe63e293830f98d1c19f91e3da9bc58d7b734` |
+| The list itself, `configs/frozen.json` | `6c3d40bc077450973febe049be82560e7eaaaf627e88e11cabf5e9c84543d123` |
+
+2026 opens only when `configs/locked_test_opened.json` exists. It is written after the owner has said yes, and not before.

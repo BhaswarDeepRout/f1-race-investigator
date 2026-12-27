@@ -9,7 +9,7 @@ SUCH, CLEAR_LAPS = 5, 5  # laps close behind, and on a clear road, that a car ne
 RACES = 5  # before a team gets a figure for a season
 HOLD = 10  # races: how strongly a team's own figure is pulled towards the field's; the same as in "pressure and rain"
 # One team under another name.
-SAME = {"AlphaTauri": "RB", "Racing Bulls": "RB", "Alfa Romeo": "Sauber", "Alfa Romeo Racing": "Sauber", "Kick Sauber": "Sauber", "Racing Point": "Aston Martin",
+SAME = {"AlphaTauri": "RB", "Racing Bulls": "RB", "Alfa Romeo": "Sauber", "Alfa Romeo Racing": "Sauber", "Kick Sauber": "Sauber", "Audi": "Sauber", "Racing Point": "Aston Martin",
         "Renault": "Alpine"}
 
 

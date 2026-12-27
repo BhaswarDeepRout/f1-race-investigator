@@ -15,7 +15,7 @@ OTHER = {"illness", "out of fuel", "puncture"}  # named, but neither a part of t
 ENDS = ("finished", "mechanical", "crash", "other", "unknown", "disqualified", "did not start")
 
 # One team under another name in the season before.
-SAME = {"AlphaTauri": "RB", "Racing Bulls": "RB", "Toro Rosso": "RB", "Alfa Romeo": "Sauber", "Alfa Romeo Racing": "Sauber", "Kick Sauber": "Sauber", "Racing Point": "Aston Martin",
+SAME = {"AlphaTauri": "RB", "Racing Bulls": "RB", "Toro Rosso": "RB", "Alfa Romeo": "Sauber", "Alfa Romeo Racing": "Sauber", "Kick Sauber": "Sauber", "Audi": "Sauber", "Racing Point": "Aston Martin",
         "Force India": "Aston Martin", "Renault": "Alpine"}
 HOLD = 100  # starts: how strongly a team's share is pulled towards the field's. Chosen on 2019 to 2023
 PAIR = 0.07  # how alike the two cars of a team end the same race, measured on 2019 to 2023
