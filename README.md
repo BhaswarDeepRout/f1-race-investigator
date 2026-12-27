@@ -8,7 +8,9 @@
 An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one
 milestone at a time. Small models only, all of them running in the visitor's browser.
 
-**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. A small network can name the driver from one corner, but mostly in a car it has seen them drive. All 35 features have a first version. The table below says how each one did in its check: eleven failed it, four have too few cases to tell, and one could only be tried on artificial faults. The website is not published yet.
+**Open the app: https://bhaswardeeprout.github.io/f1-race-investigator/**
+
+**Status:** the incident table is built, and the first question is answered for now: we could not show that telemetry helps. A small network can name the driver from one corner, but mostly in a car it has seen them drive. All 35 features have a first version. The table below says how each one did in its check: ten failed it, four have too few cases to tell, one could only be tried on artificial faults, and one is rarely wrong but refuses most questions.
 
 Unofficial and non-commercial. Not connected to Formula 1, the FIA or any team.
 
