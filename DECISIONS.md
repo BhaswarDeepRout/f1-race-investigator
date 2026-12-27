@@ -680,3 +680,49 @@ The owner of the project asked for these after reading the results above, so all
   - Development race: Kick Sauber's trend still stands out (−0.50%), and no other appears.
   - Track fit: the forecast still beats the last race (gain 0.075, 0.048 to 0.103) and still does not beat the season so far (0.004, −0.002 to 0.010).
   - Driver progress: no season changes sides, and the largest move is 0.03% of a lap.
+
+### 2026-12-27, Milestone 5, batch 7: fixed before the checks
+
+Seasons 2018 to 2023 were used to build and choose. **Unseen: the races of 2024 and 2025 without the app's three**, which are reported alone. Ranges come from drawing whole races again. No 2026 data is read.
+
+| Feature | What the page uses | What it is checked against | Why the two are independent |
+| --- | --- | --- | --- |
+| Season what-if | places, laps and fastest laps from F1DB, and the points rules written by us. The points in F1DB are never read | the FIA's own championship points documents after the last race of each season | another source; the documents hold totals, not our rules |
+| Driver or car | true race pace from the timing feed, in dry races before the one that is shown | the pace gap between two drivers after they became teammates | other races, later in time |
+| Rain switch point | lap times from the timing feed on a clear road without flags | pairs of cars on different tyres on the same lap, both left out of the calculation | other cars |
+| Ask about a race | the saved results of the page it links to | 60 questions with answers, written before the matching | the questions were not used to build it. But the same assistant wrote both |
+| Race report | places, starting places and reasons from F1DB; stops, leaders and flags from the timing feed; the saved results of the app's pages | published results of Jolpica; the FIA's lists of pit stops; positions on every lap from Jolpica | other sources |
+
+**A new source.** Jolpica may only be used for checks, and the FIA's own result tables in our copy lack about a dozen races. So finishing places come from [F1DB](https://github.com/f1db/f1db) (CC BY 4.0, one pinned version, only 2018 to 2025). The FIA's points documents of 2018, 2019, 2024 and 2025 are pictures or have broken text in our copy. The AI assistant read their totals by eye before any points were worked out. For 2018 Jolpica lists Force India with 111 points; the FIA's document has 52, because the old team lost everything and a new one began in Belgium. The FIA's document counts.
+
+**Season what-if.** Question: who would have won under other points rules?
+
+- **Rules:** 25, 18, 15, 12, 10, 8, 6, 4, 2, 1 for the first ten. One point for the fastest lap from 2019 to 2024, only for a driver in the first ten, and from 2022 only if half the distance was driven. Sprints: 3, 2, 1 in 2021 and 8 to 1 from 2022. Short races: up to 2021, half points for less than 75% of the distance; from 2022, a smaller table by the distance driven, in 2022 only if the race was not restarted. A disqualified or retired car gets none, but a car that is classified without reaching the flag keeps its place. Teams: both cars together. Force India's points before Belgium 2018 count for its drivers and not for the team. Racing Point lost 15 points in 2020, its drivers none. Ties: more wins, then more second places, and so on, in Grands Prix only.
+- **Choices for the visitor:** the points table (of the year, 1991 to 2002, 2003 to 2009, 2010 on, or most wins first), sprints on or off, fastest lap point on or off. The page says that teams would have raced differently.
+- **Check:** with the real rules, every place and every total of both championships of all eight seasons must equal the FIA's documents. **One wrong point is a fail.** Baseline: 25 to 1 for every race and nothing else. Beside it: the standings after every single race against F1DB's, which is not an outside source here.
+
+**Driver or car.** Question: how much of a car's pace is the driver, and how much is the car?
+
+- **Model:** race pace against the middle car, in percent of the lap time, is the sum of a driver's part, a car's part for that season, how this driver suits this car, the team's day and the rest. Each part is pulled towards zero by as much as such parts usually vary. These sizes are the most likely ones for 2018 to 2023: driver 0.24%, car 0.71%, driver in this car 0.12%, team's day 0.30%, rest 0.30%. **Only teammates and drivers who changed teams separate the first two**, and the page counts them. Only dry races.
+- **Range:** the wider one of two: drawing whole races again, and the model's own. **"Cannot be separated"** if one side of the range is wider than drivers usually differ (0.24%). **The fingerprint is not used.** The page for a race uses only races before it, exactly as in the check.
+- **Check:** for two drivers who become teammates and both raced at least 5 dry races before, the difference of their parts, learned from all races before their first one together, must predict their average gap in that season better than "teammates are equal", with a range above zero. Second baseline: the difference between their last gaps to their old teammates. **With fewer than 10 new pairs in unseen races the state is "too few cases to tell".**
+- **On 2019 to 2023:** 19 pairs. The model misses by 0.25%, "teammates are equal" also by 0.25%, the old gaps by 0.56%. So no gain is expected. Monaco 2025 is left out in a second run. The result is compared with [van Kesteren and Bergkamp (2023)](https://arxiv.org/abs/2203.08489), who give about 88% of the variance in results to the car from 2014 to 2021.
+
+**Rain switch point.** Two questions that are kept apart: from which lap was the other tyre quicker, seen afterwards? And from which lap did the laps driven so far show it?
+
+- **Rule:** look 8 laps before and after the lap by which most cars had changed. Use only laps without a flag, a stop or a car less than two seconds ahead. Every lap has its own level, so rain is the same for all, and every driver has a level that is the same on both tyres. The difference between the tyres may move from lap to lap. The switch point is the lap from which the new tyre stays quicker while both are on track.
+- **Limits:** at least 5 laps and 3 cars on each kind of tyre, both kinds on at least 2 laps, and a range of at most 6 laps. Otherwise there is **no switch point**. "It was known" from the first lap after which the laps so far make it 80% sure.
+- **Check:** leave out two cars that were on different tyres on the same lap, and say which tyre was quicker. Right means that the car on it was faster after taking out how each driver compares with cars on the same tyre in the rest of the race. **Baseline:** the tyre that most cars were on. The average over races must be higher, with a range above zero. Fewer than 10 changes of tyres is too few to tell. Also reported: the same without taking the driver out.
+- **On 2018 to 2023:** 9 changes in 6 races can be measured. Right in 72% of 364 pairs, against 53% for the baseline; averaged over races 70% against 58%.
+
+**Ask about a race.** Question: what do the pages say about this?
+
+- **It answers** 25 kinds of questions: winner, podium, place, grid, retired, fastest lap, laps, stops, pit crew, pace, teammates, safety car luck, flags, overtakes, turning point, track limits, change in pace, mistakes, perfect lap, car strengths, weather, standings, rain switch point, reliability, driver or car. It finds the kind, the race and the driver or team by words, allowing small spelling mistakes. Anything else gets "I cannot answer that", with a reason. Every answer is read from the results of the page it links to, with that page's state.
+- **Check:** the 60 questions in `configs/questions.json`, 45 with an answer and 15 without. They were committed before the matching existed. **The AI assistant wrote both the questions and the matching**, so real visitors will ask things that neither thought of. The matching is built with other example sentences and scored once; that first score is kept. Right: the right kind, race and driver, and an answer that holds the right names and numbers. **Wrong answers are counted apart from "I cannot answer that"**, because they are worse.
+- **Baseline:** the page whose name and question share the most words with the question. It passes if it has more right answers than the baseline and at most 3 wrong ones.
+
+**Race report.** Question: what happened in this race?
+
+- **Fixed sentence patterns**, written with the races of 2018 to 2023, filled only with saved results. Every number, name and lap carries the place in a saved file it was read from.
+- **Check:** in the reports of all races from 2018 to 2025, a test reads every value again from its file. It must fail if one is changed, and no number or name may stand in a sentence without a source. Then the facts are compared with sources that the report does not use: places and starting places with Jolpica, stops with the FIA's lists, the leader of every lap with Jolpica. **All winners and podiums must be right.** Baseline: the order in which the cars crossed the line, which misses penalties and disqualifications.
+- **It may not contradict another page.** A test compares its facts with the files of the other pages. A feature that failed its check is only mentioned together with that.

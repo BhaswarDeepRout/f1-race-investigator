@@ -12,9 +12,10 @@ No raw data, FIA document or document text is stored in this repository. The scr
 | TracingInsights/2025 and 2026 | Same | Apache-2.0 |
 | [TracingInsights/DDocs](https://github.com/TracingInsights/DDocs) | FIA decision documents as text: **labels only, read locally, not republished** | None found |
 | [Jolpica](https://github.com/jolpica/jolpica-f1) | Published lap times, positions on every lap and results: **checks only, kept outside this repository** | CC BY-NC-SA 4.0 |
+| [F1DB](https://github.com/f1db/f1db) | Finishing places, starting places, laps, fastest laps and reasons for stopping, 2018 to 2025: the season what-if and the race report | CC BY 4.0 |
 | [fia.com documents](https://www.fia.com/documents) | The original of each decision. Linked, never hosted | Site terms: personal, non-commercial use with credit |
 
-Thanks to TracingInsights for collecting and sharing this data.
+Thanks to TracingInsights and F1DB for collecting and sharing this data.
 
 ## Pinned commits
 
