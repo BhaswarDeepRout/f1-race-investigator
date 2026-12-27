@@ -16,7 +16,7 @@ it("reads hard braking exactly, in the format the build script writes", () => {
 });
 
 describe.skipIf(!existsSync(SOURCE)).each(["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"])("saved laps of %s, unpacked by the website", (id) => {
-  const saved = json<Traces>(`public/data/races/${id}-traces.json`), source = json<Source>(join(SOURCE, `${id}.json`));
+  const saved = json<Traces>(`public/data/races/${id}-traces.json`), source: Source = existsSync(SOURCE) ? json<Source>(join(SOURCE, `${id}.json`)) : {}; // this line also runs when the tests are skipped
   const laps = Object.entries(saved.laps).flatMap(([code, list]) => list.map((t) => ({ name: `${code} ${t.lap}`, speed: speedOf(t) })));
 
   it("hold every lap that the source has", () => expect(laps.map((l) => l.name).sort()).toEqual(Object.keys(source).sort()));
