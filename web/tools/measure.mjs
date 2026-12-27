@@ -130,7 +130,9 @@ async function through(page, id) {
       box.dispatchEvent(new Event("input", { bubbles: true }));
       await wait();
       box.form.requestSubmit();
-      await new Promise((r) => setTimeout(r, 150));
+      // An answer may need the file of another race first.
+      for (let i = 0; i < 200 && !document.querySelector(".feature").innerText.includes(q); i++) await wait();
+      await wait();
       look();
       if (!document.querySelector(".feature").innerText.includes(q)) out.push("undefined: no answer to " + q);
     }
