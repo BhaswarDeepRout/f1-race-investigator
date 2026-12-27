@@ -11,7 +11,7 @@ PATH = g.DATA / "f1db" / "src" / "data" / "seasons"
 YEARS = range(2018, 2026)
 PLACES = {"great-britain": "british", "austria": "austrian", "spain": "spanish", "hungary": "hungarian", "belgium": "belgian", "netherlands": "dutch", "italy": "italian", "china": "chinese",
           "japan": "japanese", "canada": "canadian", "australia": "australian", "russia": "russian", "turkey": "turkish", "france": "french", "germany": "german", "portugal": "portuguese",
-          "mexico": "mexican", "brazil": "brazilian", "saudi-arabia": "saudi-arabian"}
+          "mexico": "mexican", "brazil": "brazilian", "saudi-arabia": "saudi-arabian", "styria": "styrian", "tuscany": "tuscan"}
 NEWER = {"mexico": "mexico-city", "sao-paulo": "sao-paulo", "brazil": "sao-paulo"}  # the names of these races changed in 2021
 NAMES = {"force-india": "Force India", "racing-point-force-india": "Racing Point Force India", "racing-point": "Racing Point", "red-bull": "Red Bull Racing", "toro-rosso": "Toro Rosso",
          "alphatauri": "AlphaTauri", "alfa-romeo": "Alfa Romeo", "aston-martin": "Aston Martin", "mclaren": "McLaren", "mercedes": "Mercedes", "ferrari": "Ferrari", "renault": "Renault",

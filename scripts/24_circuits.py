@@ -1,4 +1,8 @@
-"""Draw the circuit of every race on the calendar, every replay race, the race before each of them and every race used only for checks, from that weekend's own position data, for the website."""
+"""Draw every circuit the website shows or that a check needs, from the position data of that weekend.
+
+    python scripts/24_circuits.py          all of them
+    python scripts/24_circuits.py rain     only the races with a rain switch point, added to the others
+"""
 
 import json
 import re
@@ -19,6 +23,7 @@ from f1ri import text as t
 OUT = g.ROOT / "web" / "public" / "data"
 KEEP = g.DATA / "circuits"
 BEFORE = [(2024, "Mexico City Grand Prix"), (2025, "Emilia Romagna Grand Prix")]  # the race before a replay race, where no other list has it
+RAIN = [(2020, "Turkish Grand Prix"), (2021, "Emilia Romagna Grand Prix"), (2022, "Monaco Grand Prix"), (2022, "Singapore Grand Prix"), (2023, "Dutch Grand Prix")]
 LAPS, SAMPLES = 40, 300  # laps used for one outline; points of the speed trace
 laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
 fia = json.loads((g.DATA / "reference" / "fia.json").read_text(encoding="utf-8"))
@@ -80,7 +85,9 @@ if __name__ == "__main__":
     calendar = json.loads((g.ROOT / "configs" / "calendar.json").read_text(encoding="utf-8"))
     races = json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8"))
     unseen = json.loads((g.ROOT / "configs" / "check_races.json").read_text(encoding="utf-8"))["races"]
-    jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races + unseen] + BEFORE)
+    jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races + unseen] + BEFORE + RAIN)
+    only = "rain" in sys.argv
+    jobs = RAIN if only else list(jobs)
     assert max(y for y, _ in jobs) <= 2025, "2026 is locked"
     (OUT / "circuits").mkdir(parents=True, exist_ok=True)
     KEEP.mkdir(exist_ok=True)
@@ -88,9 +95,13 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(4) as ex:
         rows = pd.DataFrame(ex.map(build, jobs))
     rows["difference_%"] = (100 * (rows.outline_m / rows.official_m - 1)).round(2)
+    if only:
+        old = pd.read_json(g.ROOT / "results" / "circuits.json", orient="records")
+        rows = pd.concat([old[~old.id.isin(rows.id)], rows], ignore_index=True)
     rows.to_json(g.ROOT / "results" / "circuits.json", orient="records", indent=1)
-    for r in calendar["races"]:
+    for r in [] if only else calendar["races"]:
         y, e = r.pop("outline_year"), r.pop("outline_event")
         r["circuit"] = name_of(y, t.event_key(y, e)) if y else None
-    (OUT / "calendar.json").write_text(json.dumps(calendar, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not only:
+        (OUT / "calendar.json").write_text(json.dumps(calendar, ensure_ascii=False, indent=1), encoding="utf-8")
     print(rows.to_string())

@@ -3,6 +3,7 @@
     f1db/                              F1DB (CC BY 4.0): places, laps and fastest laps of every race and sprint, 2018 to 2025, at one pinned commit. The only input
     reference/sprints-<year>.json      Jolpica: places and laps of every sprint, 2021 to 2025, to check the input against
     reference/standings-<year>.json    Jolpica: the published final standings of drivers and constructors, for the check only
+    reference/stops-<year>.json        Jolpica: the published pit stops of every race, to check the race report against
     reference/points-documents.json    FIA: the championship points document after the last race, for the check only
 
 All of it stays outside the repo.
@@ -68,6 +69,15 @@ def standings(y):
                 teams=[dict(team=r["Constructor"]["name"], place=r.get("position"), points=float(r["points"]), wins=int(r["wins"])) for r in c["ConstructorStandings"]])
 
 
+def stops(y):
+    """The laps of every pit stop, by race and Jolpica's driver name."""
+    out = {}
+    for event, r in json.loads((REF / f"results-{y}.json").read_text(encoding="utf-8")).items():
+        d = get(f"https://api.jolpi.ca/ergast/f1/{y}/{r['round']}/pitstops.json?limit=100")["MRData"]["RaceTable"]["Races"]
+        out[event] = [[p["driverId"], int(p["lap"])] for p in (d[0]["PitStops"] if d else [])]
+    return out
+
+
 def documents():
     """The rows of both tables: place, name and total."""
     tree, out = g.tree("DDocs"), {}
@@ -82,7 +92,7 @@ def documents():
 if __name__ == "__main__":
     f1db()
     for y in range(2018, 2026):
-        for name, f in (("standings", standings), *([("sprints", sprints)] if y >= 2021 else [])):
+        for name, f in (("standings", standings), ("stops", stops), *([("sprints", sprints)] if y >= 2021 else [])):
             if not (REF / f"{name}-{y}.json").exists():
                 save(f"{name}-{y}.json", f(y))
     if not (REF / "points-documents.json").exists():

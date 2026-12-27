@@ -362,5 +362,70 @@
   ],
   "worst_corner_m":3.7,
   "difference_%":-0.84
+ },
+ {
+  "id":"2020-turkish",
+  "laps":40,
+  "outline_m":5259,
+  "official_m":5338,
+  "official_from":2020,
+  "corners":14,
+  "corners_left_out":[
+
+  ],
+  "worst_corner_m":0.9,
+  "difference_%":-1.48
+ },
+ {
+  "id":"2021-emilia-romagna",
+  "laps":40,
+  "outline_m":4875,
+  "official_m":4909,
+  "official_from":2021,
+  "corners":19,
+  "corners_left_out":[
+
+  ],
+  "worst_corner_m":1.5,
+  "difference_%":-0.69
+ },
+ {
+  "id":"2022-monaco",
+  "laps":40,
+  "outline_m":3264,
+  "official_m":3337,
+  "official_from":2022,
+  "corners":19,
+  "corners_left_out":[
+
+  ],
+  "worst_corner_m":0.5,
+  "difference_%":-2.19
+ },
+ {
+  "id":"2022-singapore",
+  "laps":40,
+  "outline_m":4982,
+  "official_m":5063,
+  "official_from":2022,
+  "corners":19,
+  "corners_left_out":[
+
+  ],
+  "worst_corner_m":2.3,
+  "difference_%":-1.6
+ },
+ {
+  "id":"2023-dutch",
+  "laps":40,
+  "outline_m":4212,
+  "official_m":4259,
+  "official_from":2023,
+  "corners":14,
+  "corners_left_out":[
+
+  ],
+  "worst_corner_m":5.9,
+  "difference_%":-1.1
  }
 ]

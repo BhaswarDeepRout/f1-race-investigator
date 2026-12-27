@@ -2,7 +2,7 @@ import features from "./features.json";
 
 export const GROUPS = ["incidents", "drivers", "constructors", "races"] as const;
 export type Group = (typeof GROUPS)[number];
-export const PAGES = ["teammates", "pace", "ghost", "strengths", "tyres", "forecast", "pits", "what-if", "strategist", "stewards", "consistency", "slow", "mistakes", "limits", "fingerprint", "similar", "perfect", "progress", "pressure", "racecraft", "overtake", "following", "safety", "turning", "fit", "upgrades", "development", "setup", "reliability"] as const;
+export const PAGES = ["teammates", "pace", "ghost", "strengths", "tyres", "forecast", "pits", "what-if", "strategist", "stewards", "consistency", "slow", "mistakes", "limits", "fingerprint", "similar", "perfect", "progress", "pressure", "racecraft", "overtake", "following", "safety", "turning", "fit", "upgrades", "development", "setup", "reliability", "driver-or-car", "rain-switch", "season", "ask", "report"] as const;
 export type Page = (typeof PAGES)[number];
 export type Route = { page: "home"; group: Group | null } | { page: "replay"; race: string; query: URLSearchParams } | { page: "feature"; group: Group; feature: Page; race: string | null; query: URLSearchParams };
 

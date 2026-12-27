@@ -596,5 +596,75 @@
    "2025-abu-dhabi": "There was no period that can be measured in this race.",
    "2025-monaco": "There was no period that can be measured in this race."
   }
+ },
+ "driver-or-car": {
+  "name": "Driver or car",
+  "path": "constructors/driver-or-car",
+  "question": "How much of the pace is the driver, and how much is the car?",
+  "least": "A dry race, and a driver with at least {dcknown} dry races before it. Only teammates and drivers who changed teams tell the two apart.",
+  "check": "When two known drivers become teammates, the difference of their parts, learned from earlier races only, should predict the gap between them. In 2024 and 2025 there are only {dcpairs} such pairs, and {dcleast} are needed to tell. In those, it missed by {dcmiss} of a lap, against {dcequal} for \"teammates are equal\" and {dcold} for the gaps to their old teammates. So the simpler old gaps came closer. On 2019 to 2023, it was no better than \"teammates are equal\". Not part of this check: over {dcraces} unseen dry races, the gaps between all teammates, most of whom had raced together before, were missed by {dcdaymiss}, against {dcdayequal} if teammates were equal.",
+  "weakness": "Few drivers change teams, so most drivers are only compared through a chain of teammates. How a driver suits one car cannot be told from how good the car is. It says nothing about who is better in the rain, in qualifying or in a fight.",
+  "related": [
+   "teammates",
+   "progress"
+  ],
+  "state": "not checked yet",
+  "here": {}
+ },
+ "ask": {
+  "name": "Ask about a race",
+  "path": "races/ask",
+  "question": "What do the pages say about this?",
+  "least": "A question about one of the three races, with words that the page knows. It has {askkinds} kinds of answers. Anything else gets \"I cannot answer that\".",
+  "check": "The AI assistant wrote {askall} questions with their answers before the matching was built, and the same assistant then built the matching. On the first run, {askright} of the {askcan} questions with an answer were answered right, {askwrong} wrong, and {askrefused} got \"I cannot answer that\". Of the {asknone} questions without an answer, {asknoneright} were refused and {asknonewrong} got a wrong answer. Picking the page whose name and question share most words finds the right page for {askbase} of {askcan}, and never refuses a question that shares a word.",
+  "weakness": "It matches words and does not understand language. Real visitors will ask in ways that the assistant did not think of when writing the test questions.",
+  "related": [
+   "report",
+   "turning"
+  ],
+  "state": "not checked yet",
+  "here": {}
+ },
+ "report": {
+  "name": "Race report",
+  "path": "races/report",
+  "question": "What happened in this race?",
+  "least": "The results of the race, the timing data of every lap and the saved results of the other pages.",
+  "check": "Checked on {reraces} races of 2018 to 2025. Every number, name and lap in {resentences} sentences was read again from its saved result, and {reuntraced} did not match. Compared with results published elsewhere, {repodium} of {reraces} podiums are right. The order in which the cars crossed the line, without penalties, gives {reroad}. The leader is right on {releader}% of {relaps} laps, and the laps of the winner's stops are the same in {restops} races.",
+  "weakness": "It only tells what the data holds, in the same few sentences for every race. It does not know why something happened, and it cannot tell which moment people will remember.",
+  "related": [
+   "replay",
+   "turning"
+  ],
+  "state": "not checked yet",
+  "here": {}
+ },
+ "rain-switch": {
+  "name": "Rain switch point",
+  "path": "races/rain-switch",
+  "question": "When did the other tyre become quicker, and when could it be known?",
+  "least": "At least {ralaps} laps by {racars} cars on each kind of tyre, on a clear road and without flags, around the lap on which most cars had changed. Both kinds together on at least {raboth} laps.",
+  "check": "Two cars on different tyres on the same lap are left out, and the page says which tyre was quicker. Only {rachanges} changes of tyres in 2024 and 2025 have enough laps for that, and {raleast} are needed to tell. In those, it was right in {raright}% of pairs, exactly as often as the tyre that most cars were on. On 2018 to 2023, with {radevchanges} changes, it was right in {radev}% against {radevmost}%, a gain that could be chance.",
+  "weakness": "When the track dries, most cars change within a few laps, often behind a safety car. So there are seldom enough laps on both tyres. The three races of the app have no switch point at all.",
+  "related": [
+   "pressure",
+   "strategist"
+  ],
+  "state": "not checked yet",
+  "here": {}
+ },
+ "season": {
+  "name": "Season what-if",
+  "path": "races/season",
+  "question": "Who would have won the championship under other points rules?",
+  "least": "The places of every race and sprint of a season. Seasons 2018 to 2025 are complete.",
+  "check": "With the real rules, all {serows} places and totals in the official drivers' and teams' standings of 2018 to 2025 come out exactly, with {sewrong} wrong. One wrong point would be a fail. Counting only 25 points down to 1 for every race gets {sebase} of them wrong. The official totals are from the FIA's points documents, which this calculation does not use.",
+  "weakness": "Teams and drivers would have raced differently under other rules. So this shows how the same results would have been counted, not what would have happened.",
+  "related": [
+   "report",
+   "what-if"
+  ],
+  "state": "not checked yet",
+  "here": {}
  }
 }

@@ -1,0 +1,225 @@
+{
+ "races": 5,
+ "changes": 7,
+ "races_measured": 2,
+ "changes_measured": 2,
+ "least": 10,
+ "pairs": 88,
+ "right": {
+  "value": 0.666,
+  "low": 0.333,
+  "high": 1.0
+ },
+ "most": {
+  "value": 0.666,
+  "low": 0.333,
+  "high": 1.0
+ },
+ "driver_left_in": {
+  "value": 0.945,
+  "low": 0.889,
+  "high": 1.0
+ },
+ "gain": {
+  "value": 0.0,
+  "low": 0.0,
+  "high": 0.0
+ },
+ "with_switch_point": 0,
+ "each": [
+  {
+   "race": "2024 british-grand-prix",
+   "changes": 2,
+   "measured": 1,
+   "pairs": 79,
+   "right": 1.0,
+   "most": 1.0,
+   "driver_left_in": 1.0
+  },
+  {
+   "race": "2024 canadian-grand-prix",
+   "changes": 1,
+   "measured": 1,
+   "pairs": 9,
+   "right": 0.333,
+   "most": 0.333,
+   "driver_left_in": 0.889
+  },
+  {
+   "race": "2025 australian-grand-prix",
+   "changes": 2,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2025 belgian-grand-prix",
+   "changes": 1,
+   "measured": 0,
+   "pairs": 0
+  },
+  {
+   "race": "2025 british-grand-prix",
+   "changes": 1,
+   "measured": 0,
+   "pairs": 0
+  }
+ ],
+ "list": [
+  {
+   "race": "2024 british-grand-prix",
+   "at": 27,
+   "old": "S",
+   "new": "I",
+   "point": 26.0,
+   "low": 26.0,
+   "high": 26.0,
+   "known": null,
+   "why_not": "never quicker",
+   "laps": {
+    "old": 31,
+    "new": 121,
+    "old_cars": 8,
+    "new_cars": 19,
+    "both": 5,
+    "ok": true
+   }
+  },
+  {
+   "race": "2024 british-grand-prix",
+   "at": 39,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 101,
+    "new": 112,
+    "old_cars": 17,
+    "new_cars": 17,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2024 canadian-grand-prix",
+   "at": 45,
+   "old": "I",
+   "new": "S",
+   "point": 47.0,
+   "low": 41.0,
+   "high": 47.0,
+   "known": null,
+   "why_not": "range too wide",
+   "laps": {
+    "old": 40,
+    "new": 33,
+    "old_cars": 10,
+    "new_cars": 15,
+    "both": 2,
+    "ok": true
+   }
+  },
+  {
+   "race": "2025 australian-grand-prix",
+   "at": 34,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 86,
+    "new": 4,
+    "old_cars": 15,
+    "new_cars": 4,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2025 australian-grand-prix",
+   "at": 45,
+   "old": "S",
+   "new": "I",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 8,
+    "new": 12,
+    "old_cars": 4,
+    "new_cars": 7,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2025 belgian-grand-prix",
+   "at": 13,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 25,
+    "new": 59,
+    "old_cars": 9,
+    "new_cars": 13,
+    "both": 0,
+    "ok": false
+   }
+  },
+  {
+   "race": "2025 british-grand-prix",
+   "at": 42,
+   "old": "I",
+   "new": "S",
+   "point": null,
+   "low": null,
+   "high": null,
+   "known": null,
+   "why_not": "too few laps",
+   "laps": {
+    "old": 46,
+    "new": 71,
+    "old_cars": 10,
+    "new_cars": 13,
+    "both": 0,
+    "ok": false
+   }
+  }
+ ],
+ "app": {
+  "2024-sao-paulo": {
+   "race": "2024 sao-paulo-grand-prix",
+   "changes": 0,
+   "measured": 0,
+   "pairs": 0,
+   "list": []
+  },
+  "2025-abu-dhabi": {
+   "race": "2025 abu-dhabi-grand-prix",
+   "changes": 0,
+   "measured": 0,
+   "pairs": 0,
+   "list": []
+  },
+  "2025-monaco": {
+   "race": "2025 monaco-grand-prix",
+   "changes": 0,
+   "measured": 0,
+   "pairs": 0,
+   "list": []
+  }
+ }
+}

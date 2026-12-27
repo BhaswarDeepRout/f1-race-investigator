@@ -100,7 +100,8 @@ def rain():
             changes += here
     m = [r for r in rows if r["pairs"]]
     write("rain", dict(races=len(rows), changes=len(changes), races_measured=len(m), changes_measured=sum(r["measured"] for r in m), least=10, pairs=sum(r["pairs"] for r in m),
-                       right=ranged([r["right"] for r in m]), most=ranged([r["most"] for r in m]), driver_left_in=ranged([r["driver_left_in"] for r in m]), gain=ranged([r["right"] - r["most"] for r in m]),
+                       right=ranged([r["right"] for r in m]), most=ranged([r["most"] for r in m]), driver_left_in=ranged([r["driver_left_in"] for r in m]),
+                       gain=ranged([r["right"] - r["most"] for r in m]),
                        with_switch_point=sum(c["why_not"] is None for c in changes), each=rows, list=changes, app=app))
 
 

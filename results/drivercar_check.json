@@ -1,0 +1,107 @@
+{
+ "pairs": 4,
+ "miss": {
+  "says": 0.242,
+  "old": 0.151,
+  "equal": 0.394
+ },
+ "gain": {
+  "value": 0.152,
+  "low": -0.091,
+  "high": 0.548
+ },
+ "gain_on_old": {
+  "value": -0.091,
+  "low": -0.156,
+  "high": 0.017
+ },
+ "list": [
+  {
+   "a": "ALB",
+   "b": "SAI",
+   "year": 2025,
+   "team": "Williams",
+   "races": 18,
+   "real": -0.06,
+   "says": 0.135,
+   "old": -0.325
+  },
+  {
+   "a": "COL",
+   "b": "GAS",
+   "year": 2025,
+   "team": "Alpine",
+   "races": 15,
+   "real": 0.201,
+   "says": -0.043,
+   "old": 0.304
+  },
+  {
+   "a": "HAM",
+   "b": "LEC",
+   "year": 2025,
+   "team": "Ferrari",
+   "races": 19,
+   "real": 0.213,
+   "says": 0.041,
+   "old": 0.167
+  },
+  {
+   "a": "TSU",
+   "b": "VER",
+   "year": 2025,
+   "team": "Red Bull Racing",
+   "races": 17,
+   "real": 1.102,
+   "says": 0.745,
+   "old": 0.911
+  }
+ ],
+ "new_pairs_in_all": 14,
+ "not_known": 9,
+ "least": 10,
+ "without_monaco_2025": {
+  "pairs": 4,
+  "miss": {
+   "says": 0.242,
+   "old": 0.151,
+   "equal": 0.394
+  },
+  "gain": {
+   "value": 0.152,
+   "low": -0.091,
+   "high": 0.548
+  },
+  "gain_on_old": {
+   "value": -0.091,
+   "low": -0.156,
+   "high": 0.017
+  }
+ },
+ "same_day": {
+  "races": 41,
+  "pairs": 364,
+  "miss": 0.281,
+  "equal": 0.34,
+  "gain": {
+   "value": 0.059,
+   "low": 0.039,
+   "high": 0.078
+  }
+ },
+ "app": {
+  "2024-sao-paulo": {
+   "wet": true
+  },
+  "2025-abu-dhabi": {
+   "pairs": 10,
+   "miss": 0.247,
+   "equal": 0.309
+  },
+  "2025-monaco": {
+   "pairs": 9,
+   "miss": 0.6,
+   "equal": 0.667
+  }
+ }
+}
