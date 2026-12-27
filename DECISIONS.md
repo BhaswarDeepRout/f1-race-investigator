@@ -1133,3 +1133,28 @@ These are not new results. 2025 was seen before, and one season says less than t
 The fourth set was asked of the matching of commit `e9ae38b`: 36 right, none wrong, 24 refused (`results/ask_outside_4.json`). Four of the refused ones have no answer in our data, so 36 of 56, 64%, got one. The rule was written after the second set: in the newest set at most 3 wrong answers, and at least half of the questions with an answer answered right. So the state is now "passed". Asked again on this laptop, the page gives the same count. No kind of answer was added after it, so the score is that of what the page runs.
 
 What it does not show: all four sets were written by another AI assistant, and the one that wrote the fourth knew the first three. No real visitor has tested the page. It says so itself.
+
+## 2026-12-28: six more features in the locked test, and what counts as a pass for them
+
+Written and committed before any of the six is in the test script, so before the script has scored them on any season.
+
+**Why they were missing.** The list of features in step 4 of the plan named eleven numbers, and I built the script from that list. I did not go through all 35 features and ask of each one whether it foretells something. These six do: pit crew and strategy (13), reliability (14), driver or car (15), driver progress (26), following another car (27) and development race (29). The owner noticed it. That was a mistake in the list and not a choice made after a result.
+
+**What was known when they were added.** Nothing of 2026 had been read: no list of files, no number of races or of pairs, no result. What the plan says about 2026 is disclosed at the top of this file. The results of the six on 2024 and 2025 were known, and driver or car and development race got "passed" only after both seasons had been seen. So 2026 is the first clean test for them, and the rules below are those of round 2, not new ones.
+
+**The same for all six.** The general rules of 2026-12-27 hold: 2026 learned from the seasons before it, settings as they were chosen on 2018 to 2023, one run, a 95% range over whole cases that has to stay above zero, at least 10 cases, and every result published. No setting is added or changed. What is scored is what the page runs. Where round 2 found the simplest version just as good, the page runs that one. For those two features (14 and 26) the question of the test is whether the part that was left out would have helped, as for track fit (11). How good the page's own version was stands beside it.
+
+| Feature | What is scored | A case | Passes if |
+|---|---|---|---|
+| 13 Pit crew and strategy | A team's middle time in the pit lane at a race, said from its stops of the season before that race, at least five, pulled towards the field | a race | It misses by less than "every team is average" |
+| 14 Reliability | Log loss for "a failure of the car ended the race", by F1DB's reasons | a race | A team's own record of this season and the two before beats the field's share, which the page gives to every car. There must also be at least 10 failures, otherwise "too few cases to tell" |
+| 15 Driver or car | The gap in race pace between two known drivers in their first season as teammates, said from half the difference of their parts in earlier qualifyings | a pair of teammates | It beats all three: "teammates are equal", the gaps to their old teammates, and a tenth of those gaps |
+| 26 Driver progress | A driver's gap to the teammates of the season, said from the seasons before | a pair of teammates, each once | Levels that move from season to season beat all three: the same model in which no driver ever changes (which the page runs), the seasons in shuffled order, and the plain average. With and without Monaco 2025 |
+| 27 Following another car | What an average team loses a lap in a race when it is less than a second behind, said as the average of the earlier seasons | a dry race | It beats both "no loss" and "all of it is the pace of the car ahead". A part of that pace, learned from earlier seasons, is reported beside it, as in round 2, where it was not clearly worse |
+| 29 Development race | Race pace of each team, said before the race from its recent form | a dry race | It beats all three: the same forecast in which nothing develops, the season's average, and the last race. With and without Monaco 2025. And a trend over the season is found in at most 5% of team seasons whose races are put in random order |
+
+- **Few pairs.** One season has few new pairs of teammates. In 2024 and 2025 together there were 4 for driver or car. With fewer than 10 the result is "too few cases to tell". The pairs of older seasons are not added to reach 10. They were used to build these features. "Too few cases" neither takes "passed" away nor gives it.
+- **Reasons for stopping** come from F1DB at the commit that is already pinned. A race for which it has no results is left out of feature 14 and named, because a missing reason is not "no failure".
+- **A new team** (one that did not race under any name before) has no record and no old races. Reliability gives it the field's share. The others say nothing about it until it has the races that the page asks for. A driver without earlier races is not in features 15 and 26.
+- **A new circuit** needs no history in any of the six.
+
