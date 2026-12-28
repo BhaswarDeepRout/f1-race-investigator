@@ -44,6 +44,33 @@
   ],
   "largest_difference": 0.0
  },
+ "pits": {
+  "built_again": 0.5025,
+  "tables_of_the_app": 0.5025,
+  "cases": [
+   20,
+   20
+  ],
+  "largest_difference": 0.0
+ },
+ "reliability": {
+  "built_again": 0.1293,
+  "tables_of_the_app": 0.1293,
+  "cases": [
+   22,
+   22
+  ],
+  "largest_difference": 0.0
+ },
+ "driver-or-car": {
+  "built_again": 0.23,
+  "tables_of_the_app": 0.23,
+  "cases": [
+   4,
+   4
+  ],
+  "largest_difference": 0.0
+ },
  "forecast": {
   "built_again": 0.4061,
   "tables_of_the_app": 0.4061,
@@ -68,6 +95,33 @@
   "cases": [
    22,
    22
+  ],
+  "largest_difference": 0.0
+ },
+ "progress": {
+  "built_again": 0.1293,
+  "tables_of_the_app": 0.1293,
+  "cases": [
+   9,
+   9
+  ],
+  "largest_difference": 0.0
+ },
+ "following": {
+  "built_again": 0.1772,
+  "tables_of_the_app": 0.1772,
+  "cases": [
+   20,
+   20
+  ],
+  "largest_difference": 0.0
+ },
+ "development": {
+  "built_again": 0.2671,
+  "tables_of_the_app": 0.2671,
+  "cases": [
+   17,
+   17
   ],
   "largest_difference": 0.0
  },

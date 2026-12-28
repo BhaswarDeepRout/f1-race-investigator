@@ -460,11 +460,16 @@ def score_forecast(y):
     return r
 
 
+def by_race(rows):
+    """The simulation saves each race when it is finished, and the range of a gain is drawn in the order of the rows. In a fixed order, the same rows always give the same range."""
+    return sorted(rows, key=lambda r: r["race"])
+
+
 def score_what_if(y):
     import pandas as pd
 
     from f1ri import gitstore as g
-    rows = json.loads((g.DATA / "shared" / "part3_tyres_locked.json").read_text(encoding="utf-8"))
+    rows = by_race(json.loads((g.DATA / "shared" / "part3_tyres_locked.json").read_text(encoding="utf-8")))
     ids = part3().APP
     named = {v: k for k, v in ids.items()}
     d = {k: pd.DataFrame([dict(race=named.get(r["race"], r["race"]), ours=r[k]["1"], without_tyres=r[k]["0"], nothing=r[k]["nothing"]) for r in rows if r["year"] == y]) for k in ("what_if", "game")}

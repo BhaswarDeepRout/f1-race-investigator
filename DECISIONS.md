@@ -1106,6 +1106,8 @@ The strategist game (31) uses the simulation of 18. It is scored in the same run
 | 32 Overtake chance | log loss, lower is better | 22 races | 0.2342 | usual 0.2977, only pace 0.2903, only gap 0.293, only tyres 0.3031, only queue 0.3333 | passed |
 | Milestone 2, second look | AUC, higher is better | 23 weekends | 0.6048 | text only 0.516 | passed |
 
+**Corrected on 2026-12-28:** "what if" does not pass on 2025 alone. Its range depended on the order in which the races were finished. See the last section.
+
 These are not new results. 2025 was seen before, and one season says less than two: the telemetry models of Milestone 2 clear their bar on 2025 alone (range 0.002 to 0.198) and did not on 2024 and 2025 together. The Milestone 2 result stays "fail". The turning point also passes on 2025 alone and not on both seasons. So one season can pass by luck, which is why a feature that failed on 2024 and 2025 does not get "passed" from 2026 alone.
 
 **Found by the rehearsal and put right before the freeze.** No rule, setting or model changed.
@@ -1158,3 +1160,46 @@ Written and committed before any of the six is in the test script, so before the
 - **A new team** (one that did not race under any name before) has no record and no old races. Reliability gives it the field's share. The others say nothing about it until it has the races that the page asks for. A driver without earlier races is not in features 15 and 26.
 - **A new circuit** needs no history in any of the six.
 
+## 2026-12-28: the six are in the test, a made-up season, and a second freeze
+
+The six features are in `scripts/140_locked_test.py` with the rules above, which were committed first (`25369dc`). Nothing of 2026 was opened, listed or downloaded for this.
+
+**A race is now found by its day, and its past by its circuit.** The 2026 calendar was public long before: the Spanish Grand Prix moves to Madrid, and Barcelona gets another name. Four things that the test uses looked up a circuit's past by the name of its race: the usual rate of overtakes, tyre wear, what a pit stop costs, and what a circuit asks of a car. With the names alone, Madrid would have got Barcelona's past, and Barcelona none. Now the timing feed's own number of the circuit decides (`src/f1ri/places.py`). The sources can also spell a new race differently, so documents, results and F1DB's reasons are matched to the race by the day. Only the last season is looked at. From 2018 to 2025 no name moved to another circuit, so nothing changes there, and the rehearsal shows it. This is not a new setting: a feature that says "at this circuit" has to mean the circuit.
+
+**A made-up season with 11 teams and 22 cars** (`scripts/143_made_up_season.py`, `results/locked_made_up_season.json`). It is 2025 with two more cars in every race, driven by two drivers from earlier seasons for an eleventh team; one driver whom no source knows; Sauber renamed Audi; one race on a circuit without a past under the name "Spanish Grand Prix", and Barcelona under its new name; one race cancelled; and laps noted by race control, which 2025 has none of. All steps and all 18 scores ran. The two circuits get the right past, the reasons for stopping are found for all 501 cars, and the pair of the new team counts as a new pair. The figures themselves mean nothing: the cars are copies, and the networks were trained for one short pass only. What broke on the way and was put right: F1DB's folder of a race that was not held has no results, some code expected at most 20 places on the grid, and a driver whose letters differ between two sources is now found by the car's number.
+
+**A sudden stop.** Every step has a note when it starts and one when it is complete. A file is written beside its place and only then gets its name. If a step was cut off, its unreadable files are made again. The rehearsal was killed on purpose three times, in two downloads and in the middle of the scoring, and one file was filled with zeros as a power cut can do. The same command went on each time. A guard outside the test also stopped it for four hours at 20% battery, and it went on when the laptop had charged. On battery the test waits by itself at 20%. Plugged in it does not, and that night the charge fell from 60% to 20% although the laptop was plugged in, because another program was using a lot of power too.
+
+**The rehearsal on 2025, from zero, and one result that changed.** Of the twelve that were in the first freeze, eleven are the same to the last digit, in every figure. "What if" is not. Its miss (0.9434 places) and its baselines (2.3483 and 1.1088) are the same, but its ranges are not, and with them its verdict.
+
+- *Cause.* The simulation saves each race when it is finished, with several at the same time. The 95% range draws the races in the order in which they are saved. So the range depended on which race happened to finish first. The rows themselves are identical. With four processes, as in the first freeze, one of two repeats gave the frozen digits exactly.
+- *Put right.* The rows are now read in the order of the names of the races, as the tool itself sorts them for round 2. This was decided before its result was seen. No rule, setting or model changed.
+- *Effect.* Against the simulation without tyres the gain is 0.1655 places. The low end of its range was 0.0008 and is now -0.0001. So "what if" goes from "passed" to "failed" on 2025 alone. In 300 random orders the low end lay between -0.0036 and 0.005, and 80 of them would have failed. The first "passed" was luck. The gain over "nothing changes" is clear in every order.
+- *What it does not touch.* The result of round 2 on 2024 and 2025 together, which the website shows, was drawn in the fixed order.
+
+The other eleven came out the same with another number of processes and after the kills.
+
+| Feature | Measure | Cases in 2025 | Ours | Compared with | Would be |
+|---|---|---|---|---|---|
+| 13 Pit crew and strategy | seconds in the pit lane | 20 races | 0.5025 | average 0.5363 | passed |
+| 14 Reliability | log loss | 22 races, 12 failures | 0.1293 | the field's share 0.1318 | passed |
+| 15 Driver or car | percent of a lap | 4 pairs | 0.23 | equal 0.3942, old gaps 0.1512, a tenth of them 0.3515 | too few cases to tell |
+| 18 What if | places | 19 races | 0.9434 | nothing 2.3483, without tyres 1.1088 | failed (first freeze: passed) |
+| 26 Driver progress | percent of a lap | 9 pairs | 0.1293 | still 0.1472, shuffled 0.1673, average 0.148 | too few cases to tell |
+| 27 Following another car | seconds a lap | 20 dry races | 0.1772 | no loss 0.3754, pace ahead 0.3196 | passed |
+| 29 Development race | percent of a lap | 17 dry races | 0.2671 | nothing develops 0.2725, average 0.2774, last race 0.386 | failed |
+
+These are not new results: 2025 was seen before. Driver or car and driver progress will probably end as "too few cases" on 2026 too.
+
+The same scores taken from the app's own tables are equal for all 17 features with a case (`results/locked_rehearsal_check.json`).
+
+**Frozen again.** `configs/frozen.json` now lists 112 files of code, settings and choices and 1004 files of earlier seasons and models. The 658 files of data and models of the first freeze are unchanged. The other 346 are what the six need. These checksums replace those of 2026-12-27.
+
+| What | SHA-256 |
+|---|---|
+| Test script, `scripts/140_locked_test.py` | `ad958399f5d6386a8194cd9d7af4b2395a5530adce5fe14e5630192783078f1a` |
+| Code, settings and choices, all together | `20ca81c83e884667324ea5ab8802a3048ddcc1b669cdeade6e048a955fd9f354` |
+| Data and models of earlier seasons, all together | `f39e162228ab1743779be5405cc46d1d14dc47b38c5eb9f8730342c0435ada91` |
+| The list itself, `configs/frozen.json` | `55b051ba3cb64302a925ce271613ea4ac016fe04045c088d200ff3c5aa2844c0` |
+
+From here on nothing that is frozen changes until the test has been run. 2026 is still closed: `configs/locked_test_opened.json` does not exist.

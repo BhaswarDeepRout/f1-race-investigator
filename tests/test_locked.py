@@ -94,6 +94,18 @@ def test_unreadable_files_of_a_stopped_step_are_made_again(tmp_path):
     assert {f.name for f in tmp_path.iterdir()} == {"good.npz", "old.npz", "whole.json"}  # files from before the step are not its business
 
 
+def test_the_order_in_which_races_finish_changes_nothing(tmp_path, monkeypatch):
+    from f1ri import gitstore as g
+    monkeypatch.setattr(g, "DATA", tmp_path)
+    (tmp_path / "shared").mkdir()
+    rows = [dict(race=f"2025-{c}", year=2025, **{k: {"1": i % 3, "0": i % 5, "nothing": i % 7} for k in ("what_if", "game")}) for i, c in enumerate("abcdefghijkl")]
+    said = []
+    for q in (rows, rows[::-1], rows[5:] + rows[:5]):
+        (tmp_path / "shared" / "part3_tyres_locked.json").write_text(json.dumps(q))
+        said.append(L.score_what_if(2025))
+    assert said[0] == said[1] == said[2]
+
+
 def test_a_drop_is_worse_in_either_direction():
     old = dict(a=dict(ours=0.70, verdict="passed"), b=dict(ours=0.20, verdict="passed"))
     new = dict(a=dict(ours=0.60, verdict="failed", measure="AUC, higher is better"), b=dict(ours=0.30, verdict="failed", measure="log loss"))
