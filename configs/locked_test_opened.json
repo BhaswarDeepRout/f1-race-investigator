@@ -1,0 +1,13 @@
+{
+ "opened": "2026-12-29T20:23:39+05:30",
+ "by": "the owner of the project",
+ "yes": "I accept the freeze. Push first, then run the locked test on 2026. This is my separate yes.",
+ "rules_pushed_before": "e3a81f0",
+ "frozen": "55b051ba3cb64302a925ce271613ea4ac016fe04045c088d200ff3c5aa2844c0",
+ "before_opening": {
+  "plugged_in": true,
+  "battery_percent": 94,
+  "other_heavy_programs": "none",
+  "free_gib_on_c": 17.6
+ }
+}
