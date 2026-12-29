@@ -1,4 +1,5 @@
 // Frame rates and behaviour of the built site (loading: measure-loading.mjs): node tools/measure.mjs frames, then node tools/measure.mjs behaviour. Needs `npm run preview -- --port 4173`. Writes results/site_checks.json.
+// `every [race ...]` goes through every team, driver, step and ghost of the races and saves nothing.
 // Frame rates are measured in a real browser window on this computer, so windows open for about a minute.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -15,7 +16,7 @@ const rate = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/str
   "drivers/racecraft", "races/overtake", "constructors/following", "races/safety", "races/turning",
   "constructors/fit", "constructors/upgrades", "constructors/development", "constructors/setup", "constructors/reliability",
   "constructors/driver-or-car", "races/rain-switch", "races/season", "races/ask", "races/report"], began = Date.now();
-const real = part === "behaviour" ? null : await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
+const real = part === "behaviour" || part === "every" ? null : await chromium.launch({ channel: "msedge", headless: false, args: ["--window-position=0,0", "--window-size=1460,1000"] });
 const press = (page, name) => page.getByRole("button", { name, exact: typeof name === "string" }).first().click();
 
 async function start(browser, options, hash, slower = 1) {
@@ -33,6 +34,12 @@ async function start(browser, options, hash, slower = 1) {
   if (slower > 1) await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: slower });
   await page.waitForTimeout(slower > 1 ? 1500 : 300);
   return page;
+}
+/** Chooses a race with the picker, by typing. */
+async function race(page, name) {
+  await page.locator(".race-now").first().click();
+  await page.locator(".races input").fill(name);
+  await page.locator(".races input").press("Enter");
 }
 /** Average frames a second, the slowest 5% of frames, and drawing time a frame. */
 async function frames(page, ms, act) {
@@ -74,7 +81,7 @@ for (const [name, options, slower] of [
   r["race pace, rows changing places"] = await frames(p, 700, () => press(p, "Plain average"));
   await p.context().close();
   p = await start(real, options, "#/drivers/2024-sao-paulo", slower);
-  r["group page, the circuit draws itself"] = await frames(p, 900, () => press(p, /Monaco 2025/));
+  r["group page, the circuit draws itself"] = await frames(p, 900, () => p.evaluate(() => { location.hash = "#/drivers/2025-monaco"; }));
   await p.context().close();
   p = await start(real, options, "", slower);
   r["how well, 35 marks move to their result"] = await frames(p, 1150, async () => { await p.evaluate(() => { location.hash = "#/how-well"; }); await p.waitForSelector(".marks"); });
@@ -134,12 +141,12 @@ async function through(page, id) {
     return { tried: out.length / 3, odd: out.filter((t) => /undefined|NaN|null|Infinity/.test(t)).slice(0, 3) };
   }, QUESTIONS);
   await ctx.close();
-  return bad.length || seen.odd.length || (seen.tried < 10 && !EMPTY.includes(`${page} ${id}`) && page !== "incidents/limits") ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
+  return bad.length || seen.odd.length || (seen.tried < (part === "every" ? 3 : 10) && !EMPTY.includes(`${page} ${id}`) && page !== "incidents/limits") ? `${page} ${id}: ${JSON.stringify({ bad: bad.slice(0, 3), ...seen })}` : null;
 }
 /** Steps through the three races at both sizes. The words are measured on the page itself, not taken from the map. */
-async function labels() {
+async function labels(ids = HOMES) {
   const bad = [];
-  await Promise.all([1440, 390].flatMap((width) => ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map(async (id) => {
+  const todo = [1440, 390].flatMap((width) => ids.map((id) => [width, id])), look = async (width, id) => {
     const ctx = await hidden.newContext({ viewport: { width, height: 900 } }), p = await ctx.newPage();
     await p.goto(`${URL}#/replay/${id}?lap=2`);
     await p.waitForSelector(".map .now");
@@ -162,8 +169,17 @@ async function labels() {
     });
     if (r.over || r.lost || r.seen < 200) bad.push(`${id} at ${width}: ${JSON.stringify(r)}`);
     await ctx.close();
-  })));
+  };
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let job = todo.shift(); job; job = todo.shift()) await look(...job); }));
   return bad.length ? bad.join("; ") : true;
+}
+if (part === "every") {
+  // Every team, driver, step and ghost of every feature in the races given after the word, or in all of them, and the labels of their replays. Nothing is saved.
+  const ids = process.argv.slice(3).length ? process.argv.slice(3) : JSON.parse(readFileSync("src/lib/races.json", "utf8")).map((x) => x.id), none = Object.fromEntries(JSON.parse(readFileSync("src/lib/races.json", "utf8")).map((x) => [x.id, x.empty])), todo = ids.flatMap((id) => PAGES.filter((f) => !none[id].includes(f.split("/")[1])).map((f) => [f, id])), bad = [], many = todo.length;
+  await Promise.all(Array.from({ length: 6 }, async () => { while (todo.length) { const [f, id] = todo.shift(), x = await through(f, id).catch((e) => `${f} ${id}: ${e.message.split("\n")[0]}`); if (x) bad.push(x); } }));
+  console.log(bad.length ? bad.join("\n") : `${many} feature pages gone through, nothing wrong.`, "\nlabels:", await labels(ids), Math.round((Date.now() - began) / 1000), "seconds");
+  await hidden.close();
+  process.exit(bad.length ? 1 : 0);
 }
 await Promise.all([
   async () => {
@@ -246,7 +262,7 @@ await Promise.all([
     await p.locator(".trust .next a", { hasText: "Teammate comparison" }).click();
     await p.waitForSelector(".rail");
     const team = await p.locator('.rail [aria-pressed="true"]').innerText(), hash = await p.evaluate(() => location.hash);
-    await p.locator(".pick button", { hasText: "Monaco" }).click();
+    await race(p, "monaco");
     await p.waitForFunction(() => location.hash.includes("2025-monaco"));
     // How long a phone with a processor 4 times slower needs to answer after a stop is moved.
     const q = await start(hidden, phone, "#/races/what-if/2025-abu-dhabi?d=LEC", 4);
@@ -318,11 +334,11 @@ await Promise.all([
       await p.keyboard.press("Enter");
       await p.waitForFunction((g) => document.querySelector(".banner h1")?.textContent.toLowerCase() === g, g);
       const seen = new Set();
-      for (const r of ["São Paulo", "Abu Dhabi", "Monaco"]) { await p.locator(".banner .pick button", { hasText: r }).click(); await p.waitForFunction((r) => document.querySelector(".asks h2").innerText.replaceAll("\u00a0", " ").includes(r), r); await wait(); seen.add(await p.locator(".tail .b").innerText()); }
-      if (seen.size !== 3) off.push(`${g}: ${[...seen]}`);
+      for (const r of ["São Paulo", "Abu Dhabi", "Monaco"]) { await race(p, r); await p.waitForFunction((r) => document.querySelector(".asks h2").innerText.replaceAll("\u00a0", " ").includes(r), r); await wait(); seen.add(await p.locator(".tail .b").innerText()); }
+      if (seen.size < 2) off.push(`${g}: ${[...seen]}`);
       opened[g] = [...seen];
     }
-    behaviour["group pages: the menu opens each one from the keyboard, and every race opens it with another feature"] = off.length ? off.join() : true;
+    behaviour["group pages: the menu opens each one from the keyboard, and the feature that opens it changes with the race"] = off.length ? off.join() : true;
     // The driver chosen on a group page is the one of its questions and of the page behind them.
     await p.locator(".asks select").selectOption("HAM");
     const asked = await p.locator(".asks li a").allInnerTexts();

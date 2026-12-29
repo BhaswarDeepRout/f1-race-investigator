@@ -158,8 +158,22 @@ def stewards(x, links, numbers, about, race, year, key):
     return len(out)
 
 
+def of_another_series(d):
+    """After a practice session the feed can go on with another series, such as Formula 3 in Italy 2025.
+    In practice, whatever comes after the pit exit opens again behind the chequered flag is not Formula 1."""
+    rcm = pd.read_parquet(T / "rcm.parquet", columns=["year", "event", "session", "time", "msg"])
+    rcm, began = rcm[rcm.session.str.startswith("Practice")], {}
+    for k, q in rcm.assign(time=pd.to_datetime(rcm.time)).sort_values("time").groupby(["year", "event", "session"]):
+        flag = q.time[q.msg.str.contains("CHEQUERED FLAG", case=False)]
+        again = q.time[(q.time > flag.iloc[0]) & q.msg.str.contains("PIT EXIT OPEN", case=False)] if len(flag) else flag
+        if len(again):
+            began[k] = again.iloc[0]
+    return pd.Series([r.at >= began.get((r.year, r.event, r.session), pd.Timestamp.max) for r in d[["year", "event", "session", "at"]].itertuples()], index=d.index)
+
+
 def limits(race, year, key):
     d = pd.read_parquet(T / "deleted.parquet")
+    d = d[~of_another_series(d)]
     since = {"abu-dhabi-grand-prix": 2021}.get(key, 2020)  # another layout before, with other turn numbers
     here = d[(d.key == key) & (d.year <= year) & (d.year >= since)].sort_values("at", kind="stable")
     now = here[here.year == year]

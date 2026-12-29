@@ -17,7 +17,7 @@ const shade = (v: number) => (v > 0.66 ? "#ff3b2e" : v > 0.33 ? "#d11008" : "#8f
 
 function Page({ race, circuit, people, data }: Shown & { data: Limits }) {
   const sessions = [...new Set(data.laps.map((l) => l.session))], [session, choose] = useState<string | null>(null), [turn, look] = useState<string | null>(null);
-  const last = (c: string) => personOf(race.year, c).last, by = useMemo(() => count(data, session), [data, session]), most = Math.max(1, ...by.values());
+  const last = (c: string) => (personOf(race.year, c) as ReturnType<typeof personOf> | undefined)?.last ?? c, by = useMemo(() => count(data, session), [data, session]), most = Math.max(1, ...by.values());
   const rows = [...by].sort((a, b) => b[1] - a[1]), n = rows.reduce((s, [, v]) => s + v, 0), picked = turn && by.has(turn) ? turn : (rows[0]?.[0] ?? null);
   const pieces = useMemo(() => circuit.corners.filter((c) => by.get(c.name)).map((c) => ({ from: Math.max(0, c.at - 0.022), to: Math.min(1, c.at + 0.022), color: c.name === picked ? "#fff" : shade(by.get(c.name)! / most), wide: 9 + 7 * (by.get(c.name)! / most) })), [circuit, by, most, picked]);
   const strong = useMemo(() => new Set(circuit.corners.filter((c) => by.get(c.name)).map((c) => c.name)), [circuit, by]);

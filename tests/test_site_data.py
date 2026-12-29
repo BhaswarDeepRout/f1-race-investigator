@@ -46,3 +46,11 @@ def test_a_race_without_a_measured_safety_car_period_really_has_none(race):
         after = film["status"][i + 1 :]
         green = next((s["at"] for s in after if s["status"] in ("clear", "yellow")), laps[-1])
         assert film["status"][i]["at"] < laps[2] or green > laps[-3], f"{race}: {film['status'][i]}"
+
+
+@pytest.mark.parametrize("race", RACES)
+def test_deleted_laps_are_those_of_formula_1_drivers(race):
+    """After practice in Italy 2025 the messages went on with Formula 3."""
+    grid = json.loads((DATA.parents[1] / "src" / "lib" / "grid.json").read_text(encoding="utf-8"))[race[:4]]["drivers"]
+    laps = json.loads((DATA / "races" / f"{race}-limits.json").read_text(encoding="utf-8"))["laps"]
+    assert {x["code"] for x in laps} <= set(grid)

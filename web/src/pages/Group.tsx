@@ -50,7 +50,7 @@ export default function GroupPage({ group, race }: { group: Group; race: string 
         <div className="tail">
           <a className="b" href={featureLink(first, id)}>Open {/^[A-Z][a-z]/.test(ENTRIES[first].name) ? ENTRIES[first].name[0].toLowerCase() + ENTRIES[first].name.slice(1) : ENTRIES[first].name}</a>
           <p><Mark of={ENTRIES[first].result} />Its check: <b>{ENTRIES[first].state}</b></p>
-          <p className="quiet">Every race opens this page with another feature.</p>
+          <p className="quiet">The feature that opens this page changes from race to race.</p>
         </div>
       </section>
       <section className="asks">

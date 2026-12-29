@@ -23,7 +23,7 @@ and takes its input from race control messages sent **before** the decision.
 
 ## Results so far
 
-These are development numbers from seasons up to 2025, except in the section about the locked test on 2026.
+These are development numbers from seasons up to 2025, except in the section about the locked test on 2026. Where they speak of "the three races of the app", they mean the first three: São Paulo 2024, Monaco 2025 and Abu Dhabi 2025. The races added later are only shown, and no number here uses them.
 
 <!-- results -->
 ### Incidents noted by race control
