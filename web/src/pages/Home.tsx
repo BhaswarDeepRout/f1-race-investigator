@@ -5,8 +5,9 @@ import { day, lapTime } from "../lib/format";
 import { personOf, teamOf } from "../lib/grid";
 import { Replay as Engine, BEHIND } from "../lib/replay";
 import features from "../lib/features.json";
-import { featureLink, replayLink, type Group } from "../lib/route";
-import { keep, recall, useSettings } from "../lib/settings";
+import { count } from "../lib/groups";
+import { featureLink, replayLink } from "../lib/route";
+import { keep, recall } from "../lib/settings";
 import { read, Surface, type } from "../lib/surface";
 import { Track } from "../lib/track";
 import { daysUntil, nextWeekend } from "../lib/weekend";
@@ -20,24 +21,12 @@ export const place = (event: string) => event.replace(" Grand Prix", "");
 const ordinal = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
 type People = ReturnType<typeof lineUp>;
 
-export function Home({ group }: { group: Group | null }) {
+export function Home() {
   const calendar = useData<Calendar>("calendar.json");
   const races = useData<HomeRace[]>("home.json");
   const [chosen, choose] = useState(() => recall("race") ?? "2024-sao-paulo");
   const race = races?.find((r) => r.id === chosen) ?? races?.[0];
-  const { motion } = useSettings();
   useEffect(() => { document.title = "Race Investigator"; }, []);
-  useEffect(() => {
-    const panel = group && race && document.getElementById(group);
-    if (!panel) return;
-    // The race above the panels loads on the way and pushes them down, so keep the panel in place until the visitor scrolls or two seconds have passed.
-    const go = () => panel.scrollIntoView({ behavior: "instant", block: "start" });
-    panel.scrollIntoView({ behavior: motion ? "smooth" : "instant", block: "start" });
-    const watch = new ResizeObserver(go), stop = () => watch.disconnect(), late = setTimeout(stop, 4000);
-    const first = setTimeout(() => watch.observe(document.body), motion ? 700 : 0);
-    for (const e of ["wheel", "touchstart", "keydown"]) addEventListener(e, stop, { once: true, passive: true });
-    return () => { stop(); clearTimeout(late); clearTimeout(first); };
-  }, [group, race, motion]);
   const pick = (id: string) => { choose(id); keep("race", id); };
   return (
     <>
@@ -46,6 +35,7 @@ export function Home({ group }: { group: Group | null }) {
         <>
           <RaceSection key={race.id} race={race} picker={<RacePicker chosen={race.id} choose={pick} />} />
           <Four key={`four-${race.id}`} race={race} />
+          <section className="in block sum"><h2>{count("failed")} of 35 failed their check</h2><p className="lead">{count("passed")} passed. Every result is on one page, with its numbers and its limits.</p><a className="b" href="#/how-well">How well does it work?</a></section>
         </>
       ) : <div className="wait">Loading races</div>}
     </>
@@ -115,7 +105,7 @@ function RaceSection({ race, picker }: { race: HomeRace; picker: React.ReactNode
   const circuit = useData<Circuit>(near ? `circuits/${race.id}.json` : null);
   const engine = useMemo(() => file && new Engine(file), [file]);
   const people = useMemo(() => lineUp(race.year, race.teams), [race]);
-  const [picked, pick] = useState(race.climb.code);
+  const [picked, choose] = useState(() => { const d = recall("driver"); return d && race.teams[d] ? d : race.climb.code; }), pick = useCallback((c: string) => { choose(c); keep("driver", c); }, []);
   const { climb } = race, [a, b] = race.close.map((code) => ({ code, trace: traces?.laps[code].at(-1) }));
   const gap = a.trace && b.trace ? b.trace.time - a.trace.time : 0;
   return (
@@ -169,14 +159,14 @@ function Four({ race }: { race: HomeRace }) {
       <Incident race={race} people={people} />
       <article id="drivers" tabIndex={-1}>
         <div className="vs">{pair.map((p, i) => <Helmet key={p.code} who={people.get(p.code)!} turned={i === 1} />)}</div>
-        <h2>Drivers</h2>
+        <h2><a href="#/drivers">Drivers</a></h2>
         <p>Where was {last(pair[0].code)} {(pair[1].time - pair[0].time).toFixed(1)} seconds faster than {last(pair[1].code)} in the same car?</p>
         <Pair race={race} />
         <div className="cta"><a className="b" href={replayLink(id, { lap: "end", d: pair[0].code, vs: pair[1].code })}>Compare them</a></div>
         <More group="Drivers" race={id} />
       </article>
       <article id="constructors" tabIndex={-1}>
-        <h2>Constructors</h2>
+        <h2><a href="#/constructors">Constructors</a></h2>
         <p>Who got through the pit lane fastest?</p>
         <ol className="stops">
           {stops.map((s) => (
@@ -192,7 +182,7 @@ function Four({ race }: { race: HomeRace }) {
       </article>
       <article id="races" tabIndex={-1}>
         <div className="vs"><Helmet who={people.get(climb.code)!} number /></div>
-        <h2>Races</h2>
+        <h2><a href="#/races">Races</a></h2>
         <p>How did {last(climb.code)} get from {ordinal(climb.start)} to {ordinal(climb.end)}?</p>
         <Climb race={race} />
         <div className="cta"><a className="b black" href={replayLink(id, { d: climb.code })}>Replay it</a></div>
@@ -256,7 +246,7 @@ function Incident({ race, people }: { race: HomeRace; people: People }) {
   const canvas = useDrawing(draw);
   return (
     <article id="incidents" tabIndex={-1}>
-      <h2>Incidents</h2>
+      <h2><a href="#/incidents">Incidents</a></h2>
       <p>{i.offence === "causing a collision" ? `${last(a)} and ${last(b)} touch at turn ${i.turn}.` : `Race control notes ${last(a)} and ${last(b)} at turn ${i.turn}, for ${i.offence}.`} Penalty or not?</p>
       <div className="vs"><Helmet who={people.get(a)!} /><Helmet who={people.get(b)!} turned /></div>
       <canvas ref={canvas} role="img" aria-label={`Turn ${i.turn} from above, with the cars of ${last(a)} and ${last(b)} side by side`} />

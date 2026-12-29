@@ -439,7 +439,7 @@ TWICE = LOCKED.results()
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):
     row = {k: f[k] for k in ("n", "name", "group", "starts_with", "checked_against")}
     if "id" in f:
-        check, weakness, least = (f[k].format(**NUMBERS[f["id"]]) for k in ("check", "weakness", "least"))
+        check, weakness, least, brief = (f[k].format(**NUMBERS[f["id"]]) for k in ("check", "weakness", "least", "brief"))
         here = {i: v[f["id"]] for i, v in HERE.items() if f["id"] in v}
         ok = bool(BEATS[f["id"]])
         few = POSITIVES.get(f["id"], ENOUGH) < ENOUGH or f["id"] in CANNOT_TELL and not ok
@@ -452,7 +452,7 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
                     question=f["question"], least=least, check=check, weakness=weakness, in_the_app=here)
         app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "related")} | dict(
             state=CANNOT_TELL.get(f["id"], "too few cases to tell") if few else "checked on artificial faults only" if made else "passed" if ok else SHORT.get(f["id"], "did not beat its baseline"),
-            least=least, check=check, weakness=weakness, here=here)
+            least=least, check=check, weakness=weakness, here=here, brief=brief, limit=f["limit"], fan=f["fan"])
         if TWICE:  # the locked test on 2026: a failure takes "passed" away, and nothing else changes the state
             i, page = f["id"], app[f["id"]]
             if i in TWICE[0]:
@@ -465,6 +465,7 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
             elif i == "strategist":
                 page["tests"] = dict(before=page["state"], locked="no verdict of its own", said=LOCKED.game(*TWICE), line=LOCKED.wear(TWICE[0]["what-if"]["beat_the_strategist_for_information"]))
                 row |= dict(line_2026=page["tests"]["line"])
+        app[f["id"]]["result"] = {True: "passed", False: "failed", None: "artificial" if made else "few"}[row["passed_its_check"]]
     else:
         row |= dict(state="not started", points={p: "to do" for p in POINTS})
     out.append(row)

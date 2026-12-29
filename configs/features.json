@@ -14,7 +14,10 @@
   "related": [
    "consistency",
    "replay"
-  ]
+  ],
+  "brief": "The usual outcome for the offence sorts {stusual}% of pairs rightly. The first learned model reached {stmodel}%, which could be chance.",
+  "limit": "It knows how often an offence is punished, not what happened on track.",
+  "fan": "Penalty or not: what usually happens?"
  },
  {
   "n": 2,
@@ -31,7 +34,10 @@
   "related": [
    "stewards",
    "limits"
-  ]
+  ],
+  "brief": "The most similar older cases ended the same way in {cosim}% of comparisons, against {corand}% for any case with the same offence.",
+  "limit": "What decides a case, such as who was ahead at the apex, is mostly not in this data.",
+  "fan": "Did incidents like this one end the same way before?"
  },
  {
   "n": 3,
@@ -47,8 +53,11 @@
   "weakness": "Only the driver mistake could be tried on real laps, and not in unseen seasons, because race control stopped sending such messages early in 2024. For the other kinds no real lap has a known cause. The tree only knows faults that we made ourselves. In the three races of the app, it finds {sllike} of {slrest} unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
   "related": [
    "mistakes",
-   "tyres"
-  ]
+   "reliability"
+  ],
+  "brief": "It named {slall}% of our artificial faults, against {slrule}% for a hand-written rule. No real lap has a known cause to check.",
+  "limit": "Being right about faults that we made says nothing certain about real cars.",
+  "fan": "Why was {driver} suddenly slow on that lap?"
  },
  {
   "n": 4,
@@ -63,9 +72,12 @@
   "check": "On {ficorners} corners of 2024 and 2025, each season learned from the two before it, the network names the right driver in {firight}%. LightGBM on hand-made features reaches {filight}%, guessing the team and tossing a coin {ficoin}%, and guessing a driver 5 to 6%. Between two teammates it prefers the right one in {fimate}%. This is the saved score of the first and only run. The page shows the average of three such networks, which names the right driver in {xnow}%. That was scored later, after the first score was known. Mixing in the hand-made features gives {xmix}%, no real gain, so they are left out.",
   "weakness": "It knows a driver in a familiar car, not a driving style. When a driver joins a new team, it mostly picks the teammate who was already there. Small differences between the two cars of a team may also help it.",
   "related": [
-   "teammates",
-   "similar"
-  ]
+   "similar",
+   "teammates"
+  ],
+  "brief": "The network named the right driver in {firight}% of the corners, against {filight}% for LightGBM on hand-made features.",
+  "limit": "It knows a driver in a familiar car, not a driving style.",
+  "fan": "Could one corner give {driver} away?"
  },
  {
   "n": 5,
@@ -81,8 +93,11 @@
   "weakness": "Tyre age, traffic and team orders are not taken out of the shared laps, so that gap is not proof of who drives better. The true race pace beside it takes out tyres, fuel and traffic, and the page says when the two disagree.",
   "related": [
    "pace",
-   "ghost"
-  ]
+   "perfect"
+  ],
+  "brief": "Over {xpairs} pairs of teammates, the gap at the end of a sector is {x0} s off, against {x1} s when it is spread evenly.",
+  "limit": "Tyre age, traffic and team orders are not taken out of the laps that are compared.",
+  "fan": "Where did {driver} beat the car next door?"
  },
  {
   "n": 6,
@@ -99,7 +114,10 @@
   "related": [
    "teammates",
    "strengths"
-  ]
+  ],
+  "brief": "It foretells a stint that was left out to {model} s a lap. The plain average lap time is {plain} s off.",
+  "limit": "Fuel is not published, so its part is an estimate.",
+  "fan": "Take away fuel, tyres and traffic: who was quickest?"
  },
  {
   "n": 7,
@@ -115,8 +133,11 @@
   "weakness": "We could not show that drivers differ in tyre wear. A steeper or flatter stint is what happened that day, not proof of looking after tyres better. Traffic, saving tyres on purpose and set-up all look the same here.",
   "related": [
    "forecast",
-   "pace"
-  ]
+   "pits"
+  ],
+  "brief": "A driver's own wear foretells the next race to {wmiss} s over 10 laps, no better than one line for every driver.",
+  "limit": "It could not be shown that drivers differ in tyre wear.",
+  "fan": "Whose tyres faded first?"
  },
  {
   "n": 8,
@@ -132,8 +153,11 @@
   "weakness": "Passes in the first corners after a safety car are missed when a yellow flag was shown on that lap, which happens in wild races such as São Paulo 2024. Two cars that swap places twice on one lap count as no overtake.",
   "related": [
    "overtake",
-   "replay"
-  ]
+   "following"
+  ],
+  "brief": "The cars' own speed agrees with {xright}% of the overtakes. Counting every change without a stop does as well or better.",
+  "limit": "Passes in the first corners after a safety car can be missed.",
+  "fan": "Who did {driver} overtake?"
  },
  {
   "n": 9,
@@ -148,9 +172,12 @@
   "check": "No difference between drivers could be shown that beats both simple guesses. With a car less than a second behind, the average driver lost {pbfield} s a lap in {pbraces} unseen races. A second try, built after the first had failed, takes figures of all earlier races apart into driver and car. It misses the next race by {pbdriver} s, against {pball} s for the field's average, but {pbown} s for assuming no change, which could be chance (95% range of the gain {pblow} to {pbhigh} s). For the last 10 laps it is {pldriver} s against {plown} s, which could be chance too. Only {prraces} wet weekends could be checked, and nothing was found there. So the page shows what happened and foretells nothing.",
   "weakness": "A car is often followed closely because it is already slow, and the last laps are often driven to save the car. So a loss of time here has many possible reasons besides pressure.",
   "related": [
-   "pace",
-   "teammates"
-  ]
+   "racecraft",
+   "rain-switch"
+  ],
+  "brief": "It misses the next race by {pbdriver} s a lap, against {pbown} s for assuming no change. That could be chance.",
+  "limit": "A car is often followed because it is slow already, so the reason stays open.",
+  "fan": "Does {driver} lose time with a car in the mirrors?"
  },
  {
   "n": 10,
@@ -165,9 +192,12 @@
   "check": "In {traps} unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of {trap} (1 is the same order, 0 is chance). The first half of a race predicts the second half to {half} s, against {none} s when every car is called average. On {xold} races of 2018 to 2023 the split by kind of place is {x0} s off, against {x1} s for the team's gap spread evenly over the lap and {x2} s for \"average\". Whether that holds in 2024 and 2025 could not be shown: for most of those races we have only about six laps of each car, and with so few laps the test fails even on the older races.",
   "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app together, the first half of a race predicts the second hardly better than calling every car average ({apphalf} against {appnone} s), and worse in slow corners. In rain the order can be wrong, as in Australia in 2025.",
   "related": [
-   "pace",
-   "teammates"
-  ]
+   "setup",
+   "fit"
+  ],
+  "brief": "Over {xold} races of 2018 to 2023 it is {x0} s off, against {x1} s for an even gap. 2024 and 2025 have too few laps to tell.",
+  "limit": "It measures the car, its drivers and its set-up together.",
+  "fan": "Where on the lap does {team} win time?"
  },
  {
   "n": 11,
@@ -182,9 +212,12 @@
   "check": "The kind of circuit, which was the idea of this page, does not help. On {firaces} unseen dry races, a forecast that counts the circuit misses a team's race pace by {fiwith}% of a lap, and the same forecast without it by {fipage}%. So the page uses the one without. That one clearly beats the last race's result ({filast}%) and the average of the season so far ({fiaverage}%), but because it follows recent races and qualifying, not because of the circuit. In round 1 it was the same: {fione}% with the circuit and {fioneplain}% without.",
   "weakness": "It cannot say which team a circuit suits. Ten teams and some 20 races a season are too few to learn that, and what a team gained at a circuit hardly came back a year later. The expected order is the order of the season so far.",
   "related": [
-   "development",
-   "strengths"
-  ]
+   "strengths",
+   "setup"
+  ],
+  "brief": "A forecast that counts the circuit misses by {fiwith}% of a lap. The same one without the circuit misses by {fipage}%.",
+  "limit": "It cannot say which team a circuit suits.",
+  "fan": "Who should be quick in {place}?"
  },
  {
   "n": 12,
@@ -200,8 +233,11 @@
   "weakness": "It says that pace changed, not when and not why. After weekends with three or more kinds of new part, pace changed by {upbig}% over three races, and after weekends without any by {upnone}%: no difference could be shown. The others change too, and most seasons show no clear change.",
   "related": [
    "development",
-   "fit"
-  ]
+   "reliability"
+  ],
+  "brief": "{upfound} of {upteams} team seasons since 2018 have a clear change of pace, but the race it began at is not found.",
+  "limit": "It says that the pace changed, not when and not why.",
+  "fan": "Did {team} find pace during the season?"
  },
  {
   "n": 13,
@@ -216,9 +252,12 @@
   "check": "In {praces} unseen races, a team's stops so far that season predict its next race to {pmiss} s, against {pfield} s for calling every team average. The gain is small, but it holds over the races. The page now does the same as this check: only stops before the race, and at least five. That gives {x0} s against {x1} s over {xraces} races (95% range of the gain {xlow} to {xhigh}). Counting last season's stops too gives {x2} s, no clear gain.",
   "weakness": "The source has the time in the pit lane, from entry to exit, not how long the car stood still. So driving in and out counts too, and most teams are closer together than one stop differs from the next.",
   "related": [
-   "what-if",
-   "strengths"
-  ]
+   "strategist",
+   "what-if"
+  ],
+  "brief": "A team's stops so far foretell its next race to {x0} s, against {x1} s for calling every team average.",
+  "limit": "Only the whole time in the pit lane is known, not how long the car stood still.",
+  "fan": "Whose stops cost the least time?"
  },
  {
   "n": 14,
@@ -233,9 +272,12 @@
   "check": "In {rtraces} unseen races, a failure ended {rtfailures} of {rtstarts} starts. A team's own record foretells failures no better than the average of all teams (log loss {rtteam} against {rtfield}, 95% range of the gain {rtlow} to {rthigh}). So every car gets the same chance on this page. Failures and crashes are now apart in every season: F1DB's reasons agree with the published ones for {rtagree} of {rtstops} stops up to 2023. Round 1 had to count both together for 2024 and 2025, and did no better ({rtoneteam} against {rtonefield}). Our own count of laps agrees with the published one for {rtsame} of {rtall} cars.",
   "weakness": "No team can be called more reliable than another. Failures are rare, so three seasons of one team hold only a few. The reasons are short words from one source, and a team may give another reason than the real one.",
   "related": [
-   "replay",
-   "pits"
-  ]
+   "upgrades",
+   "replay"
+  ],
+  "brief": "A team's own record foretells failures no better than the average of all teams (log loss {rtteam} against {rtfield}).",
+  "limit": "Failures are rare, so three seasons of one team hold only a few.",
+  "fan": "How often does {team} break down?"
  },
  {
   "n": 15,
@@ -250,9 +292,12 @@
   "check": "When two known drivers become teammates, the difference of their parts, learned from earlier qualifyings only, should predict their gap in the races of that season. For the {dcpairs} such pairs since 2019 it misses by {dcmiss} of a lap. \"Teammates are equal\" misses by {dcequal} (95% range of the gain {dclow} to {dchigh}), and the gaps to old teammates by {dcold}, or by {dcpart} if only a tenth of them is believed. But {dcolder} of the {dcpairs} pairs come from the seasons that the model was built on, 2019 to 2023, each with a setting that was chosen without its season. Only {dclater} pairs are newer. On those, the gaps to old teammates did better ({dclaterold} against {dclatermiss}). Round 1 had {dconepairs} pairs, too few to tell.",
   "weakness": "Most of a gap between new teammates still comes as a surprise. So the ranges are wide, and nearly no driver can be told apart from a usual one. Few drivers change teams, so most are only compared through a chain of teammates. It says nothing about who is better in the rain or in a fight.",
   "related": [
-   "teammates",
-   "progress"
-  ]
+   "progress",
+   "pace"
+  ],
+  "brief": "Over {dcpairs} pairs of new teammates since 2019 it misses the gap by {dcmiss} of a lap. Calling them equal misses by {dcequal}.",
+  "limit": "Few drivers change teams, so the ranges are wide.",
+  "fan": "Is it {driver}, or is it the car?"
  },
  {
   "n": 16,
@@ -267,9 +312,12 @@
   "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for {right} of {all} positions. The drawn place was also compared with the one that the car's own speed gives. In three unseen races, half of the moments are within {xmiddle} m and nine of ten within {xnine} m. A car that went round at one speed would be {xeven} m off.",
   "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late. The positions are published ready-made, and how they were processed is not known.",
   "related": [
-   "ghost",
-   "pace"
-  ]
+   "report",
+   "turning"
+  ],
+  "brief": "The order at the end of each lap agrees with the published one for {right} of {all} positions.",
+  "limit": "Cars are drawn on one line, and a close pass can look a little early or late.",
+  "fan": "Can I watch the whole race again?"
  },
  {
   "n": 17,
@@ -286,7 +334,10 @@
   "related": [
    "tyres",
    "what-if"
-  ]
+  ],
+  "brief": "It is {x0} s a lap off. A version that knows the tyres is {x1} s off, not clearly better.",
+  "limit": "It cannot foresee a sudden drop in grip, a push or traffic.",
+  "fan": "How slow will these tyres be in ten laps?"
  },
  {
   "n": 18,
@@ -302,8 +353,11 @@
   "weakness": "All other cars keep the times they really drove. In a real race they would have reacted, for example by stopping earlier themselves. About one car in {soneof} cannot be simulated at all. New tyres are assumed to be there, and in rain the simulation knows nothing about tyre wear.",
   "related": [
    "strategist",
-   "pits"
-  ]
+   "forecast"
+  ],
+  "brief": "The finishing place is {x0} places off, against {x1} for the same simulation without tyre wear.",
+  "limit": "All other cars keep the times they really drove. Nobody reacts.",
+  "fan": "What if {driver} had stopped earlier?"
  },
  {
   "n": 19,
@@ -319,8 +373,11 @@
   "weakness": "It matches words and does not understand language. Its test questions came from AI assistants, and real visitors may ask in other ways. It still refuses many questions that the pages could answer. Then it suggests the closest questions that it knows.",
   "related": [
    "report",
-   "turning"
-  ]
+   "season"
+  ],
+  "brief": "Of {askfourcan} outside questions with an answer, {askfouranswered} were answered right, {askfourwrong} wrong, and the others refused.",
+  "limit": "It matches words and does not understand language.",
+  "fan": "Can I just ask?"
  },
  {
   "n": 20,
@@ -335,9 +392,12 @@
   "check": "Checked on {reraces} races of 2018 to 2025. Every number, name and lap in {resentences} sentences was read again from its saved result, with {reuntraced} mismatches. Compared with results published elsewhere, {repodium} of {reraces} podiums are right. The order in which the cars crossed the line, without penalties, gives {reroad}. The leader is right on {releader} of {relaps} laps, and the laps of the winner's stops are the same in {restops} races. The published results and ours go back to the same timing, so the leader was worked out again from the cars' own speed. It is the same on {xsame} of {xlaps} laps in three unseen races. But the lead never changed on these laps, so this shows little, and it is not a pass.",
   "weakness": "It only tells what the data holds, in the same few sentences for every race. It does not know why something happened, and it cannot tell which moment people will remember.",
   "related": [
-   "replay",
-   "turning"
-  ]
+   "turning",
+   "ask"
+  ],
+  "brief": "Every number in {resentences} sentences was read again without a mismatch, but no second source could confirm who was leading.",
+  "limit": "It does not know why something happened.",
+  "fan": "What did I miss?"
  },
  {
   "n": 21,
@@ -354,7 +414,10 @@
   "related": [
    "slow",
    "ghost"
-  ]
+  ],
+  "brief": "No noted lap of 2024 or 2025 can be used. On 2018 to 2023 it found {mifound} of {minoted} noted laps and picked {miwrong} of {miothers} others.",
+  "limit": "Only the speed hints at a mistake. Running wide or locked wheels cannot be seen.",
+  "fan": "Who made a mistake, and where?"
  },
  {
   "n": 22,
@@ -370,8 +433,11 @@
   "weakness": "It shows laps that were deleted, not every car that left the track. The rules, the way they are enforced, the kerbs and the gravel changed from year to year, so seasons cannot be compared.",
   "related": [
    "mistakes",
-   "stewards"
-  ]
+   "consistency"
+  ],
+  "brief": "{lifound} of {lilisted} lap times on the FIA's lists are on the map, but nothing could confirm the turn that is named.",
+  "limit": "It shows laps that were deleted, not every car that left the track.",
+  "fan": "Which corner cost the most lap times?"
  },
  {
   "n": 23,
@@ -387,8 +453,11 @@
   "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons.",
   "related": [
    "teammates",
-   "replay"
-  ]
+   "perfect"
+  ],
+  "brief": "The time at the end of sector 2, kept hidden, is {ghost} s off. The field's usual lap would be {field} s off.",
+  "limit": "Both cars are drawn on one line, so it shows time, not two driving lines.",
+  "fan": "Two best laps at once: who is ahead at the flag?"
  },
  {
   "n": 24,
@@ -404,8 +473,11 @@
   "weakness": "It is a best case, not a lap that was certainly possible. A quick sector can cost tyre grip for the next one, and a tow or a drying track helps on one lap only.",
   "related": [
    "ghost",
-   "teammates"
-  ]
+   "similar"
+  ],
+  "brief": "{pesame} of {pevalues} best sector times on the FIA's lists of 2018 agree to the thousandth.",
+  "limit": "It is a best case. Nobody knows whether all three sectors were possible in one lap.",
+  "fan": "How fast was the perfect lap by {driver}?"
  },
  {
   "n": 25,
@@ -420,9 +492,12 @@
   "check": "In {siraces} unseen races, the five closest laps lose their time in the same sectors: they are {sinear} s apart in how the time splits over the sectors, against {sirandom} s for random laps of the same race and {sitime} s for laps with the same lap time. The closest laps were nearer than random ones in {siwins} of {siraces} races. Sector times are not read by the distance. Comparing laps by time instead of speed was tried on {xraces} races of 2018 to 2023 and is not better ({x1} against {x0} s), so nothing was changed.",
   "weakness": "Alike in speed does not mean driven alike. The pedals agree only a little better than on random laps: they differ on {sipedal}% of the lap, against {sirandpedal}%.",
   "related": [
-   "ghost",
-   "fingerprint"
-  ]
+   "fingerprint",
+   "ghost"
+  ],
+  "brief": "The laps it finds split their time over the sectors within {sinear} s, against {sitime} s for laps with the same lap time.",
+  "limit": "Alike in speed does not mean driven alike.",
+  "fan": "Who drove a lap just like {driver}?"
  },
  {
   "n": 26,
@@ -437,9 +512,12 @@
   "check": "No progress could be shown. For {prseasons} driver seasons in 2024 and 2025, the seasons before foretell the gap to the teammate, and count how strong each teammate was. With levels that move from season to season they miss by {prorder}% of the lap time. The same model in which no driver ever changes misses by {prstill}%. That gain of {prgain} can be chance (95% range {prlow} to {prhigh}, {prpairs} pairs of teammates, each counted once). So what helps is counting how strong each teammate was. This page uses the simpler version, without change. The seasons in shuffled order miss by {prshuffled}%, and the plain average of the earlier seasons by {praverage}%. At first we compared only with those two and called it passed. That was wrong. The first version of round 1, a straight line, missed by {profirst}% against {profirstshuffled}% shuffled.",
   "weakness": "It cannot show that a driver got better or worse. It shows the gap to each teammate, and the teammate changes too. A car that suits one of two teammates better looks like a quicker driver. Drivers who never changed teams are hard to compare with others.",
   "related": [
-   "teammates",
-   "pace"
-  ]
+   "driver-or-car",
+   "teammates"
+  ],
+  "brief": "It misses the gap to a teammate by {prorder}% of a lap, against {prstill}% if no driver ever changes. That could be chance.",
+  "limit": "The teammate changes too, so a smaller gap is no proof of a better driver.",
+  "fan": "Is {driver} pulling away from the teammate?"
  },
  {
   "n": 27,
@@ -454,9 +532,12 @@
   "check": "In {foraces} unseen races, a car less than a second behind another one lost {folost} s a lap on average (95% range {folow} to {fohigh}), against its own laps on a clear road. The average loss of earlier seasons predicts a team's loss in a race to {fofield} s, against {fonone} s for assuming no loss. A team's own earlier loss does no better than the average of all teams ({foteam} s), so no difference between teams could be shown. It also does better than the pace of the car ahead alone ({x1} s against {x0} s). Taking a part of that pace, learned from earlier seasons, gives {x2} s, which is not clearly worse.",
   "weakness": "It cannot tell why time is lost. The pace of the slower car ahead alone would explain {foheld} s a lap, more than the whole loss, so what the air behind another car costs cannot be measured this way.",
   "related": [
-   "strengths",
-   "overtake"
-  ]
+   "overtake",
+   "strengths"
+  ],
+  "brief": "The average loss of earlier seasons is {fofield} s a lap off, against {fonone} s for assuming no loss.",
+  "limit": "It cannot tell why time is lost behind another car.",
+  "fan": "What does it cost to be stuck behind someone?"
  },
  {
   "n": 28,
@@ -471,9 +552,12 @@
   "check": "The page no longer guesses a set-up. A lean, made from the speed on the straights and the speed in corners, should agree with official times better than either speed alone. In {suraces} unseen races of 2024 and 2025 it did: a rank correlation of {sulean}, against {sustraights} for the straights and {sucorners} for the corners (1 is the same order, 0 is chance). But over all {suall} races since 2018 the gain on the straights is only {sugain} (95% range {sulow} to {suhigh}), so it can be chance. We count the stricter answer. In round 1 the guess was worse than the straights alone ({suoneguess} against {suone}).",
   "weakness": "The two speeds are measured, but they do not show a choice of the team. Engine, drag and grip of the car itself look the same as a set-up, and teams do not publish theirs.",
   "related": [
-   "strengths",
-   "fit"
-  ]
+   "fit",
+   "strengths"
+  ],
+  "brief": "A guess from two speeds agrees with official times no better than the speed on the straights alone, over {suall} races since 2018.",
+  "limit": "Two speeds are measured. What the team chose is not known.",
+  "fan": "Was {team} quick on the straights or in the corners?"
  },
  {
   "n": 29,
@@ -489,8 +573,11 @@
   "weakness": "Most teams move less over a season than from one race to the next, so the order after each race is mostly noise. Carrying a trend on into the next race did not help. Everything is against the middle team, which changes too.",
   "related": [
    "upgrades",
-   "fit"
-  ]
+   "season"
+  ],
+  "brief": "Recent form misses a team's pace by {denow}% of a lap, against {destill}% if nothing develops.",
+  "limit": "Most teams move less over a season than from one race to the next.",
+  "fan": "Who got quicker as the season went on?"
  },
  {
   "n": 30,
@@ -505,9 +592,12 @@
   "check": "The chances predict the winner of {turaces} unseen races better than the place and the stage of the race do (log loss {tuloss} against {tuusual}, lower is better). The favourite won on {tufav}% of the laps and the leader on {tulead}%{tuclear}. But the chances of a favourite are too low, so this part of the check failed: a chance of 60% to 80%, {tusaid}% on average, came true in {tuhappened}% (95% range {tulow} to {tuhigh}%). Round 2 tried to correct that with one number learned from earlier seasons. It did not help: log loss {tufixedloss} against {tuasitwas}, and where {tufixedsaid}% was said, {tufixed}% won. So the chances are shown as they were. Of {tuswings} moves of 20 points or more, {tuleft} were mostly undone within two laps and are not called turning points.",
   "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. The seasons up to 2023 did not show that error clearly, so it could not be learned from them. The page also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
   "related": [
-   "replay",
-   "safety"
-  ]
+   "safety",
+   "report"
+  ],
+  "brief": "Better than the place alone (log loss {tuloss} against {tuusual}), but a chance of {tusaid}% came true in {tuhappened}%.",
+  "limit": "A favourite is safer than the page says.",
+  "fan": "When was this race decided?"
  },
  {
   "n": 31,
@@ -523,8 +613,11 @@
   "weakness": "Nobody reacts to you: the other cars keep the times they really drove. A real team also knows its fuel, its tyre sets and its driver's radio, which are not published. At Monaco the game is not better than keeping the places at its start.",
   "related": [
    "what-if",
-   "forecast"
-  ]
+   "safety"
+  ],
+  "brief": "The place is {x0} places off, against {x1} for the same game without tyre wear.",
+  "limit": "Nobody reacts to you: the other cars keep the times they really drove.",
+  "fan": "Could you call this race from the pit wall?"
  },
  {
   "n": 32,
@@ -540,8 +633,11 @@
   "weakness": "Where nobody can pass, it still expects a few passes: at Monaco 2025 the chances add up to {ovmonaco}, and there {ovreal}. It does not know about damage, orders from the pit wall or drivers who save their tyres.",
   "related": [
    "racecraft",
-   "what-if"
-  ]
+   "following"
+  ],
+  "brief": "Better than the usual rate (log loss {ovloss} against {ovusual}). A chance of {ovsaid}% came true in {ovhappened}%.",
+  "limit": "Where nobody can pass, it still expects a few passes.",
+  "fan": "Is {driver} about to get past?"
  },
  {
   "n": 33,
@@ -557,8 +653,11 @@
   "weakness": "It shows places at the end of the period, or one lap later when a car stopped on its last lap, and not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
   "related": [
    "turning",
-   "strategist"
-  ]
+   "rain-switch"
+  ],
+  "brief": "The order agrees with the published places for {sasame} of {saplaces} cars, but a second source gave only {xsame} of {xplaces}.",
+  "limit": "Places can still change after the period, when others have to stop.",
+  "fan": "Who got lucky with the safety car?"
  },
  {
   "n": 34,
@@ -575,7 +674,10 @@
   "related": [
    "pressure",
    "strategist"
-  ]
+  ],
+  "brief": "It named the quicker tyre in {raright}% of pairs, against {ramost}% for \"what most cars use\". That could be chance.",
+  "limit": "The field can be late too, so it names no best lap.",
+  "fan": "When was the moment to change tyres?"
  },
  {
   "n": 35,
@@ -590,8 +692,11 @@
   "check": "With the real rules, all {serows} places and totals in the official drivers' and teams' standings of 2018 to 2025 come out exactly, with {sewrong} wrong. One wrong point would be a fail. Counting only 25 points down to 1 for every race gets {sebase} of them wrong. The official totals are from the FIA's points documents, which this calculation does not use.",
   "weakness": "Teams and drivers would have raced differently under other rules. So this shows how the same results would have been counted, not what would have happened.",
   "related": [
-   "report",
-   "what-if"
-  ]
+   "development",
+   "ask"
+  ],
+  "brief": "All {serows} places and totals of 2018 to 2025 come out exactly, with {sewrong} wrong.",
+  "limit": "Teams and drivers would have raced differently under other rules.",
+  "fan": "Who wins the title under other points rules?"
  }
 ]

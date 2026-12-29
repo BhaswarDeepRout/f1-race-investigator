@@ -11,6 +11,11 @@ export function useDriver(codes: string[], asked: string | null): [string, (c: s
   useEffect(() => { if (asked && asked === code) keep("driver", code); }, [asked, code]);
   return [code, (c) => { set(c); keep("driver", c); }];
 }
+/** The case to open a page with: one of the chosen driver, else the page's own first choice. */
+export function firstOf<T>(list: T[], codes: (x: T) => string[], good: (x: T) => boolean = () => true): number {
+  const d = recall("driver"), mine = list.findIndex((x) => d && codes(x).includes(d) && good(x));
+  return Math.max(0, mine >= 0 ? mine : list.findIndex(good));
+}
 export function Pick({ people, year, code, codes, pick, children }: { people: Shown["people"]; year: number; code: string; codes: string[]; pick: (c: string) => void; children?: ReactNode }) {
   const who = people.get(code)!;
   return (

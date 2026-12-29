@@ -5,6 +5,7 @@ import { personOf } from "../lib/grid";
 import { Helmet, useData } from "../ui/bits";
 import { CaseList, CaseMap } from "../ui/Case";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
+import { firstOf } from "../ui/Pick";
 import { Source } from "./Stewards";
 
 const TITLE = "Do similar incidents end the same way?";
@@ -14,8 +15,8 @@ export default function Consistency({ race, query }: { race: string | null; quer
 }
 
 function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begin: number }) {
-  const first = data.cases.findIndex((c) => c.cars.length === 2 && c.turn && c.similar.length === data.nearest);
-  const [at, pick] = useState(data.cases[begin] && begin ? begin : Math.max(0, first)), c = data.cases[at], last = (x: string) => personOf(race.year, x).last;
+  const first = firstOf(data.cases, (c) => c.cars.map((x) => x.code), (c) => c.cars.length === 2 && !!c.turn && c.similar.length === data.nearest);
+  const [at, pick] = useState(data.cases[begin] && begin ? begin : first), c = data.cases[at], last = (x: string) => personOf(race.year, x).last;
   const same = c.similar.filter((s) => s.penalty === c.penalty).length, all = c.older ? (c.penalty ? c.older_penalties : c.older - c.older_penalties) / c.older : null;
   const enough = data.cases.filter((x) => x.older >= 6), shared = enough.reduce((s, x) => s + x.similar.filter((q) => q.penalty === x.penalty).length, 0), of = enough.reduce((s, x) => s + x.similar.length, 0);
   return (

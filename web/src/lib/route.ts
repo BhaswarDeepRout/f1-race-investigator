@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import { parse, type Route } from "./links";
 
 export * from "./links";
-const nameOf = (r: Route) => (r.page === "feature" ? r.feature : r.page);
+const nameOf = (r: Route) => (r.page === "feature" ? r.feature : r.page === "group" ? r.group : r.page);
 let current = location.hash;
 const listeners = new Set<() => void>();
 addEventListener("hashchange", () => {

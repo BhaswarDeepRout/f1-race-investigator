@@ -3,6 +3,7 @@ import { helmet, patternOf, type Who } from "../lib/art";
 import { load, type Circuit } from "../lib/data";
 import { TYRES } from "../lib/format";
 import { teamOf } from "../lib/grid";
+import { RACES } from "../lib/groups";
 
 export function useData<T>(path: string | null): T | null {
   const [state, set] = useState<{ path: string; data: T } | null>(null);
@@ -73,7 +74,7 @@ export function Outline({ id }: { id: string }) {
 const icon = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, viewBox: "0 0 24 24", "aria-hidden": true };
 export const Moves = () => <svg {...icon}><path d="M3 8h11M3 12h7M3 16h11M17 7l4 5-4 5" /></svg>;
 export const Still = () => <svg {...icon}><path d="M8 5v14M16 5v14" /></svg>;
-export const RACES: [string, string][] = [["2024-sao-paulo", "São Paulo 2024"], ["2025-abu-dhabi", "Abu Dhabi 2025"], ["2025-monaco", "Monaco 2025"]];
+export { RACES } from "../lib/groups";
 export function RacePicker({ chosen, choose }: { chosen: string; choose: (id: string) => void }) {
   return (
     <div className="pick" role="group" aria-label="Choose a race">

@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 
 const URL = process.env.SITE ?? "http://127.0.0.1:4173/f1-race-investigator/", RACES = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"];
-const hashes = ["", ...RACES.map((r) => `#/replay/${r}`), ...JSON.parse(readFileSync("../configs/features.json", "utf8")).filter((f) => f.path && f.path !== "replay").flatMap((f) => RACES.map((r) => `#/${f.path}/${r}`))];
+const hashes = ["", "#/how-well", ...["incidents", "drivers", "constructors", "races"].flatMap((g) => RACES.map((r) => `#/${g}/${r}`)), ...RACES.map((r) => `#/replay/${r}`), ...JSON.parse(readFileSync("../configs/features.json", "utf8")).filter((f) => f.path && f.path !== "replay").flatMap((f) => RACES.map((r) => `#/${f.path}/${r}`))];
 
 /** Runs in the page: every visible line of text against every visible picture that does not hold it. */
 function covered() {
@@ -58,7 +58,7 @@ export async function cover(widths, only = "") {
       const [width, hash] = job, page = await (await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" })).newPage();
       try {
         await page.goto(URL + hash);
-        await page.waitForSelector(hash.startsWith("#/replay") ? ".map .now" : hash ? ".trust" : ".four .vs");
+        await page.waitForSelector(hash.startsWith("#/replay") ? ".map .now" : hash === "#/how-well" ? ".checks-table tbody tr" : /^#\/\w+\/\d/.test(hash) ? ".asks .hm" : hash ? ".trust" : ".four .vs");
         await page.waitForTimeout(400);
         const bad = await page.evaluate(covered);
         if (bad.length) found.push(`${width} px ${hash || "home"}: ${bad.slice(0, 5).join("; ")}`);

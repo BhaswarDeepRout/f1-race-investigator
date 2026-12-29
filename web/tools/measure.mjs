@@ -27,7 +27,7 @@ async function start(browser, options, hash, slower = 1) {
     window.__raw = ask;
   });
   await page.goto(URL + hash);
-  await page.waitForSelector("canvas, .trust");
+  await page.waitForSelector("canvas, .trust, .asks, .checks-table tr");
   await page.waitForTimeout(1500);
   if (slower > 1) await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: slower });
   await page.waitForTimeout(slower > 1 ? 1500 : 300);
@@ -72,6 +72,12 @@ for (const [name, options, slower] of [
   p = await start(real, options, "#/drivers/pace/2025-abu-dhabi", slower);
   r["race pace, rows changing places"] = await frames(p, 700, () => press(p, "Plain average"));
   await p.context().close();
+  p = await start(real, options, "#/drivers/2024-sao-paulo", slower);
+  r["group page, the circuit draws itself"] = await frames(p, 900, () => press(p, /Monaco 2025/));
+  await p.context().close();
+  p = await start(real, options, "", slower);
+  r["how well, 35 marks move to their result"] = await frames(p, 1300, () => p.evaluate(() => { location.hash = "#/how-well"; }));
+  await p.context().close();
   p = await start(real, options, "", slower);
   r["speed wall turning"] = await frames(p, 2000, async () => {});
   r["track to trace"] = await frames(p, 1200, () => press(p, "Unroll the lap"));
@@ -85,7 +91,7 @@ await real.close();
 if (part !== "frames") {
 const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 // Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
-const LOADS = [["home", ""], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
+const LOADS = [["home", ""], ["how well", "#/how-well"], ["incidents", "#/incidents/2024-sao-paulo"], ["drivers", "#/drivers/2025-monaco"], ["constructors", "#/constructors/2025-abu-dhabi"], ["races", "#/races/2024-sao-paulo"], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
   ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"],
   ["fingerprint", "#/drivers/fingerprint/2025-monaco"], ["similar laps", "#/drivers/similar/2025-monaco"], ["perfect lap", "#/drivers/perfect/2025-monaco"], ["progress", "#/drivers/progress/2025-monaco"], ["pressure", "#/drivers/pressure/2025-monaco"],
   ["racecraft", "#/drivers/racecraft/2025-abu-dhabi"], ["overtake chance", "#/races/overtake/2025-abu-dhabi"], ["following", "#/constructors/following/2025-abu-dhabi"], ["safety car luck", "#/races/safety/2024-sao-paulo"], ["turning points", "#/races/turning/2024-sao-paulo"],
@@ -100,7 +106,7 @@ const one = async ([name, hash]) => {
   await page.goto(URL + hash, { waitUntil: "commit" });
   await page.waitForSelector("h1");
   const title = Date.now() - began;
-  await page.waitForFunction(() => { if (document.querySelector(".paces li, .feature .stints, .feature .graph, .feature .morph path, .lane li")) return true; const c = document.querySelector("canvas"); if (!c || !c.width) return false; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4 * 97) if (d[i] > 200) return true; return false; });
+  await page.waitForFunction(() => { if (document.querySelector(".checks-table tbody tr, .paces li, .feature .stints, .feature .graph, .feature .morph path, .lane li")) return true; const c = document.querySelector("canvas"); if (!c || !c.width) return false; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4 * 97) if (d[i] > 200) return true; return false; });
   loading[name] = { title_ms: title, circuit_visible_ms: Date.now() - began };
   await ctx.close();
 };
@@ -323,22 +329,42 @@ await Promise.all([
     await p.context().close();
   },
   async () => {
-    const p = await start(hidden, { viewport: { width: 1440, height: 900 } }, "");
-    const off = [];
+    const p = await start(hidden, { viewport: { width: 1440, height: 900 } }, ""), off = [], opened = {};
+    p.on("pageerror", (e) => off.push(e.message));
+    const wait = () => p.waitForSelector(".opens .feature:not(:has(.wait)) .title");
     for (const g of ["constructors", "incidents", "races", "drivers"]) {
-      await p.locator(`.links a[href="#/${g}"]`).evaluate((a) => a.click());
-      await p.waitForTimeout(2200);
-      const top = await p.evaluate((g) => { const r = document.getElementById(g).getBoundingClientRect(), end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2; return end ? 0 : r.top; }, g);
-      if (Math.abs(top) > 4) off.push(`${g} ${Math.round(top)}`);
-      await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-      await p.waitForTimeout(100);
+      await p.locator(`.links a[href="#/${g}"]`).focus();
+      await p.keyboard.press("Enter");
+      await p.waitForFunction((g) => document.querySelector(".banner h1")?.textContent.toLowerCase() === g, g);
+      const seen = new Set();
+      for (const r of ["São Paulo", "Abu Dhabi", "Monaco"]) { await p.locator(".banner .pick button", { hasText: r }).click(); await p.waitForFunction((r) => document.querySelector(".asks h2").innerText.replace("\u00a0", " ").includes(r), r); await wait(); seen.add(await p.locator(".tail .b").innerText()); }
+      if (seen.size !== 3) off.push(`${g}: ${[...seen]}`);
+      opened[g] = [...seen];
     }
-    behaviour["the four links land on their panels"] = off.length ? off.join() : true;
+    behaviour["group pages: the menu opens each one from the keyboard, and every race opens it with another feature"] = off.length ? off.join() : true;
+    // The driver chosen on a group page is the one of its questions and of the page behind them.
+    await p.locator(".asks select").selectOption("HAM");
+    const asked = await p.locator(".asks li a").allInnerTexts();
+    await p.locator(".every a", { hasText: "Perfect lap" }).focus();
+    await p.keyboard.press("Enter");
+    await p.waitForSelector(".trust");
+    behaviour["group pages: the chosen driver is in the questions, and stays on the page behind them"] = asked.some((q) => /Hamilton/.test(q)) && (await p.locator(".who .versus select").first().inputValue()) === "HAM" ? true : asked.join(" | ");
+    await p.goto(`${URL}#/how-well`);
+    await p.waitForSelector(".checks-table tbody tr");
+    const rows = () => p.locator(".checks-table tbody tr").count(), wrong = [], all = await rows();
+    let sum = 0;
+    for (const b of await p.locator(".sums button").all()) { const n = Number(await b.locator("b").innerText()); sum += n; await b.focus(); await p.keyboard.press("Enter"); if ((await rows()) !== n) wrong.push(`${n} against ${await rows()}`); await p.keyboard.press("Enter"); }
+    await p.locator(".sums button").nth(1).click();
+    await p.locator(".checks-table .zoom button", { hasText: "Drivers" }).click();
+    const some = await rows(), link = await p.evaluate(() => location.hash), q = await start(hidden, { viewport: { width: 1440, height: 900 } }, link);
+    if (all !== 35 || sum !== 35 || (await q.locator(".checks-table tbody tr").count()) !== some || !some) wrong.push(`${all} ${sum} ${some} ${link}`);
+    behaviour["how well: every number shows as many rows, and the address opens the same rows again"] = wrong.length ? wrong.join() : true;
+    await q.context().close();
     await p.context().close();
   },
   async () => {
     const wide = [];
-    for (const width of [320, 390, 768, 1024, 1440]) for (const hash of ["", "#/replay/2025-monaco?lap=20", ...PAGES.map((f) => `#/${f}/2025-abu-dhabi`)]) {
+    for (const width of [320, 390, 768, 1024, 1440]) for (const hash of ["", "#/how-well", "#/incidents/2024-sao-paulo", "#/drivers/2025-monaco", "#/constructors/2025-abu-dhabi", "#/races/2024-sao-paulo", "#/replay/2025-monaco?lap=20", ...PAGES.map((f) => `#/${f}/2025-abu-dhabi`)]) {
       const p = await start(hidden, { viewport: { width, height: 800 } }, hash);
       if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) wide.push(`${width} ${hash || "home"}`);
       await p.context().close();

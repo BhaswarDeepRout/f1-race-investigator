@@ -64,8 +64,8 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
   const words = `${snap.lap} ${snap.rain} ${snap.trackTemp} ${snap.status} ${snap.over} ${snap.clock > BEHIND} ${picked}`;
   useEffect(() => {
     const box = canvas.current!.parentElement!, measure = () => {
-      const o = canvas.current!.getBoundingClientRect();
-      if (!map.current) return;
+      if (!map.current || !canvas.current) return;  // the page may be gone before the last call
+      const o = canvas.current.getBoundingClientRect();
       map.current.keep = [...box.querySelectorAll(".now .lap, .now .wx, .flag, .big")].map((e) => e.getBoundingClientRect()).filter((r) => r.width)
         .map((r) => ({ x0: r.left - o.left - 4, y0: r.top - o.top - 4, x1: r.right - o.left + 4, y1: r.bottom - o.top + 4 }));
       map.current.paint();
