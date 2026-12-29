@@ -106,6 +106,12 @@ def test_the_order_in_which_races_finish_changes_nothing(tmp_path, monkeypatch):
     assert said[0] == said[1] == said[2]
 
 
+def test_a_race_without_car_positions_is_counted_as_such():
+    import pandas as pd
+    d = pd.DataFrame([dict(drv=c, lap=n, x=(5000.0 * i if (c, n) == ("A", 1) else None if c == "B" else 3.0)) for c in "ABC" for n in (1, 2) for i in range(3)])
+    assert L.with_positions(d) == (1, 6)
+
+
 def test_a_drop_is_worse_in_either_direction():
     old = dict(a=dict(ours=0.70, verdict="passed"), b=dict(ours=0.20, verdict="passed"))
     new = dict(a=dict(ours=0.60, verdict="failed", measure="AUC, higher is better"), b=dict(ours=0.30, verdict="failed", measure="log loss"))

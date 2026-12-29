@@ -208,7 +208,15 @@ def full_races():
     return [dict(id=f"{last()}-{k}", year=last(), event=e) for k, e in CIRCUITS.items() if any(p.startswith(f"{e}/Race/") and p.endswith("_tel.json") for p in tree)]
 
 
+def with_positions(d):
+    """In how many laps of a race the car's position moves by more than 100 m, and how many laps there are. The source gives tenths of a metre."""
+    x = d.groupby(["drv", "lap"]).x
+    return int(((x.max() - x.min()) > 1000).sum()), x.ngroups
+
+
 def fetch_races():
+    import pandas as pd
+
     from f1ri import gitstore as g
     from f1ri import slow as S
     F, P = importlib.import_module("20_fetch_races"), importlib.import_module("60_full_points")
@@ -216,14 +224,19 @@ def fetch_races():
     S.FULL.mkdir(parents=True, exist_ok=True)
     g.check_disk(0.6)
     for r in full_races():
-        print(F.job(r), P.build(r["id"]), flush=True)
+        got = F.job(r)
+        moves, of = with_positions(pd.read_parquet(F.OUT / f"{r['id']}.parquet", columns=["drv", "lap", "x"]))
+        if moves <= of / 2:  # without positions there is no circuit to put the laps on. The same limit as in 40_lap_points.py: the race is left out and named
+            print(f"{r['id']}: FAILED: the source has car positions for {moves} of {of} laps", flush=True)
+            continue
+        print(got, P.build(r["id"]), flush=True)
 
 
 def faults():
     from f1ri import slow as S
     B, Q = importlib.import_module("62_slow_cases"), importlib.import_module("68_slow_looks")
     Q.OUT.mkdir(parents=True, exist_ok=True)
-    ids = [r["id"] for r in full_races()]
+    ids = [r["id"] for r in full_races() if (S.FULL / f"{r['id']}.npz").exists()]  # a race that was left out above has no points
     S.RACES["locked"] = ids
     for r in ids:
         print(B.build((*S.key_of(r), r, ("train", "held out"), False)), flush=True)

@@ -1203,3 +1203,11 @@ The same scores taken from the app's own tables are equal for all 17 features wi
 | The list itself, `configs/frozen.json` | `55b051ba3cb64302a925ce271613ea4ac016fe04045c088d200ff3c5aa2844c0` |
 
 From here on nothing that is frozen changes until the test has been run. 2026 is still closed: `configs/locked_test_opened.json` does not exist.
+
+## 2026-12-29: the locked test on 2026
+
+The owner accepted the freeze and said yes to the test (`configs/locked_test_opened.json`). The three commits with the rules were on GitHub before 2026 was opened. The laptop was plugged in at 94%, no other heavy program was running, and 17.6 GB were free. The wording of the pages and the check with 1,000 other seeds were committed before any result was seen (`f21846e`).
+
+**Monaco 2026 has almost no car positions in the source.** Of the 158 laps that the fingerprint and the similar laps take from a race, 22 have positions. Of all 1,452 laps of the race, 106 have. Every other race that is used in full has them on practically every lap. Without positions there is no circuit to put a lap on. So this race is left out of everything that needs them (the artificial faults of 3, and 4 and 25), as the rule of 2026-12-27 says for a race whose telemetry cannot be read. Nothing else about the race is missing.
+
+**One repair, before any score was computed.** The step that loads three full races for the artificial faults stopped with an error at Monaco (a division by a circuit length of zero) instead of leaving the race out. In 2025 every race has positions, so the rehearsal could not show it. The step now counts the laps with positions, leaves a race out and names it when they are half or fewer, which is the limit that the step for the other races already had, and the next step skips that race. No rule, setting or model changed, and for 2025 the repair changes nothing: all three races have positions on every lap. Only `scripts/140_locked_test.py` differs from the freeze. Its checksum was `ad958399f5d6386a8194cd9d7af4b2395a5530adce5fe14e5630192783078f1a` and is now `8d0b9c2d0c90ab02bed463268cbf11929b9afeca5bd91cfa19609107507e4a38`; `configs/frozen.json` is now `56ae6944c44c3e19bcfa15b38643c9cfcee0e6c75bc1b4b0ea777dd2192c0b4b`. The test then went on with the same command. The steps before it were not repeated.
