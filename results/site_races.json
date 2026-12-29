@@ -1,0 +1,494 @@
+{
+ "note": "Data checks of the races that only the website shows. The limits are in DECISIONS.md, 2026-12-29. No published score uses this file.",
+ "races": {
+  "2025-australian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 14,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.7,
+   "worst_corner_m": 1.1,
+   "corners": 14,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.1,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-chinese": {
+   "flag_order_as_published": true,
+   "at_the_flag": 16,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.43,
+   "worst_corner_m": 8.3,
+   "corners": 16,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.8,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-japanese": {
+   "flag_order_as_published": true,
+   "at_the_flag": 20,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.59,
+   "worst_corner_m": 1.5,
+   "corners": 18,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.1,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-bahrain": {
+   "flag_order_as_published": false,
+   "at_the_flag": 18,
+   "places_wrong_percent": 2.3,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.37,
+   "worst_corner_m": 1.9,
+   "corners": 15,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.8,
+   "laps_over_10_percent": 0.2,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": false,
+    "outline": true,
+    "readings": true
+   }
+  },
+  "2025-saudi-arabian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 18,
+   "places_wrong_percent": 0.45,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.02,
+   "worst_corner_m": 6,
+   "corners": 27,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.9,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-miami": {
+   "laps_without_tyre_percent": 44.4,
+   "passed": {
+    "readings": false
+   }
+  },
+  "2025-emilia-romagna": {
+   "flag_order_as_published": true,
+   "at_the_flag": 18,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.84,
+   "worst_corner_m": 3.7,
+   "corners": 19,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-spanish": {
+   "flag_order_as_published": true,
+   "at_the_flag": 17,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.94,
+   "worst_corner_m": 4.3,
+   "corners": 14,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.7,
+   "laps_over_10_percent": 0.1,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-canadian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 18,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.12,
+   "worst_corner_m": 1.1,
+   "corners": 14,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.5,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-austrian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 16,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.6,
+   "worst_corner_m": 3.5,
+   "corners": 10,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.9,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-british": {
+   "flag_order_as_published": true,
+   "at_the_flag": 15,
+   "places_wrong_percent": 0.24,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.09,
+   "worst_corner_m": 1.8,
+   "corners": 18,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.3,
+   "laps_over_10_percent": 0.7,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-belgian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 20,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.81,
+   "worst_corner_m": 1.1,
+   "corners": 19,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.1,
+   "laps_over_10_percent": 0.8,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 6.5,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-hungarian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 19,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.21,
+   "worst_corner_m": 0.1,
+   "corners": 16,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3,
+   "laps_over_10_percent": 0.1,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-dutch": {
+   "flag_order_as_published": true,
+   "at_the_flag": 17,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.03,
+   "worst_corner_m": 6,
+   "corners": 14,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.4,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-italian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 18,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.57,
+   "worst_corner_m": 0.7,
+   "corners": 11,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3,
+   "laps_over_10_percent": 0.9,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-azerbaijan": {
+   "flag_order_as_published": true,
+   "at_the_flag": 19,
+   "places_wrong_percent": 0.41,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.77,
+   "worst_corner_m": 1.6,
+   "corners": 20,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.9,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-singapore": {
+   "flag_order_as_published": true,
+   "at_the_flag": 20,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.6,
+   "worst_corner_m": 2.4,
+   "corners": 19,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.1,
+   "laps_over_10_percent": 0.1,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-united-states": {
+   "flag_order_as_published": true,
+   "at_the_flag": 19,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.61,
+   "worst_corner_m": 0.4,
+   "corners": 20,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.1,
+   "laps_over_10_percent": 0.3,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-mexico-city": {
+   "flag_order_as_published": true,
+   "at_the_flag": 16,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.37,
+   "worst_corner_m": 0.3,
+   "corners": 17,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.4,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-sao-paulo": {
+   "flag_order_as_published": true,
+   "at_the_flag": 17,
+   "places_wrong_percent": 0.16,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.81,
+   "worst_corner_m": 0.8,
+   "corners": 15,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.1,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-las-vegas": {
+   "flag_order_as_published": true,
+   "at_the_flag": 15,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.79,
+   "worst_corner_m": 0.4,
+   "corners": 17,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.1,
+   "laps_over_10_percent": 0.5,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2025-qatar": {
+   "flag_order_as_published": true,
+   "at_the_flag": 16,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.54,
+   "worst_corner_m": 0.5,
+   "corners": 16,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.5,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  }
+ }
+}

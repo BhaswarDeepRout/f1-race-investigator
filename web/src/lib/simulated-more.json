@@ -1,1 +1,392 @@
-{}
+{
+ "2025-australian": {
+  "within_range": null
+ },
+ "2025-chinese": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "TSU"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "TSU"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.79
+ },
+ "2025-japanese": {
+  "what_if": {
+   "cars": 20,
+   "outside": [
+    "DOO",
+    "SAI"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 20,
+   "outside": [],
+   "too_wide": []
+  },
+  "within_range": 0.89
+ },
+ "2025-saudi-arabian": {
+  "what_if": {
+   "cars": 18,
+   "outside": [
+    "OCO"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 18,
+   "outside": [],
+   "too_wide": []
+  },
+  "within_range": 0.81
+ },
+ "2025-emilia-romagna": {
+  "what_if": {
+   "cars": 18,
+   "outside": [
+    "TSU"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 18,
+   "outside": [
+    "LEC"
+   ],
+   "too_wide": [
+    "HUL"
+   ]
+  },
+  "within_range": 0.77
+ },
+ "2025-spanish": {
+  "what_if": {
+   "cars": 17,
+   "outside": [
+    "HUL",
+    "OCO",
+    "SAI"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 17,
+   "outside": [
+    "HUL",
+    "OCO",
+    "SAI",
+    "TSU"
+   ],
+   "too_wide": [
+    "BEA"
+   ]
+  },
+  "within_range": 0.68
+ },
+ "2025-canadian": {
+  "what_if": {
+   "cars": 17,
+   "outside": [
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "COL",
+    "GAS",
+    "HAD",
+    "LEC",
+    "PIA",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+   ],
+   "too_wide": [
+    "HAM"
+   ]
+  },
+  "game": {
+   "cars": 17,
+   "outside": [
+    "ALO",
+    "ANT",
+    "BEA",
+    "BOR",
+    "COL",
+    "GAS",
+    "HAD",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.81
+ },
+ "2025-austrian": {
+  "what_if": {
+   "cars": 16,
+   "outside": [
+    "HAD"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 16,
+   "outside": [],
+   "too_wide": []
+  },
+  "within_range": 0.76
+ },
+ "2025-british": {
+  "within_range": null
+ },
+ "2025-belgian": {
+  "within_range": null
+ },
+ "2025-hungarian": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "COL"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "COL"
+   ],
+   "too_wide": [
+    "ALO",
+    "BOR"
+   ]
+  },
+  "within_range": 0.71
+ },
+ "2025-dutch": {
+  "what_if": {
+   "cars": 17,
+   "outside": [
+    "ALB",
+    "BEA",
+    "BOR",
+    "GAS",
+    "LAW",
+    "RUS",
+    "SAI",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 17,
+   "outside": [
+    "ALB",
+    "BEA",
+    "BOR",
+    "GAS",
+    "HUL",
+    "LAW",
+    "RUS",
+    "SAI",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.86
+ },
+ "2025-italian": {
+  "what_if": {
+   "cars": 18,
+   "outside": [
+    "SAI"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 18,
+   "outside": [],
+   "too_wide": []
+  },
+  "within_range": 0.87
+ },
+ "2025-azerbaijan": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "COL",
+    "LEC",
+    "OCO"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "ALB",
+    "COL"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.86
+ },
+ "2025-singapore": {
+  "what_if": {
+   "cars": 20,
+   "outside": [
+    "HAM",
+    "HUL",
+    "OCO"
+   ],
+   "too_wide": [
+    "COL"
+   ]
+  },
+  "game": {
+   "cars": 20,
+   "outside": [
+    "HUL",
+    "OCO",
+    "SAI"
+   ],
+   "too_wide": [
+    "COL",
+    "TSU"
+   ]
+  },
+  "within_range": 0.68
+ },
+ "2025-united-states": {
+  "what_if": {
+   "cars": 19,
+   "outside": [],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "ANT"
+   ],
+   "too_wide": [
+    "ALO"
+   ]
+  },
+  "within_range": 0.79
+ },
+ "2025-mexico-city": {
+  "what_if": {
+   "cars": 16,
+   "outside": [],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 16,
+   "outside": [],
+   "too_wide": [
+    "TSU"
+   ]
+  },
+  "within_range": 0.82
+ },
+ "2025-sao-paulo": {
+  "what_if": {
+   "cars": 17,
+   "outside": [],
+   "too_wide": [
+    "ALB",
+    "ALO",
+    "COL",
+    "GAS",
+    "HAD",
+    "HUL",
+    "LAW",
+    "OCO",
+    "SAI",
+    "STR"
+   ]
+  },
+  "game": {
+   "cars": 17,
+   "outside": [],
+   "too_wide": [
+    "ALB",
+    "ALO",
+    "COL",
+    "GAS",
+    "HAD",
+    "HUL",
+    "LAW",
+    "OCO",
+    "SAI",
+    "STR"
+   ]
+  },
+  "within_range": 0.78
+ },
+ "2025-las-vegas": {
+  "what_if": {
+   "cars": 17,
+   "outside": [
+    "PIA"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 17,
+   "outside": [
+    "TSU"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.79
+ },
+ "2025-qatar": {
+  "what_if": {
+   "cars": 18,
+   "outside": [
+    "ALB",
+    "ALO",
+    "BOR",
+    "COL",
+    "HAD",
+    "LAW",
+    "LEC",
+    "OCO",
+    "SAI",
+    "TSU",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 18,
+   "outside": [
+    "ALB",
+    "ALO",
+    "BOR",
+    "HAD",
+    "LAW",
+    "LEC",
+    "OCO",
+    "PIA",
+    "RUS",
+    "SAI",
+    "TSU"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.82
+ }
+}

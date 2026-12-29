@@ -21,6 +21,93 @@
   "wet": true
  },
  {
+  "id": "2025-australian",
+  "name": "Australia 2025",
+  "place": "Australia",
+  "event": "Australian Grand Prix",
+  "year": 2025,
+  "round": 1,
+  "words": [
+   "australia",
+   "australian",
+   "melbourne"
+  ],
+  "empty": [
+   "driver-or-car",
+   "fit",
+   "forecast",
+   "following",
+   "what-if",
+   "strategist"
+  ],
+  "wet": true
+ },
+ {
+  "id": "2025-chinese",
+  "name": "China 2025",
+  "place": "China",
+  "event": "Chinese Grand Prix",
+  "year": 2025,
+  "round": 2,
+  "words": [
+   "china",
+   "chinese",
+   "shanghai"
+  ],
+  "empty": [
+   "driver-or-car",
+   "fit",
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-japanese",
+  "name": "Japan 2025",
+  "place": "Japan",
+  "event": "Japanese Grand Prix",
+  "year": 2025,
+  "round": 3,
+  "words": [
+   "japan",
+   "japanese",
+   "suzuka"
+  ],
+  "empty": [
+   "fit",
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-saudi-arabian",
+  "name": "Saudi Arabia 2025",
+  "place": "Saudi Arabia",
+  "event": "Saudi Arabian Grand Prix",
+  "year": 2025,
+  "round": 5,
+  "words": [
+   "saudi arabia",
+   "saudi arabian",
+   "saudi",
+   "jeddah"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-emilia-romagna",
+  "name": "Emilia Romagna 2025",
+  "place": "Emilia Romagna",
+  "event": "Emilia Romagna Grand Prix",
+  "year": 2025,
+  "round": 7,
+  "words": [
+   "emilia romagna",
+   "imola"
+  ],
+  "empty": []
+ },
+ {
   "id": "2025-monaco",
   "name": "Monaco 2025",
   "place": "Monaco",
@@ -35,6 +122,240 @@
    "safety"
   ],
   "slowed": true
+ },
+ {
+  "id": "2025-spanish",
+  "name": "Spain 2025",
+  "place": "Spain",
+  "event": "Spanish Grand Prix",
+  "year": 2025,
+  "round": 9,
+  "words": [
+   "spain",
+   "spanish",
+   "barcelona"
+  ],
+  "empty": []
+ },
+ {
+  "id": "2025-canadian",
+  "name": "Canada 2025",
+  "place": "Canada",
+  "event": "Canadian Grand Prix",
+  "year": 2025,
+  "round": 10,
+  "words": [
+   "canada",
+   "canadian",
+   "montreal"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-austrian",
+  "name": "Austria 2025",
+  "place": "Austria",
+  "event": "Austrian Grand Prix",
+  "year": 2025,
+  "round": 11,
+  "words": [
+   "austria",
+   "austrian",
+   "spielberg"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-british",
+  "name": "Britain 2025",
+  "place": "Britain",
+  "event": "British Grand Prix",
+  "year": 2025,
+  "round": 12,
+  "words": [
+   "britain",
+   "british",
+   "silverstone"
+  ],
+  "empty": [
+   "forecast",
+   "following",
+   "what-if",
+   "strategist"
+  ],
+  "wet": true
+ },
+ {
+  "id": "2025-belgian",
+  "name": "Belgium 2025",
+  "place": "Belgium",
+  "event": "Belgian Grand Prix",
+  "year": 2025,
+  "round": 13,
+  "words": [
+   "belgium",
+   "belgian",
+   "spa"
+  ],
+  "empty": [
+   "forecast",
+   "safety",
+   "what-if",
+   "strategist"
+  ],
+  "wet": true
+ },
+ {
+  "id": "2025-hungarian",
+  "name": "Hungary 2025",
+  "place": "Hungary",
+  "event": "Hungarian Grand Prix",
+  "year": 2025,
+  "round": 14,
+  "words": [
+   "hungary",
+   "hungarian",
+   "budapest",
+   "hungaroring"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-dutch",
+  "name": "Netherlands 2025",
+  "place": "Netherlands",
+  "event": "Dutch Grand Prix",
+  "year": 2025,
+  "round": 15,
+  "words": [
+   "netherlands",
+   "dutch",
+   "zandvoort"
+  ],
+  "empty": []
+ },
+ {
+  "id": "2025-italian",
+  "name": "Italy 2025",
+  "place": "Italy",
+  "event": "Italian Grand Prix",
+  "year": 2025,
+  "round": 16,
+  "words": [
+   "italy",
+   "italian",
+   "monza"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-azerbaijan",
+  "name": "Azerbaijan 2025",
+  "place": "Azerbaijan",
+  "event": "Azerbaijan Grand Prix",
+  "year": 2025,
+  "round": 17,
+  "words": [
+   "azerbaijan",
+   "baku"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-singapore",
+  "name": "Singapore 2025",
+  "place": "Singapore",
+  "event": "Singapore Grand Prix",
+  "year": 2025,
+  "round": 18,
+  "words": [
+   "singapore"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-united-states",
+  "name": "United States 2025",
+  "place": "United States",
+  "event": "United States Grand Prix",
+  "year": 2025,
+  "round": 19,
+  "words": [
+   "united states",
+   "austin",
+   "texas"
+  ],
+  "empty": []
+ },
+ {
+  "id": "2025-mexico-city",
+  "name": "Mexico City 2025",
+  "place": "Mexico City",
+  "event": "Mexico City Grand Prix",
+  "year": 2025,
+  "round": 20,
+  "words": [
+   "mexico city",
+   "mexico",
+   "mexican"
+  ],
+  "empty": [
+   "safety"
+  ]
+ },
+ {
+  "id": "2025-sao-paulo",
+  "name": "São Paulo 2025",
+  "place": "São Paulo",
+  "event": "São Paulo Grand Prix",
+  "year": 2025,
+  "round": 21,
+  "words": [
+   "sao paulo",
+   "brazil",
+   "brasil",
+   "brazilian",
+   "interlagos"
+  ],
+  "empty": []
+ },
+ {
+  "id": "2025-las-vegas",
+  "name": "Las Vegas 2025",
+  "place": "Las Vegas",
+  "event": "Las Vegas Grand Prix",
+  "year": 2025,
+  "round": 22,
+  "words": [
+   "las vegas",
+   "vegas"
+  ],
+  "empty": []
+ },
+ {
+  "id": "2025-qatar",
+  "name": "Qatar 2025",
+  "place": "Qatar",
+  "event": "Qatar Grand Prix",
+  "year": 2025,
+  "round": 23,
+  "words": [
+   "qatar",
+   "lusail"
+  ],
+  "empty": []
  },
  {
   "id": "2025-abu-dhabi",

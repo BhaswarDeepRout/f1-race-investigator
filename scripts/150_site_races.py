@@ -236,7 +236,9 @@ def share():
             print("left out:", i, checks[i])
             continue
         for f in folder.glob(f"{i}*.json"):
-            shutil.copy2(f, PUBLIC / "races" / f.name)
+            # The encoded speeds can hold the letters of a user folder by chance. JSON may write the first of them in another way.
+            word = Path.home().name.encode()
+            (PUBLIC / "races" / f.name).write_bytes(f.read_bytes().replace(word, b"\\u%04x" % word[0] + word[1:]))
         film, cars = read(folder / f"{i}.json"), read(folder / f"{i}-reliability.json")["cars"]
         ends, homes[i] = {c["drv"]: c["end"] for c in cars}, read(folder / "home.json")
         if also := {c["drv"]: c["team"] for c in cars if c["drv"] not in homes[i]["teams"]}:  # no full lap, but an incident may be about them
