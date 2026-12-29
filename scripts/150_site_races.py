@@ -1,0 +1,259 @@
+"""Add races that only the website shows. No published score, setting or frozen file can change: everything runs on a copy of the project outside the repo.
+
+    python scripts/150_site_races.py prepare            makes the copy: f1data/site/repo and f1data/site/data
+    python scripts/150_site_races.py add 2025-british   from download to finished page data of one race, then the data checks. Saved before the next one begins
+    python scripts/150_site_races.py share              the files that all races share: the list of races, drivers and teams, rain and seasons
+
+The list is configs/site/races.json. The scripts of the features leave the races of configs/replay_races.json out of their scores, so that list keeps its three races.
+"""
+
+import importlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAIN = Path.home() / "f1data"
+SITE = MAIN / "site"
+REPO, WORK, DONE = SITE / "repo", SITE / "data", SITE / "done"
+PUBLIC = ROOT / "web" / "public" / "data"
+LINKED = ("points", "models", "pairs")  # only read, so a link is enough
+COPIED = ("shared", "tables", "reference", "f1db", "circuits")
+LAPS_THEN = 4  # the quickest laps of each driver in the other season: enough to find the best one that can be compared
+
+
+def read(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def write(p, data):
+    part = Path(f"{p}.part")
+    part.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    part.replace(p)
+
+
+def battery():
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Battery).EstimatedChargeRemaining"], capture_output=True, text=True).stdout.strip()
+    return int(out) if out.isdigit() else 100
+
+
+def prepare():
+    inside = {**os.environ, "MSYS_NO_PATHCONV": "1"}
+    for d in ("scripts", "src", "configs", "results"):
+        shutil.copytree(ROOT / d, REPO / d, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.egg-info"))
+    shutil.copytree(ROOT / "web" / "src" / "lib", REPO / "web" / "src" / "lib", dirs_exist_ok=True)
+    shutil.copytree(PUBLIC, REPO / "web" / "public" / "data", dirs_exist_ok=True)
+    WORK.mkdir(parents=True, exist_ok=True)
+    for d in COPIED:
+        shutil.copytree(MAIN / d, WORK / d, dirs_exist_ok=True, ignore=shutil.ignore_patterns("slow", "slow-first", "full", "trace-source", "traces", "looks"))
+    for d in LINKED:
+        if not (WORK / d).exists():
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(WORK / d), str(MAIN / d)], check=True, capture_output=True, env=inside)
+    for d in ("races", "strategy", "shared/full", "shared/traces"):
+        (WORK / d).mkdir(parents=True, exist_ok=True)
+
+
+def run(*args, env=None):
+    began = time.time()
+    p = subprocess.run([sys.executable, "-W", "ignore", *map(str, args)], cwd=REPO, env=env or ENV, capture_output=True, text=True, encoding="utf-8", stdin=subprocess.DEVNULL)
+    if p.returncode:
+        raise RuntimeError(f"{args[0]} stopped:\n{p.stdout[-1500:]}\n{p.stderr[-3000:]}")
+    TIMES[" ".join(Path(str(a)).stem for a in args)] = round(time.time() - began, 1)
+    return p.stdout
+
+
+ENV = {**os.environ, "F1DATA": str(WORK), "F1_REPOS": str(MAIN / "repos"), "F1_LAST": "2025", "PYTHONUTF8": "1", "TASKS": "4", "OPENBLAS_NUM_THREADS": "1"}
+TIMES = {}
+
+
+def add(race):
+    """One race from download to page data. Each script is the one that made the pages of the first three races."""
+    then = dict(id=f"{race['then']}-{race['id'][5:]}", year=race["then"], event=race["event"], same_circuit_as=race["id"])
+    write(REPO / "configs" / "replay_races.json", [dict(id=race["id"], year=race["year"], event=race["event"], why="")])
+    write(REPO / "configs" / "check_races.json", dict(races=[then]))
+    rules = read(ROOT / "configs" / "tyre_rules.json")
+    write(REPO / "configs" / "tyre_rules.json", rules | dict(races=rules["races"] | {race["id"]: race["tyres"]}))
+    s, here = REPO / "scripts", REPO / "scripts" / "150_site_races.py"
+    steps = [((s / "20_fetch_races.py",),), ((here, "inside", "then"),), ((here, "inside", "circuits"),), ((s / "33_race_traces.py",),), ((s / "25_replay_data.py",),),
+             ((here, "inside", "full"), (s / "54_pit_lane.py", "app")), ((here, "inside", "strategy"),),
+             ((s / "52_feature_data.py",), (s / "56_tyres.py", "app"), (s / "94_season_data.py",)), ((s / "66_incident_data.py", "links"),),
+             ((s / "66_incident_data.py",), (s / "72_driver_data.py",), (s / "83_chain_data.py",)), ((s / "26_home_examples.py",),),
+             ((s / "100_round_data.py", "drivercar", "rain", "report"),)]
+    mark = WORK / f"step-{race['id']}.txt"  # after a power cut the race goes on where it stopped
+    for n in range(int(mark.read_text()) if mark.exists() else 0, len(steps)):
+        together(*steps[n])
+        mark.write_text(str(n + 1))
+
+
+def together(*jobs):
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(lambda j: run(*j), jobs))
+
+
+def keep(race):
+    """Copy what the site needs, and take the large working files of the race away."""
+    made, folder = REPO / "web" / "public" / "data", DONE / race["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    names = [f.name for f in (made / "races").glob(f"{race['id']}*.json")]
+    for n in names:
+        shutil.copy2(made / "races" / n, folder / n)
+    shutil.copy2(made / "circuits" / f"{race['id']}.json", folder / "circuit.json")
+    shutil.copy2(made / "ghosts" / f"{race['id']}.json", folder / "ghost.json")
+    shutil.copy2(REPO / "results" / "replay_checks.json", folder / "replay_checks.json")
+    shutil.copy2(REPO / "results" / "circuits.json", folder / "circuits_check.json")
+    film = read(folder / f"{race['id']}.json")
+    film["why"] = what_happened(film)
+    (folder / f"{race['id']}.json").write_text(json.dumps(film, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    write(folder / "home.json", next(r for r in read(made / "home.json") if r["id"] == race["id"]) | dict(why=film["why"]))
+    write(folder / "rain-here.json", read(made / "rain.json")["app"][race["id"]])
+    return len(names)
+
+
+WORDS = ("no", "a", "two", "three", "four", "five", "six")
+
+
+def what_happened(film):
+    """One short line for the home page, from the tyres and the flags of the race."""
+    kinds = {k for d in film["drivers"] for k in d["laps"]["tyre"]}
+    n = {k: sum(x["status"] == k for x in film["status"]) for k in ("red flag", "safety car", "virtual safety car")}
+    said = ["rain"] if kinds & {"I", "W"} else []
+    said += [f"{WORDS[v] if v < len(WORDS) else v} {k}{'s' if v > 1 else ''}" for k, v in n.items() if v]
+    line = " and ".join([", ".join(said[:-1]), said[-1]] if len(said) > 1 else said) or "a race without a safety car"
+    return line[0].upper() + line[1:]
+
+
+def check(race):
+    """The first three data checks of DECISIONS.md, 2026-12-29. The fourth, the pages, is web/tools/check-races.mjs."""
+    import numpy as np
+    import pandas as pd
+    sys.path.insert(0, str(ROOT / "src"))
+    from f1ri import replay as R
+    from f1ri import text as t
+    folder, i, key = DONE / race["id"], race["id"], t.event_key(race["year"], race["event"])
+    film, c = read(folder / f"{i}.json"), read(folder / "replay_checks.json")[i]
+    chart = pd.DataFrame(read(MAIN / "reference" / f"laps-{race['year']}-{key}.json"), columns=["drv", "lap", "time", "pos"])
+    done = {d["code"]: R.unpack(d["start"], d["moves"], film["length"]) for d in film["drivers"]}
+    ends = {d["code"]: d["laps"]["end"] for d in film["drivers"]}
+    result = read(MAIN / "reference" / f"results-{race['year']}.json")[key]["cars"]
+    flag = [x["code"] for x in result if x["status"] == "Finished" or "Lap" in x["status"]]
+    last = chart.sort_values("lap").groupby("drv").tail(1).set_index("drv")
+    road = sorted((d for d in flag if d in done), key=lambda d: (-int(last.lap[d]), np.searchsorted(done[d], int(last.lap[d]) - 1e-3), ends[d][-1]))
+    published = sorted(road, key=lambda d: (-int(last.lap[d]), last.pos[d]))
+    inc = pd.read_parquet(MAIN / "tables" / "incidents.parquet")
+    inc = inc[(inc.year == race["year"]) & (inc.event.map(lambda e: t.event_key(race["year"], e)) == key) & (inc.session == "Race") & (inc.outcome != "none")]
+    numbers = {x["code"]: int(x["number"]) for x in result}
+    fined = {d for d, n in numbers.items() if any(n in {int(v) for v in q} for q in inc.cars)} | {x["code"] for x in result if x["status"] == "Disqualified"}
+    odd = [[a, b] for k, a in enumerate(flag) for b in flag[k + 1:] if a in road and b in road and road.index(a) > road.index(b) and not {a, b} & fined]
+    line = next(x for x in read(folder / "circuits_check.json") if x["id"] == i)
+    m, laps = np.load(WORK / "shared" / "traces" / f"{i}.npz")["missing"], c["laps"]
+    v = dict(flag_order_as_published=road == published, at_the_flag=len(road), places_wrong_percent=round(100 * c["published_positions"]["wrong"] / c["published_positions"]["positions"], 2),
+             swapped_without_a_penalty=odd, outline_difference_percent=line["difference_%"], worst_corner_m=line["worst_corner_m"], corners=line["corners"], corners_left_out=line["corners_left_out"],
+             middle_lap_missing_percent=round(100 * float(np.median(m)), 1), laps_over_10_percent=round(100 * float((m > R.LIMIT).mean()), 1),
+             laps_with_telemetry_percent=round(100 * (1 - c["laps_without_telemetry"] / laps), 1))
+    v["passed"] = dict(flag=v["flag_order_as_published"] and v["places_wrong_percent"] <= 0.5 and not odd,
+                       outline=abs(v["outline_difference_percent"]) <= 2 and v["worst_corner_m"] <= 10 and not v["corners_left_out"],
+                       readings=v["middle_lap_missing_percent"] <= 5 and v["laps_over_10_percent"] <= 25 and v["laps_with_telemetry_percent"] >= 98)
+    write(folder / "checks.json", v)
+    return v
+
+
+# --- The parts that run inside the copy ---
+
+def inside(step):
+    sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+    globals()[f"in_{step}"]()
+
+
+def in_then():
+    """The quickest laps of the same circuit in the other season, for the ghost lap. Only these laps are loaded, not the whole race."""
+    import numpy as np
+    import pandas as pd
+
+    from f1ri import gitstore as g
+    from f1ri import laps as L
+    from f1ri import telemetry as tel
+    F = importlib.import_module("20_fetch_races")
+    r = L.races("check_races")[0]
+    if (WORK / "races" / f"{r['id']}.parquet").exists():
+        return
+    laps = L.of_race(pd.read_parquet(g.DATA / "shared" / "laps.parquet"), r)
+    laps = laps[laps.finished & laps.time.notna() & (laps.lap > 1)].sort_values("time")
+    top, clean = laps.groupby("drv").head(LAPS_THEN), laps[laps.clean].groupby("drv").head(LAPS_THEN)
+    y, tree, parts = str(r["year"]), g.tree(str(r["year"])), []
+    want = {p: tree[p] for d in (top, clean) for q in d.itertuples() if (p := f"{r['event']}/Race/{q.drv}/{int(q.lap)}_tel.json") in tree}
+    g.fetch(y, list(want.values()))
+    for p, body in g.read_many(y, want):
+        d = json.loads(body)
+        d = d.get("tel", d)
+        _, _, drv, name = p.split("/")
+        f = {k: tel.num(d[k]).astype(np.float32) if k in d else np.full(len(d["time"]), np.nan, np.float32) for k in F.FIELDS}
+        parts.append(pd.DataFrame(dict(drv=drv, lap=int(name.split("_")[0]), t=tel.num(d["time"]), dist=tel.num(d["distance"]).astype(np.float32), **f)))
+    pd.concat(parts, ignore_index=True).sort_values(["drv", "lap", "t"]).to_parquet(WORK / "races" / f"{r['id']}.parquet")
+    print(len(want), "laps of", r["id"])
+
+
+def in_circuits():
+    import pandas as pd
+
+    from f1ri import laps as L
+    C = importlib.import_module("24_circuits")
+    rows = pd.DataFrame([C.build((r["year"], r["event"])) for r in L.races("replay_races") + L.races("check_races")])
+    rows["difference_%"] = (100 * (rows.outline_m / rows.official_m - 1)).round(2)
+    rows.to_json(REPO / "results" / "circuits.json", orient="records", indent=1)
+    print(rows.to_string())
+
+
+def in_full():
+    F = importlib.import_module("60_full_points")
+    from f1ri import laps as L
+    for r in L.races("replay_races"):
+        print("{}: {} of {} laps, {} missing, {} corners, {} m".format(*F.build(r["id"])))
+
+
+def in_strategy():
+    """As in 55_strategy_data.py, for one race. What the earlier races say is worked out once and kept."""
+    import pickle
+    from concurrent.futures import ProcessPoolExecutor
+
+    from f1ri import gitstore as g
+    from f1ri import laps as L
+    from f1ri import text as t
+    S = importlib.import_module("55_strategy_data")
+    laps, stops, normal = S.load()
+    by, tyre, good = ({k: d for k, d in x.groupby(["year", "event"])} for x in (laps, stops[stops.kind == "stop"], normal))
+    empty, seen = stops.iloc[:0], WORK / "strategy" / "past.pkl"
+    if not seen.exists():
+        with ProcessPoolExecutor(g.WORKERS) as ex:
+            past = [r for r in ex.map(S.look_back, [(k, d, good.get(k, tyre.get(k, empty))) for k, d in by.items()]) if r]
+        seen.write_bytes(pickle.dumps(past))
+    past, rules = pickle.loads(seen.read_bytes()), read(REPO / "configs" / "tyre_rules.json")["races"]
+    for r in L.races("replay_races"):
+        k = (r["year"], t.event_key(r["year"], r["event"]))
+        print(S.build((k, r["id"], by[k], stops[(stops.year == k[0]) & (stops.event == k[1])], good.get(k, normal.iloc[:0]), S.usual_before(past, *k), rules[r["id"]])))
+
+
+if __name__ == "__main__":
+    todo, *rest = sys.argv[1:]
+    if todo == "inside":
+        inside(rest[0])
+    elif todo == "prepare":
+        prepare()
+    elif todo == "add":
+        listed = {r["id"]: r for r in read(ROOT / "configs" / "site" / "races.json")["races"]}
+        for name in rest:
+            if battery() <= 22:
+                sys.exit("battery at 22% or less: stopped before the next race")
+            if shutil.disk_usage(MAIN).free / 2**30 < 12.3:
+                sys.exit("less than 12.3 GB free: stopped before the next race")
+            began = time.time()
+            TIMES.clear()
+            add(listed[name])
+            print(name, keep(listed[name]), "files,", round(time.time() - began), "s", TIMES, flush=True)
+            print(json.dumps(check(listed[name]), ensure_ascii=False), flush=True)
+            for f in (WORK / "races" / f"{name}.parquet", WORK / "shared" / "full" / f"{name}.npz"):  # the largest working files; the download itself stays
+                f.unlink(missing_ok=True)

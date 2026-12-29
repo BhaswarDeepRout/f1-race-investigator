@@ -1316,3 +1316,20 @@ Made after every result was known. None of it changes a score, a setting or a ve
 - **The four group pages** open with another feature for each race, in a fixed order that does not look at the results. A feature that has nothing to show for a race never opens the page of that race.
 - **The two features that each page suggests** were chosen again, so that every feature is suggested at least once and none more than three times.
 - **The case pages open with a case of the chosen driver,** when there is one. The steward agent, penalty consistency and the mistake finder used to open with the same case for everybody.
+
+## 2026-12-29: more races for the website (Milestone 7, part 2a)
+
+**The scores are protected first.** `configs/replay_races.json` keeps its three races, because the scripts leave exactly those out of every published score, and the file is part of the freeze. The new races are in `configs/site/races.json`. Their pages are made by the same scripts, on a copy of the project outside the repo (`scripts/150_site_races.py`), so no results file, setting or frozen file can be written. `tests/test_scores_unchanged.py` compares every results file and every published score with commit `1336bf2`, the state before the first new race.
+
+**The copy was tried on a race that is already published.** Monaco 2025 was made again from the start: 32 of its 33 files are the same to the last digit. The 33rd, the ghost laps, differs by 1 in the last digit for the laps of 2024, because only the quickest laps of the other season are loaded for a new race and not all of them.
+
+**Models for a race of 2025 learn from earlier seasons only,** as in the checks.
+
+**The data checks, written before any new race was built.** A race is shown only if all of these hold. Otherwise it is left out and named.
+
+1. **The order at the flag.** On the last lap, every car that takes the flag has the same place in our replay as in the published lap chart. Over the whole race at most 0.5% of the places at the end of a lap differ. Where the official result has two cars the other way round, one of them must have a time penalty or a disqualification.
+2. **The outline.** Its length is within 2% of the official lap length of that weekend, every corner marker lies within 10 m of it, and no corner is left out.
+3. **Missing readings.** The middle lap misses at most 5% of its speed readings, at most 25% of the laps miss more than 10%, and at least 98% of the timed laps have telemetry. The worst race of the app so far has 3.4% and 18%.
+4. **The pages.** All 35 pages open without an error, without an empty value and without a half-filled sentence.
+
+**The incident on the home page** is chosen by a rule for a new race: two cars, found in the data, with a turn; one with a penalty before one without, and lap 1 last. A race without such an incident shows none.
