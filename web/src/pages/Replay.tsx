@@ -11,7 +11,7 @@ import { speedOf } from "../lib/telemetry";
 import { Helmet, lineUp, Outline, useData } from "../ui/bits";
 import { nameOfRace, placeOf } from "../lib/races";
 import { RacePicker } from "../ui/RacePicker";
-import { replaySay } from "../lib/say";
+import { list, replaySay } from "../lib/say";
 import { PaceNote, Trust } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry, type Entry } from "../ui/Telemetry";
@@ -69,14 +69,14 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
     if (compare) document.getElementById("telemetry")?.scrollIntoView({ behavior: motion ? "smooth" : "instant", block: "start" });
   }, [compare, motion]);
   const short = placeOf(file.event), last = (c: string) => personOf(file.year, c).last;
-  const gone = file.did_not_start.map((c) => c).join(" and ");
+  const gone = [[file.out_on_lap_1, "stopped on the first lap"], [file.did_not_start, "did not start"]].map(([who, did]) => (who?.length ? ` ${list((who as string[]).map(last))} ${did}.` : "")).join("");
   return (
     <>
       <div className="in page">
         <div className="head">
           <div>
             <h1 className="title">{short} {file.year}</h1>
-            <p className="lead">{day(file.date)}. {file.why}. Pick a driver to follow.{gone ? ` ${gone} did not start.` : ""}</p>
+            <p className="lead">{day(file.date)}. {file.why}. Pick a driver to follow.{gone}</p>
           </div>
           <RacePicker chosen={file.id} choose={go} />
         </div>

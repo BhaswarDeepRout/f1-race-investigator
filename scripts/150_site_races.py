@@ -225,6 +225,9 @@ def share():
             continue
         for f in folder.glob(f"{i}*.json"):
             shutil.copy2(f, PUBLIC / "races" / f.name)
+        film, ends = read(folder / f"{i}.json"), {c["drv"]: c["end"] for c in read(folder / f"{i}-reliability.json")["cars"]}
+        if out := [c for c in film["did_not_start"] if ends.get(c, "did not start") != "did not start"]:  # without a full lap, but they did start
+            small(PUBLIC / "races" / f"{i}.json", film | dict(did_not_start=[c for c in film["did_not_start"] if c not in out], out_on_lap_1=out))
         shutil.copy2(folder / "circuit.json", PUBLIC / "circuits" / f"{i}.json")
         shutil.copy2(folder / "ghost.json", PUBLIC / "ghosts" / f"{i}.json")
         homes[i], rain["app"][i] = read(folder / "home.json"), read(folder / "rain-here.json")

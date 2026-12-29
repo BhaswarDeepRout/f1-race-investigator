@@ -1,10 +1,10 @@
-// The fourth data check of a race: node tools/check-races.mjs [race ...]. Opens the home page, the four groups and all 35 features for each race and looks for errors, empty values and half-filled sentences. SHOTS=<folder> keeps a picture of every page. Needs `npm run preview -- --port 4173`.
+// The fourth data check of a race: node tools/check-races.mjs [race ...]. Opens the home page, the four groups and all 35 features for each race and looks for errors, empty values and half-filled sentences. WIDTH=390 takes a phone. SHOTS=<folder> keeps a picture of every page. Needs `npm run preview -- --port 4173`.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 
 const URL = process.env.SITE ?? "http://127.0.0.1:4173/f1-race-investigator/", read = (f) => JSON.parse(readFileSync(f, "utf8"));
-const FEATURES = read("../configs/features.json").filter((f) => f.path).map((f) => f.path), GROUPS = ["incidents", "drivers", "constructors", "races"];
+const FEATURES = read("../configs/features.json").filter((f) => f.path).map((f) => f.path), GROUPS = ["incidents", "drivers", "constructors", "races"], WIDTH = Number(process.env.WIDTH ?? 1280);
 const HALF = [/undefined|\bNaN\b|\bnull\b|Infinity|\[object/, /\{\w+\}/, /\(\s*\)/, /\s[,;](\s|$)/, /[a-z]\s\.(\s|$)/, /\b(of|for|by|than|and|or|the|a|an|to|with|in|at|from)[.,?!:](\s|$)(?!\d)/, /,\s*,|\.\.(?!\.)/, /\b0 of 0\b/, /[−-]0(\.0+)?\s?(s|km|%)/, /(?<![\d.,] ?|and )\b1 (laps|races|cars|drivers|times|places|stops|corners|points|seconds)\b/, /\b([a-z]{2,}) \1\b(?<!that that|had had|RB RB|race race|\bof the race race\b)/i];
 /** Sentences that end in a preposition on purpose. */
 const FINE = /what (it|this|that|they)[^.?]* (of|for|to|with|from|in|at)|to compare with|look(ed|s)? (at|for)|drive(n|s)? (at|in|to)|stand(s)? (for|in)|which [^.?]* (of|for|to|with|from|in|at|by)|the one[^.?]* (in|on|at)|came from|comes from|to begin with|nobody to|lucky with|choose from|someone by|one by|get past|gets by|a car by|note and|expected order with/i;
@@ -22,7 +22,7 @@ export async function races(ids, only = "") {
   const browser = await chromium.launch({ channel: "msedge" }), bad = {}, todo = ids.flatMap((r) => ["", ...GROUPS.map((g) => `${g}/${r}`), ...FEATURES.map((f) => `${f}/${r}`)].filter((p) => p.includes(only)).map((p) => [r, p])), shots = process.env.SHOTS, all = todo.length;
   if (shots) mkdirSync(shots, { recursive: true });
   await Promise.all(Array.from({ length: 6 }, async () => {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, reducedMotion: "reduce" });
+    const ctx = await browser.newContext({ viewport: { width: WIDTH, height: WIDTH < 700 ? 844 : WIDTH < 1000 ? 1100 : 860 }, reducedMotion: "reduce", ...(WIDTH < 1000 ? { isMobile: true, hasTouch: true } : {}) });
     for (let job = todo.shift(); job; job = todo.shift()) {
       const [race, path] = job, page = await ctx.newPage(), say = (m) => (bad[race] ??= []).push(`${path || "home"}: ${m}`);
       page.on("pageerror", (e) => say(e.message));
@@ -36,6 +36,8 @@ export async function races(ids, only = "") {
         await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
         for (const s of await page.evaluate(text)) for (const h of HALF) { const m = h.exec(s); if (m && !(h === HALF[5] && FINE.test(s))) say(`"${s.slice(Math.max(0, m.index - 60), m.index + 50)}"`); }
         if (await page.locator(".wait").count()) say("still loading");
+        const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (over > 0) say(`${over} px too wide at ${WIDTH}`);
         if (shots) { await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = false; })); await page.screenshot({ path: `${shots}/${race}-${path.replace(/\W+/g, "-") || "home"}.png`.replace(`-${race}.png`, ".png"), fullPage: !path }); }
       } catch (e) { say(e.message.split("\n")[0]); }
       await page.close();
