@@ -9,6 +9,7 @@ import { Helmet, Plate, Tyre, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { firstOf } from "../ui/Pick";
 import { useTrack } from "../ui/useTrack";
+import { useShows } from "../ui/shows";
 
 const TITLE = "Where did it possibly go wrong?";
 export default function Mistakes({ race }: { race: string | null }) {
@@ -38,6 +39,7 @@ function Corner({ m, step }: { m: Mistake; step: number }) {
 
 function Page({ race, circuit, people, data }: Shown & { data: Data }) {
   const { year } = race, last = (c: string) => personOf(year, c).last, [at, pick] = useState(() => firstOf(data.laps, (l) => [l.code])), m = data.laps[at] as Mistake | undefined;
+  useShows([m?.code], data.laps.map((l) => l.code));
   const pieces = useMemo(() => (m ? [{ from: Math.max(0, m.at - data.before / circuit.length), to: Math.min(1, m.at + data.after / circuit.length), color: "#ff3b2e", wide: 11 }] : []), [m, data, circuit]);
   const strong = useMemo(() => new Set(m ? [m.corner] : []), [m]);
   const who = m && people.get(m.code), car = useMemo<Runner[]>(() => (m && who ? [{ code: m.code, team: teamOf(year, who.team), second: who.second, ghost: false, at: m.at }] : []), [m, who, year]);

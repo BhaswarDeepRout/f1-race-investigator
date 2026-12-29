@@ -8,6 +8,7 @@ import { Helmet, Plate, useData } from "../ui/bits";
 import { slowed } from "../lib/season";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { crewOf, useShows } from "../ui/shows";
 
 const EVEN = 0.01; // seconds: a smaller gap in one corner is shown as level
 
@@ -24,6 +25,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Mates; que
     return (mine ?? data.teams.filter((t) => t.gap !== undefined).sort((a, b) => b.laps - a.laps)[0] ?? data.teams[0]).team;
   });
   const [spot, look] = useState<string | null>(null);
+  useShows(crewOf(people, [team]), crewOf(people, data.teams.filter((x) => x.gap !== undefined).map((x) => x.team)));
   const t = data.teams.find((x) => x.team === team)!, [a, b] = t.drivers, main = teamOf(year, team).main, colors = pairColors(main, main);
   const pick = (name: string) => {
     choose(name);

@@ -8,6 +8,7 @@ import type { Runner } from "../lib/trackview";
 import { Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { crewOf, useShows } from "../ui/shows";
 
 const TITLE = "What does it cost to follow another car?";
 const COLOR: Record<Kind, string> = { "slow corners": "#b30600", "medium corners": "#ff3b2e", "fast corners": "#ff9c92", straights: "#f7f5f4" };
@@ -19,6 +20,7 @@ export default function FollowingCar({ race }: { race: string | null }) {
 function Page({ race, circuit, people, data }: Shown & { data: Following }) {
   const { year } = race, rows = Object.entries(data.teams).filter(([, t]) => t.close).sort((a, b) => a[1].close!.lost - b[1].close!.lost), names = [...new Set([...people.values()].map((p) => p.team))];
   const [team, choose] = useState<string>(() => { const t = people.get(recall("driver") ?? "")?.team; return t && data.teams[t]?.close ? t : (rows[0]?.[0] ?? names[0]); }), me = data.teams[team];
+  useShows(crewOf(people, [team]), crewOf(people, rows.map(([t]) => t)));
   const pick = (t: string) => { choose(t); const d = [...people.values()].find((p) => p.team === t); if (d && people.get(recall("driver") ?? "")?.team !== t) keep("driver", d.code); };
   const speeds = data.speeds[team] ?? null, shown = speeds ?? data.all, most = Math.max(0.3, ...rows.map(([, t]) => Math.abs(t.close!.lost))), X = (v: number) => 50 + (v / most) * 48;
   const cars = useMemo<Runner[]>(() => { const p = [...people.values()].find((x) => x.team === team), o = [...people.values()].find((x) => x.team !== team); return p && o ? [{ code: "AHEAD", team: teamOf(year, o.team), second: false, ghost: true, at: 0.03 + 0.6 / 80 }, { code: p.code, team: teamOf(year, p.team), second: p.second, ghost: false, at: 0.02 }] : []; }, [team, people, year]);

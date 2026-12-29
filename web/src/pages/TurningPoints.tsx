@@ -8,6 +8,8 @@ import type { Runner } from "../lib/trackview";
 import { Helmet, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { recall } from "../lib/settings";
+import { useShows } from "../ui/shows";
 
 const TITLE = "When did the race tilt?", W = 1000, H = 320;
 export default function TurningPoints({ race, query }: { race: string | null; query: URLSearchParams }) {
@@ -19,9 +21,11 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Turning; q
   const { year } = race, last = (c: string) => personOf(year, c).last, codes = Object.keys(data.chance);
   // The list is made after the race, so it may leave out a swing that was soon undone. One line for each lap: the car whose chance moved most on that lap.
   const turns = useMemo(() => [...new Set(data.turns.map(([n]) => n))].map((lap) => data.points.filter((p) => p.lap === lap && data.turns.some(([n, c]) => n === lap && c === p.code)).sort((a, b) => Math.abs(b.after - b.before) - Math.abs(a.after - a.before))[0]), [data]);
-  const asked = Number(query.get("lap")), [lap, go] = useState(() => (asked >= 1 && asked <= data.total ? asked : (turns[turns.length - 1]?.lap ?? Math.ceil(data.total / 2))));
+  const asked = Number(query.get("lap")), [lap, go] = useState(() => (asked >= 1 && asked <= data.total ? asked : ((turns.filter((t) => t.code === recall("driver")).at(-1) ?? turns.at(-1))?.lap ?? Math.ceil(data.total / 2))));
   const X = (n: number) => ((n - 1) / (data.total - 1)) * W, Y = (v: number) => H - 6 - v * (H - 12);
   const now = codes.flatMap((c) => { const v = data.chance[c][lap - 1]; return v === null || v === undefined ? [] : [[c, v] as [string, number]]; }).sort((a, b) => b[1] - a[1]).slice(0, 5), top = now[0][0];
+  const at = turns.find((t) => t.lap === lap)?.code;
+  useShows([at ?? (turns.length ? null : top)], turns.length ? turns.map((t) => t.code) : [top]);
   const color = (c: string) => { const p = people.get(c); return p ? onBlack(teamOf(year, p.team).main) : "#a3a1a6"; };
   const cars = useMemo<Runner[]>(() => data.order[lap - 1].slice(0, 4).flatMap((c, i) => { const p = people.get(c), gap = data.gaps[lap - 1][i] / data.lap_times[lap - 1]; return p && gap < 0.95 ? [{ code: c, team: teamOf(year, p.team), second: p.second, ghost: false, at: 0.99 - gap }] : []; }), [data, lap, people, year]);
   const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, [58, 34], cars);

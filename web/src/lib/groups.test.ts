@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { afterTheTest, ALL, count, EMPTY, ENTRIES, fan, featuresOf, GROUPS, RACES, turn } from "./groups";
+import { afterTheTest, ALL, count, EMPTY, ENTRIES, fan, featuresOf, GROUPS, oneDriver, RACES, turn } from "./groups";
 
 const saved = JSON.parse(readFileSync("../results/features.json", "utf8")) as { n: number; state: string; passed_its_check: boolean | null; before_2026?: string; in_2026?: string }[];
 
@@ -49,6 +49,12 @@ describe("the four group pages", () => {
       expect(fan(id, {})).not.toMatch(/[{}]/);
     }
     expect(new Set(ALL.map((id) => ENTRIES[id].fan)).size).toBe(35);
+  });
+  it("is about one driver: the chosen one, else the one that the opening feature shows", () => {
+    expect(oneDriver("STR", null)).toBe("STR");
+    expect(oneDriver("STR", { now: [], able: [] })).toBe("STR");
+    expect(oneDriver("STR", { now: ["ALB"], able: ["ALB", "SAI"] })).toBe("ALB");
+    expect(oneDriver("BEA", { now: ["COL", "BEA"], able: ["COL", "BEA"] })).toBe("BEA");
   });
   it("every feature suggests two others, and is suggested by at least one", () => {
     const said = ALL.flatMap((id) => { const r = ENTRIES[id].related; expect(new Set([id, ...r]).size).toBe(3); return r; });

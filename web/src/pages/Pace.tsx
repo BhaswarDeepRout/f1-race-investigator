@@ -7,6 +7,7 @@ import { level, list, ordinal, paceSay, rankBy, signed } from "../lib/say";
 import { Helmet, Outline, Plate, useData } from "../ui/bits";
 import { slowed } from "../lib/season";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
+import { useShows } from "../ui/shows";
 
 const STEPS: { name: string; words: string; of: (d: PaceRow) => number }[] = [
   { name: "Plain average", words: "The average of each driver's clean laps, with nothing taken out.", of: (d) => d.raw },
@@ -25,6 +26,7 @@ function Page({ race, people, data }: Shown & { data: File }) {
   const { year } = race, last = (c: string) => personOf(year, c).last, { motion } = useSettings();
   const [step, go] = useState(STEPS.length - 1), [running, run] = useState(false);
   const [picked, pick] = useState(() => { const d = recall("driver"); return data.drivers.some((x) => x.code === d) ? d! : data.drivers[0].code; });
+  useShows([picked], data.drivers.map((x) => x.code));
   useEffect(() => {
     if (!running) return;
     if (step >= STEPS.length - 1) return run(false);

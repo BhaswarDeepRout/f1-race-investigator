@@ -12,6 +12,7 @@ import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar, stintsOf } from "../ui/stints";
 import { Simulated, startWith } from "../ui/Simulated";
 import { useTrack } from "../ui/useTrack";
+import { useShows } from "../ui/shows";
 
 const TITLE = "What if they'd pitted earlier?", NONE = new Set<string>();
 export default function WhatIf({ race, query }: { race: string | null; query: URLSearchParams }) {
@@ -23,6 +24,7 @@ const same = (a: Stop[], b: Stop[]) => a.length === b.length && a.every((s, i) =
 function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; query: URLSearchParams }) {
   const { year } = race, last = (c: string) => personOf(year, c).last, cars = useMemo(() => finishers(f), [f]), kinds = useMemo(() => raced(f), [f]);
   const [me, pick] = useState(() => { const d = query.get("d") ?? recall("driver"); return d && cars.includes(d) ? d : startWith("what_if", f.id, cars); });
+  useShows([me], cars);
   const real = useMemo(() => realPlan(f, me, 1), [f, me]);
   const first = useMemo(() => openingPlan(f, me), [f, me]);
   const [stops, change] = useState<Stop[]>(first), [lap, look] = useState(f.total);

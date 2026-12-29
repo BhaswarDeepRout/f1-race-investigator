@@ -1,15 +1,16 @@
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import type { Circuit, HomeRace, RaceFile } from "../lib/data";
 import { personOf } from "../lib/grid";
-import { ENTRIES, fan, featuresOf, nameOf, RACES, turn, word, type Id } from "../lib/groups";
+import { ENTRIES, fan, featuresOf, nameOf, oneDriver, RACES, turn, word, type Id, type Shows } from "../lib/groups";
 import { BEHIND, Replay as Engine } from "../lib/replay";
 import { featureLink, groupLink, type Group } from "../lib/route";
-import { keep, recall, useKept } from "../lib/settings";
+import { hint, hinted, keep, recall, useKept } from "../lib/settings";
 import { Helmet, lineUp, Outline, pathOf, RacePicker, useData } from "../ui/bits";
 import { Inside } from "../ui/Feature";
 import { FEATURES } from "../ui/pages";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Mark } from "../ui/Mark";
+import { Tell, useShows } from "../ui/shows";
 
 const ABOUT: Record<Group, string> = {
   incidents: "What was noted, how such cases usually end, and what a slow lap can show.",
@@ -20,11 +21,15 @@ const ABOUT: Record<Group, string> = {
 
 export default function GroupPage({ group, race }: { group: Group; race: string | null }) {
   const races = useData<HomeRace[]>("home.json"), known = (id: string | null) => RACES.some(([r]) => r === id), id = known(race) ? race! : known(recall("race")) ? recall("race")! : RACES[0][0];
-  const it = races?.find((r) => r.id === id), kept = useKept("driver"), [round, again] = useState(0);
+  const it = races?.find((r) => r.id === id), mine = useKept("driver"), kept = hinted("driver") ? null : mine, [round, again] = useState(0);
   useEffect(() => { keep("race", id); }, [id]);
   useEffect(() => { document.title = `${nameOf(group)} | Race Investigator`; }, [group]);
   const all = featuresOf(group), [first, ...rest] = turn(group, id), place = RACES.find(([r]) => r === id)![1];
-  const code = it ? (kept && it.teams[kept] ? kept : it.climb.code) : null, who = it && code ? { driver: personOf(it.year, code).last, team: it.teams[code], place } : { place };
+  // The whole page is about one driver, and the feature that opens it has the last word.
+  const opener = `${first} ${id} ${round}`, [told, tell] = useState<{ by: string; shows: Shows } | null>(null), say = useCallback((shows: Shows) => tell({ by: opener, shows }), [opener]);
+  const shows = told?.by === opener ? told.shows : null, code = it ? oneDriver(kept && it.teams[kept] ? kept : it.climb.code, shows) : null;
+  if (code) hint("driver", code);
+  const choice = it ? Object.keys(it.teams).filter((c) => !shows?.able.length || shows.able.includes(c)) : [], who = it && code ? { driver: personOf(it.year, code).last, team: it.teams[code], place } : { place };
   const people = useMemo(() => (it ? lineUp(it.year, it.teams) : null), [it]);
   return (
     <>
@@ -39,7 +44,7 @@ export default function GroupPage({ group, race }: { group: Group; race: string 
         </div>
       </header>
       <section className="in opens" aria-label={`${ENTRIES[first].name}, ${place}`}>
-        <Suspense fallback={<div className="wait" role="status"><Outline id={id} />Loading</div>}><Inside.Provider value><Opener key={`${first} ${id} ${round}`} id={first} race={id} /></Inside.Provider></Suspense>
+        <Suspense fallback={<div className="wait" role="status"><Outline id={id} />Loading</div>}><Inside.Provider value><Tell.Provider value={say}>{it && <Opener key={opener} id={first} race={id} />}</Tell.Provider></Inside.Provider></Suspense>
         <div className="tail">
           <a className="b" href={featureLink(first, id)}>Open {/^[A-Z][a-z]/.test(ENTRIES[first].name) ? ENTRIES[first].name[0].toLowerCase() + ENTRIES[first].name.slice(1) : ENTRIES[first].name}</a>
           <p><Mark of={ENTRIES[first].result} />Its check: <b>{ENTRIES[first].state}</b></p>
@@ -51,9 +56,9 @@ export default function GroupPage({ group, race }: { group: Group; race: string 
           <div>
             <h2>Ask {place.replaceAll(" ", "\u00a0")}</h2>
             {it && people && code && <label className="versus"><Helmet who={people.get(code)!} number /><span>About</span>
-              <select value={code} onChange={(e) => { keep("driver", e.target.value); again(round + 1); }}>{Object.keys(it.teams).map((c) => [personOf(it.year, c).last, c]).sort().map(([last, c]) => <option key={c} value={c}>{last}</option>)}</select></label>}
+              <select value={code} onChange={(e) => { keep("driver", e.target.value); again(round + 1); }}>{choice.map((c) => [personOf(it.year, c).last, c]).sort().map(([last, c]) => <option key={c} value={c}>{last}</option>)}</select></label>}
           </div>
-          <ul>{rest.slice(0, 4).map((f) => <li key={f}><a href={featureLink(f, id)}>{fan(f, who)}</a></li>)}</ul>
+          <ul>{rest.slice(0, 4).map((f) => <li key={f}><a href={featureLink(f, id)} onClick={() => { if (code && /\{(driver|team)\}/.test(ENTRIES[f].fan)) keep("driver", code); }}>{fan(f, who)}</a></li>)}</ul>
         </div>
       </section>
       <section className="in block every">
@@ -81,6 +86,7 @@ function OpenReplay({ race }: { race: string }) {
   const file = useData<RaceFile>(`races/${race}.json`), circuit = useData<Circuit>(`circuits/${race}.json`), it = useData<HomeRace[]>("home.json")?.find((r) => r.id === race), engine = useMemo(() => file && new Engine(file), [file]);
   const [picked, pick] = useState<string | null>(() => recall("driver"));
   const code = engine && it ? (picked && engine.codes.includes(picked) ? picked : it.climb.code) : null;
+  useShows([code], engine?.codes ?? []);
   return (
     <div className="feature">
       <h2 className="title">Who was where?</h2>

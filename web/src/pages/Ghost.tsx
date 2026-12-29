@@ -11,6 +11,7 @@ import { read, Surface, type } from "../lib/surface";
 import { Helmet, lineUp, useData } from "../ui/bits";
 import { Feature, Loading, PaceNote, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { useShows } from "../ui/shows";
 
 type Pick = { code: string; year: number; team: string; second: boolean; trace: GhostLap; sectors: [number, number] };
 /** Each driver's best lap that can be compared, quickest first. */
@@ -29,6 +30,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; qu
   const other = data.then, { motion } = useSettings(), then = useMemo(() => lineUp(other.year, Object.fromEntries(Object.entries(other.laps).map(([c, l]) => [c, l.team]))), [other]);
   const mine = useMemo(() => picks(data.now, people), [data, people]), theirs = useMemo(() => picks(other, then), [other, then]);
   const [me, setMe] = useState(() => { const d = query.get("d") ?? recall("driver"); return mine.some((x) => x.code === d) ? d! : mine[0].code; });
+  useShows([me], mine.map((x) => x.code));
   const [it, setIt] = useState(() => query.get("vs") ?? `now ${mine.find((x) => x.code !== me)!.code}`);
   const you = mine.find((x) => x.code === me)!, ghost = (it.startsWith("then ") ? theirs : mine).find((x) => x.code === it.split(" ")[1]) ?? mine[0];
   const laps = useMemo(() => ({ you: lapOf(you.trace, you.sectors), ghost: lapOf(ghost.trace, ghost.sectors) }), [you, ghost]), lost = useMemo(() => lostBy(laps.you, laps.ghost), [laps]);

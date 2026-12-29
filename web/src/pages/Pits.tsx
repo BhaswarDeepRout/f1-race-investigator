@@ -6,6 +6,7 @@ import { pitsSay, secs, signed } from "../lib/say";
 import { Helmet, Outline, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar } from "../ui/stints";
+import { crewOf, useShows } from "../ui/shows";
 
 const TITLE = "Who lost least in the pit lane?";
 const WHY: Record<string, string> = { penalty: "after a penalty", "behind a teammate": "right behind a teammate", "repair or other delay": "repair or other delay", "no time": "no time published", "too quick for new tyres": "too quick for new tyres" };
@@ -17,6 +18,7 @@ export default function Pits({ race }: { race: string | null }) {
 function Page({ race, people, data, tyres }: Shown & { data: File; tyres: Tyres }) {
   const { year } = race, last = (c: string) => personOf(year, c).last;
   const [team, choose] = useState(() => people.get(recall("driver") ?? "")?.team ?? Object.keys(data.crews)[0]);
+  useShows(crewOf(people, [team]), crewOf(people, Object.keys(data.crews)));
   const good = data.stops.filter((s) => s.over !== null).sort((a, b) => a.seconds! - b.seconds!), odd = data.stops.filter((s) => s.over === null), low = Math.floor(Math.min(...good.map((s) => s.seconds!)) - 0.5), high = Math.max(...good.map((s) => s.seconds!));
   const crews = Object.entries(data.crews).sort((a, b) => (a[1].over ?? 9) - (b[1].over ?? 9)), most = Math.max(0.3, ...crews.flatMap(([, c]) => [Math.abs(c.low ?? 0), Math.abs(c.high ?? 0)])), X = (v: number) => 50 + (v / most) * 48;
   const crew = [...people.values()].filter((p) => p.team === team && tyres.stints[p.code]), me = data.crews[team], mine = data.stops.filter((s) => s.team === team);

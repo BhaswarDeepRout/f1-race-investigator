@@ -3,6 +3,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { drivers } from "./check-drivers.mjs";
 import { chromium } from "playwright-core";
 
 const URL = "http://127.0.0.1:4173/f1-race-investigator/";
@@ -91,6 +92,7 @@ await real.close();
 if (part !== "frames") {
 const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 // Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
+const HOMES = JSON.parse(readFileSync("public/data/home.json", "utf8")).map((h) => h.id);
 const LOADS = [["home", ""], ["how well", "#/how-well"], ["incidents", "#/incidents/2024-sao-paulo"], ["drivers", "#/drivers/2025-monaco"], ["constructors", "#/constructors/2025-abu-dhabi"], ["races", "#/races/2024-sao-paulo"], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
   ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"],
   ["fingerprint", "#/drivers/fingerprint/2025-monaco"], ["similar laps", "#/drivers/similar/2025-monaco"], ["perfect lap", "#/drivers/perfect/2025-monaco"], ["progress", "#/drivers/progress/2025-monaco"], ["pressure", "#/drivers/pressure/2025-monaco"],
@@ -371,6 +373,7 @@ await Promise.all([
         await p.context().close();
       }
     }));
+    behaviour["group pages: the opening feature and the questions are about one driver"] = await drivers(HOMES).then((r) => (r.bad.length ? r.bad.join("; ") : true));
     behaviour["labels on the map keep off the lap counter, weather, flag and driver card, all race long"] = await labels();
     behaviour["no sideways scrolling from 320 to 1440 px"] = wide.length ? wide.join() : true;
   },

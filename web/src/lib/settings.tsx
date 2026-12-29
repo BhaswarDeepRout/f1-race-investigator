@@ -4,16 +4,17 @@ type Choice = "auto" | "on" | "off";
 const Context = createContext<{ motion: boolean; setMotion: (v: boolean) => void }>({ motion: true, setMotion: () => {} });
 
 /** Choices of this visit, for browsers that store nothing. */
-const visit = new Map<string, string>(), watching = new Set<() => void>();
+const visit = new Map<string, string>(), hints = new Map<string, string>(), watching = new Set<() => void>();
 export function recall(key: string): string | null {
   try {
-    return localStorage.getItem(key) ?? visit.get(key) ?? null;
+    return localStorage.getItem(key) ?? visit.get(key) ?? hints.get(key) ?? null;
   } catch {
-    return visit.get(key) ?? null;
+    return visit.get(key) ?? hints.get(key) ?? null;
   }
 }
 export function keep(key: string, value: string) {
-  if (recall(key) === value) return;
+  if (recall(key) === value && !hints.has(key)) return;
+  hints.delete(key);
   visit.set(key, value);
   try {
     localStorage.setItem(key, value);
@@ -22,6 +23,11 @@ export function keep(key: string, value: string) {
   }
   watching.forEach((f) => f());
 }
+/** Used until the visitor chooses, so that one page and the pages behind it open with the same driver. Never stored. */
+export function hint(key: string, value: string) {
+  if (recall(key) === null || hints.has(key)) hints.set(key, value);
+}
+export const hinted = (key: string) => hints.has(key);
 /** A kept choice that stays up to date while the page is open. */
 export const useKept = (key: string) => useSyncExternalStore((f) => (watching.add(f), () => watching.delete(f)), () => recall(key));
 

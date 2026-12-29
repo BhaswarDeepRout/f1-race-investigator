@@ -8,6 +8,7 @@ import { Helmet, Plate, useData } from "../ui/bits";
 import { CaseList, CaseMap } from "../ui/Case";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { firstOf } from "../ui/Pick";
+import { useShows } from "../ui/shows";
 
 const TITLE = "Penalty or not?";
 export default function Stewards({ race, query }: { race: string | null; query: URLSearchParams }) {
@@ -23,6 +24,7 @@ function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begi
   // The weekend opens with a two-car incident, because that is what fans argue about.
   const first = firstOf(data.cases, (c) => c.cars.map((x) => x.code), (c) => c.cars.length === 2 && !!c.turn), start = data.cases[begin] && begin ? begin : first;
   const [at, pick] = useState(start), [said, say] = useState<string | null>(null), [open, show] = useState(0);
+  useShows((data.cases[at]?.cars ?? []).map((x) => x.code), data.cases.flatMap((c) => c.cars.map((x) => x.code)));
   const { motion } = useSettings(), c = data.cases[at], all = steps(c, data), last = (x: string) => personOf(race.year, x).last, done = said !== null && open > all.length;
   useEffect(() => {
     if (said === null || open > all.length) return;

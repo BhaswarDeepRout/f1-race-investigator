@@ -7,6 +7,7 @@ import { keep, recall, useSettings } from "../lib/settings";
 import { forecastSay, secs, signed } from "../lib/say";
 import { Helmet, Outline, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
+import { useShows } from "../ui/shows";
 
 const TITLE = "What will the next laps cost?";
 export default function Forecast({ race }: { race: string | null }) {
@@ -27,6 +28,7 @@ function Page({ race, people, data }: Shown & { data: File }) {
 function Dry({ race, people, data, last }: Pick<Shown, "race" | "people"> & { data: File; last: (c: string) => string }) {
   const held = (simulated.forecast as Record<string, { within_range: number }>)[race.id]?.within_range ?? 1, { motion } = useSettings(), all = Object.keys(data.made!).sort((a, b) => last(a).localeCompare(last(b)));
   const [me, pick] = useState(() => { const d = recall("driver"); return d && data.made![d] ? d : all[0]; });
+  useShows([me], all);
   const laps = Object.keys(data.made![me]).map(Number), [want, go] = useState(20), lap = laps.reduce((b, n) => (Math.abs(n - want) < Math.abs(b - want) ? n : b), laps[0]);
   const [told, tell] = useState(false), [running, run] = useState(false);
   useEffect(() => {

@@ -10,6 +10,7 @@ import { secs } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { useShows } from "../ui/shows";
 
 const TITLE = "Why is this car slow?";
 export default function WhySlow({ race, query }: { race: string | null; query: URLSearchParams }) {
@@ -22,6 +23,7 @@ function Page({ race, circuit, people, data, brain, query }: Shown & { data: Slo
   const { year } = race, last = (c: string) => personOf(year, c).last, { motion } = useSettings();
   const codes = useMemo(() => [...people.keys()].filter((c) => data.laps.some((l) => l.code === c)), [people, data]);
   const [code, driver] = useState(() => [query.get("d"), recall("driver"), codes[0]].find((c) => c && codes.includes(c))!);
+  useShows([code], codes);
   const laps = useMemo(() => slowest(data, code), [data, code]);
   // Opens on a lap that the timing data does not explain, when there is one: those are the ones worth asking about.
   const begin = (q: SlowLap[]) => (q.find((l) => l.lap === Number(query.get("lap"))) ?? q.find((l) => !l.facts.length && l.where) ?? q[0]).lap;

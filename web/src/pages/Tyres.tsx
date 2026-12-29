@@ -7,6 +7,7 @@ import { list, secs, signed, tyresSay, WEAR_LAPS } from "../lib/say";
 import { Helmet, Outline, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar, tyreColor } from "../ui/stints";
+import { useShows } from "../ui/shows";
 
 const TITLE = "How fast did the tyres wear?";
 export default function Tyres({ race }: { race: string | null }) {
@@ -17,6 +18,7 @@ export default function Tyres({ race }: { race: string | null }) {
 function Page({ race, people, data }: Shown & { data: File }) {
   const last = (c: string) => personOf(race.year, c).last, all = Object.keys(data.stints).sort((a, b) => data.stints[b].at(-1)!.last - data.stints[a].at(-1)!.last);
   const [me, pick] = useState(() => { const d = recall("driver"); return d && data.stints[d] ? d : all[0]; });
+  useShows([me], all);
   const kinds = Object.keys(data.wear ?? {}).filter((k) => data.used![k] >= WEAR_LAPS).sort((a, b) => "SMH".indexOf(a) - "SMH".indexOf(b));
   const mine = (data.laps?.[me] ?? []).filter(([, k]) => kinds.includes(k)), [kind, look] = useState<string | null>(null), shown = kind && kinds.includes(kind) ? [kind] : kinds;
   // The chart: tyre age along, seconds lost upwards.

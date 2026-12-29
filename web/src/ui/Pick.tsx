@@ -3,10 +3,12 @@ import { personOf } from "../lib/grid";
 import { keep, recall } from "../lib/settings";
 import { Helmet, Plate } from "./bits";
 import type { Shown } from "./Feature";
+import { useShows } from "./shows";
 
 /** The driver of a page: from the link, else the one chosen before, else the first that has data. */
 export function useDriver(codes: string[], asked: string | null): [string, (c: string) => void] {
   const [code, set] = useState(() => [asked, recall("driver"), codes[0]].find((c) => c && codes.includes(c))!);
+  useShows([code], codes);
   // A driver from a link stays chosen on the next page, like one that was picked.
   useEffect(() => { if (asked && asked === code) keep("driver", code); }, [asked, code]);
   return [code, (c) => { set(c); keep("driver", c); }];

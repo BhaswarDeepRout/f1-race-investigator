@@ -9,6 +9,7 @@ import type { Runner } from "../lib/trackview";
 import { Helmet, Tyre, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { useShows } from "../ui/shows";
 
 const TITLE = "Will this car get past?", MOST = 20, ROOM: [number, number] = [58, 34], pct = (v: number) => `${Math.round(v * 100)}%`;
 export default function OvertakeChance({ race, query }: { race: string | null; query: URLSearchParams }) {
@@ -23,6 +24,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Overtake; 
   // Opens on a duel of the chosen driver, else on the longest one.
   const [run, choose] = useState<Duel[]>(() => { const d = query.get("d") ?? recall("driver"), mine = runs.filter((r) => r[0].back === d || r[0].front === d); return [...(mine.length ? mine : runs)].sort((a, b) => b.length - a.length)[0]; });
   const [k, look] = useState(0), q = run[Math.min(k, run.length - 1)], codes = [...people.keys()].filter((c) => runs.some((r) => r[0].back === c || r[0].front === c));
+  useShows([q.back, q.front], codes);
   const take = (r: Duel[]) => { choose(r); look(0); };
   const cars = useMemo<Runner[]>(() => [[q.front, 0.02 + q.gap / 80], [q.back, 0.02]].flatMap(([c, at]) => { const p = people.get(c as string); return p ? [{ code: p.code, team: teamOf(year, p.team), second: p.second, ghost: false, at: at as number }] : []; }), [q, people, year]);
   const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, ROOM, cars);

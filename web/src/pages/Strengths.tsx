@@ -6,6 +6,7 @@ import { carsSay, KINDS, secs, signed } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { crewOf, useShows } from "../ui/shows";
 
 /** Dark where the cars are slow, white where they are fast, like the speed wall. */
 const COLOR: Record<Kind, string> = { "slow corners": "#b30600", "medium corners": "#ff3b2e", "fast corners": "#ff9c92", straights: "#f7f5f4" };
@@ -20,6 +21,7 @@ export default function Strengths({ race }: { race: string | null }) {
 function Page({ race, circuit, people, data }: Shown & { data: Cars }) {
   const { year } = race, here = KINDS.filter((k) => data.sections.some((s) => s.kind === k));
   const [team, choose] = useState(() => people.get(recall("driver") ?? "")?.team ?? Object.entries(data.teams).sort((a, b) => b[1].laps - a[1].laps)[0][0]);
+  useShows(crewOf(people, [team]), crewOf(people, Object.keys(data.teams)));
   const [kind, look] = useState<Kind>(here[0]);
   const k = KINDS.indexOf(kind), rows = Object.entries(data.teams).map(([name, t]) => ({ name, t, v: t.seconds?.[k] ?? null })).sort((a, b) => (a.v ?? 9) - (b.v ?? 9));
   const most = Math.max(0.1, ...Object.values(data.teams).flatMap((t) => [...(t.seconds ?? []), ...(t.range ?? []).flat()]).map(Math.abs));

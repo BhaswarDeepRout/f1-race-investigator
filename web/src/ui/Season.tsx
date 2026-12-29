@@ -4,10 +4,12 @@ import { keep, recall, useSettings } from "../lib/settings";
 import { smooth } from "../lib/track";
 import type { Shown } from "./Feature";
 import { Plate } from "./bits";
+import { crewOf, useShows } from "./shows";
 
 /** The chosen team. It follows the driver who was chosen on another page. */
 export function useTeam(people: Shown["people"], allowed: string[], asked: string | null): [string, (t: string) => void] {
   const [team, set] = useState(() => { const t = asked ?? people.get(recall("driver") ?? "")?.team; return t && allowed.includes(t) ? t : allowed[0]; });
+  useShows(crewOf(people, [team]), crewOf(people, allowed));
   return [team, (t) => { set(t); const d = [...people.values()].find((p) => p.team === t); if (d && people.get(recall("driver") ?? "")?.team !== t) keep("driver", d.code); }];
 }
 export function Teams({ year, teams, team, pick, note }: { year: number; teams: string[]; team: string; pick: (t: string) => void; note: (t: string) => string }) {

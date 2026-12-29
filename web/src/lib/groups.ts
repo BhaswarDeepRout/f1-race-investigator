@@ -22,6 +22,11 @@ export function turn(g: Group, race: string): Id[] {
   return [...order.filter((id) => !none(id)), ...order.filter(none)];
 }
 
+/** What the feature that opens a group page shows: whose laps now, and whose it could show. */
+export type Shows = { now: string[]; able: string[] };
+/** A group page is about one driver: the chosen one, or the one of the feature when it has nothing for the chosen one. */
+export const oneDriver = (asked: string, shows: Shows | null) => (!shows?.now.length || shows.now.includes(asked) ? asked : shows.now[0]);
+
 /** The question a fan would ask, about the chosen driver, team and race. */
 export function fan(id: Id, who: { driver?: string; team?: string; place?: string }): string {
   return ENTRIES[id].fan.replace("{driver}", who.driver ?? "this driver").replace("{team}", who.team ?? "this team").replace("{place}", who.place ?? "this race");

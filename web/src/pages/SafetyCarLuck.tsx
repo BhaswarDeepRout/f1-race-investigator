@@ -8,6 +8,7 @@ import type { Runner } from "../lib/trackview";
 import { Helmet, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
+import { useShows } from "../ui/shows";
 
 const TITLE = "Who was lucky with the safety car?";
 export default function SafetyCarLuck({ race, query }: { race: string | null; query: URLSearchParams }) {
@@ -19,6 +20,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Safety; qu
   const { year } = race, last = (c: string) => personOf(year, c).last, [k, choose] = useState(0), p = data.periods[k] as Safety["periods"][number] | undefined, [after, show] = useState(true);
   const best = (q: Lucky[]) => [...q].sort((a, b) => Math.abs(b.places) - Math.abs(a.places))[0]?.drv ?? null;
   const [asked, pick] = useState(() => query.get("d") ?? recall("driver")), code = p ? (p.cars.some((c) => c.drv === asked) ? asked : best(p.cars)) : null, me = p?.cars.find((c) => c.drv === code);
+  useShows([code], p ? p.cars.map((c) => c.drv) : []);
   const rows = p ? [...p.cars].sort((a, b) => (after ? a.after - b.after : a.before - b.before)) : [];
   // The field on the real circuit, spread by the gaps at the line: strung out before, bunched up after.
   const cars = useMemo<Runner[]>(() => {

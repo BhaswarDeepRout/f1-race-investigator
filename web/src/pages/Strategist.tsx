@@ -11,6 +11,7 @@ import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar, stintsOf } from "../ui/stints";
 import { cannot, Simulated, startWith } from "../ui/Simulated";
 import { useTrack } from "../ui/useTrack";
+import { useShows } from "../ui/shows";
 
 const TITLE = "Beat the strategist", NONE = new Set<string>();
 export default function Strategist({ race, query }: { race: string | null; query: URLSearchParams }) {
@@ -21,6 +22,7 @@ export default function Strategist({ race, query }: { race: string | null; query
 function Page({ race, circuit, people, f, query }: Shown & { f: StrategyFile; query: URLSearchParams }) {
   const { year } = race, last = (c: string) => personOf(year, c).last, from = opening(f), cars = useMemo(() => finishers(f).sort((a, b) => last(a).localeCompare(last(b))), [f]); // eslint-disable-line react-hooks/exhaustive-deps
   const [me, pick] = useState(() => { const d = query.get("d") ?? recall("driver"); return d && cars.includes(d) ? d : startWith("game", f.id, cars); });
+  useShows([me], cars);
   const [stops, change] = useState<Stop[]>([]), [lap, go] = useState(from);
   const again = (code = me) => { pick(code); change([]); go(from); keep("driver", code); };
   const v = useMemo(() => look(f, me, stops, lap), [f, me, stops, lap]), over = lap >= f.total, can = allowed(v), mineAt = v.cars.findIndex((x) => x.me), near = v.cars.slice(Math.max(0, mineAt - 4), mineAt + 5);
