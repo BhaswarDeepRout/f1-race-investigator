@@ -1,3 +1,4 @@
+import { numberOf } from "./grid";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { answer, files, setRaces, setRosters, understand, type Kind, type Plan, type ReportFile } from "./ask";
@@ -46,5 +47,9 @@ describe.each(LIST.map((r) => [r.id, r] as const))("%s", (id, r) => {
       ...(["place", "grid", "stops", "passes", "gained", "led", "points", "own-lap", "start", "last-tyre", "perfect"] as Kind[]).flatMap((kind) => people.map((who) => ({ kind, race: id, who })))];
     for (const p of plans) { const s = ask(p); expect(s, JSON.stringify(p)).toMatch(/^[A-Z0-9ÉÜ].*[.!]$/s); expect(s, JSON.stringify(p)).not.toMatch(/undefined|NaN|null|Infinity|\bhe\b|\bshe\b|\bhis\b|\bher\b/); }
     for (const w of r.words) { const p = understand(`Who won in ${w} ${r.year}?`, LIST[0].id); expect(p.kind, w).toBe("winner"); expect((p as Plan).race, w).toBe(id); }
+  });
+  it("a stand-in keeps the number of each team", () => {
+    expect(numberOf({ year: 2024, code: "BEA", team: "Haas F1 Team" })).toBe(50);
+    expect(numberOf({ year: 2025, code: "BEA", team: "Haas F1 Team" })).toBe(87);
   });
 });

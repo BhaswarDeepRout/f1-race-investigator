@@ -40,9 +40,13 @@ for y in sorted(need):
     drivers = {}
     for c, events in sorted(need[y].items()):
         q = laps[(laps.year == y) & (laps.drv == c) & laps.event.isin(events)]
-        assert q.dNum.nunique() == 1, f"{y} {c}: more than one number"
+        by_team = q.groupby("team").dNum.agg(lambda n: {int(x) for x in n})
+        assert (by_team.map(len) == 1).all(), f"{y} {c}: more than one number in one team"
+        now = q.sort_values("event", key=lambda e: e.map(order[y])).iloc[-1] if y in order else q.iloc[0]
         first, _, last = names[c].partition(" ")
-        drivers[c] = dict(name=names[c], last=own["last_names"].get(c, last), number=int(q.dNum.iloc[0]))
+        drivers[c] = dict(name=names[c], last=own["last_names"].get(c, last), number=int(now.dNum))
+        if other := {k: min(v) for k, v in by_team.items() if min(v) != int(now.dNum)}:  # a stand-in who drove under another number
+            drivers[c]["with"] = other
     used = sorted(set(laps[(laps.year == y) & laps.drv.isin(drivers) & laps.event.isin(set().union(*need[y].values()))].team))
     out[y] = dict(teams={k: dict(zip(("code", "main", "dark", "accent"), own[str(y)][k])) for k in used}, drivers=drivers)
 raced = laps[laps.year.between(2018, 2025)].drv.unique()

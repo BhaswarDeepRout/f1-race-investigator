@@ -259,7 +259,7 @@ function Incident({ race, incident: i, people }: { race: HomeRace; incident: Non
   return (
     <article id="incidents" tabIndex={-1}>
       <h2><a href="#/incidents">Incidents</a></h2>
-      <p>{i.offence === "causing a collision" ? `${last(a)} and ${last(b)} touch at turn ${i.turn}.` : `Race control notes ${last(a)} and ${last(b)} at turn ${i.turn}, for ${i.offence}.`} Penalty or not?</p>
+      <p>{i.offence === "causing a collision" ? `${last(a)} and ${last(b)} touch at turn ${i.turn}.` : `Race control notes ${last(a)} and ${last(b)} at turn ${i.turn}${i.offence ? `, for ${i.offence}` : ", without naming an offence"}.`} Penalty or not?</p>
       <div className="vs"><Helmet who={people.get(a)!} /><Helmet who={people.get(b)!} turned /></div>
       <canvas ref={canvas} role="img" aria-label={`Turn ${i.turn} from above, with the cars of ${last(a)} and ${last(b)} side by side`} />
       <div className="cta" aria-live="polite">

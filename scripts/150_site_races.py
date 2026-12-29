@@ -155,9 +155,11 @@ def check(race):
              swapped_without_a_penalty=odd, outline_difference_percent=line["difference_%"], worst_corner_m=line["worst_corner_m"], corners=line["corners"], corners_left_out=line["corners_left_out"],
              middle_lap_missing_percent=round(100 * float(np.median(m)), 1), laps_over_10_percent=round(100 * float((m > R.LIMIT).mean()), 1),
              laps_with_telemetry_percent=round(100 * (1 - c["laps_without_telemetry"] / laps), 1))
+    q = pd.read_parquet(MAIN / "shared" / "laps.parquet", filters=[("year", "==", race["year"]), ("event", "==", key), ("session", "==", "Race")])
+    v["laps_without_tyre_percent"] = round(100 * float(q.compound.isna().mean()), 1)
     v["passed"] = dict(flag=v["flag_order_as_published"] and v["places_wrong_percent"] <= 0.5 and not odd,
                        outline=abs(v["outline_difference_percent"]) <= 2 and v["worst_corner_m"] <= 10 and not v["corners_left_out"],
-                       readings=v["middle_lap_missing_percent"] <= 5 and v["laps_over_10_percent"] <= 25 and v["laps_with_telemetry_percent"] >= 98)
+                       readings=v["middle_lap_missing_percent"] <= 5 and v["laps_over_10_percent"] <= 25 and v["laps_with_telemetry_percent"] >= 98 and v["laps_without_tyre_percent"] <= 25)
     write(folder / "checks.json", v)
     return v
 
@@ -243,6 +245,7 @@ def unusual():
     """The caution of DECISIONS.md, 2026-12-29: races of 2025 in which far more laps than usual were slow on a clear, dry track."""
     import pandas as pd
     d = pd.read_parquet(MAIN / "shared" / "laps.parquet", filters=[("year", "==", 2025)])
+    d = d[d.session == "Race"]  # a sprint is another race
     wet = set(d[d.compound.isin(["INTERMEDIATE", "WET"])].event)
     d = d[d.time.notna() & (d.lap > 1) & ~d.in_lap & ~d.out_lap & (d.flag == "clear") & d.compound.isin(["SOFT", "MEDIUM", "HARD"])]
     share = (d.time > 1.03 * d.groupby(["event", "drv"]).time.transform("median")).groupby(d.event).mean()

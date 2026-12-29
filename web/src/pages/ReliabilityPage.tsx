@@ -9,6 +9,7 @@ import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTeam } from "../ui/Season";
 import { useTrack } from "../ui/useTrack";
 
+const laps = (n: number) => `${n} ${n === 1 ? "lap" : "laps"}`;
 const TITLE = "How often does a car break down?", COLOR: Record<End, string> = { finished: "#6a6972", disqualified: "#36363d", mechanical: "#ff3b2e", crash: "#ffd21f", other: "#ff9c92", unknown: "#ff9c92", "did not start": "#36363d" };
 export default function ReliabilityPage({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<Reliability>(shown && `races/${shown.race.id}-reliability.json`);
@@ -41,7 +42,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Reliabilit
       </details>}>
       <div className="split cars">
         <div className="stage">
-          <canvas ref={canvas} className="plan" role="img" aria-label={stopped.length ? `Where in the race cars stopped: ${stopped.map((c) => `${last(c.drv)}, ${c.laps} laps`).join("; ")}` : "The circuit. No car stopped"} />
+          <canvas ref={canvas} className="plan" role="img" aria-label={stopped.length ? `Where in the race cars stopped: ${stopped.map((c) => `${last(c.drv)}, ${laps(c.laps)}`).join("; ")}` : "The circuit. No car stopped"} />
           <p className="cap">{cars.length ? "Once around the circuit stands for the whole race. Each car stands where its race ended, not at the real place on the track." : "No car stopped in this race."}</p>
           <h3 className="sub">Starts since {data.since} that a failure ended</h3>
           <ol className="shares">{names.map((n) => { const q = data.teams[n]; return <li key={n}><button aria-pressed={n === team} onClick={() => pick(n)} aria-label={`${n}: ${pc(100 * q.share, 0)}, range ${pc(100 * q.low, 0)} to ${pc(100 * q.high, 0)}`}><Plate year={year} team={n} /><span className="range"><i style={{ left: `${(q.low / most) * 100}%`, width: `${((q.high - q.low) / most) * 100}%` }} /><em style={{ left: `${(q.share / most) * 100}%` }} /><u style={{ left: `${(data.field / most) * 100}%` }} /></span><b>{pc(100 * q.share, 0)}</b></button></li>; })}</ol>
@@ -50,7 +51,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Reliabilit
         <div className="bars">
           <h3 className="sub">How far each car got</h3>
           <p className="cap">Laps out of {data.laps}. {out.some((c) => c.end === "mechanical") ? " Red: the car failed." : ""}{out.some((c) => c.end === "crash") ? " Yellow: a crash or contact." : ""}{out.some((c) => c.end === "unknown" || c.end === "other") ? " Light red: another or no known reason." : ""}</p>
-          <ol className="lane far">{data.cars.map((c) => { const p = people.get(c.drv); return <li key={c.drv}><button aria-pressed={c.team === team} onClick={() => pick(c.team)} aria-label={`${last(c.drv)}: ${c.laps} laps. ${WHY[c.end]}${c.why ? `: ${c.why}` : ""}`}>{p ? <Helmet who={p} /> : <span />}<b>{c.drv}</b><span className="axis"><i style={{ left: 0, width: ran ? `${(c.laps / data.laps) * 100}%` : "0%", background: COLOR[c.end] }} /></span><small>{c.end === "did not start" ? "no start" : c.end === "disqualified" ? "disq." : c.laps}</small></button></li>; })}</ol>
+          <ol className="lane far">{data.cars.map((c) => { const p = people.get(c.drv); return <li key={c.drv}><button aria-pressed={c.team === team} onClick={() => pick(c.team)} aria-label={`${last(c.drv)}: ${laps(c.laps)}. ${WHY[c.end]}${c.why ? `: ${c.why}` : ""}`}>{p ? <Helmet who={p} /> : <span />}<b>{c.drv}</b><span className="axis"><i style={{ left: 0, width: ran ? `${(c.laps / data.laps) * 100}%` : "0%", background: COLOR[c.end] }} /></span><small>{c.end === "did not start" ? "no start" : c.end === "disqualified" ? "disq." : c.laps}</small></button></li>; })}</ol>
           <div className="cta"><a className="b dark" href={replayLink(race.id, stopped.length ? { lap: Math.max(1, stopped[stopped.length - 1].laps) } : {})}>{stopped.length ? "Watch the first stop" : "Watch the race"}</a></div>
         </div>
       </div>

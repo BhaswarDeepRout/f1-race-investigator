@@ -143,7 +143,7 @@ def test_every_driver_and_team_in_the_app_has_an_entry():
     for y, code, team, number in seen:
         season = grid[str(y)]
         assert team in season["teams"], (y, team)
-        assert season["drivers"][code]["name"] and number in (None, season["drivers"][code]["number"])
+        assert season["drivers"][code]["name"] and number in (None, season["drivers"][code].get("with", {}).get(team, season["drivers"][code]["number"]))
     for y, season in grid.items():
         codes = [x["code"] for x in season["teams"].values()]
         assert len(set(codes)) == len(codes) and all(len(c) <= 3 for c in codes), y

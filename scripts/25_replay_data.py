@@ -29,6 +29,11 @@ S = {n: pd.read_parquet(g.DATA / "shared" / f"{n}.parquet") for n in ("laps", "p
 KINDS = {"noted": "incident", "under_investigation": "incident", "after": "incident", "no_action": "incident", "penalty": "penalty", "reprimand": "penalty", "bw_flag": "flag"}
 
 
+def kind(tyre):
+    """The first letter of a tyre. The source sometimes has none, which is a missing value and not an empty text."""
+    return tyre[0] if isinstance(tyre, str) and tyre else "?"
+
+
 def r1(v, n=1):
     return None if v is None or not np.isfinite(v) else round(float(v), n)
 
@@ -107,9 +112,9 @@ def build(race):
         mine = pits[(pits.drv == drv) & pits.pit_out.notna()]
         drivers.append(dict(
             code=drv, name=names.get(drv, drv), number=str(L.dNum.iloc[0]), team=team, start=start, moves=moves, until=r1(last - t0),
-            laps=dict(end=[r1(v - t0, 2) for v in L.sesT[L.finished]], time=[r1(v, 3) for v in L.time[L.finished]], tyre=[(c or "?")[0] for c in L.compound[L.finished]],
+            laps=dict(end=[r1(v - t0, 2) for v in L.sesT[L.finished]], time=[r1(v, 3) for v in L.time[L.finished]], tyre=[kind(c) for c in L.compound[L.finished]],
                       age=[int(a) if np.isfinite(a) else None for a in L.life[L.finished]]),
-            pits=[dict(lap=int(p.lap), at=r1(p.pit_in - t0), out=r1(p.pit_out - t0), kind=p.kind, tyre=(p.tyre_after or "?")[0]) for p in mine.itertuples()]))
+            pits=[dict(lap=int(p.lap), at=r1(p.pit_in - t0), out=r1(p.pit_out - t0), kind=p.kind, tyre=kind(p.tyre_after)) for p in mine.itertuples()]))
         rows = []
         good, bad = R.best_laps(L, usable.get(drv, set()))
         if bad:
@@ -119,7 +124,7 @@ def build(race):
             if d is None or len(d) < 100:
                 continue
             q = R.lap_trace(d, d.share.to_numpy(), r, sectors, official)
-            rows.append(dict(lap=n, end=r1(r.sesT - t0, 2), time=r1(r.time, 3), tyre=(r.compound or "?")[0], splits=q["splits"], speed=R.pack_speed(q["speed"]), gaps=q["gaps"]))
+            rows.append(dict(lap=n, end=r1(r.sesT - t0, 2), time=r1(r.time, 3), tyre=kind(r.compound), splits=q["splits"], speed=R.pack_speed(q["speed"]), gaps=q["gaps"]))
         traces[drv] = rows
         for r in L[L.finished & L.time.notna()].itertuples():
             d = by_lap.get((drv, r.lap))

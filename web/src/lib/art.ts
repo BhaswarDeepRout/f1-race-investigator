@@ -1,4 +1,4 @@
-import { personOf, teamOf, type Team } from "./grid";
+import { numberOf, personOf, teamOf, type Team } from "./grid";
 
 /* Original artwork: helmets, team plates and cars. No real helmet design, photo or logo is copied. */
 
@@ -22,7 +22,7 @@ export function helmet(w: Who, withNumber: boolean, pattern = patternOf(w)): str
     `<path d="M20 -4Q38 40 6 92L-6 92V-4Z" fill="${B}"/><path d="M24 -4Q44 40 10 92" stroke="${c}" stroke-width="4" fill="none"/><path d="M50 2Q80 4 100 24L100 -4H50Z" fill="${B}"/>`,
   ][pattern];
   const number = withNumber
-    ? `<text x="29" y="66" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="25" style="font-stretch:75%" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${personOf(w.year, w.code).number}</text>`
+    ? `<text x="29" y="66" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="25" style="font-stretch:75%" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${numberOf(w)}</text>`
     : "";
   return `<svg viewBox="0 0 108 96" aria-hidden="true" focusable="false"><defs><clipPath id="${id}"><path d="M8 54C5 24 28 5 56 5c27 0 41 17 43 37l3 18c1 6-1 9-2 13-2 9-9 14-19 15l-42 3C20 92 10 78 8 54Z"/></clipPath><linearGradient id="${id}v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c3f49"/><stop offset=".45" stop-color="#101116"/><stop offset="1" stop-color="#050506"/></linearGradient></defs>
 <g clip-path="url(#${id})"><rect x="-4" y="-4" width="116" height="104" fill="${A}"/>${art}<path d="M-4 66Q30 88 112 74V104H-4Z" fill="#000" opacity=".26"/><path d="M16 34Q30 12 58 11" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/></g>
