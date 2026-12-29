@@ -1,0 +1,256 @@
+{
+ "stewards": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "usual": {
+    "lowest": -0.026,
+    "highest": -0.018
+   }
+  }
+ },
+ "slow": {
+  "verdict": "holds, on artificial faults only",
+  "seeds": 0,
+  "why": "no range decides it"
+ },
+ "fingerprint": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "lightgbm": {
+    "lowest": 0.2088,
+    "highest": 0.2105
+   },
+   "team_then_coin": {
+    "lowest": 0.1381,
+    "highest": 0.1394
+   }
+  }
+ },
+ "tyres": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "same_line": {
+    "lowest": -0.01,
+    "highest": -0.0094
+   }
+  }
+ },
+ "fit": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "without_circuit": {
+    "lowest": -0.0039,
+    "highest": -0.0037
+   }
+  }
+ },
+ "pits": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "average": {
+    "lowest": 0.0163,
+    "highest": 0.0178
+   }
+  }
+ },
+ "reliability": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "field": {
+    "lowest": 0.0006,
+    "highest": 0.0007
+   }
+  }
+ },
+ "driver-or-car": {
+  "verdict": "too few cases to tell",
+  "seeds": 0,
+  "why": "too few cases, whatever the range"
+ },
+ "forecast": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "same": {
+    "lowest": 0.026,
+    "highest": 0.0271
+   },
+   "line": {
+    "lowest": 0.3186,
+    "highest": 0.3246
+   }
+  }
+ },
+ "what-if": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 759,
+  "verdicts": {
+   "passed": 759,
+   "failed": 241
+  },
+  "low_end": {
+   "nothing": {
+    "lowest": 0.8984,
+    "highest": 0.9511
+   },
+   "without_tyres": {
+    "lowest": -0.0053,
+    "highest": 0.0072
+   }
+  }
+ },
+ "similar": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "same_lap_time": {
+    "lowest": 0.0274,
+    "highest": 0.0279
+   },
+   "random": {
+    "lowest": 0.0683,
+    "highest": 0.0693
+   }
+  }
+ },
+ "progress": {
+  "verdict": "too few cases to tell",
+  "seeds": 0,
+  "why": "too few cases, whatever the range"
+ },
+ "following": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 140,
+  "verdicts": {
+   "passed": 860,
+   "failed": 140
+  },
+  "low_end": {
+   "no loss": {
+    "lowest": 0.086,
+    "highest": 0.0972
+   },
+   "pace ahead": {
+    "lowest": -0.0036,
+    "highest": 0.0068
+   }
+  }
+ },
+ "development": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "nothing_develops": {
+    "lowest": -0.0033,
+    "highest": -0.0026
+   },
+   "average": {
+    "lowest": -0.003,
+    "highest": -0.002
+   },
+   "last": {
+    "lowest": 0.0833,
+    "highest": 0.086
+   }
+  }
+ },
+ "turning": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 13,
+  "verdicts": {
+   "passed": 987,
+   "failed": 13
+  },
+  "low_end": {
+   "place_only": {
+    "lowest": 0.0229,
+    "highest": 0.0297
+   }
+  }
+ },
+ "overtake": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "usual": {
+    "lowest": 0.0371,
+    "highest": 0.0392
+   },
+   "only pace": {
+    "lowest": 0.0288,
+    "highest": 0.0313
+   },
+   "only gap": {
+    "lowest": 0.0303,
+    "highest": 0.0323
+   },
+   "only tyres": {
+    "lowest": 0.0423,
+    "highest": 0.0446
+   },
+   "only queue": {
+    "lowest": 0.0642,
+    "highest": 0.067
+   }
+  }
+ },
+ "telemetry": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 401,
+  "verdicts": {
+   "passed": 599,
+   "failed": 401
+  },
+  "low_end": {}
+ }
+}
