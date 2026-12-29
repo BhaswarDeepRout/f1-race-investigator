@@ -21,7 +21,8 @@
   "tests": {
    "before": "did not beat its baseline",
    "locked": "failed",
-   "said": "23 weekends of 2026 were used, once, after everything was frozen. Share of pairs in which a case with a penalty is put above one without, higher is better. The learned model: 0.678; the usual outcome for the offence, which the page shows: 0.687. By the rule written before, that is no pass: it was no better than the usual outcome for the offence. The same rule on 2025 alone gives \"failed\" (the learned model: 0.730; the usual outcome for the offence, which the page shows: 0.712)."
+   "said": "23 weekends of 2026 were used, once, after everything was frozen. Share of pairs in which a case with a penalty is put above one without, higher is better. The learned model: 0.678; the usual outcome for the offence, which the page shows: 0.687. By the rule written before, that is no pass: it was no better than the usual outcome for the offence. The same rule on 2025 alone gives \"failed\" (the learned model: 0.730; the usual outcome for the offence, which the page shows: 0.712).",
+   "line": "On 2026 a learned model sorted 68% of pairs rightly, and the usual outcome for the offence, which this page uses, 69%. The model was no better."
   }
  },
  "consistency": {
@@ -66,7 +67,8 @@
   "tests": {
    "before": "checked on artificial faults only",
    "locked": "holds, on artificial faults only",
-   "said": "2 races of 2026 were used, once, after everything was frozen. Share of artificial faults named rightly, higher is better. The page: 0.832; the hand-written rule: 0.692. By the rule written before, it holds on artificial faults, which is no pass. The same rule on 2025 alone gives \"holds\" (the page: 0.781; the hand-written rule: 0.660)."
+   "said": "2 races of 2026 were used, once, after everything was frozen. Share of artificial faults named rightly, higher is better. The page: 0.832; the hand-written rule: 0.692. By the rule written before, it holds on artificial faults, which is no pass. The same rule on 2025 alone gives \"holds\" (the page: 0.781; the hand-written rule: 0.660).",
+   "line": "On 2 races of 2026 it named 83% of our artificial faults, against 69% for a hand-written rule. No real cause can be checked."
   }
  },
  "fingerprint": {
@@ -91,7 +93,8 @@
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "20 weekends of 2026 were used, once, after everything was frozen. Share of corners with the wrong driver, lower is better. The network: 0.953; LightGBM: 0.957; the right team and a coin toss: 0.974. By the rule written before, that is no pass: it was better than LightGBM, but that can be chance. The same rule on 2025 alone gives \"passed\" (the network: 0.499; LightGBM: 0.729; the right team and a coin toss: 0.651)."
+   "said": "20 weekends of 2026 were used, once, after everything was frozen. Share of corners with the wrong driver, lower is better. The network: 0.953; LightGBM: 0.957; the right team and a coin toss: 0.974. By the rule written before, that is no pass: it was better than LightGBM, but that can be chance. The same rule on 2025 alone gives \"passed\" (the network: 0.499; LightGBM: 0.729; the right team and a coin toss: 0.651).",
+   "line": "On 2026 it named the right driver in 4.7% of the corners. A blind guess among 22 drivers gets 4.5%."
   }
  },
  "teammates": {
@@ -155,7 +158,8 @@
   "tests": {
    "before": "did not beat its baseline",
    "locked": "passed",
-   "said": "18 races of 2026 were used, once, after everything was frozen. Miss in seconds over 10 laps, lower is better. Each driver's own wear: 0.184; one line for every driver: 0.190. By the rule written before, that is a pass. The same rule on 2025 alone gives \"failed\" (each driver's own wear: 0.155; one line for every driver: 0.150)."
+   "said": "18 races of 2026 were used, once, after everything was frozen. Miss in seconds over 10 laps, lower is better. Each driver's own wear: 0.184; one line for every driver: 0.190. By the rule written before, that is a pass. The same rule on 2025 alone gives \"failed\" (each driver's own wear: 0.155; one line for every driver: 0.150).",
+   "line": "On 2026 each driver's own wear missed by 0.184 s over 10 laps, against 0.190 s for one line for every driver. A small gain."
   }
  },
  "racecraft": {
@@ -240,7 +244,8 @@
   "tests": {
    "before": "did not beat a simpler baseline",
    "locked": "passed",
-   "said": "19 races of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. The forecast that counts the circuit: 0.375; the one without it, which the page uses: 0.379. By the rule written before, that is a pass. Our source has no qualifying results for 2026, so every form in this test was worked out from race pace alone. The same rule on 2025 alone gives \"failed\" (the forecast that counts the circuit: 0.269; the one without it, which the page uses: 0.267)."
+   "said": "19 races of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. The forecast that counts the circuit: 0.375; the one without it, which the page uses: 0.379. By the rule written before, that is a pass. Our source has no qualifying results for 2026, so every form in this test was worked out from race pace alone. The same rule on 2025 alone gives \"failed\" (the forecast that counts the circuit: 0.269; the one without it, which the page uses: 0.267).",
+   "line": "On 2026 counting the circuit missed by 0.375% of a lap, against 0.379% without it. A very small gain."
   }
  },
  "upgrades": {
@@ -285,7 +290,8 @@
   "tests": {
    "before": "passed",
    "locked": "passed",
-   "said": "21 races of 2026 were used, once, after everything was frozen. Miss in seconds in the pit lane, lower is better. A team's stops of the season so far: 0.546; calling every team average: 0.604. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (a team's stops of the season so far: 0.502; calling every team average: 0.536)."
+   "said": "21 races of 2026 were used, once, after everything was frozen. Miss in seconds in the pit lane, lower is better. A team's stops of the season so far: 0.546; calling every team average: 0.604. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (a team's stops of the season so far: 0.502; calling every team average: 0.536).",
+   "line": "On 2026 a team's stops so far missed the next race by 0.55 s, against 0.60 s for calling every team average."
   }
  },
  "reliability": {
@@ -310,7 +316,8 @@
   "tests": {
    "before": "did not beat a simpler baseline",
    "locked": "passed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. A team's own record: 0.374; the same chance for every car, which the page gives: 0.401. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (a team's own record: 0.129; the same chance for every car, which the page gives: 0.132)."
+   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. A team's own record: 0.374; the same chance for every car, which the page gives: 0.401. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (a team's own record: 0.129; the same chance for every car, which the page gives: 0.132).",
+   "line": "On 2026 a team's own record did better than one chance for every car (log loss 0.374 against 0.401, lower is better)."
   }
  },
  "driver-or-car": {
@@ -335,7 +342,8 @@
   "tests": {
    "before": "passed",
    "locked": "too few cases to tell",
-   "said": "3 pairs of teammates of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Half the difference of the drivers' parts: 0.546; \"teammates are equal\": 0.603; the gaps to old teammates: 0.850; a tenth of those gaps: 0.549. At least 10 are needed, so this neither confirms nor refutes the page. The same rule on 2025 alone gives \"too few cases to tell\" (half the difference of the drivers' parts: 0.230; \"teammates are equal\": 0.394; the gaps to old teammates: 0.151; a tenth of those gaps: 0.351)."
+   "said": "3 pairs of teammates of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Half the difference of the drivers' parts: 0.546; \"teammates are equal\": 0.603; the gaps to old teammates: 0.850; a tenth of those gaps: 0.549. At least 10 are needed, so this neither confirms nor refutes the page. The same rule on 2025 alone gives \"too few cases to tell\" (half the difference of the drivers' parts: 0.230; \"teammates are equal\": 0.394; the gaps to old teammates: 0.151; a tenth of those gaps: 0.351).",
+   "line": "On 2026 there were only 3 new pairs of teammates, too few to tell."
   }
  },
  "replay": {
@@ -379,7 +387,8 @@
   "tests": {
    "before": "did not beat the same forecast without tyres",
    "locked": "failed",
-   "said": "20 races of 2026 were used, once, after everything was frozen. Miss in seconds a lap, lower is better. The forecast without tyres, which the page uses: 0.483; no change: 0.536; the straight line: 0.894. By the rule written before, that is no pass: knowing the tyres did not clearly help. The same rule on 2025 alone gives \"failed\" (the forecast without tyres, which the page uses: 0.406; no change: 0.446; the straight line: 0.802)."
+   "said": "20 races of 2026 were used, once, after everything was frozen. Miss in seconds a lap, lower is better. The forecast without tyres, which the page uses: 0.483; no change: 0.536; the straight line: 0.894. By the rule written before, that is no pass: knowing the tyres did not clearly help. The same rule on 2025 alone gives \"failed\" (the forecast without tyres, which the page uses: 0.406; no change: 0.446; the straight line: 0.802).",
+   "line": "On 2026 it was 0.48 s a lap off. A version that knows the tyres did no better (0.48 s), so what the page is about could not be shown."
   }
  },
  "what-if": {
@@ -404,7 +413,8 @@
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "20 races of 2026 were used, once, after everything was frozen. Miss in places, lower is better. The simulation: 1.073; \"nothing changes\": 2.054; the simulation without tyre wear: 1.070. By the rule written before, that is no pass: it was no better than the simulation without tyre wear. The same rule on 2025 alone gives \"failed\" (the simulation: 0.943; \"nothing changes\": 2.348; the simulation without tyre wear: 1.109)."
+   "said": "20 races of 2026 were used, once, after everything was frozen. Miss in places, lower is better. The simulation: 1.073; \"nothing changes\": 2.054; the simulation without tyre wear: 1.070. By the rule written before, that is no pass: it was no better than the simulation without tyre wear. The same rule on 2025 alone gives \"failed\" (the simulation: 0.943; \"nothing changes\": 2.348; the simulation without tyre wear: 1.109).",
+   "line": "On 2026 it was 1.07 places off, no better than the same simulation without tyre wear (1.07). \"Nothing changes\" was 2.05 off."
   }
  },
  "ask": {
@@ -469,7 +479,8 @@
   "tests": {
    "before": "too few cases to tell",
    "locked": "too few cases to tell",
-   "said": "0 noted laps of 2026 were used, once, after everything was frozen. At least 10 are needed, so this neither confirms nor refutes the page."
+   "said": "0 noted laps of 2026 were used, once, after everything was frozen. At least 10 are needed, so this neither confirms nor refutes the page.",
+   "line": "On 2026 race control noted no lap that could be used, so nothing could be tested."
   }
  },
  "limits": {
@@ -554,7 +565,8 @@
   "tests": {
    "before": "passed",
    "locked": "passed",
-   "said": "22 races of 2026 were used, once, after everything was frozen. Seconds between how two laps split over the sectors, lower is better. The laps that the page finds: 0.180; laps with the same lap time: 0.227; random laps: 0.280. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (the laps that the page finds: 0.152; laps with the same lap time: 0.185; random laps: 0.234)."
+   "said": "22 races of 2026 were used, once, after everything was frozen. Seconds between how two laps split over the sectors, lower is better. The laps that the page finds: 0.180; laps with the same lap time: 0.227; random laps: 0.280. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (the laps that the page finds: 0.152; laps with the same lap time: 0.185; random laps: 0.234).",
+   "line": "On 2026 the laps it finds were 0.18 s apart in how they split over the sectors, against 0.23 s for laps with the same lap time."
   }
  },
  "progress": {
@@ -579,7 +591,8 @@
   "tests": {
    "before": "did not beat a simpler baseline",
    "locked": "failed",
-   "said": "10 pairs of teammates of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Levels that move from season to season: 0.273; a model in which no driver ever changes, which the page uses: 0.228; the seasons in shuffled order: 0.256; the plain average: 0.244. By the rule written before, that is no pass: it was no better than a model in which no driver ever changes, and it was no better than the seasons in shuffled order, and it was no better than the plain average, and it does not hold without Monaco 2025. The same rule on 2025 alone gives \"too few cases to tell\" (levels that move from season to season: 0.129; a model in which no driver ever changes, which the page uses: 0.147; the seasons in shuffled order: 0.167; the plain average: 0.148)."
+   "said": "10 pairs of teammates of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Levels that move from season to season: 0.273; a model in which no driver ever changes, which the page uses: 0.228; the seasons in shuffled order: 0.256; the plain average: 0.244. By the rule written before, that is no pass: it was no better than a model in which no driver ever changes, and it was no better than the seasons in shuffled order, and it was no better than the plain average, and it does not hold without Monaco 2025. The same rule on 2025 alone gives \"too few cases to tell\" (levels that move from season to season: 0.129; a model in which no driver ever changes, which the page uses: 0.147; the seasons in shuffled order: 0.167; the plain average: 0.148).",
+   "line": "On 2026 it missed the gap to a teammate by 0.27% of a lap. A model in which no driver ever changes missed by 0.23%."
   }
  },
  "following": {
@@ -604,7 +617,8 @@
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Miss in seconds a lap, lower is better. The average loss of earlier seasons: 0.285; \"no loss\": 0.376; \"it is all the pace of the car ahead\": 0.519. By the rule written before, that is no pass: it was better than \"no loss\", but that can be chance, and it was better than \"it is all the pace of the car ahead\", but that can be chance. The same rule on 2025 alone gives \"passed\" (the average loss of earlier seasons: 0.177; \"no loss\": 0.375; \"it is all the pace of the car ahead\": 0.320)."
+   "said": "23 races of 2026 were used, once, after everything was frozen. Miss in seconds a lap, lower is better. The average loss of earlier seasons: 0.285; \"no loss\": 0.376; \"it is all the pace of the car ahead\": 0.519. By the rule written before, that is no pass: it was better than \"no loss\", but that can be chance, and it was better than \"it is all the pace of the car ahead\", but that can be chance. The same rule on 2025 alone gives \"passed\" (the average loss of earlier seasons: 0.177; \"no loss\": 0.375; \"it is all the pace of the car ahead\": 0.320).",
+   "line": "On 2026 it missed a team's loss by 0.29 s a lap, against 0.38 s for \"no loss\". The gain could be chance (95% range −0.04 to 0.22 s)."
   }
  },
  "setup": {
@@ -649,7 +663,8 @@
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "19 races of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Recent form: 0.379; a form in which nothing develops: 0.383; the season's average: 0.383; the last race: 0.478. By the rule written before, that is no pass: it was better than a form in which nothing develops, but that can be chance, and it was better than the season's average, but that can be chance, and it does not hold without Monaco 2025. Our source has no qualifying results for 2026, so every form in this test was worked out from race pace alone. The same rule on 2025 alone gives \"failed\" (recent form: 0.267; a form in which nothing develops: 0.273; the season's average: 0.277; the last race: 0.386)."
+   "said": "19 races of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Recent form: 0.379; a form in which nothing develops: 0.383; the season's average: 0.383; the last race: 0.478. By the rule written before, that is no pass: it was better than a form in which nothing develops, but that can be chance, and it was better than the season's average, but that can be chance, and it does not hold without Monaco 2025. Our source has no qualifying results for 2026, so every form in this test was worked out from race pace alone. The same rule on 2025 alone gives \"failed\" (recent form: 0.267; a form in which nothing develops: 0.273; the season's average: 0.277; the last race: 0.386).",
+   "line": "On 2026 it missed by 0.379% of a lap, against 0.383% if nothing develops. The gain could be chance (95% range −0.009 to 0.018)."
   }
  },
  "turning": {
@@ -674,7 +689,8 @@
   "tests": {
    "before": "beat its baseline, but its chances are too low",
    "locked": "passed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. The chances of the page: 0.787; the place alone: 1.113. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (the chances of the page: 0.627; the place alone: 0.746)."
+   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. The chances of the page: 0.787; the place alone: 1.113. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (the chances of the page: 0.627; the place alone: 0.746).",
+   "line": "On 2026 its chances were better than the place alone (log loss 0.79 against 1.11, lower is better)."
   }
  },
  "strategist": {
@@ -699,7 +715,8 @@
   "tests": {
    "before": "passed",
    "locked": "no verdict of its own",
-   "said": "This game uses the simulation of \"What if they'd pitted earlier?\" and has no verdict of its own. In 20 races of 2026 it is 1.0 places off, against 2.3 when the places at the start of the game are kept. In 2025 it was 1.1 against 2.2."
+   "said": "This game uses the simulation of \"What if they'd pitted earlier?\" and has no verdict of its own. In 20 races of 2026 it is 1.0 places off, against 2.3 when the places at the start of the game are kept. In 2025 it was 1.1 against 2.2. On 2026 it was 0.22 places better than the same simulation without tyre wear (95% range −0.002 to 0.41), so that part could be chance.",
+   "line": "On 2026 it was 0.22 places better than the same simulation without tyre wear (95% range −0.002 to 0.41), so that part could be chance."
   }
  },
  "overtake": {
@@ -724,7 +741,8 @@
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. The chances of the page: 0.330; the usual rate: 0.367; the pace alone: 0.389; the gap alone: 0.366; the tyres alone: 0.420; the queue alone: 0.442. By the rule written before, that is no pass: what it calls 60% to 80% does not happen that often. The same rule on 2025 alone gives \"passed\" (the chances of the page: 0.234; the usual rate: 0.298; the pace alone: 0.290; the gap alone: 0.293; the tyres alone: 0.303; the queue alone: 0.333)."
+   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. The chances of the page: 0.330; the usual rate: 0.367; the pace alone: 0.389; the gap alone: 0.366; the tyres alone: 0.420; the queue alone: 0.442. By the rule written before, that is no pass: what it calls 60% to 80% does not happen that often. The same rule on 2025 alone gives \"passed\" (the chances of the page: 0.234; the usual rate: 0.298; the pace alone: 0.290; the gap alone: 0.293; the tyres alone: 0.303; the queue alone: 0.333).",
+   "line": "On 2026, when it said 60% to 80% (70% on average), a pass followed in only 51% (95% range 42% to 65%)."
   }
  },
  "safety": {

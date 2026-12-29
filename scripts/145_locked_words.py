@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NEW, OLD, SEEDS = (ROOT / "results" / f"{n}.json" for n in ("locked_2026", "locked_2025_rehearsal", "locked_2026_seeds"))
 FEW = "too few cases to tell"
+MINUS = "\u2212"
+COUNT = "no one two three four five six seven eight nine ten".split()
 
 # name of the test: what is measured, the version that is tested, and its baselines, as a visitor can read them
 WORDS = {
@@ -117,11 +119,65 @@ def said(name, new, old):
     return text
 
 
+def short(name, new):
+    """One sentence with the figure of 2026, to stand beside every older number of a feature. Written after the test, from its result file."""
+    r = new[name]
+    v, b, base = r["ours"], r["baselines"], r["better_than"]
+
+    def reach(k, unit=""):
+        return f"{base[k]['low']:.2f} to {base[k]['high']:.2f}{unit}".replace("-", MINUS)
+    if name == "stewards":
+        return f"On 2026 a learned model sorted {100 * v:.0f}% of pairs rightly, and the usual outcome for the offence, which this page uses, {100 * b['usual']:.0f}%. The model was no better."
+    if name == "slow":
+        return f"On {r['cases']} races of 2026 it named {100 * v:.0f}% of our artificial faults, against {100 * b['rule']:.0f}% for a hand-written rule. No real cause can be checked."
+    if name == "fingerprint":
+        return f"On 2026 it named the right driver in {100 * (1 - v):.1f}% of the corners. A blind guess among {r['drivers']} drivers gets {100 / r['drivers']:.1f}%."
+    if name == "tyres":
+        return f"On 2026 each driver's own wear missed by {v:.3f} s over 10 laps, against {b['same_line']:.3f} s for one line for every driver. A small gain."
+    if name == "fit":
+        return f"On 2026 counting the circuit missed by {v:.3f}% of a lap, against {b['without_circuit']:.3f}% without it. A very small gain."
+    if name == "pits":
+        return f"On 2026 a team's stops so far missed the next race by {v:.2f} s, against {b['average']:.2f} s for calling every team average."
+    if name == "reliability":
+        return f"On 2026 a team's own record did better than one chance for every car (log loss {v:.3f} against {b['field']:.3f}, lower is better)."
+    if name == "driver-or-car":
+        return f"On 2026 there were only {r['cases']} new pairs of teammates, too few to tell."
+    if name == "forecast":
+        return f"On 2026 it was {v:.2f} s a lap off. A version that knows the tyres did no better ({b['trees']:.2f} s), so what the page is about could not be shown."
+    if name == "what-if":
+        return f"On 2026 it was {v:.2f} places off, no better than the same simulation without tyre wear ({b['without_tyres']:.2f}). \"Nothing changes\" was {b['nothing']:.2f} off."
+    if name == "mistakes":
+        return "On 2026 race control noted no lap that could be used, so nothing could be tested."
+    if name == "similar":
+        return f"On 2026 the laps it finds were {v:.2f} s apart in how they split over the sectors, against {b['same_lap_time']:.2f} s for laps with the same lap time."
+    if name == "progress":
+        return f"On 2026 it missed the gap to a teammate by {v:.2f}% of a lap. A model in which no driver ever changes missed by {b['still']:.2f}%."
+    if name == "following":
+        return f"On 2026 it missed a team's loss by {v:.2f} s a lap, against {b['no loss']:.2f} s for \"no loss\". The gain could be chance (95% range {reach('no loss', ' s')})."
+    if name == "development":
+        return f"On 2026 it missed by {v:.3f}% of a lap, against {b['nothing_develops']:.3f}% if nothing develops. The gain could be chance (95% range {base['nothing_develops']['low']:.3f} to " \
+               f"{base['nothing_develops']['high']:.3f}).".replace("-0", f"{MINUS}0")
+    if name == "turning":
+        return f"On 2026 its chances were better than the place alone (log loss {v:.2f} against {b['place_only']:.2f}, lower is better)."
+    if name == "overtake":
+        s = r["seventy"]
+        return f"On 2026, when it said 60% to 80% ({100 * s['said']:.0f}% on average), a pass followed in only {100 * s['happened']:.0f}% (95% range {100 * s['low']:.0f}% to {100 * s['high']:.0f}%)."
+    return f"On 2026 telemetry added {v - b['text only']:.3f} AUC to the words of the note (95% interval {base['text only']['low']:.3f} to {base['text only']['high']:.3f}), so it failed again."\
+        .replace("-0", f"{MINUS}0")
+
+
 def game(new, old):
     """The strategist game uses the simulation of "what if" and has no verdict of its own."""
     r, b = (q["what-if"].get("beat_the_strategist_for_information") for q in (new, old))
     return f"This game uses the simulation of \"What if they'd pitted earlier?\" and has no verdict of its own. In {r['cases']} races of 2026 it is {r['ours']:.1f} places off, "\
-           f"against {r['baselines']['nothing']:.1f} when the places at the start of the game are kept. In 2025 it was {b['ours']:.1f} against {b['baselines']['nothing']:.1f}."
+           f"against {r['baselines']['nothing']:.1f} when the places at the start of the game are kept. In 2025 it was {b['ours']:.1f} against {b['baselines']['nothing']:.1f}. " + wear(r)
+
+
+def wear(r):
+    """What tyre wear added to the game on 2026."""
+    g = r["better_than"]["without_tyres"]
+    return f"On 2026 it was {g['value']:.2f} places better than the same simulation without tyre wear (95% range {g['low']:.3f} to {g['high']:.2f}), so that part ".replace("-0", f"{MINUS}0") + \
+        ("could be chance." if g["low"] <= 0 else "is no chance.")
 
 
 def after(state, verdict):
@@ -141,18 +197,27 @@ def readme():
     """The part of the README about the locked test."""
     new, old = results()
     rule, whole = rules(), json.loads(NEW.read_text(encoding="utf-8"))
+    states = {f["n"]: f for f in json.loads((ROOT / "results" / "features.json").read_text(encoding="utf-8"))}
+    before = {k: states[rule[k]["n"]]["before_2026"] for k in new if rule[k]["n"]} | {"telemetry": "failed"}
+    had = [new[k]["verdict"] for k in new if before[k] == "passed"]
+    others = sum(f["passed_its_check"] is True for f in states.values() if "in_2026" not in f)
     names = {f["id"]: f["name"] for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")) if "id" in f} | {"telemetry": "Milestone 2: does telemetry help?"}
     out = ["", "### The locked test: 2026, opened once", "",
            "The season 2026 was used for nothing but the race replay until every rule, setting and model was frozen. "
            "Then the test ran once. A pass needs at least 10 cases, and a gain over every baseline "
            "whose 95% range stays above zero. The rules were published before the results.", "",
-           "| Feature | Cases in 2026 | Verdict in 2026 | Ours and the baselines that count, 2026 | The same in 2025 | Verdict in 2025 |", "|---|---|---|---|---|---|"]
+           f"**Of the {COUNT[len(had)]} features that had passed before and were in the test, {COUNT[had.count('passed')]} held, {COUNT[had.count('failed')]} failed "
+           f"and {COUNT[had.count(FEW)]} had too few cases.** "
+           f"The other {COUNT[others]} with \"passed\" were not in it.", "",
+           "| Feature | Before the test, from 2024 and 2025 together | Cases in 2026 | Verdict in 2026 | Ours and the baselines that count, 2026 | The same in 2025 alone | Verdict in 2025 alone |",
+           "|---|---|---|---|---|---|---|"]
     for k, r in sorted(new.items(), key=lambda q: rule[q[0]]["n"] or 99):
-        out.append(f"| {names[k]} | {r['cases']} {r['unit']} | {r['verdict']} | {figures(k, r) or 'none'} | {figures(k, old[k]) or 'none'} | {old[k]['verdict']} |")
+        out.append(f"| {names[k]} | {before[k]} | {r['cases']} {r['unit']} | {r['verdict']} | {figures(k, r) or 'none'} | {figures(k, old[k]) or 'none'} | {old[k]['verdict']} |")
     count = {v: sum(r["verdict"] == v for k, r in new.items() if k != "telemetry") for v in ("passed", "failed", FEW)}
     out += ["", f"Of the 17 features that foretell or name something, {count['passed']} passed on 2026, {count['failed']} failed, {count[FEW]} had too few cases to tell, "
             "and one can only be tried on artificial faults. "
             "A feature that failed lost \"passed\". One that had not passed on 2024 and 2025 does not get it from 2026 alone."]
+    out += ["", "Beat the strategist had no verdict of its own in the rules, so it keeps its state. " + wear(new["what-if"]["beat_the_strategist_for_information"])]
     if whole["left_out"]:
         lines = [re.search(r"2026.monaco.*has car positions for (\d+) of (\d+) laps", x) for v in whole["left_out"].values() for x in v]
         moves, of = next(m.groups() for m in lines if m)

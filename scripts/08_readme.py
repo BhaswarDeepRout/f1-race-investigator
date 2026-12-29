@@ -30,6 +30,9 @@ def share(v):
     return f"{100 * v['mean']:.1f}% ({100 * v['low']:.1f} to {100 * v['high']:.1f})"
 
 
+W = importlib.import_module("145_locked_words")
+
+
 def fingerprint(f, pre):
     """The comparison of the four models, and what the rules in DECISIONS.md make of it."""
     names, scratch, gain = list(f["scores"]), "network from scratch", f["differences_in_driver_right"]
@@ -41,6 +44,7 @@ def fingerprint(f, pre):
     apart = "tells teammates apart better than chance" if f["tells_teammates_apart"] else (
         "cannot tell teammates apart better than chance, so this is a **car fingerprint**, not a driver fingerprint")
     out = ["", "### Can one corner tell who is driving?", "",
+           *([f"**The locked test: failed.** {W.short('fingerprint', W.results()[0])} The numbers below are from the older seasons.", ""] if W.results() else []),
            f"{f['windows']:,} corners from {f['weekends']} race weekends in 2024 and 2025, each season learned from the two before it. "
            f"Guessing gives {pct(min(f['chance'].values()))} to {pct(max(f['chance'].values()))}. "
            "The mean of three runs, with a 95% interval from resampling race weekends.", "",
@@ -91,12 +95,15 @@ for name, r in b["development"].items():
     out.append(f"| {name[0].upper() + name[1:]} | {r['text only']['cases']} | {auc(r['usual rate for the offence'])} | {auc(r['text only'])} |")
 m, fc, lo = (json.loads((R / f"{n}.json").read_text(encoding="utf-8")) for n in ("telemetry_test", "finder_check", "left_out"))
 diff, chance, scored = m["deciding_difference"], m["chance_of_passing_from_planning"], lo["scored_seasons_2024_2025"]
+if W.results():
+    out += ["", f"**The locked test:** {W.short('stewards', W.results()[0])}"]
 out += ["", "### Does telemetry help? We could not show that it does", "",
         f"{m['cases']} two-car incidents from races and sprints in 2024 and 2025, {m['penalties']} of them penalised. The plan was committed before the only scoring run.", "",
         "| Logistic regression | AUC | Brier score, lower is better |", "|---|---|---|"]
 out += [f"| {n[0].upper() + n[1:]} | {auc(m['scores'][n])} | {m['scores'][n]['brier']:.3f} |" for n in ("usual rate for the offence", "text only", "telemetry only", "text plus telemetry")]
 out += ["", f"Telemetry added {diff['auc']:.3f} AUC (95% interval {diff['interval'][0]:.3f} to {diff['interval'][1]:.3f}). To pass it needed at least 0.050 with an interval above zero, "
         f"so this is a **{'pass' if m['passed'] else 'fail'}**. LightGBM, which could not change the result, gave {m['lightgbm_difference']['auc']:.3f}.", "",
+        *([f"**The locked test:** {W.short('telemetry', W.results()[0])}", ""] if W.results() else []),
         f"This is not proof that telemetry is useless. In a rough simulation made in planning, a test of about this size passes only {pct(chance['true AUC 0.65'])} of the time "
         f"if the true AUC is 0.65, and {pct(chance['true AUC 0.70'])} if it is 0.70.", "",
         f"The moment of each incident was found automatically: within 1 minute of the FIA time in {fc['finder']['within_1_min']} of {fc['finder']['checked']} cases "
@@ -128,15 +135,14 @@ features, limit = (json.loads((R / f"{n}.json").read_text(encoding="utf-8")) for
 races = [json.loads((ROOT / "configs" / f"{n}.json").read_text(encoding="utf-8")) for n in ("replay_races", "check_races")]
 names = {r["id"]: f"{r['event'].replace(' Grand Prix', '')} {r['year']}" for r in races[0] + races[1]["races"]}
 removed = {r: v["every timed lap after lap 1"] for k in ("races it was chosen on", "unseen races") for r, v in limit[k]["races"].items()}
-W = importlib.import_module("145_locked_words")
 if W.results():
     out += W.readme()
 out += ["", "### The 35 features", "", "All are built to the same standard, in rounds. "
         "Round 1 is a simple version that is right, checked on races it was not built on, and says what its main weakness is.", "",
-        "| Feature | Group | State | Checked on unseen races | Main weakness |", "|---|---|---|---|---|"]
+        "| Feature | Group | State | The locked test on 2026 | Checked on 2024 and 2025, or on older seasons | Main weakness |", "|---|---|---|---|---|---|"]
 order = ["Incidents", "Drivers", "Constructors", "Races"]
 for f in sorted(features, key=lambda f: (f["state"] == "not started", order.index(f["group"]), f["n"])):
-    out.append(f"| {f['name']} | {f['group']} | {f['state'][0].upper() + f['state'][1:]} | {f.get('check', '')} | {f.get('weakness', '')} |")
+    out.append(f"| {f['name']} | {f['group']} | {f['state'][0].upper() + f['state'][1:]} | {f.get('line_2026', 'Not in the test.')} | {f.get('check', '')} | {f.get('weakness', '')} |")
 out += ["", f"A lap is compared with others only if at most {pct(limit['limit'])} of its speed readings are missing. "
         "Laps removed by this in each race with full telemetry: "
         + ", ".join(f"{names[r]} {v['removed']} of {v['laps']:,}" for r, v in removed.items()) + "."]

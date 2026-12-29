@@ -40,3 +40,23 @@ def test_the_readme_has_every_verdict_and_no_line_of_a_log():
     for line in W.readme():
         assert line in text
     assert "FAILED:" not in text and "IndexError" not in text
+
+
+def test_every_failure_of_2026_has_its_line_and_the_strategist_says_what_tyre_wear_added():
+    fell = {k for k, r in NEW.items() if r["verdict"] == "failed" and k != "telemetry"}
+    assert fell == {k for k, p in PAGES.items() if p.get("tests", {}).get("locked") == "failed"} and len(fell) == 8
+    assert all(PAGES[k]["tests"]["line"].startswith("On 2026") for k in fell)
+    assert "0.22 places better" in PAGES["strategist"]["tests"]["said"] and "could be chance" in PAGES["strategist"]["tests"]["said"]
+    assert PAGES["strategist"]["state"] == "passed"
+
+
+def test_the_readme_counts_the_features_that_had_passed():
+    text = "\n".join(W.readme())
+    assert "Of the eight features that had passed before and were in the test, two held, five failed and one had too few cases." in text
+    assert 'The other eight with "passed" were not in it.' in text
+
+
+def test_the_notes_after_the_test_rest_on_its_own_forecasts():
+    after = json.loads((ROOT / "results" / "after_the_locked_test.json").read_text(encoding="utf-8"))["reliability"]
+    assert after["gain"] == NEW["reliability"]["better_than"]["field"] and after["failures"] == sum(after["by_team"].values()) == 58
+    assert after["gain_without_them"]["low"] < 0 < after["gain_without_them"]["high"]

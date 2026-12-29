@@ -457,13 +457,14 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
             i, page = f["id"], app[f["id"]]
             if i in TWICE[0]:
                 v = TWICE[0][i]["verdict"]
-                page["tests"] = dict(before=page["state"], locked=LOCKED.verdict_words(v) if v.split()[0] in ("holds", "does") else v, said=LOCKED.said(i, *TWICE))
+                page["tests"] = dict(before=page["state"], locked=LOCKED.verdict_words(v) if v.split()[0] in ("holds", "does") else v, said=LOCKED.said(i, *TWICE), line=LOCKED.short(i, TWICE[0]))
                 page["state"] = LOCKED.after(page["state"], v)
                 if page["state"] != page["tests"]["before"]:
                     row |= dict(state=f"{so_far}, {page['state']}", passed_its_check=False)
-                row |= dict(before_2026=page["tests"]["before"], in_2026=v)
+                row |= dict(before_2026=page["tests"]["before"], in_2026=v, line_2026=page["tests"]["line"])
             elif i == "strategist":
-                page["tests"] = dict(before=page["state"], locked="no verdict of its own", said=LOCKED.game(*TWICE))
+                page["tests"] = dict(before=page["state"], locked="no verdict of its own", said=LOCKED.game(*TWICE), line=LOCKED.wear(TWICE[0]["what-if"]["beat_the_strategist_for_information"]))
+                row |= dict(line_2026=page["tests"]["line"])
     else:
         row |= dict(state="not started", points={p: "to do" for p in POINTS})
     out.append(row)

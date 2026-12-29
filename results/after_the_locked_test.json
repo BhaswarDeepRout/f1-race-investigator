@@ -1,0 +1,68 @@
+{
+ "note": "Made after the locked test. Changes nothing.",
+ "drivers_inside_one_season": {
+  "2025": {
+   "corners": 24363,
+   "weekends": 24,
+   "drivers": 21,
+   "right": 0.237,
+   "each": [
+    0.24,
+    0.239,
+    0.228,
+    0.241,
+    0.229,
+    0.244
+   ],
+   "always_the_commonest_driver": 0.052
+  },
+  "2026": {
+   "corners": 18983,
+   "weekends": 20,
+   "drivers": 25,
+   "right": 0.212,
+   "each": [
+    0.221,
+    0.218,
+    0.209,
+    0.231,
+    0.19,
+    0.205
+   ],
+   "always_the_commonest_driver": 0.046
+  }
+ },
+ "reliability": {
+  "failures": 58,
+  "by_team": {
+   "Aston Martin": 19,
+   "Cadillac": 14,
+   "Haas F1 Team": 4,
+   "Sauber": 4,
+   "Williams": 3,
+   "Mercedes": 3,
+   "McLaren": 3,
+   "Red Bull Racing": 3,
+   "Alpine": 2,
+   "Ferrari": 2,
+   "RB": 1
+  },
+  "of_the_two_teams": 33,
+  "teams_left_out": [
+   "Aston Martin",
+   "Cadillac"
+  ],
+  "gain": {
+   "value": 0.0269,
+   "low": 0.0157,
+   "high": 0.0381,
+   "cases": 23
+  },
+  "gain_without_them": {
+   "value": -0.0037,
+   "low": -0.01,
+   "high": 0.0021,
+   "cases": 23
+  }
+ }
+}

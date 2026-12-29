@@ -1251,7 +1251,7 @@ Why each one failed:
 - overtake: what it calls 60% to 80% does not happen that often
 - telemetry: the gain is below 0.05; the gain could be chance
 
-**What this changes.** By the rules written before the test, 4, 18, 27, 29 and 32 lose "passed". 13 and 25 keep it. 15 had too few cases (3 pairs, 5 needed), so it keeps what it had. 7, 11, 14 and 30 passed on 2026 after failing on 2024 and 2025: they stay failed, and their pages say what each test gave. 1, 17 and 26 failed again. 21 has no cases again.
+**What this changes.** By the rules written before the test, 4, 18, 27, 29 and 32 lose "passed". 13 and 25 keep it. 15 had too few cases (3 pairs, 10 needed), so it keeps what it had. 7, 11, 14 and 30 passed on 2026 after failing on 2024 and 2025: they stay failed, and their pages say what each test gave. 1, 17 and 26 failed again. 21 has no cases again.
 
 **Two verdicts are narrow in size, though not by chance of the draw.** 7 is better than its baseline by 0.006 seconds over 10 laps, and 11 by 0.004 percent of a lap.
 
@@ -1295,6 +1295,14 @@ Each range was drawn again with the seeds 1 to 1,000 (`results/locked_2026_seeds
 | 2026 | 63 | 22 | 0.639 | 0.612 | -0.027 (-0.208 to 0.138) | the same | failed |
 
 The fail of Milestone 2 stands, and on 2026 telemetry did not even help on average. The app uses the words only, as before.
+
+### Two notes made after the test, which change nothing
+
+Written on 2026-12-29, after the scores were seen, by `scripts/146_after_the_test.py` (`results/after_the_locked_test.json`). No rule, setting, state or page score rests on them.
+
+**The data of 2026 is sound: a driver can be told inside that season.** A simple model (LightGBM, 100 trees, the hand-made features of 4) learned from a random half of the race weekends of one season and named the driver in the corners of the other half, both ways round, with three random halvings. In 2026 it was right in 21% of the corners (19% to 23% in the six tries, 18,983 corners of 20 weekends, 25 drivers). In 2025 it was right in 24% (23% to 24%, 24,363 corners of 24 weekends, 21 drivers). Always naming the commonest driver gives 5% in both. So the readings of 2026 say almost as much about a driver as those of 2025. The fingerprint failed because what it had learned from 2024 and 2025 does not carry over to the new cars. (The 21 and 25 drivers include everyone who drove a race weekend; the owner's own estimate was about 20% against 25%.)
+
+**The gain of 14, reliability, came from two teams.** Aston Martin had 19 and Cadillac 14 of the 58 failures of a car, 33 together. The gain of a team's own record over one chance for every car was 0.0269 (0.0157 to 0.0381). The same forecasts, scored without the cars of these two teams, give -0.0037 (-0.0100 to 0.0021): nothing of the gain is left. So on 2026 the record told which two teams broke down often, and nothing about the other nine. The verdict "passed" on 2026 stays as the test gave it, and the state of the feature stays "failed", as before.
 
 ### The pages and the README
 

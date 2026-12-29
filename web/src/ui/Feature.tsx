@@ -15,6 +15,9 @@ export function PaceNote({ race, year, a, b, gap }: { race: string; year: number
 
 export type Shown = { race: HomeRace; circuit: Circuit; people: ReturnType<typeof lineUp> };
 type Id = keyof typeof features;
+/** What the locked test on 2026 gave, for the features that were in it. */
+type Tests = { before: string; locked: string; said: string; line: string };
+const testsOf = (id: Id) => (features[id] as { tests?: Tests }).tests;
 const start = (race: string | null) => race ?? recall("race") ?? RACES[0][0];
 
 /** What every feature page needs: the race, its circuit as raced that year, and everyone in it. */
@@ -28,7 +31,7 @@ export function useShown(race: string | null): Shown | null {
 export function Feature({ id, race, title, say, children, facts, notes, warn }: {
   id: Page; race: string | null; title: string; say: ReactNode; warn?: string; children: ReactNode; facts?: { value: ReactNode; label: string; mark?: ReactNode }[]; notes?: ReactNode;
 }) {
-  const at = start(race), f = features[id], page = useRef<HTMLDivElement>(null), chosen = useRef("");
+  const at = start(race), f = features[id], tests = testsOf(id), page = useRef<HTMLDivElement>(null), chosen = useRef("");
   useEffect(() => {
     // On a phone a row of buttons can be wider than the screen: bring the chosen one into view when the choice changes.
     const on = [...page.current!.querySelectorAll<HTMLElement>('.zoom button[aria-pressed="true"]')], now = on.map((b) => b.textContent).join("|");
@@ -48,6 +51,7 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
           </div>
           <RacePicker chosen={at} choose={(r) => { location.hash = featureLink(id, r); }} />
         </div>
+        {tests?.locked === "failed" && <p className="warned fell"><b>Failed on 2026</b><span>{tests.line}</span></p>}
         {warn && <p className="warned"><b>Caution</b><span>{warn}</span></p>}
         {children}
       </div>
@@ -63,27 +67,23 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
 
 /** The check against a known fact, the least it needs, its main weakness, and two related features. */
 export function Trust({ id, race, notes }: { id: Id; race: string; notes?: ReactNode }) {
-  const f = features[id], tests = (f as { tests?: { before: string; locked: string; said: string } }).tests, here = (f.here as Record<string, string>)[race], name = RACES.find((r) => r[0] === race)?.[1];
+  const f = features[id], tests = testsOf(id), here = (f.here as Record<string, string>)[race], name = RACES.find((r) => r[0] === race)?.[1];
   return (
     <section className="block trust">
       <div className="in">
         <h2>How far to trust it</h2>
         <p className={f.state === "passed" ? "verdict" : "verdict not"}>Its check: <b>{f.state}</b></p>
-        <dl>
-          <div><dt>How it was checked</dt><dd>{f.check}</dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>
+        {tests && (
+          <dl className="twice">
+            <div className={tests.locked === "failed" ? "fell" : undefined}><dt>2026, never seen before and used once</dt><dd className="gave">{tests.locked}</dd><dd>{tests.said}</dd></div>
+            <div><dt>2024 and 2025, looked at many times</dt><dd className="gave">{tests.before}</dd><dd>{f.check}</dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>
+          </dl>
+        )}
+        <dl className={tests ? "rest" : undefined}>
+          {!tests && <div><dt>How it was checked</dt><dd>{f.check}</dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>}
           <div><dt>What it needs</dt><dd>{f.least}</dd></div>
           <div className="weak"><dt>Main weakness</dt><dd>{f.weakness}</dd></div>
         </dl>
-        {tests && (
-          <div className="twice">
-            <h3>What each of the two tests gave</h3>
-            <dl>
-              <div><dt>2024 and 2025, looked at many times</dt><dd>{tests.before}</dd></div>
-              <div><dt>2026, never seen before and used once</dt><dd>{tests.locked}</dd></div>
-            </dl>
-            <p>{tests.said}</p>
-          </div>
-        )}
         {notes && <div className="notes">{notes}</div>}
         <nav className="next" aria-label="Related">
           {f.related.map((r) => <a key={r} className="b dark" href={featureLink(r, race)}>{features[r as Id].name}</a>)}
