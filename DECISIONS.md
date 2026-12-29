@@ -1307,3 +1307,12 @@ Written on 2026-12-29, after the scores were seen, by `scripts/146_after_the_tes
 ### The pages and the README
 
 The wording was written before the result and is used as it was, with two changes made after seeing it, both facts and neither part of a verdict. The pages of 11 and 29 say that the source has no qualifying results for 2026. The README names Monaco in a sentence instead of printing the line of the log.
+
+## 2026-12-29: the pages that hold the app together
+
+Made after every result was known. None of it changes a score, a setting or a verdict.
+
+- **"How well does it work?"** takes every state, sentence and number from the results files through `scripts/53_features.py`. All 35 rows have the same columns. The short sentences were written after the results, and a test keeps them all about equally long.
+- **The four group pages** open with another feature for each race, in a fixed order that does not look at the results. A feature that has nothing to show for a race never opens the page of that race.
+- **The two features that each page suggests** were chosen again, so that every feature is suggested at least once and none more than three times.
+- **The case pages open with a case of the chosen driver,** when there is one. The steward agent, penalty consistency and the mistake finder used to open with the same case for everybody.

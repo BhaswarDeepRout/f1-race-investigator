@@ -37,6 +37,7 @@ describe("the four group pages", () => {
       expect(new Set(openers).size, g).toBe(RACES.length);
       for (const [r] of RACES) {
         expect([...turn(g, r)].sort()).toEqual([...featuresOf(g)].sort());
+        expect(EMPTY[turn(g, r)[0]] ?? [], `${g} ${r}`).not.toContain(r);
         for (const id of turn(g, r).slice(0, 5)) if (g !== "incidents") expect(EMPTY[id] ?? [], `${g} ${r}`).not.toContain(r);
       }
     }

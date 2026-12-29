@@ -27,7 +27,7 @@ async function start(browser, options, hash, slower = 1) {
     window.__raw = ask;
   });
   await page.goto(URL + hash);
-  await page.waitForSelector("canvas, .trust, .asks, .checks-table tr");
+  await page.waitForSelector("canvas, .trust, .asks, .checks-table tbody tr");
   await page.waitForTimeout(1500);
   if (slower > 1) await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: slower });
   await page.waitForTimeout(slower > 1 ? 1500 : 300);
@@ -363,12 +363,14 @@ await Promise.all([
     await p.context().close();
   },
   async () => {
-    const wide = [];
-    for (const width of [320, 390, 768, 1024, 1440]) for (const hash of ["", "#/how-well", "#/incidents/2024-sao-paulo", "#/drivers/2025-monaco", "#/constructors/2025-abu-dhabi", "#/races/2024-sao-paulo", "#/replay/2025-monaco?lap=20", ...PAGES.map((f) => `#/${f}/2025-abu-dhabi`)]) {
-      const p = await start(hidden, { viewport: { width, height: 800 } }, hash);
-      if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) wide.push(`${width} ${hash || "home"}`);
-      await p.context().close();
-    }
+    const wide = [], todo = [320, 390, 768, 1024, 1440].flatMap((width) => ["", "#/how-well", "#/incidents/2024-sao-paulo", "#/drivers/2025-monaco", "#/constructors/2025-abu-dhabi", "#/races/2024-sao-paulo", "#/replay/2025-monaco?lap=20", ...PAGES.map((f) => `#/${f}/2025-abu-dhabi`)].map((hash) => [width, hash]));
+    await Promise.all(Array.from({ length: 5 }, async () => {
+      for (let job = todo.shift(); job; job = todo.shift()) {
+        const p = await start(hidden, { viewport: { width: job[0], height: 800 } }, job[1]);
+        if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) wide.push(`${job[0]} ${job[1] || "home"}`);
+        await p.context().close();
+      }
+    }));
     behaviour["labels on the map keep off the lap counter, weather, flag and driver card, all race long"] = await labels();
     behaviour["no sideways scrolling from 320 to 1440 px"] = wide.length ? wide.join() : true;
   },
