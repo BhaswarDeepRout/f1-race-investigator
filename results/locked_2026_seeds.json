@@ -1,0 +1,274 @@
+{
+ "stewards": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "usual": {
+    "lowest": -0.044,
+    "highest": -0.038
+   }
+  }
+ },
+ "slow": {
+  "verdict": "holds, on artificial faults only",
+  "seeds": 0,
+  "why": "no range decides it"
+ },
+ "fingerprint": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "lightgbm": {
+    "lowest": -0.0043,
+    "highest": -0.0036
+   },
+   "team_then_coin": {
+    "lowest": 0.0174,
+    "highest": 0.0177
+   }
+  }
+ },
+ "tyres": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "same_line": {
+    "lowest": 0.002,
+    "highest": 0.0023
+   }
+  }
+ },
+ "fit": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "without_circuit": {
+    "lowest": 0.0006,
+    "highest": 0.0008
+   }
+  }
+ },
+ "pits": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "average": {
+    "lowest": 0.0193,
+    "highest": 0.0225
+   }
+  }
+ },
+ "reliability": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "field": {
+    "lowest": 0.015,
+    "highest": 0.016
+   }
+  }
+ },
+ "driver-or-car": {
+  "verdict": "too few cases to tell",
+  "seeds": 0,
+  "why": "too few cases, whatever the range"
+ },
+ "forecast": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "same": {
+    "lowest": 0.037,
+    "highest": 0.0384
+   },
+   "line": {
+    "lowest": 0.3444,
+    "highest": 0.3491
+   }
+  }
+ },
+ "what-if": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "nothing": {
+    "lowest": 0.6967,
+    "highest": 0.7197
+   },
+   "without_tyres": {
+    "lowest": -0.2457,
+    "highest": -0.2213
+   }
+  }
+ },
+ "mistakes": {
+  "verdict": "too few cases to tell",
+  "seeds": 0,
+  "why": "too few cases, whatever the range"
+ },
+ "similar": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "same_lap_time": {
+    "lowest": 0.0325,
+    "highest": 0.0335
+   },
+   "random": {
+    "lowest": 0.0815,
+    "highest": 0.0828
+   }
+  }
+ },
+ "progress": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "still": {
+    "lowest": -0.1111,
+    "highest": -0.1039
+   },
+   "shuffled": {
+    "lowest": -0.0645,
+    "highest": -0.0603
+   },
+   "average": {
+    "lowest": -0.1747,
+    "highest": -0.1652
+   }
+  }
+ },
+ "following": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "no loss": {
+    "lowest": -0.0472,
+    "highest": -0.0354
+   },
+   "pace ahead": {
+    "lowest": -0.0216,
+    "highest": -0.0106
+   }
+  }
+ },
+ "development": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "nothing_develops": {
+    "lowest": -0.0098,
+    "highest": -0.0084
+   },
+   "average": {
+    "lowest": -0.0098,
+    "highest": -0.0084
+   },
+   "last": {
+    "lowest": 0.0361,
+    "highest": 0.041
+   }
+  }
+ },
+ "turning": {
+  "verdict": "passed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "passed": 1000
+  },
+  "low_end": {
+   "place_only": {
+    "lowest": 0.1503,
+    "highest": 0.1628
+   }
+  }
+ },
+ "overtake": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {
+   "usual": {
+    "lowest": 0.0067,
+    "highest": 0.0092
+   },
+   "only pace": {
+    "lowest": 0.0327,
+    "highest": 0.0347
+   },
+   "only gap": {
+    "lowest": 0.006,
+    "highest": 0.0087
+   },
+   "only tyres": {
+    "lowest": 0.0607,
+    "highest": 0.0631
+   },
+   "only queue": {
+    "lowest": 0.0807,
+    "highest": 0.0833
+   }
+  }
+ },
+ "telemetry": {
+  "verdict": "failed",
+  "seeds": 1000,
+  "changed": 0,
+  "verdicts": {
+   "failed": 1000
+  },
+  "low_end": {}
+ }
+}

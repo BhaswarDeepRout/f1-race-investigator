@@ -1211,3 +1211,87 @@ The owner accepted the freeze and said yes to the test (`configs/locked_test_ope
 **Monaco 2026 has almost no car positions in the source.** Of the 158 laps that the fingerprint and the similar laps take from a race, 22 have positions. Of all 1,452 laps of the race, 106 have. Every other race that is used in full has them on practically every lap. Without positions there is no circuit to put a lap on. So this race is left out of everything that needs them (the artificial faults of 3, and 4 and 25), as the rule of 2026-12-27 says for a race whose telemetry cannot be read. Nothing else about the race is missing.
 
 **One repair, before any score was computed.** The step that loads three full races for the artificial faults stopped with an error at Monaco (a division by a circuit length of zero) instead of leaving the race out. In 2025 every race has positions, so the rehearsal could not show it. The step now counts the laps with positions, leaves a race out and names it when they are half or fewer, which is the limit that the step for the other races already had, and the next step skips that race. No rule, setting or model changed, and for 2025 the repair changes nothing: all three races have positions on every lap. Only `scripts/140_locked_test.py` differs from the freeze. Its checksum was `ad958399f5d6386a8194cd9d7af4b2395a5530adce5fe14e5630192783078f1a` and is now `8d0b9c2d0c90ab02bed463268cbf11929b9afeca5bd91cfa19609107507e4a38`; all code, settings and choices together are now `e15d97a5660c3116eb70f9fd18c843958dd2fe51a7202d3d45f12e81d07e48e7`, and `configs/frozen.json` is `56ae6944c44c3e19bcfa15b38643c9cfcee0e6c75bc1b4b0ea777dd2192c0b4b`. The test then went on with the same command. The steps before it were not repeated.
+
+### The result
+
+The test ran once, from 20:23 to 21:20 with the stop described above. `results/locked_2026.json` is the file as the script wrote it (commit `b61ed6e`, checksum `82130067374318d36ba7032d8ac26732630f082fb3ee8b6c3e01267fe770f7e5`), with a copy outside the repository. After the scores were seen, no rule, setting, model or line of the test was changed and nothing was run again except the note on other seeds.
+
+Baselines in bold had to be beaten. Smaller is better, except for 1, 3 and telemetry. A gain above zero means ours was better. A minus in the last column means better than in 2025.
+
+| Feature | Cases | Ours | Baselines, with the gain over each and its 95% range | Verdict 2026 | 2025: cases, ours, baselines | Verdict 2025 | Worse than in 2025 by |
+|---|---|---|---|---|---|---|---|
+| 1 stewards | 23 weekends | 0.6782 | **usual** 0.6871, gain -0.0090 (-0.0400 to 0.0250) | failed | 22; 0.7303; usual 0.7124 | failed | 0.0521 |
+| 3 slow | 2 races | 0.8318 | rule 0.692 | holds, on artificial faults only | 3; 0.7808; rule 0.6597 | holds, on artificial faults only | -0.051 |
+| 4 fingerprint | 20 weekends | 0.9528 | **lightgbm** 0.9565, gain 0.0037 (-0.0039 to 0.0107); **team_then_coin** 0.9739, gain 0.0211 (0.0175 to 0.0249) | failed | 22; 0.4989; lightgbm 0.729, team_then_coin 0.6509 | passed | 0.4539 |
+| 7 tyres | 18 races | 0.1843 | **same_line** 0.1901, gain 0.0058 (0.0022 to 0.0100); shared_line 0.1909, gain 0.0066 (0.0025 to 0.0106) | passed | 18; 0.1546; same_line 0.1501, shared_line 0.1594 | failed | 0.0297 |
+| 11 fit | 19 races | 0.3747 | **without_circuit** 0.3786, gain 0.0039 (0.0007 to 0.0073); average 0.3833, gain 0.0085 (-0.0035 to 0.0206); last 0.4776, gain 0.1029 (0.0423 to 0.1723) | passed | 17; 0.2689; without_circuit 0.2671, average 0.2774, last 0.386 | failed | 0.1058 |
+| 13 pits | 21 races | 0.5457 | **average** 0.6037, gain 0.0580 (0.0216 to 0.0962); last season counts 1 0.5398, gain -0.0059 (-0.0210 to 0.0094) | passed | 20; 0.5025; average 0.5363, last season counts 1 0.5083 | passed | 0.0432 |
+| 14 reliability | 23 races | 0.3744 | **field** 0.4013, gain 0.0269 (0.0157 to 0.0381) | passed | 22; 0.1293; field 0.1318 | passed | 0.2451 |
+| 15 driver-or-car | 3 pairs of teammates | 0.5459 | **equal** 0.6033, gain 0.0574 (-0.1258 to 0.3813); **old_gaps** 0.8498, gain 0.3038 (0.1329 to 0.4417); **a_tenth_of_the_old_gaps** 0.5488, gain 0.0029 (-0.1992 to 0.2769) | too few cases to tell | 4; 0.23; equal 0.3942, old_gaps 0.1512, a_tenth_of_the_old_gaps 0.3515 | too few cases to tell | 0.3159 |
+| 17 forecast | 20 races | 0.4831 | **same** 0.5356, gain 0.0525 (0.0377 to 0.0674); **line** 0.8936, gain 0.4105 (0.3461 to 0.4869); trees 0.4813, gain -0.0018 (-0.0074 to 0.0034) | failed | 19; 0.4061; same 0.4458, line 0.8022, trees 0.4107 | failed | 0.077 |
+| 18 what-if | 20 races | 1.0732 | **nothing** 2.0536, gain 0.9803 (0.7048 to 1.2564); **without_tyres** 1.0696, gain -0.0036 (-0.2281 to 0.1783) | failed | 19; 0.9434; nothing 2.3483, without_tyres 1.1088 | failed | 0.1298 |
+| 21 mistakes | 0 noted laps | None |  | too few cases to tell | 0; None;  | too few cases to tell |  |
+| 25 similar | 22 races | 0.1803 | **same_lap_time** 0.2267, gain 0.0463 (0.0331 to 0.0623); **random** 0.2796, gain 0.0993 (0.0824 to 0.1189) | passed | 22; 0.1519; same_lap_time 0.185, random 0.2335 | passed | 0.0284 |
+| 26 progress | 10 pairs of teammates | 0.2729 | **still** 0.228, gain -0.0449 (-0.1066 to 0.0105); **shuffled** 0.2564, gain -0.0165 (-0.0624 to 0.0276); **average** 0.2443, gain -0.0286 (-0.1702 to 0.1246) | failed | 9; 0.1293; still 0.1472, shuffled 0.1673, average 0.148 | too few cases to tell | 0.1436 |
+| 27 following | 23 races | 0.2853 | **no loss** 0.3757, gain 0.0905 (-0.0407 to 0.2161); **pace ahead** 0.5191, gain 0.2338 (-0.0137 to 0.5952); pace ahead in part 0.393, gain 0.1077 (-0.0196 to 0.2718) | failed | 20; 0.1772; no loss 0.3754, pace ahead 0.3196, pace ahead in part 0.2531 | passed | 0.1081 |
+| 29 development | 19 races | 0.3786 | **nothing_develops** 0.3833, gain 0.0047 (-0.0090 to 0.0179); **average** 0.3833, gain 0.0047 (-0.0090 to 0.0179); **last** 0.4776, gain 0.0990 (0.0392 to 0.1669) | failed | 17; 0.2671; nothing_develops 0.2725, average 0.2774, last 0.386 | failed | 0.1115 |
+| 30 turning | 23 races | 0.7869 | **place_only** 1.1134, gain 0.3264 (0.1575 to 0.5199); new 0.7852, gain -0.0017 (-0.0194 to 0.0166) | passed | 22; 0.6272; place_only 0.746, new 0.6107 | passed | 0.1597 |
+| 32 overtake | 23 races | 0.3301 | **usual** 0.3668, gain 0.0367 (0.0081 to 0.0630); **only pace** 0.3891, gain 0.0590 (0.0340 to 0.0855); **only gap** 0.3662, gain 0.0362 (0.0074 to 0.0620); **only tyres** 0.4202, gain 0.0901 (0.0623 to 0.1161); **only queue** 0.4424, gain 0.1123 (0.0823 to 0.1420) | failed | 22; 0.2342; usual 0.2977, only pace 0.2903, only gap 0.293, only tyres 0.3031, only queue 0.3333 | passed | 0.0959 |
+| M2 telemetry | 22 weekends | 0.6122 | text only 0.6389, gain -0.0266 (-0.2082 to 0.1375) | failed | 23; 0.6048; text only 0.516 | passed | -0.0074 |
+
+Why each one failed:
+
+- stewards: it was no better than the usual outcome for the offence
+- fingerprint: it was better than LightGBM, but that can be chance
+- forecast: knowing the tyres did not clearly help
+- what-if: it was no better than the simulation without tyre wear
+- progress: it was no better than a model in which no driver ever changes; it was no better than the seasons in shuffled order; it was no better than the plain average; it does not hold without Monaco 2025
+- following: it was better than "no loss", but that can be chance; it was better than "it is all the pace of the car ahead", but that can be chance
+- development: it was better than a form in which nothing develops, but that can be chance; it was better than the season's average, but that can be chance; it does not hold without Monaco 2025
+- overtake: what it calls 60% to 80% does not happen that often
+- telemetry: the gain is below 0.05; the gain could be chance
+
+**What this changes.** By the rules written before the test, 4, 18, 27, 29 and 32 lose "passed". 13 and 25 keep it. 15 had too few cases (3 pairs, 5 needed), so it keeps what it had. 7, 11, 14 and 30 passed on 2026 after failing on 2024 and 2025: they stay failed, and their pages say what each test gave. 1, 17 and 26 failed again. 21 has no cases again.
+
+**Two verdicts are narrow in size, though not by chance of the draw.** 7 is better than its baseline by 0.006 seconds over 10 laps, and 11 by 0.004 percent of a lap.
+
+### Races that were left out
+
+| Race | Left out of | Why |
+|---|---|---|
+| Monaco | 3, 4, 25 | almost no car positions in the source (22 of 158 laps, 106 of 1,452) |
+| Bahrain, Spain | 4 | the source's list of corners is empty for both circuits, which are new to it: Bahrain's race was held at Sepang, and Spain's in Madrid |
+| Australia, China | 7, 11, 13, 29 | the first races of the season: too few earlier ones to learn from |
+| Japan | 11, 29 | the same: these need three earlier races |
+| São Paulo | 7, 11, 17, 18, 29 | wet, no dry race pace |
+| Bahrain, Canada | 7, 17, 18 | partly wet |
+
+Telemetry (Milestone 2) has no usable incident in one of the 23 weekends. Feature 3 is tried on three races only, so it had two left. No other race was left out.
+
+### What was wrong with the data, found after the scores were seen
+
+Nothing of this was repaired, because scores had been seen.
+
+- **11 and 29 ran without qualifying pace.** Their forecast takes a quarter of a team's level from qualifying. That comes from the FIA's classification documents, and our source has none for 2026 (24 weekends for 2025). The forecast then uses race pace alone, for ours and for the baselines "without the circuit" and "nothing develops" alike. So what 2026 tested is a weaker form than the one that passed on 2025. For 29, "nothing develops" and "the season's average" became the same number for this reason. We should have checked that the documents exist before the freeze. The made-up season could not show it, because it was built from 2025, which has them.
+- **Hungary's circuit came out wrong.** 43% of its speed readings are missing (3% to 5% in most races), and the outline is 3,278 m long, against 4,381 m in reality. The race passed the checks on length written before. It gives 39 of the 17,936 corners of 4, and it counts as one race of 25.
+- More corners were left out of 4 for missing readings: 42%, against 37% in 2025 and 18% in 2024. China and Japan have 15% of their readings missing.
+- Races are paired by circuit and not by name, so neither Sepang nor Madrid was given the past of another circuit.
+
+### Checks of the results that surprised
+
+- **4, the fingerprint, is at chance**: wrong for 95.3% of the corners, and a blind guess among 22 drivers is wrong for 95.5%. It was wrong for 49.9% in 2025. The readings themselves look alike (mean throttle 72.9 and 72.2, share of full throttle 0.55 and 0.54, brake 0.170 and 0.168), but the cars are built to new rules: higher top speeds (331 against 322 km/h) and a lower mean gear. It names a few drivers most of the time. Between two teammates it still prefers the right one in 63% of the corners (69% in 2025). This fits what the page already says: it knows a driver mostly in a car it has seen.
+- **14, reliability**: 58 failures of a car in 497 starts, against 12 in 436 in 2025. We looked for a mistake in the labels and found none: engine 11, gearbox 8, brakes 7, battery 5, hydraulics 5 and others, and a reason was found for every car. With so many failures the teams differ more, and the version by team, which we had left out of the page, was better. The page keeps the field's share.
+- **32, overtakes**, beat all five baselines, but where it says 60% to 80% (70% on average) it happened in 51%, with a range of 42% to 65%. The rule asks for both.
+
+### Note: 1,000 other seeds
+
+Each range was drawn again with the seeds 1 to 1,000 (`results/locked_2026_seeds.json`). **No verdict changes with any of them.** The nearest to its limit is 11, whose low end stays between 0.0006 and 0.0008. In 2025 this was different: 18 would have changed with 759 of the 1,000 seeds and telemetry with 401. 3, 15 and 21 have no range that decides. This is a note and changes nothing.
+
+### Milestone 2, asked again
+
+| | Incidents | Weekends | Words only | Words and telemetry | Gain (95% range) | Needed | Verdict |
+|---|---|---|---|---|---|---|---|
+| Milestone 2 (2024 and 2025) | 162 | 42 | 0.571 | 0.610 | 0.040 (-0.054 to 0.131) | 0.05, range above zero | failed |
+| 2026 | 63 | 22 | 0.639 | 0.612 | -0.027 (-0.208 to 0.138) | the same | failed |
+
+The fail of Milestone 2 stands, and on 2026 telemetry did not even help on average. The app uses the words only, as before.
