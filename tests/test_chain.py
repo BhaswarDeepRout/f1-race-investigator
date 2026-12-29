@@ -287,5 +287,6 @@ def test_the_words_follow_the_checks():
     assert f[30]["passed_its_check"] == (turn["better_than_the_place"]["low"] > 0 and turn["seventy"]["holds"]) and ("failed" in f[30]["check"]) == (not f[30]["passed_its_check"])
     web = json.loads((g.ROOT / "web" / "src" / "lib" / "features.json").read_text(encoding="utf-8"))["turning"]
     assert web["state"].startswith("beat its baseline, but") == (turn["better_than_the_place"]["low"] > 0 and not turn["seventy"]["holds"])
-    assert f[32]["passed_its_check"] == (over["better_than_usual_rate"]["low"] > 0 and over["seventy"]["holds"])
+    assert (f[32]["before_2026"] == "passed") == (over["better_than_usual_rate"]["low"] > 0 and over["seventy"]["holds"])
+    assert f[32]["passed_its_check"] == (f[32]["before_2026"] == "passed" and f[32]["in_2026"] != "failed")
     assert all(set(f[n]["in_the_app"]) == set(APP) for n in (8, 27, 30, 32, 33))

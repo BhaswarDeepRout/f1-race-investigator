@@ -174,7 +174,8 @@ def test_the_eight_features_of_part_2_follow_their_checks():
     f = {x["n"]: x for x in read(RESULTS / "features.json")}
     name = {x["id"]: x["n"] for x in read(g.ROOT / "configs" / "features.json") if "id" in x}
     got = {k: f[name[k]]["passed_its_check"] for k in ("fit", "upgrades", "development", "setup", "reliability", "driver-or-car", "rain-switch", "turning")}
-    assert got == {k: k in ("development", "driver-or-car") for k in got}
+    assert got == {k: k == "driver-or-car" for k in got}
+    assert f[name["development"]]["before_2026"] == "passed" and f[name["development"]]["in_2026"] == "failed"  # it had passed on 2024 and 2025
     assert all(f[name[k]]["state"].startswith("round 2 tried") for k in got)
     for k in ("fit", "upgrades", "development", "setup", "reliability", "drivercar", "rain", "turning"):
         assert (RESULTS / f"{k}_check.json").exists() and (RESULTS / f"{k}_check_2.json").exists()  # the first result stays beside the new one
