@@ -296,10 +296,11 @@ const teamOfDriver = (race: string, c: string) => rosters[race]?.[c] ?? "";
 function findPlace(text: string, all: [string, string[]][]): { id: string; said: string } | null {
   const tokens = text.trim().split(" ");
   let best: { id: string; said: string; size: number } | null = null;
+  const whole = new Set([...OTHER_RACES, ...all.flatMap(([, x]) => x)]);  // Austin is not a misspelt Austria
   for (const [id, names] of all) for (const n of names) {
     const k = n.split(" ").length;
     for (let i = 0; i + k <= tokens.length; i++) {
-      const w = tokens.slice(i, i + k).join(" "), ok = w === n || (n.length >= 5 && w[0] === n[0] && mistakes(w, n) <= allowed(n) && !VOCABULARY.has(w) && !REAL.has(w));
+      const w = tokens.slice(i, i + k).join(" "), ok = w === n || (!whole.has(w) && n.length >= 5 && w[0] === n[0] && mistakes(w, n) <= allowed(n) && !VOCABULARY.has(w) && !REAL.has(w));
       if (ok && n.length > (best?.size ?? 0)) best = { id, said: w, size: n.length };
     }
   }

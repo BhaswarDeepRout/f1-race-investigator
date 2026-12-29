@@ -48,6 +48,11 @@ describe.each(LIST.map((r) => [r.id, r] as const))("%s", (id, r) => {
     for (const p of plans) { const s = ask(p); expect(s, JSON.stringify(p)).toMatch(/^[A-Z0-9ÉÜ].*[.!]$/s); expect(s, JSON.stringify(p)).not.toMatch(/undefined|NaN|null|Infinity|\bhe\b|\bshe\b|\bhis\b|\bher\b/); }
     for (const w of r.words) { const p = understand(`Who won in ${w} ${r.year}?`, LIST[0].id); expect(p.kind, w).toBe("winner"); expect((p as Plan).race, w).toBe(id); }
   });
+  it("tells places with similar names apart, and still helps with a spelling mistake", () => {
+    setRaces(LIST);
+    const race = (q: string) => (understand(q, LIST[0].id) as Plan).race, has = (id: string) => LIST.some((r) => r.id === id);
+    for (const [q, id] of [["Who won in Austin 2025?", "2025-united-states"], ["Who won in Austria 2025?", "2025-austrian"], ["Who won in Australia 2025?", "2025-australian"], ["Who won in Silverstoen 2025?", "2025-british"], ["Who won in Hungray 2025?", "2025-hungarian"]]) if (has(id)) expect(race(q), q).toBe(id);
+  });
   it("a stand-in keeps the number of each team", () => {
     expect(numberOf({ year: 2024, code: "BEA", team: "Haas F1 Team" })).toBe(50);
     expect(numberOf({ year: 2025, code: "BEA", team: "Haas F1 Team" })).toBe(87);
