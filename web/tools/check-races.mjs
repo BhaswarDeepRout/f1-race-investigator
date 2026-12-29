@@ -5,9 +5,9 @@ import { chromium } from "playwright-core";
 
 const URL = process.env.SITE ?? "http://127.0.0.1:4173/f1-race-investigator/", read = (f) => JSON.parse(readFileSync(f, "utf8"));
 const FEATURES = read("../configs/features.json").filter((f) => f.path).map((f) => f.path), GROUPS = ["incidents", "drivers", "constructors", "races"];
-const HALF = [/undefined|\bNaN\b|\bnull\b|Infinity|\[object/, /\{\w+\}/, /\(\s*\)/, /\s[,;](\s|$)/, /[a-z]\s\.(\s|$)/, /\b(of|for|by|than|and|or|the|a|an|to|with|in|at|from)[.,?!:](\s|$)(?!\d)/, /,\s*,|\.\.(?!\.)/, /\b0 of 0\b/, /[−-]0(\.0+)?\s?(s|km|%)/, /(?<![\d.,] ?|and )\b1 (laps|races|cars|drivers|times|places|stops|corners|points|seconds)\b/, /\b([a-z]{2,}) \1\b(?<!that that|had had|race race|\bof the race race\b)/i];
+const HALF = [/undefined|\bNaN\b|\bnull\b|Infinity|\[object/, /\{\w+\}/, /\(\s*\)/, /\s[,;](\s|$)/, /[a-z]\s\.(\s|$)/, /\b(of|for|by|than|and|or|the|a|an|to|with|in|at|from)[.,?!:](\s|$)(?!\d)/, /,\s*,|\.\.(?!\.)/, /\b0 of 0\b/, /[−-]0(\.0+)?\s?(s|km|%)/, /(?<![\d.,] ?|and )\b1 (laps|races|cars|drivers|times|places|stops|corners|points|seconds)\b/, /\b([a-z]{2,}) \1\b(?<!that that|had had|RB RB|race race|\bof the race race\b)/i];
 /** Sentences that end in a preposition on purpose. */
-const FINE = /what (it|this|that|they)[^.?]* (of|for|to|with|from|in|at)|to compare with|look(ed|s)? (at|for)|drive(n|s)? (at|in|to)|stand(s)? (for|in)|which [^.?]* (of|for|to|with|from|in|at|by)|the one[^.?]* (in|on|at)|came from|comes from|to begin with|nobody to|lucky with|choose from|someone by|one by|get past|gets by|a car by|note and/i;
+const FINE = /what (it|this|that|they)[^.?]* (of|for|to|with|from|in|at)|to compare with|look(ed|s)? (at|for)|drive(n|s)? (at|in|to)|stand(s)? (for|in)|which [^.?]* (of|for|to|with|from|in|at|by)|the one[^.?]* (in|on|at)|came from|comes from|to begin with|nobody to|lucky with|choose from|someone by|one by|get past|gets by|a car by|note and|expected order with/i;
 
 function text() {
   const root = document.querySelector("main") ?? document.body, out = [];
