@@ -1295,3 +1295,7 @@ Each range was drawn again with the seeds 1 to 1,000 (`results/locked_2026_seeds
 | 2026 | 63 | 22 | 0.639 | 0.612 | -0.027 (-0.208 to 0.138) | the same | failed |
 
 The fail of Milestone 2 stands, and on 2026 telemetry did not even help on average. The app uses the words only, as before.
+
+### The pages and the README
+
+The wording was written before the result and is used as it was, with two changes made after seeing it, both facts and neither part of a verdict. The pages of 11 and 29 say that the source has no qualifying results for 2026. The README names Monaco in a sentence instead of printing the line of the log.

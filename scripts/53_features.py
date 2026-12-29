@@ -1,13 +1,15 @@
 """The state of all 35 features against the seven points, in results/features.json, and the words and checked numbers that the app shows, in web/src/lib/features.json."""
 
+import importlib
 import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "src"), str(Path(__file__).resolve().parent)]
 from f1ri.gitstore import ROOT
 from f1ri.laps import races
 
+LOCKED = importlib.import_module("145_locked_words")
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
 FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
          "slow_looks", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check",
@@ -433,6 +435,7 @@ ROUND_2 = {"stewards", "consistency", "slow", "mistakes", "tyres", "pressure", "
            "fit", "upgrades", "development", "setup", "reliability", "turning", "driver-or-car", "rain-switch"} | set(AUDIT)
 ARTIFICIAL = {"slow"}  # no real case can be checked, so the check neither passes nor fails
 out, app = [], {}
+TWICE = LOCKED.results()
 for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")):
     row = {k: f[k] for k in ("n", "name", "group", "starts_with", "checked_against")}
     if "id" in f:
@@ -450,6 +453,17 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
         app[f["id"]] = {k: f[k] for k in ("n", "name", "group", "path", "question", "related")} | dict(
             state=CANNOT_TELL.get(f["id"], "too few cases to tell") if few else "checked on artificial faults only" if made else "passed" if ok else SHORT.get(f["id"], "did not beat its baseline"),
             least=least, check=check, weakness=weakness, here=here)
+        if TWICE:  # the locked test on 2026: a failure takes "passed" away, and nothing else changes the state
+            i, page = f["id"], app[f["id"]]
+            if i in TWICE[0]:
+                v = TWICE[0][i]["verdict"]
+                page["tests"] = dict(before=page["state"], locked=LOCKED.verdict_words(v) if v.split()[0] in ("holds", "does") else v, said=LOCKED.said(i, *TWICE))
+                page["state"] = LOCKED.after(page["state"], v)
+                if page["state"] != page["tests"]["before"]:
+                    row |= dict(state=f"{so_far}, {page['state']}", passed_its_check=False)
+                row |= dict(before_2026=page["tests"]["before"], in_2026=v)
+            elif i == "strategist":
+                page["tests"] = dict(before=page["state"], locked="no verdict of its own", said=LOCKED.game(*TWICE))
     else:
         row |= dict(state="not started", points={p: "to do" for p in POINTS})
     out.append(row)

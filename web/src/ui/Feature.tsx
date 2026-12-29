@@ -63,7 +63,7 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
 
 /** The check against a known fact, the least it needs, its main weakness, and two related features. */
 export function Trust({ id, race, notes }: { id: Id; race: string; notes?: ReactNode }) {
-  const f = features[id], here = (f.here as Record<string, string>)[race], name = RACES.find((r) => r[0] === race)?.[1];
+  const f = features[id], tests = (f as { tests?: { before: string; locked: string; said: string } }).tests, here = (f.here as Record<string, string>)[race], name = RACES.find((r) => r[0] === race)?.[1];
   return (
     <section className="block trust">
       <div className="in">
@@ -74,6 +74,16 @@ export function Trust({ id, race, notes }: { id: Id; race: string; notes?: React
           <div><dt>What it needs</dt><dd>{f.least}</dd></div>
           <div className="weak"><dt>Main weakness</dt><dd>{f.weakness}</dd></div>
         </dl>
+        {tests && (
+          <div className="twice">
+            <h3>What each of the two tests gave</h3>
+            <dl>
+              <div><dt>2024 and 2025, looked at many times</dt><dd>{tests.before}</dd></div>
+              <div><dt>2026, never seen before and used once</dt><dd>{tests.locked}</dd></div>
+            </dl>
+            <p>{tests.said}</p>
+          </div>
+        )}
         {notes && <div className="notes">{notes}</div>}
         <nav className="next" aria-label="Related">
           {f.related.map((r) => <a key={r} className="b dark" href={featureLink(r, race)}>{features[r as Id].name}</a>)}

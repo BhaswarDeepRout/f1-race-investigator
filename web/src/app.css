@@ -311,6 +311,11 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
 .trust dl > div:nth-child(1) { background: #17171a; }
 .trust dl > .weak { background: var(--red3); }
 .trust dt { font-weight: 800; font-size: 20px; font-stretch: 85%; margin-bottom: 8px; }
+.trust .twice { margin: 0 0 34px; }
+.trust .twice h3 { font-size: 26px; font-stretch: 80%; }
+.trust .twice dl { grid-template-columns: repeat(2, 1fr); margin: 14px 0 0; }
+.trust .twice dl > div { padding: 16px 26px 18px; }
+.trust .twice p { max-width: 92ch; margin-top: 16px; }
 .trust .next { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
 /* Tyres and strategy */
@@ -747,7 +752,7 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .chase .bar { margin-inline: 0; }
   .field .live { right: 16px; bottom: 6px; }
   .lead-strip { width: calc(100% - 32px); margin-inline: 16px; }
-  .trust dl { grid-template-columns: minmax(0, 1fr); margin-inline: -16px; }
+  .trust dl, .trust .twice dl { grid-template-columns: minmax(0, 1fr); margin-inline: -16px; }
   .trust dl > div { padding: 18px 16px 20px; }
   .notes table { font-size: 14px; }
   .notes details > div { overflow-x: auto; }

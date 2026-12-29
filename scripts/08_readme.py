@@ -1,5 +1,6 @@
 """Write the results in README.md from the saved results files, so no number is typed by hand."""
 
+import importlib
 import json
 import re
 import sys
@@ -7,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "src"), str(Path(__file__).resolve().parent)]
 from f1ri.gitstore import ROOT
 
 R = ROOT / "results"
@@ -127,6 +128,9 @@ features, limit = (json.loads((R / f"{n}.json").read_text(encoding="utf-8")) for
 races = [json.loads((ROOT / "configs" / f"{n}.json").read_text(encoding="utf-8")) for n in ("replay_races", "check_races")]
 names = {r["id"]: f"{r['event'].replace(' Grand Prix', '')} {r['year']}" for r in races[0] + races[1]["races"]}
 removed = {r: v["every timed lap after lap 1"] for k in ("races it was chosen on", "unseen races") for r, v in limit[k]["races"].items()}
+W = importlib.import_module("145_locked_words")
+if W.results():
+    out += W.readme()
 out += ["", "### The 35 features", "", "All are built to the same standard, in rounds. "
         "Round 1 is a simple version that is right, checked on races it was not built on, and says what its main weakness is.", "",
         "| Feature | Group | State | Checked on unseen races | Main weakness |", "|---|---|---|---|---|"]

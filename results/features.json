@@ -24,7 +24,9 @@
    "2024-sao-paulo": "The agent answered 5 of 10 incidents and was right in 2 of them. Always saying \"no penalty\" would be right in 2. Here it is no better than that.",
    "2025-abu-dhabi": "The agent answered 12 of 19 incidents and was right in 10 of them. Always saying \"no penalty\" would be right in 8.",
    "2025-monaco": "The agent answered 13 of 15 incidents and was right in 9 of them. Always saying \"no penalty\" would be right in 9. Here it is no better than that."
-  }
+  },
+  "before_2026": "did not beat its baseline",
+  "in_2026": "failed"
  },
  {
   "n": 2,
@@ -78,7 +80,9 @@
    "2024-sao-paulo": "The timing data explains 237 of 324 slow laps. Of the other 87, 29 look most like one of our artificial faults, and for 58 the page only lists what was measured differently. The track was wet, so no artificial faults could be made here to test it.",
    "2025-abu-dhabi": "The timing data explains 113 of 305 slow laps. Of the other 192, 28 look most like one of our artificial faults, and for 164 the page only lists what was measured differently. On 336 artificial faults at this circuit, it is right in 88% of those for which it says something.",
    "2025-monaco": "The timing data explains 386 of 763 slow laps. Of the other 377, 145 look most like one of our artificial faults, and for 232 the page only lists what was measured differently. On 336 artificial faults at this circuit, it is right in 79% of those for which it says something."
-  }
+  },
+  "before_2026": "checked on artificial faults only",
+  "in_2026": "holds, on artificial faults only"
  },
  {
   "n": 4,
@@ -86,8 +90,8 @@
   "group": "Drivers",
   "starts_with": "Small neural network",
   "checked_against": "LightGBM, guessing the team only",
-  "state": "round 2 tried, passed",
-  "passed_its_check": true,
+  "state": "round 2 tried, failed on 2026",
+  "passed_its_check": false,
   "points": {
    "question": "done",
    "data": "done",
@@ -105,7 +109,9 @@
    "2024-sao-paulo": "It names the right driver in 36% of 1,241 corners, against 13% for LightGBM and 5% by guessing. Between teammates it prefers the right one in 74%.",
    "2025-abu-dhabi": "It names the right driver in 49% of 770 corners, against 29% for LightGBM and 6% by guessing. Between teammates it prefers the right one in 68%.",
    "2025-monaco": "It names the right driver in 52% of 705 corners, against 26% for LightGBM and 6% by guessing. Between teammates it prefers the right one in 70%."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "failed"
  },
  {
   "n": 5,
@@ -185,7 +191,9 @@
   "in_the_app": {
    "2025-abu-dhabi": "The season so far predicts a driver's wear here to 0.15 s for 10 laps, against 0.16 s for one line for everybody.",
    "2025-monaco": "The season so far predicts a driver's wear here to 0.43 s for 10 laps, against 0.43 s for one line for everybody."
-  }
+  },
+  "before_2026": "did not beat its baseline",
+  "in_2026": "passed"
  },
  {
   "n": 8,
@@ -293,7 +301,9 @@
    "2024-sao-paulo": "It rained, so there is no race pace to check the expected order with.",
    "2025-abu-dhabi": "The expected pace misses a team by 0.21% of a lap, against 0.38% for the last race and 0.21% for the season so far. With the circuit it would be 0.21%.",
    "2025-monaco": "The expected pace misses a team by 0.60% of a lap, against 0.56% for the last race and 0.58% for the season so far. With the circuit it would be 0.60%. Here it is not better than both."
-  }
+  },
+  "before_2026": "did not beat a simpler baseline",
+  "in_2026": "passed"
  },
  {
   "n": 12,
@@ -347,7 +357,9 @@
    "2024-sao-paulo": "The stops before this race predict it to 0.61 s, against 0.66 s for calling every team average.",
    "2025-abu-dhabi": "The stops before this race predict it to 0.29 s, against 0.35 s for calling every team average.",
    "2025-monaco": "The stops before this race predict it to 0.31 s, against 0.39 s for calling every team average."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "passed"
  },
  {
   "n": 14,
@@ -374,7 +386,9 @@
    "2024-sao-paulo": "Of 18 cars that started, none stopped because the car failed. The average of all teams gave 1.2.",
    "2025-abu-dhabi": "Of 20 cars that started, none stopped because the car failed. The average of all teams gave 0.9.",
    "2025-monaco": "Of 20 cars that started, 1 stopped because the car failed. The average of all teams gave 1.0."
-  }
+  },
+  "before_2026": "did not beat a simpler baseline",
+  "in_2026": "passed"
  },
  {
   "n": 15,
@@ -401,7 +415,9 @@
    "2024-sao-paulo": "It rained, so the pace of this day is not split. The parts come from the races and qualifyings before it.",
    "2025-abu-dhabi": "The gaps between 10 pairs of teammates on this day are missed by 0.25%, against 0.31% if teammates were equal.",
    "2025-monaco": "The gaps between 9 pairs of teammates on this day are missed by 0.61%, against 0.67% if teammates were equal. Some cars drove slowly on purpose here, so these gaps are not normal ones."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "too few cases to tell"
  },
  {
   "n": 16,
@@ -454,7 +470,9 @@
   "in_the_app": {
    "2025-abu-dhabi": "On 6,923 forecasts it is 0.43 s off, against 0.69 s for the straight line and 0.45 s for no change. The range held 84% of the real laps.",
    "2025-monaco": "On 7,758 forecasts it is 1.02 s off, against 1.55 s for the straight line and 1.10 s for no change. The range held 48% of the real laps. It should hold 80%, so do not rely on it in this race."
-  }
+  },
+  "before_2026": "did not beat the same forecast without tyres",
+  "in_2026": "failed"
  },
  {
   "n": 18,
@@ -462,8 +480,8 @@
   "group": "Races",
   "starts_with": "Simulation",
   "checked_against": "Real results of races it did not use",
-  "state": "round 2 tried, passed",
-  "passed_its_check": true,
+  "state": "round 2 tried, failed on 2026",
+  "passed_its_check": false,
   "points": {
    "question": "done",
    "data": "done",
@@ -481,7 +499,9 @@
    "2024-sao-paulo": "10 of 15 cars finish within the range of their real plan, and the middle of it is 1.3 places off, against 2.3 for \"nothing changes\". No place is shown for 5 cars that cannot be simulated. Without tyre wear the simulation is 1.7 places off here, with it 1.3.",
    "2025-abu-dhabi": "20 of 20 cars finish within the range of their real plan, and the middle of it is 0.3 places off, against 3.0 for \"nothing changes\". No place is shown for 6 cars that cannot be simulated. Without tyre wear the simulation is 1.4 places off here, with it 0.3.",
    "2025-monaco": "13 of 18 cars finish within the range of their real plan, and the middle of it is 1.7 places off, against 2.0 for \"nothing changes\". No place is shown for 6 cars that cannot be simulated. Without tyre wear the simulation is 1.8 places off here, with it 1.7."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "failed"
  },
  {
   "n": 19,
@@ -562,7 +582,9 @@
    "2024-sao-paulo": "Of 10 laps labelled here, 4 looked like a mistake. The finder picked 3, 2 of them labelled as one.",
    "2025-abu-dhabi": "Of 10 laps labelled here, none looked like a mistake. The finder picked none.",
    "2025-monaco": "Of 10 laps labelled here, 1 looked like a mistake. The finder picked 1, 1 of them labelled as one."
-  }
+  },
+  "before_2026": "too few cases to tell",
+  "in_2026": "too few cases to tell"
  },
  {
   "n": 22,
@@ -670,7 +692,9 @@
    "2024-sao-paulo": "For the 304 laps offered here, the closest ones are 0.13 s apart in how the time splits over the sectors, against 0.18 s for random laps and 0.15 s for laps with the same lap time.",
    "2025-abu-dhabi": "For the 173 laps offered here, the closest ones are 0.16 s apart in how the time splits over the sectors, against 0.27 s for random laps and 0.21 s for laps with the same lap time.",
    "2025-monaco": "For the 181 laps offered here, the closest ones are 0.14 s apart in how the time splits over the sectors, against 0.19 s for random laps and 0.16 s for laps with the same lap time."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "passed"
  },
  {
   "n": 26,
@@ -697,7 +721,9 @@
    "2024-sao-paulo": "For 8 pairs of teammates, the season so far misses the gap in this race by 0.46% of the lap time, against 0.53% for calling them level.",
    "2025-abu-dhabi": "For 10 pairs of teammates, the season so far misses the gap in this race by 0.21% of the lap time, against 0.31% for calling them level.",
    "2025-monaco": "For 9 pairs of teammates, the season so far misses the gap in this race by 0.55% of the lap time, against 0.67% for calling them level."
-  }
+  },
+  "before_2026": "did not beat a simpler baseline",
+  "in_2026": "failed"
  },
  {
   "n": 27,
@@ -705,8 +731,8 @@
   "group": "Constructors",
   "starts_with": "Regression",
   "checked_against": "The same car's laps in clear air",
-  "state": "round 2 tried, passed",
-  "passed_its_check": true,
+  "state": "round 2 tried, failed on 2026",
+  "passed_its_check": false,
   "points": {
    "question": "done",
    "data": "done",
@@ -724,7 +750,9 @@
    "2024-sao-paulo": "The race was driven on tyres for the wet, so nothing is compared.",
    "2025-abu-dhabi": "The average team lost 0.43 s a lap less than a second behind another car. The average of earlier seasons misses a team's loss here by 0.14 s, no loss by 0.43 s.",
    "2025-monaco": "The average team lost 1.70 s a lap less than a second behind another car. The average of earlier seasons misses a team's loss here by 1.28 s, no loss by 1.70 s."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "failed"
  },
  {
   "n": 28,
@@ -759,8 +787,8 @@
   "group": "Constructors",
   "starts_with": "Change over time",
   "checked_against": "The same forecast in which nothing develops, the season average, and races in random order",
-  "state": "round 2 tried, passed",
-  "passed_its_check": true,
+  "state": "round 2 tried, failed on 2026",
+  "passed_its_check": false,
   "points": {
    "question": "done",
    "data": "done",
@@ -778,7 +806,9 @@
    "2024-sao-paulo": "The whole season of 2024 is used, not this race alone. In it, 2 teams have a clear trend: Aston Martin (+0.43%, in qualifying +0.38%), Red Bull Racing (+0.72%, in qualifying +0.40%). It rained in this race, so it cannot test recent form.",
    "2025-abu-dhabi": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.21%, a form in which nothing develops by 0.21%. So here it does not help.",
    "2025-monaco": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.60%, a form in which nothing develops by 0.59%. So here it does not help."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "failed"
  },
  {
   "n": 30,
@@ -805,7 +835,9 @@
    "2024-sao-paulo": "The favourite was the later winner on 38% of the laps, the leader on 38%. Log loss 1.86, against 2.41 for place and stage. None of 5 moves of 20 points or more were mostly undone and left out.",
    "2025-abu-dhabi": "The favourite was the later winner on 98% of the laps, the leader on 70%. Log loss 0.50, against 0.83 for place and stage. 6 of 9 moves of 20 points or more were mostly undone and left out.",
    "2025-monaco": "The favourite was the later winner on 82% of the laps, the leader on 53%. Log loss 0.87, against 1.29 for place and stage. 4 of 15 moves of 20 points or more were mostly undone and left out."
-  }
+  },
+  "before_2026": "beat its baseline, but its chances are too low",
+  "in_2026": "passed"
  },
  {
   "n": 31,
@@ -840,8 +872,8 @@
   "group": "Races",
   "starts_with": "Logistic regression",
   "checked_against": "Usual pass rate for that gap and circuit",
-  "state": "round 2 tried, passed",
-  "passed_its_check": true,
+  "state": "round 2 tried, failed on 2026",
+  "passed_its_check": false,
   "points": {
    "question": "done",
    "data": "done",
@@ -859,7 +891,9 @@
    "2024-sao-paulo": "The chances add up to 11.1 passes on 221 laps, and there were 13. Log loss 0.215, against 0.199 for the usual rate. Here it is no better than that.",
    "2025-abu-dhabi": "The chances add up to 52.3 passes on 287 laps, and there were 50. Log loss 0.250, against 0.453 for the usual rate.",
    "2025-monaco": "The chances add up to 5.4 passes on 331 laps, and there was 1. Log loss 0.020, against 0.019 for the usual rate. Here it is no better than that."
-  }
+  },
+  "before_2026": "passed",
+  "in_2026": "failed"
  },
  {
   "n": 33,

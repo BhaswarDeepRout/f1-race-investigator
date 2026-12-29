@@ -4,6 +4,7 @@
 """
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,6 +46,10 @@ ALSO = {
     "a_trend_by_chance_in_at_most_5_percent": "a trend turns up by chance in more than 5% of team seasons", "chances_of_60_to_80_hold": "what it calls 60% to 80% does not happen that often",
     "at_least_0.05": "the gain is below 0.05", "range_above_0": "the gain could be chance",
 }
+
+
+# Added after the result was seen (DECISIONS.md, 2026-12-29). Facts about the data of 2026, no part of a verdict.
+NOTES = {k: " Our source has no qualifying results for 2026, so every form in this test was worked out from race pace alone." for k in ("fit", "development")}
 
 
 def results():
@@ -108,7 +113,7 @@ def said(name, new, old):
     else:
         text += f"By the rule written before, {verdict_words(v)}" + (f": {', and '.join(why(name, r))}." if why(name, r) else ".")
     if before["cases"]:
-        text += f" The same rule on 2025 alone gives \"{before['verdict'].split(',')[0]}\"" + (f" ({figures(name, before)})." if figures(name, before) else ".")
+        text += NOTES.get(name, "") + f" The same rule on 2025 alone gives \"{before['verdict'].split(',')[0]}\"" + (f" ({figures(name, before)})." if figures(name, before) else ".")
     return text
 
 
@@ -149,7 +154,10 @@ def readme():
             "and one can only be tried on artificial faults. "
             "A feature that failed lost \"passed\". One that had not passed on 2024 and 2025 does not get it from 2026 alone."]
     if whole["left_out"]:
-        out += ["", "Left out of a step of the test because the source could not be read: " + "; ".join(sorted({x for v in whole["left_out"].values() for x in v})) + "."]
+        lines = [re.search(r"2026.monaco.*has car positions for (\d+) of (\d+) laps", x) for v in whole["left_out"].values() for x in v]
+        moves, of = next(m.groups() for m in lines if m)
+        out += ["", f"Monaco 2026 could not be used where a car's position is needed, because the source has it on only {moves} of {int(of):,} laps. Track fit and Development race ran without "
+                "qualifying pace, which our source does not have for 2026. All races that were left out, and why, are in [DECISIONS.md](DECISIONS.md)."]
     return out
 
 
