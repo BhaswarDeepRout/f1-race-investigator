@@ -975,8 +975,8 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .works .in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 .works h1 { font-size: clamp(50px, 7.4vw, 118px); }
 .works p { max-width: 62ch; }
-.marks { position: relative; height: 74px; margin-top: 34px; }
-.marks .mk { position: absolute; top: 0; height: 100%; margin: 0; transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; }
+.marks { position: relative; container-type: inline-size; height: 74px; margin-top: 34px; }
+.marks .mk { position: absolute; left: 0; top: 0; height: 100%; margin: 0; transition: translate 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; }
 .marks .failed, .sums .failed { background: var(--black); }
 .marks .off { opacity: 0.25; }
 .sums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 20px; }
@@ -1036,3 +1036,4 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .checks-table tbody tr { gap: 12px 16px; }
   .checks-table tbody td[data-on] { grid-column: 1 / -1; }
 }
+.sums button:focus-visible, .banner .pick button:focus-visible { position: relative; z-index: 1; }

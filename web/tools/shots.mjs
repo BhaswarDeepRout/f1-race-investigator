@@ -4,10 +4,10 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 
-const OUT = join(homedir(), "f1data", "preview", "milestone5-batch7"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
+const OUT = join(homedir(), "f1data", "preview", "milestone7-part1"), URL = "http://127.0.0.1:4173/f1-race-investigator/", only = process.argv[2] ?? "";
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" }), problems = [];
-const sizes = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
+const sizes = { desktop: { viewport: { width: 1440, height: 900 } }, tablet: { viewport: { width: 820, height: 1180 }, hasTouch: true }, phone: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } };
 
 async function open(size, hash, race) {
   const ctx = await browser.newContext(sizes[size]);
@@ -16,7 +16,7 @@ async function open(size, hash, race) {
   page.on("console", (m) => m.type() === "error" && problems.push(`${size} ${hash}: ${m.text()}`));
   page.on("pageerror", (e) => problems.push(`${size} ${hash}: ${e.message}`));
   await page.goto(URL + hash);
-  await page.waitForSelector("canvas, .paces, .feature .stints, .feature .graph, .feature .morph");
+  await page.waitForSelector("canvas, .asks .hm, .checks-table tbody tr, .paces, .feature .stints, .feature .graph, .feature .morph");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
   return page;
@@ -66,10 +66,6 @@ for (const size of ["desktop", "phone"]) {
       const p = await open(size, `#/replay/${id}?lap=25`);
       await shot(p, `${size}-${id}-replay`);
       await p.context().close();
-      const q = await open(size, "#/incidents", id);
-      await q.waitForTimeout(1200);
-      await shot(q, `${size}-${id}-groups`);
-      await q.context().close();
     }
   }]);
   jobs.push([`${size}-unroll`, async () => {
@@ -88,6 +84,15 @@ for (const size of ["desktop", "phone"]) {
     await p.context().close();
   }]);
 }
+// The pages that hold the app together, at the three widths.
+for (const size of ["desktop", "tablet", "phone"]) for (const [name, hash] of [["home", ""], ["how-well", "#/how-well"], ["how-well-failed", "#/how-well?state=failed&group=drivers"], ...[["incidents", "2024-sao-paulo"], ["drivers", "2025-monaco"], ["constructors", "2025-abu-dhabi"], ["races", "2024-sao-paulo"]].map(([g, r]) => [g, `#/${g}/${r}`])]) jobs.push([`page-${size}-${name}`, async () => {
+  const p = await open(size, hash);
+  await shot(p, `page-${size}-${name}-1`);
+  await p.screenshot({ path: join(OUT, `page-${size}-${name}-2-whole.png`), fullPage: true });
+  const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  if (wide > 0) problems.push(`${size} ${name}: ${wide} px too wide`);
+  await p.context().close();
+}]);
 // The telemetry chart on close pairs: teammates 0.015 s apart, two teams 0.04 s apart, and teammates 0.035 s apart on a street circuit.
 for (const [name, id, a, b] of [["norris-piastri", "2024-sao-paulo", "NOR", "PIA"], ["leclerc-piastri", "2025-abu-dhabi", "LEC", "PIA"], ["hamilton-leclerc", "2025-monaco", "HAM", "LEC"], ["alonso-bearman", "2024-sao-paulo", "ALO", "BEA"]]) jobs.push([`pair-${name}`, async () => {
   for (const size of ["desktop", "phone"]) {

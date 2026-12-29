@@ -76,7 +76,7 @@ for (const [name, options, slower] of [
   r["group page, the circuit draws itself"] = await frames(p, 900, () => press(p, /Monaco 2025/));
   await p.context().close();
   p = await start(real, options, "", slower);
-  r["how well, 35 marks move to their result"] = await frames(p, 1300, () => p.evaluate(() => { location.hash = "#/how-well"; }));
+  r["how well, 35 marks move to their result"] = await frames(p, 1150, async () => { await p.evaluate(() => { location.hash = "#/how-well"; }); await p.waitForSelector(".marks"); });
   await p.context().close();
   p = await start(real, options, "", slower);
   r["speed wall turning"] = await frames(p, 2000, async () => {});
@@ -337,7 +337,7 @@ await Promise.all([
       await p.keyboard.press("Enter");
       await p.waitForFunction((g) => document.querySelector(".banner h1")?.textContent.toLowerCase() === g, g);
       const seen = new Set();
-      for (const r of ["São Paulo", "Abu Dhabi", "Monaco"]) { await p.locator(".banner .pick button", { hasText: r }).click(); await p.waitForFunction((r) => document.querySelector(".asks h2").innerText.replace("\u00a0", " ").includes(r), r); await wait(); seen.add(await p.locator(".tail .b").innerText()); }
+      for (const r of ["São Paulo", "Abu Dhabi", "Monaco"]) { await p.locator(".banner .pick button", { hasText: r }).click(); await p.waitForFunction((r) => document.querySelector(".asks h2").innerText.replaceAll("\u00a0", " ").includes(r), r); await wait(); seen.add(await p.locator(".tail .b").innerText()); }
       if (seen.size !== 3) off.push(`${g}: ${[...seen]}`);
       opened[g] = [...seen];
     }

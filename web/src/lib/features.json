@@ -145,7 +145,7 @@
   "question": "Who was really fastest, without tyres, fuel and traffic?",
   "related": [
    "teammates",
-   "strengths"
+   "tyres"
   ],
   "state": "passed",
   "least": "At least 10 clean laps for a driver.",
@@ -598,7 +598,7 @@
   "path": "drivers/ghost",
   "question": "If two laps started together, who would be ahead at each point?",
   "related": [
-   "teammates",
+   "replay",
    "perfect"
   ],
   "state": "passed",

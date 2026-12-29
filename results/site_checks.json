@@ -1,259 +1,319 @@
 {
  "frames": {
   "empty page, for comparison": {
-   "fps": 51.2,
-   "slowest_5_percent_fps": 14.1,
+   "fps": 51.9,
+   "slowest_5_percent_fps": 14.9,
    "drawing_ms": 0,
    "drawing_ms_slowest_5_percent": 0
   },
   "laptop, normal resolution": {
    "replay at 10 times": {
-    "fps": 55.5,
-    "slowest_5_percent_fps": 39.8,
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59,
     "drawing_ms": 0.5,
-    "drawing_ms_slowest_5_percent": 0.9
+    "drawing_ms_slowest_5_percent": 0.8
    },
    "replay at 60 times": {
-    "fps": 50.4,
-    "slowest_5_percent_fps": 39.6,
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
     "drawing_ms": 0.6,
-    "drawing_ms_slowest_5_percent": 0.9
+    "drawing_ms_slowest_5_percent": 1
    },
    "zoom in the telemetry chart": {
-    "fps": 49.1,
-    "slowest_5_percent_fps": 39.7,
-    "drawing_ms": 3.3,
-    "drawing_ms_slowest_5_percent": 5.4
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.3,
+    "drawing_ms": 2.3,
+    "drawing_ms_slowest_5_percent": 5
    },
    "ghost lap": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 59.3,
-    "drawing_ms": 0.5,
-    "drawing_ms_slowest_5_percent": 0.7
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 0.6,
+    "drawing_ms_slowest_5_percent": 1
    },
    "race pace, rows changing places": {
-    "fps": 41.3,
-    "slowest_5_percent_fps": 8,
+    "fps": 44.2,
+    "slowest_5_percent_fps": 9.2,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "group page, the circuit draws itself": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "how well, 35 marks move to their result": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 58.9,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "speed wall turning": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 58.8,
-    "drawing_ms": 5.4,
-    "drawing_ms_slowest_5_percent": 6.9
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 4.6,
+    "drawing_ms_slowest_5_percent": 5.9
    },
    "track to trace": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 59.2,
-    "drawing_ms": 5.3,
-    "drawing_ms_slowest_5_percent": 7.4
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.4,
+    "drawing_ms": 3.9,
+    "drawing_ms_slowest_5_percent": 5.8
    },
    "rolling back up": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 58.7,
-    "drawing_ms": 4.6,
-    "drawing_ms_slowest_5_percent": 6
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.3,
+    "drawing_ms": 4,
+    "drawing_ms_slowest_5_percent": 5.1
    }
   },
   "laptop, high resolution": {
    "replay at 10 times": {
-    "fps": 58.5,
-    "slowest_5_percent_fps": 41.1,
-    "drawing_ms": 0.4,
-    "drawing_ms_slowest_5_percent": 0.8
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 0.7,
+    "drawing_ms_slowest_5_percent": 1.4
    },
    "replay at 60 times": {
-    "fps": 49.9,
-    "slowest_5_percent_fps": 39.7,
-    "drawing_ms": 0.4,
-    "drawing_ms_slowest_5_percent": 0.7
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 0.6,
+    "drawing_ms_slowest_5_percent": 1.1
    },
    "zoom in the telemetry chart": {
-    "fps": 50.8,
-    "slowest_5_percent_fps": 39.6,
-    "drawing_ms": 2.6,
-    "drawing_ms_slowest_5_percent": 3.6
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59,
+    "drawing_ms": 2.5,
+    "drawing_ms_slowest_5_percent": 4.6
    },
    "ghost lap": {
-    "fps": 59.2,
-    "slowest_5_percent_fps": 50,
-    "drawing_ms": 0.4,
-    "drawing_ms_slowest_5_percent": 0.7
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 0.7,
+    "drawing_ms_slowest_5_percent": 1.2
    },
    "race pace, rows changing places": {
-    "fps": 59.7,
-    "slowest_5_percent_fps": 57.1,
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
+   "group page, the circuit draws itself": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.5,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "how well, 35 marks move to their result": {
+    "fps": 59.1,
+    "slowest_5_percent_fps": 47.7,
+    "drawing_ms": 6.9,
+    "drawing_ms_slowest_5_percent": 6.9
+   },
    "speed wall turning": {
-    "fps": 59.8,
+    "fps": 59.9,
     "slowest_5_percent_fps": 59.1,
-    "drawing_ms": 6.1,
-    "drawing_ms_slowest_5_percent": 7.7
+    "drawing_ms": 5.2,
+    "drawing_ms_slowest_5_percent": 6.6
    },
    "track to trace": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 58.7,
-    "drawing_ms": 6,
-    "drawing_ms_slowest_5_percent": 7.6
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59,
+    "drawing_ms": 4.8,
+    "drawing_ms_slowest_5_percent": 7.8
    },
    "rolling back up": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 59.3,
-    "drawing_ms": 6,
-    "drawing_ms_slowest_5_percent": 7.5
+    "fps": 3.6,
+    "slowest_5_percent_fps": 0.9,
+    "drawing_ms": 4.3,
+    "drawing_ms_slowest_5_percent": 6.5
    }
   },
   "4 times slower, normal resolution": {
    "replay at 10 times": {
-    "fps": 54.5,
-    "slowest_5_percent_fps": 29.9,
-    "drawing_ms": 3,
-    "drawing_ms_slowest_5_percent": 5.2
+    "fps": 12.4,
+    "slowest_5_percent_fps": 0.9,
+    "drawing_ms": 3.8,
+    "drawing_ms_slowest_5_percent": 6.8
    },
    "replay at 60 times": {
-    "fps": 46.5,
-    "slowest_5_percent_fps": 18.6,
-    "drawing_ms": 3.1,
-    "drawing_ms_slowest_5_percent": 5.7
+    "fps": 50.4,
+    "slowest_5_percent_fps": 15.4,
+    "drawing_ms": 4.1,
+    "drawing_ms_slowest_5_percent": 7
    },
    "zoom in the telemetry chart": {
-    "fps": 44.6,
-    "slowest_5_percent_fps": 26.5,
-    "drawing_ms": 16.7,
-    "drawing_ms_slowest_5_percent": 23.2
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 10.6,
+    "drawing_ms_slowest_5_percent": 16.6
    },
    "ghost lap": {
-    "fps": 59.6,
-    "slowest_5_percent_fps": 55.5,
-    "drawing_ms": 3,
-    "drawing_ms_slowest_5_percent": 4.7
+    "fps": 33.5,
+    "slowest_5_percent_fps": 13.6,
+    "drawing_ms": 6.5,
+    "drawing_ms_slowest_5_percent": 9.5
    },
    "race pace, rows changing places": {
-    "fps": 41.4,
-    "slowest_5_percent_fps": 23.9,
+    "fps": 30.7,
+    "slowest_5_percent_fps": 7.5,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
+   "group page, the circuit draws itself": {
+    "fps": 31,
+    "slowest_5_percent_fps": 4.3,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "how well, 35 marks move to their result": {
+    "fps": 20.7,
+    "slowest_5_percent_fps": 2.7,
+    "drawing_ms": 12.6,
+    "drawing_ms_slowest_5_percent": 12.6
+   },
    "speed wall turning": {
-    "fps": 49.4,
-    "slowest_5_percent_fps": 29.8,
-    "drawing_ms": 10.7,
-    "drawing_ms_slowest_5_percent": 14.3
+    "fps": 26.1,
+    "slowest_5_percent_fps": 9,
+    "drawing_ms": 13.9,
+    "drawing_ms_slowest_5_percent": 22.1
    },
    "track to trace": {
-    "fps": 50.7,
-    "slowest_5_percent_fps": 29.9,
-    "drawing_ms": 9.1,
-    "drawing_ms_slowest_5_percent": 13.4
+    "fps": 25.8,
+    "slowest_5_percent_fps": 17.1,
+    "drawing_ms": 18.8,
+    "drawing_ms_slowest_5_percent": 36.1
    },
    "rolling back up": {
-    "fps": 52.4,
-    "slowest_5_percent_fps": 29.9,
-    "drawing_ms": 9.4,
-    "drawing_ms_slowest_5_percent": 13.2
+    "fps": 24.5,
+    "slowest_5_percent_fps": 15,
+    "drawing_ms": 17.5,
+    "drawing_ms_slowest_5_percent": 25.9
    }
   },
   "4 times slower, high resolution": {
    "replay at 10 times": {
-    "fps": 55.7,
-    "slowest_5_percent_fps": 35.9,
-    "drawing_ms": 3.7,
-    "drawing_ms_slowest_5_percent": 5.7
+    "fps": 37.8,
+    "slowest_5_percent_fps": 8.3,
+    "drawing_ms": 7.6,
+    "drawing_ms_slowest_5_percent": 16.6
    },
    "replay at 60 times": {
-    "fps": 52.4,
-    "slowest_5_percent_fps": 20.8,
-    "drawing_ms": 3.6,
-    "drawing_ms_slowest_5_percent": 5.4
+    "fps": 29.3,
+    "slowest_5_percent_fps": 4.8,
+    "drawing_ms": 8.2,
+    "drawing_ms_slowest_5_percent": 13.3
    },
    "zoom in the telemetry chart": {
-    "fps": 49.5,
-    "slowest_5_percent_fps": 29.8,
-    "drawing_ms": 15.6,
-    "drawing_ms_slowest_5_percent": 21.3
+    "fps": 22.7,
+    "slowest_5_percent_fps": 15,
+    "drawing_ms": 32.7,
+    "drawing_ms_slowest_5_percent": 43.7
    },
    "ghost lap": {
-    "fps": 55.1,
-    "slowest_5_percent_fps": 38,
-    "drawing_ms": 3.7,
-    "drawing_ms_slowest_5_percent": 5
+    "fps": 27,
+    "slowest_5_percent_fps": 8.6,
+    "drawing_ms": 8.5,
+    "drawing_ms_slowest_5_percent": 12.1
    },
    "race pace, rows changing places": {
-    "fps": 50.5,
-    "slowest_5_percent_fps": 29.9,
+    "fps": 34.2,
+    "slowest_5_percent_fps": 15,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
+   "group page, the circuit draws itself": {
+    "fps": 28.3,
+    "slowest_5_percent_fps": 4.1,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "how well, 35 marks move to their result": {
+    "fps": 17.5,
+    "slowest_5_percent_fps": 2.2,
+    "drawing_ms": 18.7,
+    "drawing_ms_slowest_5_percent": 18.7
+   },
    "speed wall turning": {
-    "fps": 58.8,
-    "slowest_5_percent_fps": 44.3,
-    "drawing_ms": 9,
-    "drawing_ms_slowest_5_percent": 10.7
+    "fps": 26.9,
+    "slowest_5_percent_fps": 16.3,
+    "drawing_ms": 15.7,
+    "drawing_ms_slowest_5_percent": 22.6
    },
    "track to trace": {
-    "fps": 55.7,
-    "slowest_5_percent_fps": 30.1,
-    "drawing_ms": 8,
-    "drawing_ms_slowest_5_percent": 10.9
+    "fps": 17.2,
+    "slowest_5_percent_fps": 13.3,
+    "drawing_ms": 27.6,
+    "drawing_ms_slowest_5_percent": 34.7
    },
    "rolling back up": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.1,
-    "drawing_ms": 7.8,
-    "drawing_ms_slowest_5_percent": 9.9
+    "fps": 22.1,
+    "slowest_5_percent_fps": 15,
+    "drawing_ms": 18.8,
+    "drawing_ms_slowest_5_percent": 29.4
    }
   },
   "phone size, 4 times slower, high resolution": {
    "replay at 10 times": {
-    "fps": 58.3,
-    "slowest_5_percent_fps": 39.7,
-    "drawing_ms": 3.2,
-    "drawing_ms_slowest_5_percent": 4.6
+    "fps": 39.4,
+    "slowest_5_percent_fps": 9,
+    "drawing_ms": 7,
+    "drawing_ms_slowest_5_percent": 12.6
    },
    "replay at 60 times": {
-    "fps": 56.9,
-    "slowest_5_percent_fps": 29.8,
-    "drawing_ms": 2.6,
-    "drawing_ms_slowest_5_percent": 3.7
+    "fps": 40.2,
+    "slowest_5_percent_fps": 8.6,
+    "drawing_ms": 5.4,
+    "drawing_ms_slowest_5_percent": 8.5
    },
    "zoom in the telemetry chart": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.5,
-    "drawing_ms": 4.5,
-    "drawing_ms_slowest_5_percent": 5.9
+    "fps": 54.1,
+    "slowest_5_percent_fps": 29.9,
+    "drawing_ms": 9.9,
+    "drawing_ms_slowest_5_percent": 16.9
    },
    "ghost lap": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 59,
-    "drawing_ms": 2.5,
-    "drawing_ms_slowest_5_percent": 3.5
+    "fps": 39.4,
+    "slowest_5_percent_fps": 18.7,
+    "drawing_ms": 5.3,
+    "drawing_ms_slowest_5_percent": 7.2
    },
    "race pace, rows changing places": {
-    "fps": 54.3,
-    "slowest_5_percent_fps": 29.9,
+    "fps": 37,
+    "slowest_5_percent_fps": 19.9,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
+   "group page, the circuit draws itself": {
+    "fps": 19.2,
+    "slowest_5_percent_fps": 1.7,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "how well, 35 marks move to their result": {
+    "fps": 15.5,
+    "slowest_5_percent_fps": 2,
+    "drawing_ms": 21.8,
+    "drawing_ms_slowest_5_percent": 21.8
+   },
    "speed wall turning": {
-    "fps": 58.3,
-    "slowest_5_percent_fps": 39.7,
-    "drawing_ms": 7.7,
-    "drawing_ms_slowest_5_percent": 9.2
+    "fps": 25.4,
+    "slowest_5_percent_fps": 17.9,
+    "drawing_ms": 18.2,
+    "drawing_ms_slowest_5_percent": 24.9
    },
    "track to trace": {
-    "fps": 49.2,
-    "slowest_5_percent_fps": 29.8,
-    "drawing_ms": 7.4,
-    "drawing_ms_slowest_5_percent": 11.2
+    "fps": 18.8,
+    "slowest_5_percent_fps": 13.3,
+    "drawing_ms": 24.3,
+    "drawing_ms_slowest_5_percent": 34.7
    },
    "rolling back up": {
-    "fps": 59.8,
-    "slowest_5_percent_fps": 58.6,
-    "drawing_ms": 6.1,
-    "drawing_ms_slowest_5_percent": 7.8
+    "fps": 23.3,
+    "slowest_5_percent_fps": 13.3,
+    "drawing_ms": 18.6,
+    "drawing_ms_slowest_5_percent": 23.4
    }
   }
  },
@@ -429,8 +489,8 @@
    "compressed_kb": 20.1
   },
   "assets/AskRace.js": {
-   "kb": 7.7,
-   "compressed_kb": 3.3
+   "kb": 7.9,
+   "compressed_kb": 3.4
   },
   "assets/cases.js": {
    "kb": 11.4,
@@ -441,7 +501,7 @@
    "compressed_kb": 3
   },
   "assets/Consistency.js": {
-   "kb": 3.1,
+   "kb": 3.2,
    "compressed_kb": 1.4
   },
   "assets/DevelopmentRace.js": {
@@ -480,17 +540,29 @@
    "kb": 8.8,
    "compressed_kb": 3.8
   },
+  "assets/Group.js": {
+   "kb": 4,
+   "compressed_kb": 1.8
+  },
+  "assets/HowWell.js": {
+   "kb": 4.6,
+   "compressed_kb": 1.9
+  },
   "assets/index.js": {
-   "kb": 363,
-   "compressed_kb": 117.3
+   "kb": 386,
+   "compressed_kb": 122.5
   },
   "assets/index.css": {
-   "kb": 52.1,
-   "compressed_kb": 11.8
+   "kb": 59.7,
+   "compressed_kb": 13.4
+  },
+  "assets/Mark.js": {
+   "kb": 0.1,
+   "compressed_kb": 0.1
   },
   "assets/Mistakes.js": {
-   "kb": 5,
-   "compressed_kb": 2.2
+   "kb": 5.1,
+   "compressed_kb": 2.3
   },
   "assets/OvertakeChance.js": {
    "kb": 5.2,
@@ -505,8 +577,8 @@
    "compressed_kb": 1.9
   },
   "assets/Pick.js": {
-   "kb": 0.8,
-   "compressed_kb": 0.4
+   "kb": 1,
+   "compressed_kb": 0.5
   },
   "assets/Pits.js": {
    "kb": 5.3,
@@ -530,7 +602,7 @@
   },
   "assets/ReliabilityPage.js": {
    "kb": 5.8,
-   "compressed_kb": 2.3
+   "compressed_kb": 2.4
   },
   "assets/Replay.js": {
    "kb": 7.5,
@@ -544,13 +616,13 @@
    "kb": 5.4,
    "compressed_kb": 2.4
   },
-  "assets/Season.js": {
-   "kb": 4.1,
-   "compressed_kb": 1.8
-  },
   "assets/season.js": {
    "kb": 5.7,
    "compressed_kb": 2.4
+  },
+  "assets/Season.js": {
+   "kb": 4.1,
+   "compressed_kb": 1.8
   },
   "assets/SeasonWhatIf.js": {
    "kb": 7,
@@ -574,7 +646,7 @@
   },
   "assets/Stewards.js": {
    "kb": 6.1,
-   "compressed_kb": 2.5
+   "compressed_kb": 2.6
   },
   "assets/stints.js": {
    "kb": 0.7,
@@ -610,11 +682,11 @@
   },
   "assets/UpgradeTracker.js": {
    "kb": 4.8,
-   "compressed_kb": 2.3
+   "compressed_kb": 2.2
   },
   "assets/useTrack.js": {
    "kb": 3.2,
-   "compressed_kb": 1.5
+   "compressed_kb": 1.6
   },
   "assets/WhatIf.js": {
    "kb": 6.6,
@@ -1089,5 +1161,5 @@
    "compressed_kb": 0.5
   }
  },
- "total_kb": 6291
+ "total_kb": 6331
 }

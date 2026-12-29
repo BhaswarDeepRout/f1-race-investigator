@@ -73,7 +73,7 @@ function Marks({ shown }: { shown: Id[] }) {
   const place = (id: Id) => { const i = order.indexOf(id); return i + gap * RESULTS.findIndex(([r]) => r === ENTRIES[id].result); };
   return (
     <div className="marks" aria-hidden="true">
-      {ALL.map((id, i) => <i key={id} className={`mk ${ENTRIES[id].result}${shown.includes(id) ? "" : " off"}`} style={{ left: `${((sorted ? place(id) : i * (width / ALL.length)) / width) * 100}%`, width: `${70 / width}%` }} />)}
+      {ALL.map((id, i) => <i key={id} className={`mk ${ENTRIES[id].result}${shown.includes(id) ? "" : " off"}`} style={{ translate: `${((sorted ? place(id) : i * (width / ALL.length)) / width) * 100}cqw 0`, width: `${70 / width}%` }} />)}
     </div>
   );
 }

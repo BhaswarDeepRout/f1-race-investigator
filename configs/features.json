@@ -113,7 +113,7 @@
   "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow.",
   "related": [
    "teammates",
-   "strengths"
+   "tyres"
   ],
   "brief": "It foretells a stint that was left out to {model} s a lap. The plain average lap time is {plain} s off.",
   "limit": "Fuel is not published, so its part is an estimate.",
@@ -452,7 +452,7 @@
   "check": "On {laps} unseen laps, the time at the end of sector 2 is typically {ghost} s off the official one when it is kept hidden, about {metres} m on the road. The field's usual lap would be {field} s off. In a second look at the same seasons, made after the first score was known, {xraces} races were used: {x0} s off, against {x1} s for the field's usual lap.",
   "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons.",
   "related": [
-   "teammates",
+   "replay",
    "perfect"
   ],
   "brief": "The time at the end of sector 2, kept hidden, is {ghost} s off. The field's usual lap would be {field} s off.",

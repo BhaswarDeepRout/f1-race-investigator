@@ -49,7 +49,7 @@ export default function GroupPage({ group, race }: { group: Group; race: string 
       <section className="asks">
         <div className="in">
           <div>
-            <h2>Ask {place.replace("São ", "São\u00a0")}</h2>
+            <h2>Ask {place.replaceAll(" ", "\u00a0")}</h2>
             {it && people && code && <label className="versus"><Helmet who={people.get(code)!} number /><span>About</span>
               <select value={code} onChange={(e) => { keep("driver", e.target.value); again(round + 1); }}>{Object.keys(it.teams).map((c) => [personOf(it.year, c).last, c]).sort().map(([last, c]) => <option key={c} value={c}>{last}</option>)}</select></label>}
           </div>
