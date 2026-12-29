@@ -208,11 +208,14 @@ def without_tyre(race):
 
 
 def from_the_pit_lane(film, race):
-    """Cars that stand more than 25 metres ahead of their place on the official grid. At some circuits the pit exit is close to the grid, so a distance alone does not show it."""
+    """Cars that stand more than eight metres ahead of the middle of the cars with a better place on the official grid.
+    The distance between the places differs, and at some circuits the pit exit is close to the grid."""
+    sys.path.insert(0, str(ROOT / "src"))
     from f1ri.text import event_key
     grid = {c["code"]: int(c["grid"]) for c in read(MAIN / "reference" / f"results-{race['year']}.json")[event_key(race["year"], race["event"])]["cars"]}
-    first = {d["code"]: d["start"] * film["unit"] + 8 * (grid[d["code"]] - 1) for d in film["drivers"] if grid.get(d["code"])}  # where the first place would be, eight metres a place
-    return [c for c, m in first.items() if m - statistics.median(first.values()) > 25]
+    at = {d["code"]: d["start"] * film["unit"] for d in film["drivers"] if grid.get(d["code"])}
+    better = {c: [at[x] for x in at if grid[x] < grid[c]] for c in at}
+    return [c for c in at if better[c] and at[c] - statistics.median(better[c]) > 8]
 
 
 def share():

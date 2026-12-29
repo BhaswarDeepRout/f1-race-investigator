@@ -35,8 +35,11 @@ describe.each(LIST.map((r) => [r.id, r] as const))("%s", (id, r) => {
     expect(existsSync(`public/data/races/${id}-report.json`)).toBe(true);
   });
   it("starts in the order of the grid, with the cars from the pit lane last", () => {
-    const report = read<ReportFile>(`races/${id}-report.json`), engine = new Replay(film), first = engine.at(0.1).cars.map((c) => c.code), rows = (report as unknown as { cars: Record<string, { grid: number | null; pit_lane?: boolean }> }).cars;
-    const placed = first.filter((c) => rows[c]?.grid && !rows[c].pit_lane), order = [...placed].sort((a, b) => rows[a].grid! - rows[b].grid!);
+    const report = read<ReportFile>(`races/${id}-report.json`), engine = new Replay(film), first = engine.at(0.1).cars.map((c) => c.code);
+    const grid = Object.fromEntries((report as unknown as { cars: { code: string; grid: number | null }[] }).cars.map((c) => [c.code, c.grid])), lane = film.pit_lane ?? [];
+    const placed = first.filter((c) => grid[c] && !lane.includes(c)), order = [...placed].sort((a, b) => grid[a]! - grid[b]!);
+    expect(placed.length, "cars on the grid").toBeGreaterThan(10);
+    expect(first.slice(first.length - lane.length).sort()).toEqual([...lane].sort());
     // A car that was slow off the line may be a slot out of place at the first reading.
     placed.forEach((c, i) => expect(Math.abs(order.indexOf(c) - i), `${c}: ${placed.join(" ")}`).toBeLessThanOrEqual(3));
   });
