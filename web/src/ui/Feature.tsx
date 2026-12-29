@@ -6,7 +6,9 @@ import { ENTRIES, fan, type Id } from "../lib/groups";
 import { featureLink, type Page } from "../lib/route";
 import { lapAndPaceSay } from "../lib/say";
 import { keep, recall, useKept } from "../lib/settings";
-import { lineUp, Outline, RacePicker, RACES, useData } from "./bits";
+import { nameOfRace, raceOf, raceOfDay } from "../lib/races";
+import { lineUp, Outline, useData } from "./bits";
+import { RacePicker } from "./RacePicker";
 
 /** One line under two compared laps: what true race pace over the whole race says about the same two drivers. */
 export function PaceNote({ race, year, a, b, gap }: { race: string; year: number; a: string; b: string; gap: number }) {
@@ -17,11 +19,11 @@ export function PaceNote({ race, year, a, b, gap }: { race: string; year: number
 export type Shown = { race: HomeRace; circuit: Circuit; people: ReturnType<typeof lineUp> };
 /** True where a feature runs inside the page of its group: without the choice of a race, the red band and the check, which its own page has. */
 export const Inside = createContext(false);
-const start = (race: string | null) => race ?? recall("race") ?? RACES[0][0];
+const start = (race: string | null) => raceOf(race)?.id ?? raceOf(recall("race"))?.id ?? raceOfDay();
 
 /** What every feature page needs: the race, its circuit as raced that year, and everyone in it. */
 export function useShown(race: string | null): Shown | null {
-  const id = start(race), races = useData<HomeRace[]>("home.json"), circuit = useData<Circuit>(`circuits/${id}.json`), it = races?.find((r) => r.id === id);
+  const id = start(race), it = useData<HomeRace>(`home/${id}.json`), circuit = useData<Circuit>(`circuits/${id}.json`);
   const people = useMemo(() => (it ? lineUp(it.year, it.teams) : null), [it]);
   return it && circuit && people ? { race: it, circuit, people } : null;
 }
@@ -69,8 +71,8 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
 
 /** The check against a known fact, the least it needs, its main weakness, and two related features. */
 export function Trust({ id, race, notes }: { id: Id; race: string; notes?: ReactNode }) {
-  const f = features[id], { tests } = ENTRIES[id], here = (f.here as Record<string, string>)[race], name = RACES.find((r) => r[0] === race)?.[1];
-  const it = useData<HomeRace[]>("home.json")?.find((r) => r.id === race), driver = useKept("driver"), team = it?.teams[driver ?? ""];
+  const f = features[id], { tests } = ENTRIES[id], here = (f.here as Record<string, string>)[race], name = nameOfRace(race);
+  const it = useData<HomeRace>(`home/${race}.json`), driver = useKept("driver"), team = it?.teams[driver ?? ""];
   const who = it && team ? { driver: personOf(it.year, driver!).last, team, place: name } : { place: name };
   return (
     <section className="block trust">

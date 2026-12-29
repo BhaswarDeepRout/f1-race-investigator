@@ -27,6 +27,8 @@ export function countUpTo(list: ArrayLike<number>, x: number, n = list.length): 
   return lo;
 }
 
+/** Places on the grid are eight metres apart. A car this far ahead of the next one stands at the end of the pit lane. */
+const PIT_LANE = 100;
 export class Replay {
   readonly file: RaceFile;
   readonly codes: string[];
@@ -34,6 +36,8 @@ export class Replay {
   private done = new Map<string, Float64Array>();
   /** The same, lightly smoothed. Only for drawing. */
   private soft = new Map<string, Float64Array>();
+  /** Cars that began in the pit lane, and the reading at which every car from the grid was past them. Until then they are last, although the pit exit is further along the lap. */
+  private pitLane = new Map<string, number>();
 
   constructor(file: RaceFile) {
     this.file = file;
@@ -51,6 +55,14 @@ export class Replay {
       const soft = out.slice();
       for (let i = 2; i < out.length - 2; i++) soft[i] = (out[i - 2] + 2 * out[i - 1] + 3 * out[i] + 2 * out[i + 1] + out[i + 2]) / 9;
       this.soft.set(d.code, soft);
+    }
+    const line = [...this.done].map(([code, a]) => [code, a[0] * file.length] as const).sort((a, b) => a[1] - b[1]), from = line.findIndex(([, m], i) => i > 0 && m - line[i - 1][1] > PIT_LANE);
+    if (from > 0) {
+      const grid = line.slice(0, from).map(([code]) => this.done.get(code)!);
+      for (const [code] of line.slice(from)) {
+        const a = this.done.get(code)!, past = a.findIndex((v, i) => grid.every((g) => i >= g.length || g[i] >= v));
+        this.pitLane.set(code, past < 0 ? Infinity : past);
+      }
     }
   }
 
@@ -116,8 +128,8 @@ export class Replay {
         stops: d.pits.filter((p) => p.kind === "stop" && p.out <= now).length, last: n ? d.laps.time[n - 1] : null, best,
       };
     });
-    const gone = (s: CarState) => (s === "out" ? 1 : 0);
-    rows.sort((a, b) => gone(a.state) - gone(b.state) || b.done - a.done || a.crossed - b.crossed);
+    const gone = (s: CarState) => (s === "out" ? 1 : 0), waits = (r: { code: string; lap: number }) => (r.lap === 0 && now * f.hz < (this.pitLane.get(r.code) ?? 0) ? 1 : 0);
+    rows.sort((a, b) => gone(a.state) - gone(b.state) || waits(a) - waits(b) || b.done - a.done || a.crossed - b.crossed);
     const lead = rows[0];
     const status = f.status[countUpTo(f.status.map((s) => s.at), now) - 1]?.status ?? "clear";
     const stoppedRace = status === "red flag";

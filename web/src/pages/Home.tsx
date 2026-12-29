@@ -11,26 +11,26 @@ import { keep, recall } from "../lib/settings";
 import { read, Surface, type } from "../lib/surface";
 import { Track } from "../lib/track";
 import { daysUntil, nextWeekend } from "../lib/weekend";
-import { Helmet, lineUp, Plate, RacePicker, useData } from "../ui/bits";
+import { Helmet, lineUp, Plate, useData } from "../ui/bits";
+import { placeOf as place, raceOf, raceOfDay } from "../lib/races";
+import { RacePicker } from "../ui/RacePicker";
 import { PaceNote } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry } from "../ui/Telemetry";
 import { useWall } from "../ui/useWall";
 
-export const place = (event: string) => event.replace(" Grand Prix", "");
 const ordinal = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
 type People = ReturnType<typeof lineUp>;
 
 export function Home() {
   const calendar = useData<Calendar>("calendar.json");
-  const races = useData<HomeRace[]>("home.json");
-  const [chosen, choose] = useState(() => recall("race") ?? "2024-sao-paulo");
-  const race = races?.find((r) => r.id === chosen) ?? races?.[0];
+  const [chosen, choose] = useState(() => raceOf(recall("race"))?.id ?? raceOfDay()), [first] = useState(chosen);
+  const race = useData<HomeRace>(`home/${chosen}.json`);
   useEffect(() => { document.title = "Race Investigator"; }, []);
   const pick = (id: string) => { choose(id); keep("race", id); };
   return (
     <>
-      <Hero calendar={calendar} race={race?.id ?? "2024-sao-paulo"} />
+      <Hero calendar={calendar} race={chosen} first={first} />
       {race ? (
         <>
           <RaceSection key={race.id} race={race} picker={<RacePicker chosen={race.id} choose={pick} />} />
@@ -42,11 +42,11 @@ export function Home() {
   );
 }
 
-function Hero({ calendar, race }: { calendar: Calendar | null; race: string }) {
+function Hero({ calendar, race, first }: { calendar: Calendar | null; race: string; first: string }) {
   const today = useMemo(() => new Date(), []);
   const next = calendar && nextWeekend(calendar, today);
-  // A new circuit has no outline yet, and after the last race there is no next one: then show the latest race in the app.
-  const known = !!next?.circuit, id = calendar ? (next?.circuit ?? "2025-abu-dhabi") : null;
+  // A new circuit has no outline yet, and after the last race there is no next one: then show the race that the page opened with.
+  const known = !!next?.circuit, id = calendar ? (next?.circuit ?? first) : null;
   const circuit = useData<Circuit>(id && `circuits/${id}.json`);
   const lap = useMemo(() => circuit && { points: circuit.points, corners: circuit.corners, speed: circuit.lap.speed, length: circuit.length, time: circuit.lap.time }, [circuit]);
   const { slider, speed, place: where, open, toggle } = useWall(lap, circuit?.corners ?? []);
@@ -59,7 +59,7 @@ function Hero({ calendar, race }: { calendar: Calendar | null; race: string }) {
         <div className="in">
           {circuit && (
             <>
-              <p className="d below">{known ? (days <= 2 ? "This weekend" : `Next race, round ${next!.round}`) : "Latest race in the app"}</p>
+              <p className="d below">{known ? (days <= 2 ? "This weekend" : `Next race, round ${next!.round}`) : `Round ${raceOf(first)?.round} of ${raceOf(first)?.year}`}</p>
               <h1 className={name.length > 9 ? "long" : undefined}>{name}</h1>
               <p className="d below">{known ? `${day(next!.date)}, ${days === 0 ? "today" : days === 1 ? "tomorrow" : `${days} days to go`}` : `${circuit.year} race`}</p>
               <div className="cta">
@@ -120,7 +120,7 @@ function RaceSection({ race, picker }: { race: HomeRace; picker: React.ReactNode
             {picker}
           </div>
           {file && circuit && engine
-            ? <ReplayPanel file={file} circuit={circuit} engine={engine} begin={race.incident.at - 8 + BEHIND} picked={picked} pick={pick} auto />
+            ? <ReplayPanel file={file} circuit={circuit} engine={engine} begin={race.incident ? race.incident.at - 8 + BEHIND : 0} picked={picked} pick={pick} auto />
             : <div className="rep"><div className="wait" style={{ gridColumn: "1 / -1", height: 686 }}>Loading the race</div></div>}
         </div>
       </section>
@@ -156,7 +156,7 @@ function Four({ race }: { race: HomeRace }) {
   const best = stops[0], from = Math.floor(best.seconds - 0.05), most = stops.at(-1)!.seconds - from;
   return (
     <div className="four">
-      <Incident race={race} people={people} />
+      {race.incident ? <Incident race={race} incident={race.incident} people={people} /> : <NoIncident race={race.id} />}
       <article id="drivers" tabIndex={-1}>
         <div className="vs">{pair.map((p, i) => <Helmet key={p.code} who={people.get(p.code)!} turned={i === 1} />)}</div>
         <h2><a href="#/drivers">Drivers</a></h2>
@@ -192,8 +192,20 @@ function Four({ race }: { race: HomeRace }) {
   );
 }
 
-function Incident({ race, people }: { race: HomeRace; people: People }) {
-  const { incident: i, year, id } = race, circuit = useData<Circuit>(`circuits/${id}.json`);
+/** A race in which race control noted no two cars together, as far as we could find them in the data. */
+function NoIncident({ race }: { race: string }) {
+  return (
+    <article id="incidents" tabIndex={-1}>
+      <h2><a href="#/incidents">Incidents</a></h2>
+      <p>No incident between two cars was found in the data of this race. Other questions remain: where did a driver lose time, and who went off the track?</p>
+      <div className="cta"><a className="b black" href={featureLink("mistakes", race)}>Look for mistakes</a></div>
+      <More group="Incidents" race={race} />
+    </article>
+  );
+}
+
+function Incident({ race, incident: i, people }: { race: HomeRace; incident: NonNullable<HomeRace["incident"]>; people: People }) {
+  const { year, id } = race, circuit = useData<Circuit>(`circuits/${id}.json`);
   const [said, say] = useState<boolean | null>(null);
   const [a, b] = i.cars, last = (c: string) => personOf(year, c).last;
   const draw = useCallback((c: CanvasRenderingContext2D, w: number, h: number) => {

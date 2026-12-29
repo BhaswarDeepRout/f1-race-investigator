@@ -38,15 +38,18 @@ def speeds(lap):
 
 
 def choices(race, key, who):
-    """The incidents that can be shown, best first: the one chosen by hand, else two cars of the race, found in the data. A penalty comes before none, and lap 1 last, because there the cars are close together anyway."""
+    """The incidents that can be shown, best first: the one chosen by hand, else two cars of the race, found in the data.
+    A penalty comes before none, and lap 1 last, because there the cars are close together anyway."""
     if race["id"] in INCIDENT:
         return [INCIDENT[race["id"]]]
-    q = inc[(inc.year == race["year"]) & (inc.event.map(lambda e: t.event_key(race["year"], e)) == key) & (inc.session == "Race") & inc.found.notna() & (inc.cars.map(len) == 2) & (inc.turns.map(len) > 0)]
+    here = (inc.year == race["year"]) & (inc.event.map(lambda e: t.event_key(race["year"], e)) == key)
+    q = inc[here & (inc.session == "Race") & inc.found.notna() & (inc.cars.map(len) == 2) & (inc.turns.map(len) > 0)]
     q = q[[len(c) == 2 and set(c) <= set(who) for c in ([c for _, c in t.CAR.findall(n)] for n in q.note)] if len(q) else []]
     return list(q.assign(none=q.outcome == "none", early=~(q.lap > 1)).sort_values(["none", "early", "found"], kind="stable").index)
 
 
-OUTCOME = {"drive_through_or_heavier": "a drive-through penalty or more", "none": "no further action", "time_5": "a 5 second penalty", "time_10": "a 10 second penalty", "reprimand": "a reprimand", "warning": "a warning", "grid": "a grid penalty"}
+OUTCOME = {"drive_through_or_heavier": "a drive-through penalty or more", "none": "no further action",
+           "time_5": "a 5 second penalty", "time_10": "a 10 second penalty", "reprimand": "a reprimand", "warning": "a warning", "grid": "a grid penalty"}
 D = g.DATA
 WEB = g.ROOT / "web" / "public" / "data"
 inc = pd.read_parquet(D / "tables" / "incidents.parquet").merge(pd.read_parquet(D / "tables" / "found.parquet")[["id", "found", "note_s"]], on="id").set_index("id")
@@ -102,6 +105,8 @@ for race in json.loads((g.ROOT / "configs" / "replay_races.json").read_text(enco
     climb = dict(code=best, start=int(pos["first"][best]), end=int(pos["last"][best]), positions=done[done.drv == best].pos.astype(int).tolist())
     out.append(dict(id=race["id"], event=race["event"], year=y, why=race["why"], teams={c: d["team"] for c, d in who.items()},
                     incident=incident, pair=pair, close=close, stops=stops, climb=climb))
-(WEB / "home.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+(WEB / "home").mkdir(exist_ok=True)
+for r in out:
+    (WEB / "home" / f"{r['id']}.json").write_text(json.dumps(r, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 for r in out:
     print(r["id"], r["incident"], [(p["code"], p["time"], p["lap"]) for p in r["pair"]], [(s["code"], s["seconds"]) for s in r["stops"]], {k: v for k, v in r["climb"].items() if k != "positions"})

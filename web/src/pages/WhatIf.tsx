@@ -10,13 +10,14 @@ import type { Runner } from "../lib/trackview";
 import { useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar, stintsOf } from "../ui/stints";
-import { Simulated, startWith } from "../ui/Simulated";
+import { Simulated, startWith, NoPlan } from "../ui/Simulated";
 import { useTrack } from "../ui/useTrack";
 import { useShows } from "../ui/shows";
 
 const TITLE = "What if they'd pitted earlier?", NONE = new Set<string>();
 export default function WhatIf({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<StrategyFile>(shown && `races/${shown.race.id}-strategy.json`);
+  if (shown && data?.mixed) return <NoPlan key={shown.race.id} id="what-if" title={TITLE} {...shown} />;
   return shown && data ? <Page key={shown.race.id} {...shown} f={data} query={query} /> : <Loading race={race} title={TITLE} />;
 }
 const same = (a: Stop[], b: Stop[]) => a.length === b.length && a.every((s, i) => s.lap === b[i].lap && s.kind === b[i].kind);

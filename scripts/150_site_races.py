@@ -107,9 +107,9 @@ def keep(race):
     shutil.copy2(REPO / "results" / "replay_checks.json", folder / "replay_checks.json")
     shutil.copy2(REPO / "results" / "circuits.json", folder / "circuits_check.json")
     film = read(folder / f"{race['id']}.json")
-    film["why"] = what_happened(film)
+    film["why"] = what_happened(film, read(folder / f"{race['id']}-report.json")["record"]["slowed"])
     (folder / f"{race['id']}.json").write_text(json.dumps(film, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
-    write(folder / "home.json", next(r for r in read(made / "home.json") if r["id"] == race["id"]) | dict(why=film["why"]))
+    write(folder / "home.json", read(made / "home" / f"{race['id']}.json") | dict(why=film["why"]))
     write(folder / "rain-here.json", read(made / "rain.json")["app"][race["id"]])
     return len(names)
 
@@ -117,10 +117,10 @@ def keep(race):
 WORDS = ("no", "a", "two", "three", "four", "five", "six")
 
 
-def what_happened(film):
+def what_happened(film, slowed):
     """One short line for the home page, from the tyres and the flags of the race."""
     kinds = {k for d in film["drivers"] for k in d["laps"]["tyre"]}
-    n = {k: sum(x["status"] == k for x in film["status"]) for k in ("red flag", "safety car", "virtual safety car")}
+    n = {k: sum(x["kind"] == k for x in slowed) for k in ("red flag", "safety car", "virtual safety car")}
     said = ["rain"] if kinds & {"I", "W"} else []
     said += [f"{WORDS[v] if v < len(WORDS) else v} {k}{'s' if v > 1 else ''}" for k, v in n.items() if v]
     line = " and ".join([", ".join(said[:-1]), said[-1]] if len(said) > 1 else said) or "a race without a safety car"
@@ -160,6 +160,81 @@ def check(race):
                        readings=v["middle_lap_missing_percent"] <= 5 and v["laps_over_10_percent"] <= 25 and v["laps_with_telemetry_percent"] >= 98)
     write(folder / "checks.json", v)
     return v
+
+
+def outline(points, w=260, h=112, pad=8, most=150):
+    """The small picture of a circuit in the race picker, as an SVG path."""
+    import numpy as np
+    p = np.array(points, float).reshape(-1, 2)
+    p = p[np.linspace(0, len(p) - 1, min(most, len(p))).round().astype(int)]
+    lo, hi = p.min(0), p.max(0)
+    s = min((w - 2 * pad) / (hi[0] - lo[0]), (h - 2 * pad) / (hi[1] - lo[1]))
+    q = np.round(np.array([w / 2, h / 2]) + (p - (lo + hi) / 2) * s * [1, -1]).astype(int)
+    return "M" + "L".join(f"{x} {y}" for x, y in q) + "Z"
+
+
+def nothing_for(i):
+    """The pages that rightly have nothing to show for a race, read from the files of the pages."""
+    f = lambda name: read(PUBLIC / "races" / f"{i}-{name}.json")  # noqa: E731
+    return [k for k, none in dict(forecast=not f("forecast")["dry"],
+                                  following=not any(t["close"] for t in f("following")["teams"].values()), setup=not f("setup")["teams"], safety=not f("safety")["periods"],
+                                  **{"what-if": f("strategy")["mixed"], "strategist": f("strategy")["mixed"]}).items() if none]
+
+
+def held(i):
+    """How often the band of the forecast page held the real later laps in this race, as in 56_tyres.py."""
+    f = read(PUBLIC / "races" / f"{i}-forecast.json")
+    if not f["dry"]:
+        return None
+    hit = [lo <= f["times"][c][str(int(n) + k + 1)] - m["last"] - v <= hi for c, laps in f["made"].items() for n, m in laps.items()
+           for k, (v, (lo, hi)) in enumerate(zip(m["change"], f["range"])) if str(int(n) + k + 1) in f["times"][c]]
+    return round(sum(hit) / len(hit), 2)
+
+
+def share():
+    """What all races share. The first three races keep their files; the others come from f1data/site/done, if they passed their data checks."""
+    listed = read(ROOT / "configs" / "site" / "races.json")["races"]
+    old = {r["id"] for r in read(ROOT / "configs" / "replay_races.json")}
+    homes, rain, checks = {}, read(PUBLIC / "rain.json"), {}
+    for r in listed:
+        i, folder = r["id"], DONE / r["id"]
+        if i in old:
+            homes[i] = read(PUBLIC / "home" / f"{i}.json")
+            continue
+        if not (folder / "checks.json").exists():
+            continue
+        checks[i] = read(folder / "checks.json")
+        if not all(checks[i]["passed"].values()):
+            print("left out:", i, checks[i])
+            continue
+        for f in folder.glob(f"{i}*.json"):
+            shutil.copy2(f, PUBLIC / "races" / f.name)
+        shutil.copy2(folder / "circuit.json", PUBLIC / "circuits" / f"{i}.json")
+        shutil.copy2(folder / "ghost.json", PUBLIC / "ghosts" / f"{i}.json")
+        homes[i], rain["app"][i] = read(folder / "home.json"), read(folder / "rain-here.json")
+        small(PUBLIC / "home" / f"{i}.json", homes[i])
+    shown, slowed = [r for r in listed if r["id"] in homes], {tuple(x) for x in read(ROOT / "configs" / "site" / "unusual.json")["slowed"]}
+    index = []
+    for r in shown:
+        i = r["id"]
+        tyres = {k for d in read(PUBLIC / "races" / f"{i}.json")["drivers"] for k in d["laps"]["tyre"]}
+        index.append({"id": i, "name": f"{r['place']} {r['year']}", "place": r["place"], "event": r["event"], "year": r["year"], "round": r["round"], "words": r["words"], "empty": nothing_for(i),
+                      **({"wet": True} if tyres & {"I", "W"} else {}), **({"slowed": True} if (r["year"], i[5:]) in slowed else {})})
+    write(ROOT / "web" / "src" / "lib" / "races.json", index)
+    small(PUBLIC / "rosters.json", [dict(id=i, year=h["year"], teams=h["teams"]) for i, h in homes.items()])
+    small(PUBLIC / "outlines.json", {i: outline(read(PUBLIC / "circuits" / f"{i}.json")["points"]) for i in homes})
+    small(PUBLIC / "rain.json", rain)
+    new = [r["id"] for r in shown if r["id"] not in old]
+    out = subprocess.run(["node", "tools/site-races.mjs", *new], cwd=ROOT / "web", capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    write(ROOT / "web" / "src" / "lib" / "simulated-more.json", {i: v | dict(within_range=held(i)) for i, v in json.loads(out).items()})
+    path = ROOT / "results" / "site_races.json"
+    write(path, dict(note="Data checks of the races that only the website shows. The limits are in DECISIONS.md, 2026-12-29. No published score uses this file.", races=checks))
+    print(len(shown), "races:", ", ".join(r["id"] for r in shown))
+
+
+def small(p, data):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
 
 
 # --- The parts that run inside the copy ---
@@ -243,6 +318,8 @@ if __name__ == "__main__":
         inside(rest[0])
     elif todo == "prepare":
         prepare()
+    elif todo == "share":
+        share()
     elif todo == "add":
         listed = {r["id"]: r for r in read(ROOT / "configs" / "site" / "races.json")["races"]}
         for name in rest:

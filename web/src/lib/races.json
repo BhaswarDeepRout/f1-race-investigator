@@ -1,0 +1,55 @@
+[
+ {
+  "id": "2024-sao-paulo",
+  "name": "São Paulo 2024",
+  "place": "São Paulo",
+  "event": "São Paulo Grand Prix",
+  "year": 2024,
+  "round": 21,
+  "words": [
+   "sao paulo",
+   "brazil",
+   "brasil",
+   "brazilian",
+   "interlagos"
+  ],
+  "empty": [
+   "forecast",
+   "following",
+   "setup"
+  ],
+  "wet": true
+ },
+ {
+  "id": "2025-monaco",
+  "name": "Monaco 2025",
+  "place": "Monaco",
+  "event": "Monaco Grand Prix",
+  "year": 2025,
+  "round": 8,
+  "words": [
+   "monaco",
+   "monte carlo"
+  ],
+  "empty": [
+   "safety"
+  ],
+  "slowed": true
+ },
+ {
+  "id": "2025-abu-dhabi",
+  "name": "Abu Dhabi 2025",
+  "place": "Abu Dhabi",
+  "event": "Abu Dhabi Grand Prix",
+  "year": 2025,
+  "round": 24,
+  "words": [
+   "abu dhabi",
+   "yas marina",
+   "abudhabi"
+  ],
+  "empty": [
+   "safety"
+  ]
+ }
+]

@@ -1,3 +1,4 @@
+import { isSlowed } from "../lib/races";
 import { useMemo, useState } from "react";
 import type { Pressure, PressureKind } from "../lib/data";
 import { PRESSURE, pressureSay } from "../lib/drivers";
@@ -31,7 +32,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Pressure; 
     <span className="axis">{v !== null && <i style={{ left: `${Math.min(50, X(v))}%`, width: `${Math.abs(X(v) - 50)}%`, background: red ? "#ff3b2e" : "#6a6972" }} />}{range && <em style={{ left: `${X(range[0])}%`, width: `${X(range[1]) - X(range[0])}%` }} />}</span>
   );
   return (
-    <Feature id="pressure" race={race.id} title={TITLE} say={pressureSay(data, code, kind, year, last, race.id === "2025-monaco")}
+    <Feature id="pressure" race={race.id} title={TITLE} say={pressureSay(data, code, kind, year, last, isSlowed(race.id))}
       facts={[{ value: k.here === null ? "–" : `${signed(k.here)} s`, label: `${last(code)} in this race. Plus is time lost` }, { value: k.season ? `${signed(k.season.change)} s` : "–", label: k.season ? `Average of ${k.races} races in ${year}` : `Fewer than ${kind === "rain" ? data.rainy : data.races} races in ${year}` },
         { value: d.close.length, label: `Laps begun with a car less than ${data.close} second behind` }]}
       notes={<details>

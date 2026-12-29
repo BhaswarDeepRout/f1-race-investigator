@@ -5,6 +5,7 @@ import { signed } from "../lib/say";
 import { useSettings } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
 import { Plate, useData } from "../ui/bits";
+import { SeeOne } from "../ui/RacePicker";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTeam } from "../ui/Season";
 import { useTrack } from "../ui/useTrack";
@@ -53,7 +54,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Setup; que
               {names.map((n) => { const v = speedOf(data.teams[n], where); return <li key={n} style={{ transform: `translateY(${order.indexOf(n) * 100}%)` }}><button aria-pressed={n === team} onClick={() => pick(n)} aria-label={`${n}: ${signed(v, 1)} km/h`}><span className="scale"><span style={{ left: `${X(v)}%` }}><Plate year={year} team={n} /></span></span><b>{signed(v, 1)}</b></button></li>; })}
             </ol>
             <p className="cap">Km/h against the middle team, measured on clean race laps. Not a set-up.</p>
-          </> : <div className="none-here"><p className="none">Nothing to compare in the rain.</p><p className="cap">Choose Abu Dhabi or Monaco 2025 to see one.</p></div>}
+          </> : <div className="none-here"><p className="none">Nothing to compare in the rain.</p><p className="cap"><SeeOne page="setup" race={race.id} /></p></div>}
         </div>
       </div>
     </Feature>

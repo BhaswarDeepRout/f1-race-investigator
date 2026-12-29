@@ -45,9 +45,12 @@ export type Cars = {
 export type PaceRow = { code: string; laps: number; raw: number; tyre: number; lap: number; traffic: number; pace: number; low: number; high: number };
 export type Pace = { drivers: PaceRow[]; too_few: Record<string, number>; least: number; used: number; clean: number; near: [number, number]; traffic: [number, number]; wear: Record<string, number> };
 
+/** Who drove for whom in a race of the app. */
+export type Roster = { id: string; year: number; teams: Record<string, string> };
 export type HomeRace = {
   id: string; event: string; year: number; why: string; teams: Record<string, string>;
-  incident: { cars: string[]; turn: number; at: number; noted: number; place: number; outcome: string; penalty: boolean; offence: string; who?: string; reason?: string };
+  /** Two cars that race control noted together. Not every race has such a case. */
+  incident: null | { cars: string[]; turn: number; at: number; noted: number; place: number; outcome: string; penalty: boolean; offence: string; who?: string; reason?: string };
   close: [string, string];
   pair: { code: string; lap: number; time: number; tyre: string; speed: number[] }[];
   stops: { code: string; team: string; lap: number; seconds: number; at: number }[];

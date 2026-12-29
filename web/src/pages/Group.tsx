@@ -1,11 +1,13 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import type { Circuit, HomeRace, RaceFile } from "../lib/data";
 import { personOf } from "../lib/grid";
-import { ENTRIES, fan, featuresOf, nameOf, oneDriver, RACES, turn, word, type Id, type Shows } from "../lib/groups";
+import { ENTRIES, fan, featuresOf, nameOf, oneDriver, turn, word, type Id, type Shows } from "../lib/groups";
 import { BEHIND, Replay as Engine } from "../lib/replay";
 import { featureLink, groupLink, type Group } from "../lib/route";
 import { hint, hinted, keep, recall, useKept } from "../lib/settings";
-import { Helmet, lineUp, Outline, pathOf, RacePicker, useData } from "../ui/bits";
+import { Helmet, lineUp, Outline, pathOf, useData } from "../ui/bits";
+import { nameOfRace, raceOf, raceOfDay } from "../lib/races";
+import { RacePicker } from "../ui/RacePicker";
 import { Inside } from "../ui/Feature";
 import { FEATURES } from "../ui/pages";
 import { ReplayPanel } from "../ui/ReplayPanel";
@@ -20,11 +22,11 @@ const ABOUT: Record<Group, string> = {
 };
 
 export default function GroupPage({ group, race }: { group: Group; race: string | null }) {
-  const races = useData<HomeRace[]>("home.json"), known = (id: string | null) => RACES.some(([r]) => r === id), id = known(race) ? race! : known(recall("race")) ? recall("race")! : RACES[0][0];
-  const it = races?.find((r) => r.id === id), mine = useKept("driver"), kept = hinted("driver") ? null : mine, [round, again] = useState(0);
+  const id = raceOf(race)?.id ?? raceOf(recall("race"))?.id ?? raceOfDay();
+  const it = useData<HomeRace>(`home/${id}.json`), mine = useKept("driver"), kept = hinted("driver") ? null : mine, [round, again] = useState(0);
   useEffect(() => { keep("race", id); }, [id]);
   useEffect(() => { document.title = `${nameOf(group)} | Race Investigator`; }, [group]);
-  const all = featuresOf(group), [first, ...rest] = turn(group, id), place = RACES.find(([r]) => r === id)![1];
+  const all = featuresOf(group), [first, ...rest] = turn(group, id), place = nameOfRace(id)!;
   // The whole page is about one driver, and the feature that opens it has the last word.
   const opener = `${first} ${id} ${round}`, [told, tell] = useState<{ by: string; shows: Shows } | null>(null), say = useCallback((shows: Shows) => tell({ by: opener, shows }), [opener]);
   const shows = told?.by === opener ? told.shows : null, code = it ? oneDriver(kept && it.teams[kept] ? kept : it.climb.code, shows) : null;
@@ -83,7 +85,7 @@ function Opener({ id, race }: { id: Id; race: string }) {
 }
 
 function OpenReplay({ race }: { race: string }) {
-  const file = useData<RaceFile>(`races/${race}.json`), circuit = useData<Circuit>(`circuits/${race}.json`), it = useData<HomeRace[]>("home.json")?.find((r) => r.id === race), engine = useMemo(() => file && new Engine(file), [file]);
+  const file = useData<RaceFile>(`races/${race}.json`), circuit = useData<Circuit>(`circuits/${race}.json`), it = useData<HomeRace>(`home/${race}.json`), engine = useMemo(() => file && new Engine(file), [file]);
   const [picked, pick] = useState<string | null>(() => recall("driver"));
   const code = engine && it ? (picked && engine.codes.includes(picked) ? picked : it.climb.code) : null;
   useShows([code], engine?.codes ?? []);
@@ -92,7 +94,7 @@ function OpenReplay({ race }: { race: string }) {
       <h2 className="title">Who was where?</h2>
       <p className="lead said">Press play, or move along the line below the map. Pick a driver to follow.</p>
       {file && circuit && engine && it && code
-        ? <ReplayPanel file={file} circuit={circuit} engine={engine} begin={it.incident.at - 8 + BEHIND} picked={code} pick={(c) => { pick(c); keep("driver", c); }} />
+        ? <ReplayPanel file={file} circuit={circuit} engine={engine} begin={it.incident ? it.incident.at - 8 + BEHIND : 0} picked={code} pick={(c) => { pick(c); keep("driver", c); }} />
         : <div className="rep"><div className="wait" style={{ gridColumn: "1 / -1", height: 686 }} role="status">Loading the race</div></div>}
     </div>
   );

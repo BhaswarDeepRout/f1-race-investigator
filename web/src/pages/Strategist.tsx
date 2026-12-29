@@ -9,13 +9,14 @@ import type { Runner } from "../lib/trackview";
 import { Helmet, Outline, Tyre, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar, stintsOf } from "../ui/stints";
-import { cannot, Simulated, startWith } from "../ui/Simulated";
+import { cannot, Simulated, startWith, NoPlan } from "../ui/Simulated";
 import { useTrack } from "../ui/useTrack";
 import { useShows } from "../ui/shows";
 
 const TITLE = "Beat the strategist", NONE = new Set<string>();
 export default function Strategist({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<StrategyFile>(shown && `races/${shown.race.id}-strategy.json`);
+  if (shown && data?.mixed) return <NoPlan key={shown.race.id} id="strategist" title={TITLE} {...shown} />;
   return shown && data ? <Page key={shown.race.id} {...shown} f={data} query={query} /> : <Loading race={race} title={TITLE} />;
 }
 

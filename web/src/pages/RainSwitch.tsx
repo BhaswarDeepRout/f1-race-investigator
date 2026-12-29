@@ -3,7 +3,8 @@ import type { Circuit } from "../lib/data";
 import type { Team } from "../lib/grid";
 import { changeOfTyres, gaps, switchSay, TYRE, type Change, type Rain, type Wet } from "../lib/round";
 import type { Runner } from "../lib/trackview";
-import { RACES, useData } from "../ui/bits";
+import { nameOfRace } from "../lib/races";
+import { useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { tyreColor } from "../ui/stints";
 import { useTrack } from "../ui/useTrack";
@@ -18,7 +19,7 @@ const color = (k: string) => tyreColor(k === "S" ? "M" : k), nameOf = (r: Wet) =
 const paint = (k: string): Team => ({ code: k, main: color(k), dark: "#1b1b1f", accent: "#f7f5f4" });
 
 function Page({ race, circuit, data }: Shown & { data: Rain }) {
-  const app = data.app[race.id], [chosen, choose] = useState<string | null>(null), r = data.races.find((x) => key(x) === chosen) ?? app, own = r === app, here = RACES.find(([id]) => id === race.id)![1];
+  const app = data.app[race.id], [chosen, choose] = useState<string | null>(null), r = data.races.find((x) => key(x) === chosen) ?? app, own = r === app, here = nameOfRace(race.id)!;
   const there = useData<Circuit>(!own && r.circuit ? `circuits/${r.circuit}.json` : null), map = own ? circuit : there, best = Math.max(0, r.changes.findIndex((c) => c.laps.ok)), [picked, pick] = useState<number | null>(null), c = r.changes[picked ?? best] as Change | undefined;
   const both = c ? gaps(c) : [], found = data.races.filter((x) => x.changes.some((q) => q.laps.ok)), rest = data.races.filter((x) => !found.includes(x) && x.changes.length), go = (k: string | null) => { choose(k); pick(null); }, seen = data.races.length;
   return (

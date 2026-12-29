@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { afterTheTest, ALL, count, ENTRIES, GROUPS, nameOf, RACES, word, type Id, type Result } from "../lib/groups";
+import { afterTheTest, ALL, count, ENTRIES, GROUPS, nameOf, word, type Id, type Result } from "../lib/groups";
 import { featureLink, type Group } from "../lib/route";
+import { raceOf, raceOfDay } from "../lib/races";
 import { recall, useSettings } from "../lib/settings";
 import { Mark } from "../ui/Mark";
 
@@ -9,7 +10,7 @@ const big = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export default function HowWell({ query }: { query: URLSearchParams }) {
   const [group, inGroup] = useState<Group | null>(() => GROUPS.find((g) => g === query.get("group")) ?? null), [result, only] = useState<Result | null>(() => RESULTS.find(([r]) => r === query.get("state"))?.[0] ?? null);
-  const race = RACES.find(([id]) => id === recall("race"))?.[0] ?? RACES[0][0], shown = ALL.filter((id) => (!group || ENTRIES[id].group === nameOf(group)) && (!result || ENTRIES[id].result === result)), t = afterTheTest();
+  const race = raceOf(recall("race"))?.id ?? raceOfDay(), shown = ALL.filter((id) => (!group || ENTRIES[id].group === nameOf(group)) && (!result || ENTRIES[id].result === result)), t = afterTheTest();
   useEffect(() => { document.title = "How well does it work? | Race Investigator"; }, []);
   // The address keeps the choice, so that a link shows the same rows. The way back does not fill up.
   useEffect(() => {

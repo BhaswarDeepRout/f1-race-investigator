@@ -1,8 +1,8 @@
 import features from "./features.json";
 import { GROUPS, type Group, type Page } from "./links";
+import { nothingFor, RACES } from "./races";
 
-/** The races of the app, in the order in which the visitor sees them. */
-export const RACES: [string, string][] = [["2024-sao-paulo", "São Paulo 2024"], ["2025-abu-dhabi", "Abu Dhabi 2025"], ["2025-monaco", "Monaco 2025"]];
+
 export type Id = Page | "replay";
 export type Result = "passed" | "failed" | "few" | "artificial";
 export type Tests = { before: string; locked: string; said: string; line: string };
@@ -12,13 +12,10 @@ export const ALL = (Object.keys(ENTRIES) as Id[]).sort((a, b) => ENTRIES[a].n - 
 export const nameOf = (g: Group) => g[0].toUpperCase() + g.slice(1);
 export const featuresOf = (g: Group) => ALL.filter((id) => ENTRIES[id].group === nameOf(g));
 
-/** Pages that rightly have nothing to show for a race: no dry race pace, no safety car, too few laps. */
-export const EMPTY: Partial<Record<Id, string[]>> = { forecast: ["2024-sao-paulo"], following: ["2024-sao-paulo"], setup: ["2024-sao-paulo"], safety: ["2025-abu-dhabi", "2025-monaco"] };
-
 /** The features of a group in the order for one race. The first one opens the group's page, the next ones are its questions.
  *  Every race starts one feature later than the race before, so none becomes the main one. Those with nothing to show come last. */
 export function turn(g: Group, race: string): Id[] {
-  const all = featuresOf(g), from = Math.max(0, RACES.findIndex(([id]) => id === race)) % all.length, order = [...all.slice(from), ...all.slice(0, from)], none = (id: Id) => !!EMPTY[id]?.includes(race);
+  const all = featuresOf(g), from = Math.max(0, RACES.findIndex(([id]) => id === race)) % all.length, order = [...all.slice(from), ...all.slice(0, from)], none = (id: Id) => nothingFor(id, race);
   return [...order.filter((id) => !none(id)), ...order.filter(none)];
 }
 

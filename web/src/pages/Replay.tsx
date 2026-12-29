@@ -8,13 +8,22 @@ import { keep, recall, useSettings } from "../lib/settings";
 import drawn from "../lib/drawn.json";
 import accuracy from "../lib/accuracy.json";
 import { speedOf } from "../lib/telemetry";
-import { Helmet, lineUp, Outline, RacePicker, RACES, useData } from "../ui/bits";
+import { Helmet, lineUp, Outline, useData } from "../ui/bits";
+import { nameOfRace, placeOf } from "../lib/races";
+import { RacePicker } from "../ui/RacePicker";
 import { replaySay } from "../lib/say";
 import { PaceNote, Trust } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry, type Entry } from "../ui/Telemetry";
 import { useWall } from "../ui/useWall";
 
+type Drawn = { middle: number; nine: number };
+/** Measured in three races. The others are drawn in the same way, so they get the range of these three. */
+function drawnSay(id: string): string {
+  const all = Object.values(drawn as Record<string, Drawn>), it = (drawn as Record<string, Drawn>)[id], range = (k: keyof Drawn) => { const v = all.map((x) => x[k]); return `${Math.min(...v)} to ${Math.max(...v)}`; };
+  return it ? `In this race, half the time a car is drawn within ${it.middle} m of the place that its own speed gives, and nine times of ten within ${it.nine} m.`
+    : `In the ${all.length === 3 ? "three" : all.length} races where we measured it, half the time a car was drawn within ${range("middle")} m of the place that its own speed gives, and nine times of ten within ${range("nine")} m.`;
+}
 const go = (id: string) => { location.hash = replayLink(id); };
 
 export default function Replay({ race, query }: { race: string; query: URLSearchParams }) {
@@ -25,7 +34,7 @@ export default function Replay({ race, query }: { race: string; query: URLSearch
   // The title and the circuit come first; the race itself is a larger file.
   return (
     <div className="in page">
-      <div className="head"><h1 className="title">{RACES.find(([id]) => id === race)?.[1] ?? "Race not found"}</h1><RacePicker chosen={race} choose={go} /></div>
+      <div className="head"><h1 className="title">{nameOfRace(race) ?? "Race not found"}</h1><RacePicker chosen={race} choose={go} /></div>
       <div className="wait" role="status"><Outline id={race} />Loading the race</div>
     </div>
   );
@@ -59,7 +68,7 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
   useEffect(() => {
     if (compare) document.getElementById("telemetry")?.scrollIntoView({ behavior: motion ? "smooth" : "instant", block: "start" });
   }, [compare, motion]);
-  const short = file.event.replace(" Grand Prix", ""), last = (c: string) => personOf(file.year, c).last;
+  const short = placeOf(file.event), last = (c: string) => personOf(file.year, c).last;
   const gone = file.did_not_start.map((c) => c).join(" and ");
   return (
     <>
@@ -138,7 +147,7 @@ function Notes({ id }: { id: keyof typeof accuracy }) {
           <summary>How this is worked out</summary>
           <div>
             <p>The outline is the average line the cars drove that weekend. It is a little shorter than the official lap length, which is measured along the middle of the track.</p>
-            <p>Order, gaps and lap ends come from the checked timing data. Only the drawing of the cars is smoothed, by one to two metres on average, because their positions arrive unevenly. In this race, half the time a car is drawn within {drawn[id].middle} m of the place that its own speed gives, and nine times of ten within {drawn[id].nine} m.</p>
+            <p>Order, gaps and lap ends come from the checked timing data. Only the drawing of the cars is smoothed, by one to two metres on average, because their positions arrive unevenly. {drawnSay(id)}</p>
             <p>Everything here comes from data up to the replay clock, so nothing later is given away. The race is shown two seconds behind it. Penalties given after the race are not in the order.</p>
             <p>A car's data ends with its last finished lap. If it stops during the next one, the list says "No data", then "Out". In the pit lane, a car is drawn beside the nearest part of the track.</p>
             <p>The time between two laps is exact at the end of each official sector. In between, it is typically {accuracy[id]} seconds off in this race.</p>

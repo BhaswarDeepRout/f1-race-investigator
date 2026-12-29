@@ -12,7 +12,7 @@ import { carsSay, disagree, ghostSay, KINDS, lapAndPaceSay, level, matesSay, pac
 import { read as valueAt } from "./surface";
 
 const read = <T,>(p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8")) as T;
-const ids = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], home = read<HomeRace[]>("home.json");
+const ids = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], home = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map((id) => read<HomeRace>(`home/${id}.json`));
 const SOURCE = process.env.F1_TRACE_SOURCE ?? join(homedir(), "f1data", "shared", "trace-source");
 /** Nothing half-filled may reach a reader. */
 const whole = (s: string) => { expect(s).not.toMatch(/undefined|NaN|null|Infinity|\{|\}|\b(his|her|he|she)\b/); expect(s).toMatch(/\.$/); };

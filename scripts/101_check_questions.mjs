@@ -7,7 +7,8 @@ import { createServer } from "../web/node_modules/vite/dist/node/index.js";
 const root = join(import.meta.dirname, ".."), read = (p) => JSON.parse(readFileSync(join(root, p), "utf8")), data = (p) => read(`web/public/data/${p}`);
 const vite = await createServer({ root: join(root, "web"), server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error", optimizeDeps: { noDiscovery: true } });
 const ask = await vite.ssrLoadModule("/src/lib/ask.ts"), features = read("configs/features.json");
-ask.setRosters(data("home.json"));
+ask.setRosters(data("rosters.json"));
+ask.setRaces(ask.askRaces().filter((r) => ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].includes(r.id))); // the races of the app when the questions were written
 
 const plain = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), wordsOf = (s) => new Set(plain(s).match(/[a-z]{3,}/g) ?? []);
 const pages = features.filter((f) => f.id).map((f) => [f.id, wordsOf(`${f.name} ${f.question}`)]);
@@ -20,7 +21,7 @@ const rows = read("configs/questions.json").questions.map((t) => {
   return { q: t.q, can: t.can, race: t.can ? t.race : t.open, result: right ? "right" : p.kind ? "wrong" : "cannot", got: p.kind ? { ...p, page: a.page, say: a.say } : p.why, baseline: t.can ? simple === ask.pageOf(t.kind) : simple === null };
 });
 await vite.close();
-const n = (f) => rows.filter(f).length, races = Object.keys(ask.ASK_RACES);
+const n = (f) => rows.filter(f).length, races = ask.askRaces().map((r) => r.id);
 const out = {
   questions: rows.length, can: n((r) => r.can), right: n((r) => r.can && r.result === "right"), wrong: n((r) => r.can && r.result === "wrong"), refused: n((r) => r.can && r.result === "cannot"),
   cannot: n((r) => !r.can), cannot_right: n((r) => !r.can && r.result === "right"), cannot_wrong: n((r) => !r.can && r.result === "wrong"),

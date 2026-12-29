@@ -5,7 +5,7 @@ import { alikeSay, gain, guesses, perfectSay, pressureSay, printSay, progressSay
 import { lastOf, personOf } from "./grid";
 import { featureLink, parse } from "./links";
 
-const read = <T,>(p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8")) as T, home = read<HomeRace[]>("home.json");
+const read = <T,>(p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8")) as T, home = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map((id) => read<HomeRace>(`home/${id}.json`));
 /** Nothing half-filled, no gendered word, and no word about a person's character or about a driving style. */
 const whole = (s: string) => { expect(s).not.toMatch(/undefined|NaN|null|Infinity|\{|\}|\b(his|her|he|she|nerves|cracks?|choke|mentally|weak|talent|better driver|driving style)\b/i); expect(s).toMatch(/\.$/); };
 

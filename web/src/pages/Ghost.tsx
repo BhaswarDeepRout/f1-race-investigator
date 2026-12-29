@@ -1,3 +1,4 @@
+import { placeOf } from "../lib/races";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fade, pairColors } from "../lib/color";
 import type { BestLaps, GhostLap, Ghosts, HomeRace } from "../lib/data";
@@ -17,9 +18,14 @@ type Pick = { code: string; year: number; team: string; second: boolean; trace: 
 /** Each driver's best lap that can be compared, quickest first. */
 const picks = (b: BestLaps, people: ReturnType<typeof lineUp>): Pick[] => Object.entries(b.laps).map(([code, trace]) => ({ code, year: b.year, team: trace.team, second: people.get(code)!.second, trace, sectors: b.sectors })).sort((x, y) => x.trace.time - y.trace.time);
 const NONE = new Set<string>(), SPEEDS = [1, 2, 5];
-const place = (r: HomeRace) => r.event.replace(" Grand Prix", "");
+const place = (r: HomeRace) => placeOf(r.event);
 
 const TITLE = "Race against a ghost";
+/** How far off the time in the middle of a lap was. Tested in three races only. */
+function offBy(race: string): string {
+  const all = drawn as Record<string, { ghost: number }>, v = Object.values(all).map((x) => x.ghost);
+  return all[race] ? `${all[race].ghost.toFixed(2)} s off in a test in this race` : `${Math.min(...v).toFixed(2)} to ${Math.max(...v).toFixed(2)} s off in a test in three other races`;
+}
 export default function Ghost({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), id = shown?.race.id;
   const data = useData<Ghosts>(id ? `ghosts/${id}.json` : null);
@@ -173,7 +179,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; qu
               {row("Car rules", (p) => `${p.year}, the rules of 2022 to 2025`)}
             </tbody>
           </table>
-          <p>Both laps are each driver's best race lap that can be compared. The time is exact at the end of each official sector. In between it comes from the cars' own speed, and was typically {((drawn as Record<string, { ghost: number }>)[race.id]?.ghost ?? 0.03).toFixed(2)} s off in a test in this race. So a lead of less than {SURE} s in the middle of the lap is called level here. {ghost.year !== race.year ? `The circuit had the same layout in ${ghost.year}, but the cars were a year ${ghost.year < race.year ? "older" : "newer"}.` : ""}</p>
+          <p>Both laps are each driver's best race lap that can be compared. The time is exact at the end of each official sector. In between it comes from the cars' own speed, and was typically {offBy(race.id)}. So a lead of less than {SURE} s in the middle of the lap is called level here. {ghost.year !== race.year ? `The circuit had the same layout in ${ghost.year}, but the cars were a year ${ghost.year < race.year ? "older" : "newer"}.` : ""}</p>
         </div>
       </details>}>
       <div className="chase">

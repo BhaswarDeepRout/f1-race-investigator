@@ -148,7 +148,7 @@ describe("small things", () => {
     expect(cornerGroups(read<Circuit>("circuits/2024-sao-paulo.json").corners).map((g) => g.name)).toEqual(["Turns 1 to 3", "Turns 4 and 5", "Turns 6 to 9", "Turns 10 and 11", "Turns 12 to 15"]);
   });
   it("names the driver who was punished", () => {
-    const said = read<HomeRace[]>("home.json").map((r) => [r.incident.who, r.incident.cars.includes(r.incident.who!)]);
+    const said = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map((id) => read<HomeRace>(`home/${id}.json`).incident!).map((i) => [i.who, i.cars.includes(i.who!)]);
     expect(said).toEqual([["PIA", true], ["TSU", true], ["GAS", true]]);
   });
   it("text meets WCAG AA on black and on every red", () => {

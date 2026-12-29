@@ -1,3 +1,4 @@
+import { isSlowed } from "../lib/races";
 import { useMemo, useState } from "react";
 import { followingSay, TEAMS_ALIKE } from "../lib/chain";
 import type { Following, Kind } from "../lib/data";
@@ -26,7 +27,7 @@ function Page({ race, circuit, people, data }: Shown & { data: Following }) {
   const cars = useMemo<Runner[]>(() => { const p = [...people.values()].find((x) => x.team === team), o = [...people.values()].find((x) => x.team !== team); return p && o ? [{ code: "AHEAD", team: teamOf(year, o.team), second: false, ghost: true, at: 0.03 + 0.6 / 80 }, { code: p.code, team: teamOf(year, p.team), second: p.second, ghost: false, at: 0.02 }] : []; }, [team, people, year]);
   const pieces = useMemo(() => data.sections.map((s) => ({ from: s.start, to: s.end, color: COLOR[s.kind], wide: 8 })), [data]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars);
   return (
-    <Feature id="following" race={race.id} title={TITLE} say={`${followingSay(data, team, race.id === "2025-monaco")}${rows.length ? ` ${TEAMS_ALIKE}` : ""}`}
+    <Feature id="following" race={race.id} title={TITLE} say={`${followingSay(data, team, isSlowed(race.id))}${rows.length ? ` ${TEAMS_ALIKE}` : ""}`}
       facts={[{ value: me?.close ? `${signed(me.close.lost)} s` : "–", label: me?.close ? `A lap less than 1 s behind, from ${me.close.laps} laps` : `${team}: too few laps` }, { value: me?.near ? `${signed(me.near.lost)} s` : "–", label: me?.near ? `A lap 1 to 2 s behind, from ${me.near.laps} laps` : "1 to 2 s behind: too few laps" },
         { value: me?.close ? `${signed(me.close.held)} s` : "–", label: "What the slower car ahead alone would cost" }, { value: `${signed(data.earlier.close)} s`, label: "The average of earlier seasons, less than 1 s behind" }]}
       notes={<details>

@@ -1,11 +1,14 @@
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { answer, ASK_RACES, files, instead, mistakes, setRosters, understand, type Kind, type Plan, type ReportFile } from "./ask";
+import { LIST } from "./races";
+import { answer, askRaces, files, instead, mistakes, setRaces, setRosters, understand, type Kind, type Plan, type ReportFile } from "./ask";
 
 const read = (p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8"));
 const SP = "2024-sao-paulo", MO = "2025-monaco", AD = "2025-abu-dhabi";
 const say = (p: Plan) => answer(p, read(`races/${p.race}-report.json`) as ReportFile, files(p).length ? read(files(p)[0]) : null);
-beforeAll(() => setRosters(read("home.json")));
+/** The questions were written when the app had three races. "Who won in Silverstone?" had no answer then. */
+const THREE = [SP, AD, MO];
+beforeAll(() => { setRosters(read("rosters.json")); setRaces(LIST.filter((r) => THREE.includes(r.id))); });
 
 /** Sentences for building the matching. The 60 test questions are others, and are only scored by scripts/101_check_questions.mjs. */
 const SAID: [string, string, Kind, string, string | null][] = [
@@ -77,7 +80,7 @@ describe("ask about a race", () => {
   it("every question it can suggest has an answer, in every race", () => {
     const src = readFileSync("src/lib/ask.ts", "utf8"), all = [...src.matchAll(/\["([^"]+\?)", "/g)].map((m) => m[1]);
     expect(all.length).toBeGreaterThan(45);
-    for (const race of Object.keys(ASK_RACES)) for (const q of all) {
+    for (const race of askRaces().map((r) => r.id)) for (const q of all) {
       const p = understand(q.replace("{d}", race === SP ? "Gasly" : "Hadjar").replace("{t}", "Ferrari"), race);
       expect(p.kind, `${race} ${q}`).not.toBeNull();
       expect(say(p as Plan).say).toMatch(/[.!]$/);
@@ -115,8 +118,8 @@ describe("ask about a race", () => {
   });
   it("answers every kind for every race, driver and team in whole sentences", () => {
     let n = 0;
-    for (const race of Object.keys(ASK_RACES)) {
-      const home = read("home.json").find((r: { id: string }) => r.id === race), report = read(`races/${race}-report.json`) as ReportFile, people = Object.keys(home.teams), teams = [...new Set(Object.values(home.teams))] as string[];
+    for (const race of askRaces().map((r) => r.id)) {
+      const home = read("rosters.json").find((r: { id: string }) => r.id === race), report = read(`races/${race}-report.json`) as ReportFile, people = Object.keys(home.teams), teams = [...new Set(Object.values(home.teams))] as string[];
       const plans: Plan[] = [...(["winner", "podium", "grid", "retired", "fastest", "laps", "crew", "pace", "luck", "flags", "passes", "turning", "limits", "mistakes", "weather", "standings", "switch", "split", "last", "gained", "led", "lead", "teams", "wins", "slowest-stop", "overtaken", "all-passes", "start", "last-pitter", "lost", "podiums", "most-points", "after-flag", "first-pitter", "all-stops", "crashed", "entries", "improved"] as Kind[]).map((kind) => ({ kind, race, who: null })), { kind: "leader", race, who: null, half: true },
         ...(["place", "grid", "stops", "luck", "passes", "mistakes", "perfect", "standings", "split", "gained", "led", "lead", "points", "wins", "own-lap", "start", "journey", "passed-by", "passed-who", "last-stop", "last-tyre", "limits", "podiums", "behind", "ahead", "spells", "tyre-age"] as Kind[]).flatMap((kind) => people.map((who) => ({ kind, race, who }))), ...(["change", "strengths", "reliability", "mates", "teams", "points", "wins", "team-place", "podiums"] as Kind[]).flatMap((kind) => teams.map((who) => ({ kind, race, who }))),
         ...(["S", "M", "H", "I", "W"] as const).flatMap((tyre) => (["users", "starters"] as Kind[]).map((kind) => ({ kind, race, who: null, tyre }))), ...(["finisher", "grid", "leader", "standings", "teams", "stop-count", "nth-lap"] as Kind[]).flatMap((kind) => [1, 2, 9, 20, 77].map((n) => ({ kind, race, who: null, n }))), ...people.map((who, i) => ({ kind: "order" as Kind, race, who, also: people[(i + 7) % people.length] }))];

@@ -95,11 +95,41 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
 
 /* Choosing a race */
 .head { display: flex; justify-content: space-between; align-items: end; gap: 24px 40px; flex-wrap: wrap; }
-.pick { display: flex; gap: 6px; }
-.pick button { width: 148px; padding: 10px 14px 12px; background: var(--panel2); font-weight: 650; font-size: 15px; transition: background-color 0.15s; }
-.pick button:hover { background: #2a2a30; }
-.pick button[aria-pressed="true"] { background: var(--red); }
-.pick svg { display: block; width: 100%; height: 52px; margin-bottom: 6px; }
+.race-now { display: flex; align-items: center; gap: 14px; flex: none; height: 64px; padding: 0 20px 0 14px; background: var(--panel2); text-align: left; transition: background-color 0.15s; }
+.race-now:hover { background: #2a2a30; }
+.race-now svg { width: 84px; height: 40px; flex: none; color: #ff5a4e; }
+.race-now b { display: block; font-size: 19px; font-weight: 800; font-stretch: 82%; line-height: 1.15; white-space: nowrap; }
+.race-now small { display: block; font-size: 14px; font-weight: 600; color: #cfccce; text-decoration: underline; text-underline-offset: 3px; }
+.banner .race-now { background: var(--black); }
+.banner .race-now:hover { background: #2a0302; }
+.races { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--black); color: var(--text); overflow-y: auto; overscroll-behavior: contain; }
+.races::backdrop { background: var(--black); }
+.races .inner { max-width: 1320px; margin: 0 auto; padding: 0 30px 60px; }
+.races .top { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; padding: 26px 0 16px; background: var(--black); }
+.races h2 { font-size: clamp(34px, 4.6vw, 68px); }
+.races input { width: 100%; height: 52px; padding: 0 18px; border: 0; border-bottom: 3px solid var(--red); background: var(--panel2); color: #fff; font: inherit; font-size: 20px; font-weight: 600; }
+.races input::placeholder { color: var(--quiet); }
+.races input:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
+.races .zoom { margin: 0; }
+.races .zoom button { height: 52px; font-size: 19px; font-weight: 800; }
+.races .zoom small { margin-left: 9px; font-size: 14px; font-weight: 600; color: #e2dfe0; }
+.races ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-top: 6px; }
+.races li button { position: relative; display: block; width: 100%; padding: 14px 14px 12px; text-align: left; transition: background-color 0.15s; }
+.races li svg { display: block; width: 100%; height: 88px; margin-bottom: 8px; }
+.races li path { fill: none; stroke: #e9e6e4; stroke-width: 4.5; stroke-linejoin: round; transition: stroke 0.15s; }
+.races li b { display: block; font-size: 18px; font-weight: 800; font-stretch: 80%; line-height: 1.15; }
+.races li small { font-size: 14px; color: var(--quiet); }
+.races li button:hover { background: var(--red4); }
+.races li button:hover small { color: #fff; }
+.races li button[aria-current] { background: var(--red); }
+.races li button[aria-current] :is(path) { stroke: #fff; }
+.races li button[aria-current] small { color: #fff; }
+.races li button:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+[data-motion="on"] .races[open] .inner { animation: races-in 0.22s cubic-bezier(0.3, 0.7, 0.2, 1); }
+@keyframes races-in { from { transform: translateY(26px); opacity: 0; } }
+body:has(.races[open]) { overflow: hidden; }
+.no-plan { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 30px; align-items: center; }
+.no-plan .plan { width: 100%; height: 440px; }
 
 /* Replay */
 .rep { display: grid; grid-template-columns: 300px minmax(0, 1fr) 290px; margin-top: 22px; background: var(--panel); border-top: 4px solid var(--red); --high: 612px; }
@@ -674,9 +704,17 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .hero .live, .hero.open .live { top: auto; bottom: 100px; }
   .strip .in { grid-template-columns: 1fr 1fr; column-gap: 18px; }
   .strip .in > div { padding: 14px 0 10px; }
-  .pick { width: 100%; }
-  .pick button { flex: 1; width: auto; padding: 10px 4px; font-size: 14px; font-stretch: 85%; text-align: center; white-space: nowrap; }
-  .pick svg { height: 42px; }
+  .race-now { width: 100%; height: 56px; }
+  .races .inner { padding: 0 16px 40px; }
+  .races .top { padding: 14px 0 12px; gap: 10px 12px; }
+  .races .top form, .races .zoom { grid-column: 1 / -1; }
+  .races .zoom button { flex: 1; height: 46px; }
+  .races ul { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: -8px; }
+  .races li button { padding: 10px 8px; }
+  .races li svg { height: 54px; margin-bottom: 5px; }
+  .races li b { font-size: 16px; font-stretch: 74%; }
+  .no-plan { grid-template-columns: minmax(0, 1fr); }
+  .no-plan .plan { height: 260px; }
   .rep { grid-template-columns: minmax(0, 1fr); margin-inline: -16px; margin-top: 24px; }
   .map { height: 470px; order: -1; }
   .now { left: 16px; top: 14px; gap: 12px; }
@@ -932,9 +970,6 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .banner .in { position: relative; display: flex; justify-content: space-between; align-items: end; gap: 24px 40px; flex-wrap: wrap; }
 .banner h1 { font-size: clamp(60px, 9.4vw, 148px); line-height: 0.84; margin-left: -0.03em; }
 .banner p { font-size: 19px; font-weight: 600; margin-top: 16px; max-width: 44ch; line-height: 1.4; }
-.banner .pick button { background: var(--black); }
-.banner .pick button:hover { background: #2a0302; }
-.banner .pick button[aria-pressed="true"] { background: #fff; color: var(--black); }
 .drawing { position: absolute; right: 6%; top: -12%; width: min(62vw, 900px); height: 130%; }
 .drawing path { fill: none; stroke: var(--red2); stroke-width: 20; stroke-linejoin: round; stroke-dasharray: 1; animation: trace 0.8s cubic-bezier(0.5, 0, 0.2, 1) both; }
 @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -1036,4 +1071,4 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .checks-table tbody tr { gap: 12px 16px; }
   .checks-table tbody td[data-on] { grid-column: 1 / -1; }
 }
-.sums button:focus-visible, .banner .pick button:focus-visible { position: relative; z-index: 1; }
+.sums button:focus-visible { position: relative; z-index: 1; }

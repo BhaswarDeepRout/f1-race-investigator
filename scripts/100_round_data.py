@@ -60,7 +60,7 @@ def drivercar():
         own = D.own_part(earlier)
         cars, clean = D.car_part(before, own, y), D.car_part(before[before.race != MONACO], own, y)
         rows = []
-        teams = next(r["teams"] for r in read(DATA / "home.json") if r["id"] == race)
+        teams = read(DATA / "home" / f"{race}.json")["teams"]
         for c, team in teams.items():
             d, car = own.get(c), cars.get(team)
             races = int(before[before.drv == c].race.nunique())

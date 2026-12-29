@@ -143,7 +143,7 @@ describe.each(ids)("race report, %s", (id) => {
     expect(of("turning").map(textOf).join(" ")).toContain("its chances are too low");
   });
   it("gives a driver the same helmet as the season page", () => {
-    const year = Number(id.slice(0, 4)), s = read<SeasonFile>(`seasons/${year}.json`), homes = read<HomeRace[]>("home.json"), teams: Record<string, string> = {};
+    const year = Number(id.slice(0, 4)), s = read<SeasonFile>(`seasons/${year}.json`), homes = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map((id) => read<HomeRace>(`home/${id}.json`)), teams: Record<string, string> = {};
     for (const x of s.races) for (const [d, t] of x.cars) teams[s.drivers[d].code] = s.teams[t];
     const here = lineUp(year, homes.find((x) => x.id === id)!.teams), there = everyone(year, teams, homes);
     for (const [c, who] of here) if (there.get(c)!.team === who.team) expect(there.get(c)!.second, c).toBe(who.second);

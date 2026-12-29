@@ -7,7 +7,7 @@ import { personOf } from "./grid";
 import { featureLink, parse } from "./links";
 
 const read = <T,>(p: string) => JSON.parse(readFileSync(p, "utf8")) as T, web = <T,>(p: string) => read<T>(`public/data/${p}`);
-const ids = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], home = web<HomeRace[]>("home.json"), brain = web<Brain>("slow-reader.json");
+const ids = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"], home = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"].map((id) => web<HomeRace>(`home/${id}.json`)), brain = web<Brain>("slow-reader.json");
 /** Nothing half-filled, no blame, and no word about anyone being wrong. */
 const whole = (s: string) => { expect(s).not.toMatch(/undefined|NaN|null|Infinity|\{|\}|\b(his|her|he|she|unfair|biased|dishonest|to blame|at fault|should have)\b/); expect(s).toMatch(/[.?]$/); };
 

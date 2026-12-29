@@ -6,6 +6,7 @@ import { replayLink } from "../lib/route";
 import { keep, recall } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
 import { Helmet, useData } from "../ui/bits";
+import { SeeOne } from "../ui/RacePicker";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
 import { useShows } from "../ui/shows";
@@ -56,7 +57,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Safety; qu
                 <span className="n">{after ? c.after : c.before}</span>{people.get(c.drv) ? <Helmet who={people.get(c.drv)!} /> : <span />}<b>{c.drv}</b><small>{stopNote(c)}</small><b className={c.places > 0 ? "won" : c.places < 0 ? "lost" : "lost level"}>{c.places > 0 ? `+${c.places}` : c.places < 0 ? `−${-c.places}` : "0"}</b>
               </button></li>
             ); })}
-          </ol> : <div className="none-here"><p className="none">No safety car to be lucky with.</p><p className="cap">Choose São Paulo 2024 to see one: it had a virtual safety car, a safety car and a red flag.</p></div>}
+          </ol> : <div className="none-here"><p className="none">No safety car to be lucky with.</p><p className="cap"><SeeOne page="safety" race={race.id} /></p></div>}
         </div>
         {(late || free) && <div className="pad">{late && <p className="cap">{late}</p>}{free && <p className="cap">{free}</p>}</div>}
       </div>

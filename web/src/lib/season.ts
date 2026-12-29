@@ -1,4 +1,5 @@
 /** The words and numbers of the five pages of batch 6: how teams change from race to race. They say what was measured, never whose fault or merit it was, and never that a part caused a change. */
+import { isSlowed } from "./races";
 import { list, ordinal, signed } from "./say";
 
 export type Shares = { name: string; year: number; full: number; slow: number; fast: number };
@@ -28,7 +29,7 @@ const many = (v: number, one: string) => `${v} ${one}${v === 1 ? "" : "s"}`;
 // --- Monaco 2025 ---
 export const SLOWED = "At Monaco 2025 some cars drove slowly on purpose. So its race pace is not a normal one.";
 /** The race that a warning is about, for pages that show true race pace of one race. */
-export const slowed = (race: string) => (race === "2025-monaco" ? SLOWED : undefined);
+export const slowed = (race: string) => (isSlowed(race) ? SLOWED : undefined);
 export function fitWarn(d: Fit): string | undefined {
   if (!d.slowed) return undefined;
   if (d.here.name === "Monaco") return `${SLOWED} The order "In the race" cannot show how good the expected order was.`;

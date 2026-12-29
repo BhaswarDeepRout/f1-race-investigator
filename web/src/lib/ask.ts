@@ -9,6 +9,7 @@ import type { Page } from "./links";
 import realWords from "./real-words.json";
 import names from "./last-names.json";
 import { carsSay, list, matesSay, ordinal, paceSay, pitsSay } from "./say";
+import { LIST, type Race } from "./races";
 import { changeSay, reliabilitySay, type Development, type Reliability, type Upgrades } from "./season";
 import { realRules, standings, type SeasonFile } from "./standings";
 
@@ -35,11 +36,21 @@ export type Sentence = {
 };
 export type Answer = { say: string; page: Page | "replay"; query?: Record<string, string | number>; path: string; who: string | null };
 
-export const ASK_RACES: Record<string, { year: number; name: string; wet?: true; words: string[] }> = {
-  "2024-sao-paulo": { year: 2024, name: "São Paulo 2024", wet: true, words: ["sao paulo", "brazil", "brasil", "brazilian", "interlagos"] },
-  "2025-monaco": { year: 2025, name: "Monaco 2025", words: ["monaco", "monte carlo"] },
-  "2025-abu-dhabi": { year: 2025, name: "Abu Dhabi 2025", words: ["abu dhabi", "yas marina", "abudhabi"] },
-};
+type Known = Pick<Race, "id" | "name" | "place" | "year" | "words" | "wet">;
+let races: Known[] = LIST;
+/** Fewer races, for the questions that were written when the app had three. */
+export const setRaces = (list: Known[]) => { races = list; };
+export const askRaces = () => races;
+const raceBy = (id: string) => races.find((r) => r.id === id)!;
+/** Every circuit once, with the words for it: a circuit can have a race in more than one year. */
+const places = (): [string, string[]][] => [...new Map(races.map((r) => [r.place, r.words]))];
+const have = (place: string) => races.filter((r) => r.place === place);
+/** Such as "São Paulo 2024 and 24 races of 2025". */
+export function knownRaces(): string {
+  const years = [...new Set(races.map((r) => r.year))].map((y) => races.filter((r) => r.year === y));
+  return list(years.flatMap((q) => (q.length > 4 ? [`${q.length} races of ${q[0].year}`] : q.map((r) => r.name))));
+}
+const others = () => { const mine = new Set(races.flatMap((r) => r.words)); return OTHER_RACES.filter((w) => !mine.has(w)); };
 const OTHER_RACES = ["bahrain", "sakhir", "jeddah", "saudi", "saudi arabia", "melbourne", "australia", "australian", "suzuka", "japan", "japanese", "shanghai", "china", "chinese", "miami", "imola", "emilia romagna", "montreal", "canada", "canadian",
   "barcelona", "spain", "spanish", "spielberg", "austria", "austrian", "silverstone", "britain", "british", "hungary", "hungarian", "budapest", "hungaroring", "spa", "belgium", "belgian", "zandvoort", "dutch", "netherlands", "monza", "italy", "italian",
   "baku", "azerbaijan", "singapore", "austin", "texas", "united states", "mexico", "mexican", "las vegas", "vegas", "qatar", "lusail", "madrid", "portimao", "portugal", "istanbul", "turkey", "sochi", "russia", "france", "german", "germany", "hockenheim"];
@@ -174,15 +185,15 @@ const VOCABULARY = new Set([GRAMMAR, ...WAYS.map((w) => [...w.words].join(" "))]
 const REAL = new Set(realWords);
 const ORDINALS = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"];
 const REFUSE: [RegExp, string][] = [
-  [/\b(will|going to|gonna|tomorrow|next (race|year|season|week|weekend)|upcoming|predict|prediction|forecast|bet|odds)\b/, "I can't look ahead. I only know what happened in the three races of this app."],
-  [/\b(last|previous) (race|year|season|week|weekend|time)\b/, "I only know the three races of this app. Please name the race."],
+  [/\b(will|going to|gonna|tomorrow|next (race|year|season|week|weekend)|upcoming|predict|prediction|forecast|bet|odds)\b/, "I can't look ahead. I only know what happened in the races of this app."],
+  [/\b(last|previous) (race|year|season|week|weekend|time)\b/, "I only know the races of this app. Please name the race."],
   [/^\W*(why|how come)\b|\bwhy\b/, "I can tell you what happened, but not why. The data doesn't hold anyone's reasons."],
   [/\b(better|greatest|best) (driver|than)\b|\b(goat|talented|overrated|underrated|deserved?|should|shouldnt|fair|unfair|wrong|biased?|cheat\w*|favourite|favorite|boring|exciting|opinion|think|robbed|stupid|dirty|blame|fault)\b/, "That's a matter of opinion, and I only have measured results."],
 ];
 /** Things people ask about that no answer covers. Only used when nothing matched. */
 const NOT_YET: [RegExp, string][] = [
   [/\bold\b.*\b(tyres?|tires?|softs?|mediums?|hards?|inters|rubber)\b|\b(tyres?|tires?|softs?|mediums?|hards?|inters|rubber)\b.*\bold\b/, "I can only tell you how old one driver's tyres were at the end of the race."],
-  [/\bpoles\b|\bpole positions\b/, "I only know who started first in the three races of this app, not the poles of a whole season."], [/\b(how long|duration)\b.*\b(race|grand prix|take|took|last|lasted)\b/, "I don't know how long the race took, only how many laps it had."],
+  [/\bpoles\b|\bpole positions\b/, "I only know who started first in the races of this app, not the poles of a whole season."], [/\b(how long|duration)\b.*\b(race|grand prix|take|took|last|lasted)\b/, "I don't know how long the race took, only how many laps it had."],
   [/\b(penalt\w*|penali[sz]ed|investigat\w*|stewards?|reprimand\w*|warnings?)\b/, "I can't tell you about penalties yet."],
   [/\b(temperature|temperatures|degrees|hot|cold|wind|windy|humid\w*)\b/, "I can't tell you how warm or windy it was, only whether it rained."],
   [/\blapped\b/, "I can't tell you yet which cars were lapped."], [/\brookies?\b/, "I don't know which drivers were rookies."], [/\blap record\b/, "I don't know the lap record here, only the fastest lap of this race."],
@@ -199,18 +210,20 @@ export function understand(question: string, open: string): Plan | Refusal {
   if (!asked) return no("Please type a question.");
   for (const [r, why] of REFUSE) if (r.test(asked)) return no(why);
   // years and races
-  const years = [...asked.matchAll(/\b(19|20)\d\d\b/g)].map((m) => Number(m[0])), known = list(Object.values(ASK_RACES).map((r) => r.name));
+  const years = [...asked.matchAll(/\b(19|20)\d\d\b/g)].map((m) => Number(m[0])), known = knownRaces();
   let text = ` ${asked.replace(/\b(19|20)\d\d\b/g, " ").replace(/\btop 3\b/, "top three").replace(/\btop (five|ten)\b/, (_, x) => `top ${x === "five" ? 5 : 10}`).replace(/\bthis one\b/, "this race").replace(/^(who|which|what|how many)\b(.*) (stopped|pitted|stop|pit) (?:only |just )?(once|twice)\b(?! or)/, (_, a, b, __, x) => `${a}${b} made ${x === "once" ? 1 : 2} stop`).replace(/\b(one|two|three|four|five)(?= (pit )?(stops?|pitstops?)\b)/, (w) => String(["one", "two", "three", "four", "five"].indexOf(w) + 1))} `.replace(/\s+/g, " ");
-  if (years.some((y) => y !== 2024 && y !== 2025)) return no(`I only know ${known}.`);
+  if (years.some((y) => !races.some((r) => r.year === y))) return no(`I only know ${known}.`);
   if (new Set(years).size > 1) return no("Please ask about one season at a time.");
-  const race = findPlace(text, Object.entries(ASK_RACES).map(([id, r]) => [id, r.words])), rest = race ? text.replace(race.said, " ") : text;
-  if (findPlace(rest, OTHER_RACES.map((w) => [w, [w]]))) return no(`I don't have that race. I only know ${known}.`);
-  if (race && findPlace(rest, Object.entries(ASK_RACES).filter(([id]) => id !== race.id).map(([id, r]) => [id, r.words]))) return no("Please ask about one race at a time.");
+  const race = findPlace(text, places()), rest = race ? text.replace(race.said, " ") : text;
+  if (findPlace(rest, others().map((w) => [w, [w]]))) return no(`I don't have that race. I only know ${known}.`);
+  if (race && findPlace(rest, places().filter(([place]) => place !== race.id))) return no("Please ask about one race at a time.");
   text = rest;
-  const id = race?.id ?? (years.length && ASK_RACES[open].year !== years[0] ? Object.keys(ASK_RACES).filter((r) => ASK_RACES[r].year === years[0]).at(-1)! : open), year = ASK_RACES[id].year;
-  if (race && years.length && years[0] !== year) return no(`I only know ${ASK_RACES[id].name}, not ${years[0]}.`);
+  // A circuit without a year means the race that is open, else its latest one. A year without a circuit means the last race of it.
+  const same = race ? have(race.id) : races, that = years.length ? same.filter((r) => r.year === years[0]) : same;
+  if (race && !that.length) return no(`I only know ${list(same.map((r) => r.name))}, not ${years[0]}.`);
+  const id = that.find((r) => r.id === open)?.id ?? that.at(-1)!.id, year = raceBy(id).year;
   // "in the rain" only describes a race that was wet
-  if (ASK_RACES[id].wet) text = text.replace(/\b(the race )?(with|in) (all )?the rain\b/, " ");
+  if (raceBy(id).wet) text = text.replace(/\b(the race )?(with|in) (all )?the rain\b/, " ");
   // teams, then drivers
   const squads = Object.entries(TEAMS).filter(([t]) => t in (grid as unknown as Record<string, { teams: object }>)[year].teams), team = findPlace(text, squads);
   if (team) text = text.replace(team.said, " ~t ");
@@ -316,9 +329,9 @@ const RACE_ASKS: [string, string][] = [
 ];
 /** The questions with an answer that are closest to this one, for the same driver, team and race. */
 export function instead(question: string, open: string, size = 3): string[] {
-  const asked = plain(question).replace(/['’`]s\b/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(), race = findPlace(` ${asked} `, Object.entries(ASK_RACES).map(([id, r]) => [id, r.words])), id = race?.id ?? open, year = ASK_RACES[id].year;
+  const asked = plain(question).replace(/['’`]s\b/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(), race = findPlace(` ${asked} `, places()), id = !race || have(race.id).some((r) => r.id === open) ? open : have(race.id).at(-1)!.id, year = raceBy(id).year;
   let text = race ? ` ${asked} `.replace(race.said, " ") : ` ${asked} `;
-  const other = findPlace(text, OTHER_RACES.map((w) => [w, [w]]));
+  const other = findPlace(text, others().map((w) => [w, [w]]));
   if (other) text = text.replace(other.said, " ");
   const team = findPlace(text, Object.entries(TEAMS).filter(([t]) => Object.values(rosters[id] ?? {}).includes(t)));
   if (team) text = text.replace(team.said, " ");
@@ -329,7 +342,7 @@ export function instead(question: string, open: string, size = 3): string[] {
     if (c && !who.includes(c)) who.push(c);
   }
   const content = words.filter((w) => !HARMLESS.has(w)), near = (about: string) => content.filter((w) => about.split(" ").some((a) => a === w || (w.length >= 6 && a.length >= 5 && mistakes(a, w) <= 1))).length;
-  const where = id === open ? "" : ` in ${ASK_RACES[id].name}`, fill = (asks: [string, string][], slot: string, name: string) => asks.map(([q, about]) => ({ q: q.replace(slot, name), score: near(about) }));
+  const where = id === open ? "" : ` in ${raceBy(id).name}`, fill = (asks: [string, string][], slot: string, name: string) => asks.map(([q, about]) => ({ q: q.replace(slot, name), score: near(about) }));
   const [a, b] = who.map((c) => LAST[c]), all = b ? [{ q: `Did ${a} finish ahead of ${b}?`, score: 9 }, ...fill(DRIVER_ASKS, "{d}", a).flatMap((x, i) => [x, fill(DRIVER_ASKS, "{d}", b)[i]])] : a ? fill(DRIVER_ASKS, "{d}", a) : team ? fill(TEAM_ASKS, "{t}", team.id.replace(" Racing", "").replace(" F1 Team", "")) : fill(RACE_ASKS, "", "");
   // A question about a whole season needs no race.
   return all.map((x, i) => ({ ...x, i, q: where ? (/season|championship/.test(x.q) ? x.q.replace(/( this| in the)? (season|championship)\?/, (m) => `${m.replace(" this season", "").replace("?", "")} in ${year}?`) : x.q.replace("?", `${where}?`)) : x.q }))
@@ -338,7 +351,7 @@ export function instead(question: string, open: string, size = 3): string[] {
 
 // --- Answers ---
 const lapTime = (t: number) => `${Math.floor(Math.round(t * 1000) / 60000)}:${((Math.round(t * 1000) % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
-const season = (p: Plan) => `seasons/${ASK_RACES[p.race].year}.json`;
+const season = (p: Plan) => `seasons/${raceBy(p.race).year}.json`;
 /** The files an answer needs, beside the report of the race. */
 export function files(p: Plan): string[] {
   const one = (k: string) => [`races/${p.race}-${k}.json`];
@@ -374,7 +387,7 @@ export const pageOf = (k: Kind) => PAGE[k];
 export const nameOfPage = (p: Page | "replay") => (features as Record<string, { name: string; state: string }>)[p];
 
 export function answer(p: Plan, report: ReportFile, file: unknown): Answer {
-  const { record: r, cars } = report, where = ASK_RACES[p.race].name, page = PAGE[p.kind], car = cars.find((c) => c.code === p.who), at = `in ${where}`;
+  const { record: r, cars } = report, where = raceBy(p.race).name, page = PAGE[p.kind], car = cars.find((c) => c.code === p.who), at = `in ${where}`;
   const done = (say: string, query?: Answer["query"], who: string | null = null): Answer => ({ say, page, query, path: p.race, who: who ?? (query?.d as string | undefined) ?? car?.code ?? null });
   const placed = (c: AskCar) => (c.place ? `finished ${ordinal(c.place)}` : c.end === "DSQ" ? `was disqualified (${c.why})` : c.end === "DNS" ? `did not start (${c.why})` : `did not finish (${c.why})`);
   const laps = (n: number) => `${n} ${n === 1 ? "lap" : "laps"}`, places = (n: number) => `${n} ${n === 1 ? "place" : "places"}`, stood = cars.filter((c) => c.place).sort((a, b) => a.place! - b.place!);
@@ -424,7 +437,7 @@ export function answer(p: Plan, report: ReportFile, file: unknown): Answer {
       return done(`${cars.length - not.length} cars started ${at}.${not.length ? ` ${list(not.map((c) => `${c.name} (${c.why})`))} did not start.` : ""}`);
     }
     case "improved": {
-      const t = (file as Development).teams, year = ASK_RACES[p.race].year, up = Object.entries(t).filter(([, x]) => x.reported && x.trend! < 0).sort((a, b) => a[1].trend! - b[1].trend!);
+      const t = (file as Development).teams, year = raceBy(p.race).year, up = Object.entries(t).filter(([, x]) => x.reported && x.trend! < 0).sort((a, b) => a[1].trend! - b[1].trend!);
       return done(up.length ? `${up[0][0]} got ${Math.abs(up[0][1].trend!).toFixed(2)}% of a lap quicker against the middle team over the ${year} season, ${up.length === 1 ? "the only clear gain" : "the largest clear gain"} of any team.` : `No team clearly got quicker against the others over the ${year} season.`, up.length ? { t: up[0][0] } : undefined);
     }
     case "after-flag": {

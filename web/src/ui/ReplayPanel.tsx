@@ -211,7 +211,7 @@ function Order({ snap, people, year, picked, pick, ahead }: { snap: Snapshot; pe
 const Row = memo(function Row(p: { code: string; order: number; of: number; tyre: string; age: number | null; gap: string; away: boolean; on: boolean; who: Parameters<typeof Helmet>[0]["who"]; name: string; pick: (c: string) => void }) {
   return (
     <li aria-posinset={p.order} aria-setsize={p.of} style={{ transform: `translateY(${(p.order - 1) * rowOf(p.of)}px)` }}>
-      <button className={p.away ? "row away" : "row"} aria-pressed={p.on} onClick={() => p.pick(p.code)} aria-label={`${p.order}, ${p.name}, ${p.gap}, ${TYRES[p.tyre]} tyres${p.age ? `, ${p.age} laps old` : ""}`}>
+      <button className={p.away ? "row away" : "row"} aria-pressed={p.on} onClick={() => p.pick(p.code)} aria-label={`${p.order}, ${p.name}, ${p.gap}, ${TYRES[p.tyre]} tyres${p.age ? `, ${p.age} ${p.age === 1 ? "lap" : "laps"} old` : ""}`}>
         <span className="n">{p.order}</span><Helmet who={p.who} /><b>{p.code}</b>{p.away ? <span /> : <Tyre kind={p.tyre} />}<span className="age">{p.away ? "" : p.age}</span><span className="gap">{p.gap}</span>
       </button>
     </li>

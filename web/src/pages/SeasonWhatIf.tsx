@@ -1,12 +1,13 @@
+import { raceOf } from "../lib/races";
 import { useEffect, useMemo, useState } from "react";
-import type { Circuit, HomeRace } from "../lib/data";
+import type { Circuit, Roster } from "../lib/data";
 import { teamOf } from "../lib/grid";
 import { extraPoint, rulesOf, seasonSay, TABLE_NAME } from "../lib/round";
 import { useSettings } from "../lib/settings";
 import { hadFastest, hadSprints, isReal, realRules, standings, TABLES, withTable, type Row, type Rules, type SeasonFile, type Table } from "../lib/standings";
 import type { Runner } from "../lib/trackview";
 import grid from "../lib/grid.json";
-import { everyone, Helmet, Plate, RACES, useData } from "../ui/bits";
+import { everyone, Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
 
@@ -19,7 +20,7 @@ export default function SeasonWhatIf({ race }: { race: string | null }) {
 const drawn = (year: number): boolean => String(year) in grid && year >= 2024;
 
 function Page({ race, circuit, data, choose }: Shown & { data: SeasonFile; choose: (y: number) => void }) {
-  const homes = useData<HomeRace[]>("home.json"), { year } = data, end = data.races.length, { motion } = useSettings(), [rules, set] = useState<Rules>(realRules(year)), [of, show] = useState<"drivers" | "teams">("drivers"), [after, go] = useState(end), [playing, play] = useState(false);
+  const homes = useData<Roster[]>("rosters.json"), { year } = data, end = data.races.length, { motion } = useSettings(), [rules, set] = useState<Rules>(realRules(year)), [of, show] = useState<"drivers" | "teams">("drivers"), [after, go] = useState(end), [playing, play] = useState(false);
   useEffect(() => { if (!playing) return; if (after >= end) { play(false); return; } const k = setTimeout(() => go(after + 1), motion ? 750 : 1200); return () => clearTimeout(k); }, [playing, after, end, motion]);
   const now = useMemo(() => standings(data, rules, of, after), [data, rules, of, after]), real = useMemo(() => standings(data, realRules(year), of, after), [data, year, of, after]), changed = !isReal(rules, year), it = data.races[after - 1];
   // Everyone of the season keeps one row, in the same order in the page, so that the rows can move.
@@ -60,7 +61,7 @@ function Page({ race, circuit, data, choose }: Shown & { data: SeasonFile; choos
             {map ? <Where key={it.event} map={map} cars={people ? first.slice(0, 1).flatMap(([d, t]) => { const who = people.get(data.drivers[d].code); return who ? [{ code: who.code, team: teamOf(year, data.teams[t]), second: who.second, ghost: false, at: 0.01 }] : []; }) : []} name={it.name} /> : <p className="cap quiet">We have no outline of this circuit as it was in {year}.</p>}
           </div>
           <div className="pad-top">
-            <div className="tools"><button className="b" onClick={() => { if (playing) { play(false); return; } if (after >= end) go(1); play(true); }}>{playing ? "Pause" : "Play the season"}</button>{RACES.find(([id]) => id === race.id) && year === race.year && <button className="b dark" onClick={() => { play(false); go(data.races.findIndex((r) => r.circuit === race.id) + 1); }}>After {RACES.find(([id]) => id === race.id)![1].replace(/ \d+$/, "")}</button>}</div>
+            <div className="tools"><button className="b" onClick={() => { if (playing) { play(false); return; } if (after >= end) go(1); play(true); }}>{playing ? "Pause" : "Play the season"}</button>{year === race.year && <button className="b dark" onClick={() => { play(false); go(data.races.findIndex((r) => r.circuit === race.id) + 1); }}>After {raceOf(race.id)?.place}</button>}</div>
             <label className="gapline lap-slider"><input type="range" min={1} max={end} value={after} onChange={(e) => { play(false); go(Number(e.target.value)); }} aria-label="Race of the season" aria-valuetext={`After ${it.name}`} /></label>
             <ol className="lucky table" style={{ height: now.length * ROW }}>{all.filter((id) => now.some((r) => r.id === id)).map((id) => { const i = now.findIndex((r) => r.id === id), r = now[i], was = real.find((x) => x.id === id)?.place ?? r.place, by = was - r.place, who = of === "drivers" ? people?.get(data.drivers[id].code) : undefined; return (
               <li key={id} style={{ transform: `translateY(${i * ROW}px)` }}><span className="n">{r.place}</span>{who ? <Helmet who={who} /> : of === "teams" && drawn(year) ? <Plate year={year} team={data.teams[id]} /> : <span />}<b className="nm">{name(r)}</b>

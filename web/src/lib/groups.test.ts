@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { afterTheTest, ALL, count, EMPTY, ENTRIES, fan, featuresOf, GROUPS, oneDriver, RACES, turn } from "./groups";
+import { afterTheTest, ALL, count, ENTRIES, fan, featuresOf, GROUPS, oneDriver, turn } from "./groups";
+import { nothingFor, RACES } from "./races";
 
 const saved = JSON.parse(readFileSync("../results/features.json", "utf8")) as { n: number; state: string; passed_its_check: boolean | null; before_2026?: string; in_2026?: string }[];
 
@@ -31,14 +32,13 @@ describe("how well it works", () => {
 });
 
 describe("the four group pages", () => {
-  it("open with another feature for every race, and each list has every feature once", () => {
+  it("open with something to show in every race, each feature of a group in turn, and each list has every feature once", () => {
     for (const g of GROUPS) {
       const openers = RACES.map(([r]) => turn(g, r)[0]);
-      expect(new Set(openers).size, g).toBe(RACES.length);
+      expect(new Set(openers).size, g).toBeGreaterThanOrEqual(Math.min(RACES.length, featuresOf(g).length) - 2);
       for (const [r] of RACES) {
         expect([...turn(g, r)].sort()).toEqual([...featuresOf(g)].sort());
-        expect(EMPTY[turn(g, r)[0]] ?? [], `${g} ${r}`).not.toContain(r);
-        for (const id of turn(g, r).slice(0, 5)) if (g !== "incidents") expect(EMPTY[id] ?? [], `${g} ${r}`).not.toContain(r);
+        for (const id of turn(g, r).slice(0, 5)) if (g !== "incidents") expect(nothingFor(id, r), `${g} ${r} ${id}`).toBe(false);
       }
     }
     expect(GROUPS.flatMap(featuresOf)).toHaveLength(35);

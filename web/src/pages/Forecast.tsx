@@ -3,9 +3,11 @@ import type { Forecast as File } from "../lib/data";
 import { lapTime, TYRES } from "../lib/format";
 import { personOf } from "../lib/grid";
 import simulated from "../lib/simulated.json";
+import more from "../lib/simulated-more.json";
 import { keep, recall, useSettings } from "../lib/settings";
 import { forecastSay, secs, signed } from "../lib/say";
 import { Helmet, Outline, useData } from "../ui/bits";
+import { Nothing } from "../ui/Nothing";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useShows } from "../ui/shows";
 
@@ -15,18 +17,14 @@ export default function Forecast({ race }: { race: string | null }) {
   return shown && data ? <Page key={shown.race.id} {...shown} data={data} /> : <Loading race={race} title={TITLE} />;
 }
 
-function Page({ race, people, data }: Shown & { data: File }) {
+function Page({ race, circuit, people, data }: Shown & { data: File }) {
   const last = (c: string) => personOf(race.year, c).last;
-  if (!data.dry) return (
-    <Feature id="forecast" race={race.id} title={TITLE} say={forecastSay(data, "", 0, last)}>
-      <div className="chase"><p className="none" style={{ padding: "40px 26px" }}>No forecast in the rain. Choose a dry race above.</p></div>
-    </Feature>
-  );
+  if (!data.dry) return <Nothing id="forecast" title={TITLE} race={race} circuit={circuit} say={forecastSay(data, "", 0, last)} word="No forecast in the rain." />;
   return <Dry race={race} people={people} data={data} last={last} />;
 }
 
 function Dry({ race, people, data, last }: Pick<Shown, "race" | "people"> & { data: File; last: (c: string) => string }) {
-  const held = (simulated.forecast as Record<string, { within_range: number }>)[race.id]?.within_range ?? 1, { motion } = useSettings(), all = Object.keys(data.made!).sort((a, b) => last(a).localeCompare(last(b)));
+  const held = (simulated.forecast as Record<string, { within_range: number }>)[race.id]?.within_range ?? (more as Record<string, { within_range: number | null }>)[race.id]?.within_range ?? 1, { motion } = useSettings(), all = Object.keys(data.made!).sort((a, b) => last(a).localeCompare(last(b)));
   const [me, pick] = useState(() => { const d = recall("driver"); return d && data.made![d] ? d : all[0]; });
   useShows([me], all);
   const laps = Object.keys(data.made![me]).map(Number), [want, go] = useState(20), lap = laps.reduce((b, n) => (Math.abs(n - want) < Math.abs(b - want) ? n : b), laps[0]);
