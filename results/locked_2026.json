@@ -1,0 +1,846 @@
+{
+ "season": 2026,
+ "script": "8d0b9c2d0c90ab02bed463268cbf11929b9afeca5bd91cfa19609107507e4a38",
+ "frozen": "56ae6944c44c3e19bcfa15b38643c9cfcee0e6c75bc1b4b0ea777dd2192c0b4b",
+ "left_out": {
+  "points": [
+   "23/23     15 s  2026 monaco-grand-prix: 0 of 158 laps, 0.0% missing, FAILED: IndexError index -9223372036854775808 is out of bounds for axis 0 with size 800"
+  ],
+  "races": [
+   "2026-monaco: FAILED: the source has car positions for 106 of 1452 laps"
+  ]
+ },
+ "features": {
+  "stewards": {
+   "n": 1,
+   "verdict": "failed",
+   "measure": "AUC, higher is better",
+   "unit": "weekends",
+   "cases": 23,
+   "incidents": 365,
+   "ours": 0.6782,
+   "baselines": {
+    "usual": 0.6871
+   },
+   "better_than": {
+    "usual": {
+     "value": -0.009,
+     "low": -0.04,
+     "high": 0.025
+    }
+   },
+   "with_the_races_of_the_app": 0.6782,
+   "also": {
+    "enough_penalties": true
+   },
+   "page": {
+    "usual_auc": {
+     "value": 0.687,
+     "low": 0.601,
+     "high": 0.763
+    },
+    "answered": 284,
+    "right_when_answered": 0.729,
+    "always_no_penalty_on_the_answered": 0.651
+   }
+  },
+  "slow": {
+   "n": 3,
+   "verdict": "holds, on artificial faults only",
+   "measure": "share of artificial faults named rightly, higher is better",
+   "unit": "races",
+   "cases": 2,
+   "faults": 672,
+   "ours": 0.8318,
+   "baselines": {
+    "rule": 0.692
+   },
+   "better_than": {},
+   "by_race": {
+    "2026-abu-dhabi": {
+     "ours": 0.8393,
+     "rule": 0.6577
+    },
+    "2026-sao-paulo": {
+     "ours": 0.8244,
+     "rule": 0.7262
+    }
+   },
+   "says_something": 0.7589,
+   "right_when_it_does": 0.9039,
+   "also": {
+    "better_than_the_rule_in_every_race": true,
+    "right_in_8_of_10_when_it_says_something": true
+   }
+  },
+  "fingerprint": {
+   "n": 4,
+   "verdict": "failed",
+   "measure": "share of corners with the wrong driver",
+   "unit": "weekends",
+   "cases": 20,
+   "ours": 0.9528,
+   "baselines": {
+    "lightgbm": 0.9565,
+    "team_then_coin": 0.9739
+   },
+   "better_than": {
+    "lightgbm": {
+     "value": 0.0037,
+     "low": -0.0039,
+     "high": 0.0107,
+     "cases": 20
+    },
+    "team_then_coin": {
+     "value": 0.0211,
+     "low": 0.0175,
+     "high": 0.0249,
+     "cases": 20
+    }
+   },
+   "with_the_races_of_the_app": 0.9528,
+   "also": {},
+   "drivers": 22,
+   "chance": 0.9545,
+   "teammate_preferred_rightly": 0.6328,
+   "left_out_not_seen_before": {
+    "LIN": 779,
+    "CAM": 219,
+    "HIR": 49
+   }
+  },
+  "tyres": {
+   "n": 7,
+   "verdict": "passed",
+   "measure": "seconds over 10 laps",
+   "unit": "races",
+   "cases": 18,
+   "ours": 0.1843,
+   "baselines": {
+    "same_line": 0.1901,
+    "shared_line": 0.1909
+   },
+   "better_than": {
+    "same_line": {
+     "value": 0.0058,
+     "low": 0.0022,
+     "high": 0.01,
+     "cases": 18
+    },
+    "shared_line": {
+     "value": 0.0066,
+     "low": 0.0025,
+     "high": 0.0106,
+     "cases": 18
+    }
+   },
+   "with_the_races_of_the_app": 0.1843,
+   "also": {},
+   "drivers_and_races": 351
+  },
+  "fit": {
+   "n": 11,
+   "verdict": "passed",
+   "measure": "race pace in percent of a lap",
+   "unit": "races",
+   "cases": 19,
+   "ours": 0.3747,
+   "baselines": {
+    "without_circuit": 0.3786,
+    "average": 0.3833,
+    "last": 0.4776
+   },
+   "better_than": {
+    "without_circuit": {
+     "value": 0.0039,
+     "low": 0.0007,
+     "high": 0.0073,
+     "cases": 19
+    },
+    "average": {
+     "value": 0.0085,
+     "low": -0.0035,
+     "high": 0.0206,
+     "cases": 19
+    },
+    "last": {
+     "value": 0.1029,
+     "low": 0.0423,
+     "high": 0.1723,
+     "cases": 19
+    }
+   },
+   "with_the_races_of_the_app": 0.3747,
+   "also": {},
+   "page_better_than": {
+    "average": {
+     "value": 0.0047,
+     "low": -0.009,
+     "high": 0.0179,
+     "cases": 19
+    },
+    "last": {
+     "value": 0.099,
+     "low": 0.0392,
+     "high": 0.1669,
+     "cases": 19
+    }
+   }
+  },
+  "pits": {
+   "n": 13,
+   "verdict": "passed",
+   "measure": "seconds in the pit lane against the middle stop",
+   "unit": "races",
+   "cases": 21,
+   "ours": 0.5457,
+   "baselines": {
+    "average": 0.6037,
+    "last season counts 1": 0.5398
+   },
+   "better_than": {
+    "average": {
+     "value": 0.058,
+     "low": 0.0216,
+     "high": 0.0962,
+     "cases": 21
+    },
+    "last season counts 1": {
+     "value": -0.0059,
+     "low": -0.021,
+     "high": 0.0094,
+     "cases": 21
+    }
+   },
+   "with_the_races_of_the_app": 0.5457,
+   "also": {},
+   "teams_a_race": 10.1
+  },
+  "reliability": {
+   "n": 14,
+   "verdict": "passed",
+   "measure": "log loss for a failure of the car",
+   "unit": "races",
+   "cases": 23,
+   "ours": 0.3744,
+   "baselines": {
+    "field": 0.4013
+   },
+   "better_than": {
+    "field": {
+     "value": 0.0269,
+     "low": 0.0157,
+     "high": 0.0381,
+     "cases": 23
+    }
+   },
+   "with_the_races_of_the_app": 0.3744,
+   "also": {},
+   "counts": {
+    "failures": 58
+   },
+   "starts": 497,
+   "races_without_reasons": []
+  },
+  "driver-or-car": {
+   "n": 15,
+   "verdict": "too few cases to tell",
+   "measure": "gap between two new teammates in percent of a lap",
+   "unit": "pairs of teammates",
+   "cases": 3,
+   "ours": 0.5459,
+   "baselines": {
+    "equal": 0.6033,
+    "old_gaps": 0.8498,
+    "a_tenth_of_the_old_gaps": 0.5488
+   },
+   "better_than": {
+    "equal": {
+     "value": 0.0574,
+     "low": -0.1258,
+     "high": 0.3813,
+     "cases": 3
+    },
+    "old_gaps": {
+     "value": 0.3038,
+     "low": 0.1329,
+     "high": 0.4417,
+     "cases": 3
+    },
+    "a_tenth_of_the_old_gaps": {
+     "value": 0.0029,
+     "low": -0.1992,
+     "high": 0.2769,
+     "cases": 3
+    }
+   },
+   "with_the_races_of_the_app": 0.5459,
+   "also": {}
+  },
+  "forecast": {
+   "n": 17,
+   "verdict": "failed",
+   "measure": "seconds a lap",
+   "unit": "races",
+   "cases": 20,
+   "ours": 0.4831,
+   "baselines": {
+    "same": 0.5356,
+    "line": 0.8936,
+    "trees": 0.4813
+   },
+   "better_than": {
+    "same": {
+     "value": 0.0525,
+     "low": 0.0377,
+     "high": 0.0674,
+     "cases": 20
+    },
+    "line": {
+     "value": 0.4105,
+     "low": 0.3461,
+     "high": 0.4869,
+     "cases": 20
+    },
+    "trees": {
+     "value": -0.0018,
+     "low": -0.0074,
+     "high": 0.0034,
+     "cases": 20
+    }
+   },
+   "with_the_races_of_the_app": 0.4831,
+   "also": {
+    "knowing_the_tyres_helps": false
+   },
+   "forecasts": 102933,
+   "within_range": 0.78,
+   "within_range_aim": 0.8,
+   "with_tyres_better_by": {
+    "value": 0.0018,
+    "low": -0.0034,
+    "high": 0.0074,
+    "cases": 20
+   }
+  },
+  "what-if": {
+   "n": 18,
+   "verdict": "failed",
+   "measure": "places",
+   "unit": "races",
+   "cases": 20,
+   "ours": 1.0732,
+   "baselines": {
+    "nothing": 2.0536,
+    "without_tyres": 1.0696
+   },
+   "better_than": {
+    "nothing": {
+     "value": 0.9803,
+     "low": 0.7048,
+     "high": 1.2564,
+     "cases": 20
+    },
+    "without_tyres": {
+     "value": -0.0036,
+     "low": -0.2281,
+     "high": 0.1783,
+     "cases": 20
+    }
+   },
+   "with_the_races_of_the_app": 1.0732,
+   "also": {},
+   "beat_the_strategist_for_information": {
+    "measure": "places",
+    "unit": "races",
+    "cases": 20,
+    "ours": 0.9998,
+    "baselines": {
+     "nothing": 2.3026,
+     "without_tyres": 1.2225
+    },
+    "better_than": {
+     "nothing": {
+      "value": 1.3028,
+      "low": 1.0707,
+      "high": 1.5405,
+      "cases": 20
+     },
+     "without_tyres": {
+      "value": 0.2227,
+      "low": -0.002,
+      "high": 0.4055,
+      "cases": 20
+     }
+    },
+    "with_the_races_of_the_app": 0.9998,
+    "also": {}
+   }
+  },
+  "mistakes": {
+   "n": 21,
+   "verdict": "too few cases to tell",
+   "measure": "laps noted by race control that the finder picks",
+   "unit": "noted laps",
+   "messages": 0,
+   "cases": 0,
+   "ours": null,
+   "baselines": {},
+   "better_than": {},
+   "also": {
+    "finds_half": false,
+    "picks_fewer_others_than_slow_laps": false,
+    "sorts_better_than_the_loss": false
+   }
+  },
+  "similar": {
+   "n": 25,
+   "verdict": "passed",
+   "measure": "seconds between how two laps split over the sectors",
+   "unit": "races",
+   "cases": 22,
+   "ours": 0.1803,
+   "baselines": {
+    "same_lap_time": 0.2267,
+    "random": 0.2796
+   },
+   "better_than": {
+    "same_lap_time": {
+     "value": 0.0463,
+     "low": 0.0331,
+     "high": 0.0623,
+     "cases": 22
+    },
+    "random": {
+     "value": 0.0993,
+     "low": 0.0824,
+     "high": 0.1189,
+     "cases": 22
+    }
+   },
+   "with_the_races_of_the_app": 0.1803,
+   "also": {}
+  },
+  "progress": {
+   "n": 26,
+   "verdict": "failed",
+   "measure": "gap to the teammates of a season in percent of a lap",
+   "unit": "pairs of teammates",
+   "cases": 10,
+   "ours": 0.2729,
+   "baselines": {
+    "still": 0.228,
+    "shuffled": 0.2564,
+    "average": 0.2443
+   },
+   "better_than": {
+    "still": {
+     "value": -0.0449,
+     "low": -0.1066,
+     "high": 0.0105,
+     "cases": 10
+    },
+    "shuffled": {
+     "value": -0.0165,
+     "low": -0.0624,
+     "high": 0.0276,
+     "cases": 10
+    },
+    "average": {
+     "value": -0.0286,
+     "low": -0.1702,
+     "high": 0.1246,
+     "cases": 10
+    }
+   },
+   "with_the_races_of_the_app": 0.2729,
+   "also": {
+    "also_without_monaco_2025": false
+   },
+   "without_monaco_2025": {
+    "measure": "gap to the teammates of a season in percent of a lap",
+    "unit": "pairs of teammates",
+    "cases": 10,
+    "ours": 0.2712,
+    "baselines": {
+     "still": 0.2255,
+     "shuffled": 0.2533,
+     "average": 0.244
+    },
+    "better_than": {
+     "still": {
+      "value": -0.0457,
+      "low": -0.1058,
+      "high": 0.0083,
+      "cases": 10
+     },
+     "shuffled": {
+      "value": -0.0179,
+      "low": -0.061,
+      "high": 0.0246,
+      "cases": 10
+     },
+     "average": {
+      "value": -0.0272,
+      "low": -0.1653,
+      "high": 0.1233,
+      "cases": 10
+     }
+    },
+    "with_the_races_of_the_app": 0.2712,
+    "also": {}
+   }
+  },
+  "following": {
+   "n": 27,
+   "verdict": "failed",
+   "measure": "seconds a lap",
+   "unit": "races",
+   "cases": 23,
+   "ours": 0.2853,
+   "baselines": {
+    "no loss": 0.3757,
+    "pace ahead": 0.5191,
+    "pace ahead in part": 0.393
+   },
+   "better_than": {
+    "no loss": {
+     "value": 0.0905,
+     "low": -0.0407,
+     "high": 0.2161,
+     "cases": 23
+    },
+    "pace ahead": {
+     "value": 0.2338,
+     "low": -0.0137,
+     "high": 0.5952,
+     "cases": 23
+    },
+    "pace ahead in part": {
+     "value": 0.1077,
+     "low": -0.0196,
+     "high": 0.2718,
+     "cases": 23
+    }
+   },
+   "with_the_races_of_the_app": 0.2853,
+   "also": {}
+  },
+  "development": {
+   "n": 29,
+   "verdict": "failed",
+   "measure": "race pace in percent of a lap",
+   "unit": "races",
+   "cases": 19,
+   "ours": 0.3786,
+   "baselines": {
+    "nothing_develops": 0.3833,
+    "average": 0.3833,
+    "last": 0.4776
+   },
+   "better_than": {
+    "nothing_develops": {
+     "value": 0.0047,
+     "low": -0.009,
+     "high": 0.0179,
+     "cases": 19
+    },
+    "average": {
+     "value": 0.0047,
+     "low": -0.009,
+     "high": 0.0179,
+     "cases": 19
+    },
+    "last": {
+     "value": 0.099,
+     "low": 0.0392,
+     "high": 0.1669,
+     "cases": 19
+    }
+   },
+   "with_the_races_of_the_app": 0.3786,
+   "also": {
+    "also_without_monaco_2025": false,
+    "a_trend_by_chance_in_at_most_5_percent": true
+   },
+   "without_monaco_2025": {
+    "races": 19,
+    "miss_percent": {
+     "development": 0.379,
+     "nothing_develops": 0.383,
+     "average": 0.383,
+     "last": 0.478
+    },
+    "better_than_nothing_develops": {
+     "value": 0.0047,
+     "low": -0.0091,
+     "high": 0.0171,
+     "cases": 19
+    },
+    "better_than_average": {
+     "value": 0.0047,
+     "low": -0.0091,
+     "high": 0.0171,
+     "cases": 19
+    },
+    "better_than_last": {
+     "value": 0.099,
+     "low": 0.0397,
+     "high": 0.1665,
+     "cases": 19
+    }
+   },
+   "trends": {
+    "team_seasons": 11,
+    "found": 2,
+    "by_chance": 0.0378
+   }
+  },
+  "turning": {
+   "n": 30,
+   "verdict": "passed",
+   "measure": "log loss for the winner",
+   "unit": "races",
+   "cases": 23,
+   "ours": 0.7869,
+   "baselines": {
+    "place_only": 1.1134,
+    "new": 0.7852
+   },
+   "better_than": {
+    "place_only": {
+     "value": 0.3264,
+     "low": 0.1575,
+     "high": 0.5199,
+     "cases": 23
+    },
+    "new": {
+     "value": -0.0017,
+     "low": -0.0194,
+     "high": 0.0166,
+     "cases": 23
+    }
+   },
+   "with_the_races_of_the_app": 0.7869,
+   "also": {
+    "chances_of_60_to_80_hold": true
+   },
+   "seventy": {
+    "laps": 401,
+    "races": 23,
+    "said": 0.71,
+    "happened": 0.589,
+    "low": 0.398,
+    "high": 0.769,
+    "holds": true
+   }
+  },
+  "overtake": {
+   "n": 32,
+   "verdict": "failed",
+   "measure": "log loss",
+   "unit": "races",
+   "cases": 23,
+   "ours": 0.3301,
+   "baselines": {
+    "usual": 0.3668,
+    "only pace": 0.3891,
+    "only gap": 0.3662,
+    "only tyres": 0.4202,
+    "only queue": 0.4424
+   },
+   "better_than": {
+    "usual": {
+     "value": 0.0367,
+     "low": 0.0081,
+     "high": 0.063,
+     "cases": 23
+    },
+    "only pace": {
+     "value": 0.059,
+     "low": 0.034,
+     "high": 0.0855,
+     "cases": 23
+    },
+    "only gap": {
+     "value": 0.0362,
+     "low": 0.0074,
+     "high": 0.062,
+     "cases": 23
+    },
+    "only tyres": {
+     "value": 0.0901,
+     "low": 0.0623,
+     "high": 0.1161,
+     "cases": 23
+    },
+    "only queue": {
+     "value": 0.1123,
+     "low": 0.0823,
+     "high": 0.142,
+     "cases": 23
+    }
+   },
+   "with_the_races_of_the_app": 0.3301,
+   "also": {
+    "chances_of_60_to_80_hold": false
+   },
+   "laps": 4521,
+   "passes": 688,
+   "seventy": {
+    "cases": 168,
+    "races": 22,
+    "said": 0.696,
+    "happened": 0.512,
+    "low": 0.42,
+    "high": 0.65,
+    "holds": false
+   }
+  },
+  "telemetry": {
+   "n": null,
+   "verdict": "failed",
+   "measure": "AUC, higher is better",
+   "unit": "weekends",
+   "cases": 22,
+   "incidents": 63,
+   "penalties": 21,
+   "ours": 0.6122,
+   "baselines": {
+    "text only": 0.6389
+   },
+   "better_than": {
+    "text only": {
+     "value": -0.0266,
+     "low": -0.2082,
+     "high": 0.1375
+    }
+   },
+   "also": {
+    "at_least_0.05": false,
+    "range_above_0": false
+   }
+  }
+ },
+ "against_2025": {
+  "stewards": {
+   "in_2025": 0.7303,
+   "in_2026": 0.6782,
+   "worse_by": 0.0521,
+   "verdict_2025": "failed",
+   "verdict_2026": "failed"
+  },
+  "slow": {
+   "in_2025": 0.7808,
+   "in_2026": 0.8318,
+   "worse_by": -0.051,
+   "verdict_2025": "holds, on artificial faults only",
+   "verdict_2026": "holds, on artificial faults only"
+  },
+  "fingerprint": {
+   "in_2025": 0.4989,
+   "in_2026": 0.9528,
+   "worse_by": 0.4539,
+   "verdict_2025": "passed",
+   "verdict_2026": "failed"
+  },
+  "tyres": {
+   "in_2025": 0.1546,
+   "in_2026": 0.1843,
+   "worse_by": 0.0297,
+   "verdict_2025": "failed",
+   "verdict_2026": "passed"
+  },
+  "fit": {
+   "in_2025": 0.2689,
+   "in_2026": 0.3747,
+   "worse_by": 0.1058,
+   "verdict_2025": "failed",
+   "verdict_2026": "passed"
+  },
+  "pits": {
+   "in_2025": 0.5025,
+   "in_2026": 0.5457,
+   "worse_by": 0.0432,
+   "verdict_2025": "passed",
+   "verdict_2026": "passed"
+  },
+  "reliability": {
+   "in_2025": 0.1293,
+   "in_2026": 0.3744,
+   "worse_by": 0.2451,
+   "verdict_2025": "passed",
+   "verdict_2026": "passed"
+  },
+  "driver-or-car": {
+   "in_2025": 0.23,
+   "in_2026": 0.5459,
+   "worse_by": 0.3159,
+   "verdict_2025": "too few cases to tell",
+   "verdict_2026": "too few cases to tell"
+  },
+  "forecast": {
+   "in_2025": 0.4061,
+   "in_2026": 0.4831,
+   "worse_by": 0.077,
+   "verdict_2025": "failed",
+   "verdict_2026": "failed"
+  },
+  "what-if": {
+   "in_2025": 0.9434,
+   "in_2026": 1.0732,
+   "worse_by": 0.1298,
+   "verdict_2025": "failed",
+   "verdict_2026": "failed"
+  },
+  "similar": {
+   "in_2025": 0.1519,
+   "in_2026": 0.1803,
+   "worse_by": 0.0284,
+   "verdict_2025": "passed",
+   "verdict_2026": "passed"
+  },
+  "progress": {
+   "in_2025": 0.1293,
+   "in_2026": 0.2729,
+   "worse_by": 0.1436,
+   "verdict_2025": "too few cases to tell",
+   "verdict_2026": "failed"
+  },
+  "following": {
+   "in_2025": 0.1772,
+   "in_2026": 0.2853,
+   "worse_by": 0.1081,
+   "verdict_2025": "passed",
+   "verdict_2026": "failed"
+  },
+  "development": {
+   "in_2025": 0.2671,
+   "in_2026": 0.3786,
+   "worse_by": 0.1115,
+   "verdict_2025": "failed",
+   "verdict_2026": "failed"
+  },
+  "turning": {
+   "in_2025": 0.6272,
+   "in_2026": 0.7869,
+   "worse_by": 0.1597,
+   "verdict_2025": "passed",
+   "verdict_2026": "passed"
+  },
+  "overtake": {
+   "in_2025": 0.2342,
+   "in_2026": 0.3301,
+   "worse_by": 0.0959,
+   "verdict_2025": "passed",
+   "verdict_2026": "failed"
+  },
+  "telemetry": {
+   "in_2025": 0.6048,
+   "in_2026": 0.6122,
+   "worse_by": -0.0074,
+   "verdict_2025": "passed",
+   "verdict_2026": "failed"
+  }
+ }
+}
