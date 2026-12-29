@@ -70,7 +70,8 @@ def test_every_circuit_has_the_official_length_and_corners_on_the_line(f):
     p = np.array(d["points"]).reshape(-1, 2)
     if abs(C.closed_length(p) / d["length"] - 1) >= 0.02:  # cars cut corners. Then it must lie on the outline of another year with the same official length that is under the limit
         assert min(farthest(p, q) for q in others(d)) < 6
-    row = next(r for r in json.loads((ROOT / "results" / "circuits.json").read_text()) if r["id"] == d["id"])
+    rows = {r["id"]: r for r in json.loads((ROOT / "results" / "circuits.json").read_text())}
+    row = rows.get(d["id"]) or json.loads((ROOT / "results" / "site_races.json").read_text(encoding="utf-8"))["races"][d["id"]]  # circuits that came with a race only the website shows
     assert row["worst_corner_m"] <= C.CORNER_NEAR and len(d["corners"]) == row["corners"] and row["corners"] >= 9
     assert d["year"] <= 2025
 

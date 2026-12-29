@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "src")]
 W = importlib.import_module("145_locked_words")
 NEW, OLD = W.results()
-PAGES = json.loads((ROOT / "web" / "src" / "lib" / "features.json").read_text(encoding="utf-8"))
+SHORT, LONG = (json.loads((ROOT / "web" / "src" / "lib" / f).read_text(encoding="utf-8")) for f in ("features.json", "features-long.json"))
+PAGES = {k: p | LONG.get(k, {}) for k, p in SHORT.items()}  # the long texts are loaded only with the page that shows them
 
 
 def test_a_failure_takes_passed_away_and_nothing_else_changes_a_state():
