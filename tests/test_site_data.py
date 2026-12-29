@@ -32,3 +32,17 @@ def test_every_lap_with_a_speed_line_has_real_speeds(race):
         for lap in rows:
             speed = np.frombuffer(base64.b64decode(lap["speed"]), "<u2")
             assert speed.max() * STEP > 200 and (speed * STEP < 20).mean() < 0.02, f"{code} lap {lap['lap']}"
+
+
+@pytest.mark.parametrize("race", RACES)
+def test_a_race_without_a_measured_safety_car_period_really_has_none(race):
+    """The page says: no period began after lap 2 and ended before the flag."""
+    if json.loads((DATA / "races" / f"{race}-safety.json").read_text(encoding="utf-8"))["periods"]:
+        return
+    film = json.loads((DATA / "races" / f"{race}.json").read_text(encoding="utf-8"))
+    laps = [min(d["laps"]["end"][k] for d in film["drivers"] if len(d["laps"]["end"]) > k) for k in range(film["total_laps"])]
+    slow = [i for i, s in enumerate(film["status"]) if "safety car" in s["status"] and not (i and "safety car" in film["status"][i - 1]["status"])]
+    for i in slow:
+        after = film["status"][i + 1 :]
+        green = next((s["at"] for s in after if s["status"] in ("clear", "yellow")), laps[-1])
+        assert film["status"][i]["at"] < laps[2] or green > laps[-3], f"{race}: {film['status'][i]}"

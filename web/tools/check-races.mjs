@@ -8,6 +8,7 @@ const FEATURES = read("../configs/features.json").filter((f) => f.path).map((f) 
 const HALF = [/undefined|\bNaN\b|\bnull\b|Infinity|\[object/, /\{\w+\}/, /\(\s*\)/, /\s[,;](\s|$)/, /[a-z]\s\.(\s|$)/, /\b(of|for|by|than|and|or|the|a|an|to|with|in|at|from)[.,?!:](\s|$)(?!\d)/, /,\s*,|\.\.(?!\.)/, /\b0 of 0\b/, /[−-]0(\.0+)?\s?(s|km|%)/, /(?<![\d.,] ?|and )\b1 (laps|races|cars|drivers|times|places|stops|corners|points|seconds)\b/, /\b([a-z]{2,}) \1\b(?<!that that|had had|RB RB|race race|\bof the race race\b)/i];
 /** Sentences that end in a preposition on purpose. */
 const FINE = /what (it|this|that|they)[^.?]* (of|for|to|with|from|in|at)|to compare with|look(ed|s)? (at|for)|drive(n|s)? (at|in|to)|stand(s)? (for|in)|which [^.?]* (of|for|to|with|from|in|at|by)|the one[^.?]* (in|on|at)|came from|comes from|to begin with|nobody to|lucky with|choose from|someone by|one by|get past|gets by|a car by|note and|expected order with/i;
+const NAMES = Object.fromEntries(read("src/lib/races.json").map((r) => [r.id, r.name]));
 
 function text() {
   const root = document.querySelector("main") ?? document.body, out = [];
@@ -36,6 +37,8 @@ export async function races(ids, only = "") {
         await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
         for (const s of await page.evaluate(text)) for (const h of HALF) { const m = h.exec(s); if (m && !(h === HALF[5] && FINE.test(s))) say(`"${s.slice(Math.max(0, m.index - 60), m.index + 50)}"`); }
         if (await page.locator(".wait").count()) say("still loading");
+        const shown = path.startsWith("season") ? NAMES[race] : (await page.locator(".race-now b").first().textContent({ timeout: 3000 }).catch(() => "no race"));
+        if (!NAMES[race] || shown !== NAMES[race]) say(`shows ${shown}, not ${NAMES[race] ?? "a race of the app"}`);
         const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         if (over > 0) say(`${over} px too wide at ${WIDTH}`);
         if (shots) { await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = false; })); await page.screenshot({ path: `${shots}/${race}-${path.replace(/\W+/g, "-") || "home"}.png`.replace(`-${race}.png`, ".png"), fullPage: !path }); }

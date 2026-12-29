@@ -50,14 +50,14 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Safety; qu
           <div className="field"><canvas ref={canvas} className="plan" role="img" aria-label={me ? `The circuit with the leader and ${last(me.drv)}, ${(after ? me.gap_after : me.gap_before).toFixed(1)} seconds apart` : "The circuit"} />
             {p && me ? <><p className="cap">{last(me.drv)} and the leader {after ? (p.end > p.last ? `after lap ${p.end}` : "at the end of it") : "before it"}, {(after ? me.gap_after : me.gap_before).toFixed(1)} s apart.</p>
               <div className="cta"><div className="zoom" role="group" aria-label="Moment"><button aria-pressed={!after} onClick={() => show(false)}>Before</button><button aria-pressed={after} onClick={() => show(true)}>After</button></div><a className="b dark" href={replayLink(race.id, { lap: p.first, d: me.drv })}>Watch it</a></div></>
-              : <p className="cap">This race had no safety car period between lap 3 and the flag.</p>}</div>
+              : <p className="cap">No safety car period of this race began after lap 2 and ended before the flag. Only such a period can be measured.</p>}</div>
           {p ? <ol className="lucky" style={{ height: rows.length * 38 }}>
             {p.cars.map((c) => { const at = rows.indexOf(c); return (
               <li key={c.drv} style={{ transform: `translateY(${at * 38}px)` }}><button aria-pressed={c.drv === code} onClick={() => { pick(c.drv); keep("driver", c.drv); }} aria-label={`${last(c.drv)}: ${c.before} before, ${c.after} after`}>
                 <span className="n">{after ? c.after : c.before}</span>{people.get(c.drv) ? <Helmet who={people.get(c.drv)!} /> : <span />}<b>{c.drv}</b><small>{stopNote(c)}</small><b className={c.places > 0 ? "won" : c.places < 0 ? "lost" : "lost level"}>{c.places > 0 ? `+${c.places}` : c.places < 0 ? `−${-c.places}` : "0"}</b>
               </button></li>
             ); })}
-          </ol> : <div className="none-here"><p className="none">No safety car to be lucky with.</p><p className="cap"><SeeOne page="safety" race={race.id} /></p></div>}
+          </ol> : <div className="none-here"><p className="none">No safety car period to measure.</p><p className="cap"><SeeOne page="safety" race={race.id} /></p></div>}
         </div>
         {(late || free) && <div className="pad">{late && <p className="cap">{late}</p>}{free && <p className="cap">{free}</p>}</div>}
       </div>

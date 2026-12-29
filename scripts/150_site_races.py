@@ -179,7 +179,7 @@ def nothing_for(i):
     """The pages that rightly have nothing to show for a race, read from the files of the pages."""
     f = lambda name: read(PUBLIC / "races" / f"{i}-{name}.json")  # noqa: E731
     return [k for k, none in dict({"driver-or-car": not any(d["driver"] and d["car"] for d in f("drivercar")["drivers"])}, fit=not f("fit")["teams"], forecast=not f("forecast")["dry"],
-                                  following=not any(t["close"] for t in f("following")["teams"].values()), setup=not f("setup")["teams"], safety=not f("safety")["periods"],
+                                  following=not any(t.get("close") for t in f("following")["teams"].values()), setup=not f("setup")["teams"], safety=not f("safety")["periods"],
                                   **{"what-if": f("strategy")["mixed"], "strategist": f("strategy")["mixed"]}).items() if none]
 
 
