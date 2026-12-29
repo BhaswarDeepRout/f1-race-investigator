@@ -144,6 +144,8 @@ export class MapView {
     c.scale(q, q);
     const m = this.xy, low = w < 520 ? 96 : 126, up = (w < 520 ? 88 : 92) + (this.status === "red flag" ? 38 : 0);
     layTrack(p, m, w, h, up, low);
+    // The driver's card stands at the bottom left. A track that would run under it gets more room below.
+    if (w >= 520 && Array.from({ length: N + 1 }, (_, i) => i * 2).some((i) => m[i] < 410 && m[i + 1] > h - 152)) layTrack(p, m, w, h, up, 164);
     c.lineJoin = c.lineCap = "round";
     c.beginPath();
     c.moveTo(m[0], m[1]);

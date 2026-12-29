@@ -57,9 +57,10 @@ export class Replay {
       this.soft.set(d.code, soft);
     }
     const line = [...this.done].map(([code, a]) => [code, a[0] * file.length] as const).sort((a, b) => a[1] - b[1]), from = line.findIndex(([, m], i) => i > 0 && m - line[i - 1][1] > PIT_LANE);
-    if (from > 0) {
-      const grid = line.slice(0, from).map(([code]) => this.done.get(code)!);
-      for (const [code] of line.slice(from)) {
+    const lane = file.pit_lane ?? (from > 0 ? line.slice(from).map(([code]) => code) : []);
+    if (lane.length) {
+      const grid = line.filter(([code]) => !lane.includes(code)).map(([code]) => this.done.get(code)!);
+      for (const code of lane) {
         const a = this.done.get(code)!, past = a.findIndex((v, i) => grid.every((g) => i >= g.length || g[i] >= v));
         this.pitLane.set(code, past < 0 ? Infinity : past);
       }

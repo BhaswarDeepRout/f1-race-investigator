@@ -11,6 +11,7 @@ import importlib
 import json
 import os
 import shutil
+import statistics
 import subprocess
 import sys
 import time
@@ -206,6 +207,14 @@ def without_tyre(race):
     return round(100 * float(q.compound.isna().mean()), 1)
 
 
+def from_the_pit_lane(film, race):
+    """Cars that stand more than 25 metres ahead of their place on the official grid. At some circuits the pit exit is close to the grid, so a distance alone does not show it."""
+    from f1ri.text import event_key
+    grid = {c["code"]: int(c["grid"]) for c in read(MAIN / "reference" / f"results-{race['year']}.json")[event_key(race["year"], race["event"])]["cars"]}
+    first = {d["code"]: d["start"] * film["unit"] + 8 * (grid[d["code"]] - 1) for d in film["drivers"] if grid.get(d["code"])}  # where the first place would be, eight metres a place
+    return [c for c, m in first.items() if m - statistics.median(first.values()) > 25]
+
+
 def share():
     """What all races share. The first three races keep their files; the others come from f1data/site/done, if they passed their data checks."""
     listed = read(ROOT / "configs" / "site" / "races.json")["races"]
@@ -229,7 +238,8 @@ def share():
         ends, homes[i] = {c["drv"]: c["end"] for c in cars}, read(folder / "home.json")
         if also := {c["drv"]: c["team"] for c in cars if c["drv"] not in homes[i]["teams"]}:  # no full lap, but an incident may be about them
             homes[i]["also"] = film["also"] = also
-            small(PUBLIC / "races" / f"{i}.json", film)
+        film["pit_lane"] = from_the_pit_lane(film, r)
+        small(PUBLIC / "races" / f"{i}.json", film)
         if out := [c for c in film["did_not_start"] if ends.get(c, "did not start") != "did not start"]:  # without a full lap, but they did start
             small(PUBLIC / "races" / f"{i}.json", film | dict(did_not_start=[c for c in film["did_not_start"] if c not in out], out_on_lap_1=out))
         shutil.copy2(folder / "circuit.json", PUBLIC / "circuits" / f"{i}.json")

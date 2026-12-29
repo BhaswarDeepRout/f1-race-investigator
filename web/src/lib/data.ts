@@ -14,7 +14,7 @@ export type DriverFile = {
 export type Message = { at: number; text: string; kind: string; flag: string | null };
 export type RaceFile = {
   id: string; event: string; year: number; why: string; date: string; total_laps: number; hz: number; unit: number; length: number; moments: number;
-  drivers: DriverFile[]; did_not_start: string[]; out_on_lap_1?: string[]; also?: Record<string, string>; status: { at: number; status: string }[]; messages: Message[];
+  drivers: DriverFile[]; did_not_start: string[]; out_on_lap_1?: string[]; pit_lane?: string[]; also?: Record<string, string>; status: { at: number; status: string }[]; messages: Message[];
   weather: { at: number; air: number; track: number; rain: boolean }[];
 };
 /** One lap: `first` and `speed` are packed speeds, `gaps` the parts without a real speed reading, `splits` the official times at the end of sectors 1 and 2. */

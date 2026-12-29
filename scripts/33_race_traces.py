@@ -27,7 +27,7 @@ def build(race):
         speed.append(L.R.trace(p, x["speed"]))
         when.append(L.times(p, x["t"], x["time"]))
         hole.append(mask)
-        missing.append(x["missing"])
+        missing.append(x["missing"] if x["speed"].max() > 0 else 1.0)  # a sensor that sent only zeros has no reading at all
     np.savez_compressed(OUT / f"{race['id']}.npz", driver=[k[0] for k in keys], lap=[k[1] for k in keys], speed=np.array(speed, np.float32), time=np.array(when, np.float32), hole=np.array(hole),
                         missing=np.array(missing), sectors=ends)
     return race["id"], len(keys), sum(m > L.R.LIMIT for m in missing), ends

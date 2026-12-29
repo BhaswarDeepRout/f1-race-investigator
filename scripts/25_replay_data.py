@@ -128,7 +128,7 @@ def build(race):
         traces[drv] = rows
         for r in L[L.finished & L.time.notna()].itertuples():
             d = by_lap.get((drv, r.lap))
-            if d is None:
+            if d is None or d.speed.max() == 0:  # a sensor that sent only zeros
                 continue
             p = R.progress(d.share.to_numpy(), 1, 0, d.t.to_numpy(), r.time)
             ct = C.corner_times(p, d.t.to_numpy(), R.read_speed(d, np.maximum.accumulate(p) * official)[0], corners, r.time)
