@@ -1,8 +1,11 @@
+import left from "./left-out.json";
 import list from "./races.json";
 
 /** The races of the app, in the order of the calendar. Written by scripts/150_site_races.py from the data: no page names a race by itself.
  *  `words`: how people call it. `empty`: pages that rightly have nothing to show for it. `slowed`: some cars drove slowly on purpose, so its pace is not a normal one. */
 export type Race = { id: string; name: string; place: string; event: string; year: number; round: number; words: string[]; empty: string[]; wet?: true; slowed?: true };
+/** Races whose data failed the checks, with the reason. */
+export const LEFT_OUT = left as { id: string; place: string; event: string; year: number; round: number; words: string[]; why: string }[];
 export const LIST = list as Race[];
 export const RACES: [string, string][] = LIST.map((r) => [r.id, r.name]);
 export const LATEST = LIST[LIST.length - 1].id;

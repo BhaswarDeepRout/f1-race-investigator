@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { featureLink, type Page } from "../lib/route";
-import { LIST, nameOfRace, raceOf, seeOne, type Race } from "../lib/races";
+import { LEFT_OUT, LIST, nameOfRace, raceOf, seeOne, type Race } from "../lib/races";
 import { Outline, useData } from "./bits";
 
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 /** Races whose name, circuit, country, year or round holds every typed word. */
-export const matching = (typed: string, list: Race[] = LIST) => {
+export const matching = <T extends Pick<Race, "event" | "place" | "words" | "year">>(typed: string, list: T[]) => {
   const want = plain(typed).split(/\s+/).filter(Boolean);
   return list.filter((r) => { const has = `${plain(`${r.event} ${r.place} ${r.words.join(" ")}`)} ${r.year}`.split(/\s+/); return want.every((w) => has.some((x) => x.startsWith(w))); });
 };
@@ -35,7 +35,8 @@ export function RacePicker({ chosen, choose }: { chosen: string; choose: (id: st
 
 function Races({ chosen, choose, close }: { chosen: string; choose: (id: string) => void; close: () => void }) {
   const lines = useData<Record<string, string>>("outlines.json"), [year, go] = useState(raceOf(chosen)?.year ?? SEASONS[0]), [typed, type] = useState(""), list = useRef<HTMLUListElement>(null);
-  const found = useMemo(() => (typed.trim() ? matching(typed) : LIST.filter((r) => r.year === year)), [typed, year]);
+  const found = useMemo(() => (typed.trim() ? matching(typed, LIST) : LIST.filter((r) => r.year === year)), [typed, year]);
+  const gone = typed.trim() ? matching(typed, LEFT_OUT) : LEFT_OUT.filter((r) => r.year === year);
   /** The arrow keys go to the nearest circuit in that direction, as it stands on the screen. */
   const move = (e: React.KeyboardEvent) => {
     const all = [...list.current!.querySelectorAll("button")], at = all.indexOf(document.activeElement as HTMLButtonElement), way = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -60,7 +61,8 @@ function Races({ chosen, choose, close }: { chosen: string; choose: (id: string)
       <p className="hide" role="status">{found.length} {found.length === 1 ? "race" : "races"}</p>
       <ul ref={list}>{found.map((r) => <li key={r.id}><button aria-current={r.id === chosen || undefined} onClick={() => choose(r.id)}>
         <svg viewBox="0 0 260 112" aria-hidden="true">{lines?.[r.id] && <path d={lines[r.id]} />}</svg><b>{typed.trim() ? r.name : r.place}</b><small>Round {r.round}</small></button></li>)}</ul>
-      {!found.length && <p className="none">No race for "{typed.trim()}". Try a country, a city or a circuit.</p>}
+      {!found.length && !gone.length && <p className="none">No race for "{typed.trim()}". Try a country, a city or a circuit.</p>}
+      {gone.length > 0 && <p className={found.length ? "gone" : "none"}>Left out: {gone.map((r) => `${r.place} ${r.year}, because ${r.why}`).join("; ")}.</p>}
     </div>
   );
 }

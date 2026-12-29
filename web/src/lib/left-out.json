@@ -1,0 +1,25 @@
+[
+ {
+  "id": "2025-bahrain",
+  "place": "Bahrain",
+  "event": "Bahrain Grand Prix",
+  "year": 2025,
+  "round": 4,
+  "words": [
+   "bahrain",
+   "sakhir"
+  ],
+  "why": "its timing data does not fit the published order"
+ },
+ {
+  "id": "2025-miami",
+  "place": "Miami",
+  "event": "Miami Grand Prix",
+  "year": 2025,
+  "round": 6,
+  "words": [
+   "miami"
+  ],
+  "why": "too many of its readings are missing"
+ }
+]

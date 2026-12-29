@@ -155,8 +155,7 @@ def check(race):
              swapped_without_a_penalty=odd, outline_difference_percent=line["difference_%"], worst_corner_m=line["worst_corner_m"], corners=line["corners"], corners_left_out=line["corners_left_out"],
              middle_lap_missing_percent=round(100 * float(np.median(m)), 1), laps_over_10_percent=round(100 * float((m > R.LIMIT).mean()), 1),
              laps_with_telemetry_percent=round(100 * (1 - c["laps_without_telemetry"] / laps), 1))
-    q = pd.read_parquet(MAIN / "shared" / "laps.parquet", filters=[("year", "==", race["year"]), ("event", "==", key), ("session", "==", "Race")])
-    v["laps_without_tyre_percent"] = round(100 * float(q.compound.isna().mean()), 1)
+    v["laps_without_tyre_percent"] = without_tyre(race)
     v["passed"] = dict(flag=v["flag_order_as_published"] and v["places_wrong_percent"] <= 0.5 and not odd,
                        outline=abs(v["outline_difference_percent"]) <= 2 and v["worst_corner_m"] <= 10 and not v["corners_left_out"],
                        readings=v["middle_lap_missing_percent"] <= 5 and v["laps_over_10_percent"] <= 25 and v["laps_with_telemetry_percent"] >= 98 and v["laps_without_tyre_percent"] <= 25)
@@ -193,6 +192,20 @@ def held(i):
     return round(sum(hit) / len(hit), 2)
 
 
+WHY = dict(flag="its timing data does not fit the published order",
+           outline="its outline does not fit the official length", readings="too many of its readings are missing", pages="some of its pages could not be filled")
+
+
+def without_tyre(race):
+    """Percent of the laps for which the source has no kind of tyre."""
+    import pandas as pd
+    sys.path.insert(0, str(ROOT / "src"))
+    from f1ri import text as t
+    which = [("year", "==", race["year"]), ("event", "==", t.event_key(race["year"], race["event"])), ("session", "==", "Race")]
+    q = pd.read_parquet(MAIN / "shared" / "laps.parquet", columns=["compound"], filters=which)
+    return round(100 * float(q.compound.isna().mean()), 1)
+
+
 def share():
     """What all races share. The first three races keep their files; the others come from f1data/site/done, if they passed their data checks."""
     listed = read(ROOT / "configs" / "site" / "races.json")["races"]
@@ -203,9 +216,10 @@ def share():
         if i in old:
             homes[i] = read(PUBLIC / "home" / f"{i}.json")
             continue
-        if not (folder / "checks.json").exists():
-            continue
-        checks[i] = read(folder / "checks.json")
+        gone = without_tyre(r)
+        if not (folder / "checks.json").exists() and gone <= 25:
+            continue  # not built yet
+        checks[i] = read(folder / "checks.json") if gone <= 25 else dict(laps_without_tyre_percent=gone, passed=dict(readings=False))
         if not all(checks[i]["passed"].values()):
             print("left out:", i, checks[i])
             continue
@@ -223,6 +237,9 @@ def share():
         index.append({"id": i, "name": f"{r['place']} {r['year']}", "place": r["place"], "event": r["event"], "year": r["year"], "round": r["round"], "words": r["words"], "empty": nothing_for(i),
                       **({"wet": True} if tyres & {"I", "W"} else {}), **({"slowed": True} if (r["year"], i[5:]) in slowed else {})})
     write(ROOT / "web" / "src" / "lib" / "races.json", index)
+    write(ROOT / "web" / "src" / "lib" / "left-out.json", [
+        {k: r[k] for k in ("id", "place", "event", "year", "round", "words")} | dict(why=" and ".join(WHY[k] for k, ok in checks[r["id"]]["passed"].items() if not ok))
+        for r in listed if r["id"] in checks and r["id"] not in homes])
     small(PUBLIC / "rosters.json", [dict(id=i, year=h["year"], teams=h["teams"]) for i, h in homes.items()])
     small(PUBLIC / "outlines.json", {i: outline(read(PUBLIC / "circuits" / f"{i}.json")["points"]) for i in homes})
     small(PUBLIC / "rain.json", rain)
