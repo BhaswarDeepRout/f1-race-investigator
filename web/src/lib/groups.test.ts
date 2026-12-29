@@ -55,6 +55,8 @@ describe("the four group pages", () => {
     expect(oneDriver("STR", { now: [], able: [] })).toBe("STR");
     expect(oneDriver("STR", { now: ["ALB"], able: ["ALB", "SAI"] })).toBe("ALB");
     expect(oneDriver("BEA", { now: ["COL", "BEA"], able: ["COL", "BEA"] })).toBe("BEA");
+    // Lawson stopped on lap 1, so the questions are about the other car of the incident.
+    expect(oneDriver("ALB", { now: ["LAW", "BEA"], able: ["LAW", "BEA"] }, { ALB: "Williams", BEA: "Haas F1 Team" })).toBe("BEA");
   });
   it("every feature suggests two others, and is suggested by at least one", () => {
     const said = ALL.flatMap((id) => { const r = ENTRIES[id].related; expect(new Set([id, ...r]).size).toBe(3); return r; });

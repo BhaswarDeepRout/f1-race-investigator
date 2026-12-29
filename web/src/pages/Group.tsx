@@ -29,9 +29,9 @@ export default function GroupPage({ group, race }: { group: Group; race: string 
   const all = featuresOf(group), [first, ...rest] = turn(group, id), place = nameOfRace(id)!;
   // The whole page is about one driver, and the feature that opens it has the last word.
   const opener = `${first} ${id} ${round}`, [told, tell] = useState<{ by: string; shows: Shows } | null>(null), say = useCallback((shows: Shows) => tell({ by: opener, shows }), [opener]);
-  const shows = told?.by === opener ? told.shows : null, code = it ? oneDriver(kept && it.teams[kept] ? kept : it.climb.code, shows) : null;
+  const shows = told?.by === opener ? told.shows : null, code = it ? oneDriver(kept && it.teams[kept] ? kept : it.climb.code, shows, it.teams) : null;
   if (code) hint("driver", code);
-  const choice = it ? Object.keys(it.teams).filter((c) => !shows?.able.length || shows.able.includes(c)) : [], who = it && code ? { driver: personOf(it.year, code).last, team: it.teams[code], place } : { place };
+  const choice = it ? Object.keys(it.teams).filter((c) => !shows?.able.length || shows.able.includes(c)).concat(code && !it.teams[code] ? [code] : []) : [], who = it && code ? { driver: personOf(it.year, code).last, team: it.teams[code] ?? it.also?.[code], place } : { place };
   const people = useMemo(() => (it ? lineUpOf(it) : null), [it]);
   return (
     <>

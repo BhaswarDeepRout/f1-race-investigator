@@ -19,7 +19,7 @@ function read({ codes, names, plates }) {
   return { shown: [...shown], teams: [...teams], asked: s?.value, options: s ? s.options.length : 0, questions: [...document.querySelectorAll(".asks li")].map((l) => l.innerText).join(" "), title: box.querySelector(".title")?.innerText };
 }
 
-export async function drivers(races, visitors = [null, "HAM", "STR"]) {
+export async function drivers(races, visitors = [null, "HAM", "STR", "LAW"]) {
   const browser = await chromium.launch({ channel: "msedge" }), bad = [], seen = [], todo = races.flatMap((r) => GROUPS.flatMap((g) => visitors.map((v) => [r, g, v])));
   await Promise.all(Array.from({ length: 6 }, async () => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
