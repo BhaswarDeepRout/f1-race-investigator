@@ -92,7 +92,8 @@ await real.close();
 if (part !== "frames") {
 const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
 // Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
-const HOMES = JSON.parse(readFileSync("public/data/home.json", "utf8")).map((h) => h.id);
+// The three races that were first in the app. Every other race is opened page by page by check-races.mjs.
+const HOMES = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"];
 const LOADS = [["home", ""], ["how well", "#/how-well"], ["incidents", "#/incidents/2024-sao-paulo"], ["drivers", "#/drivers/2025-monaco"], ["constructors", "#/constructors/2025-abu-dhabi"], ["races", "#/races/2024-sao-paulo"], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
   ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"],
   ["fingerprint", "#/drivers/fingerprint/2025-monaco"], ["similar laps", "#/drivers/similar/2025-monaco"], ["perfect lap", "#/drivers/perfect/2025-monaco"], ["progress", "#/drivers/progress/2025-monaco"], ["pressure", "#/drivers/pressure/2025-monaco"],

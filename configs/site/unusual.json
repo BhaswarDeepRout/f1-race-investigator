@@ -1,4 +1,38 @@
 {
- "why": "Races with a caution, because the data shows that their pace is not a normal one. The rule is in DECISIONS.md.",
- "slowed": [[2025, "monaco"]]
+ "why": "Races with a caution, because far more laps than usual were slow on a clear, dry track. The rule is in DECISIONS.md, 2026-12-29. Made by scripts/150_site_races.py unusual.",
+ "slowed": [
+  [
+   2025,
+   "monaco"
+  ]
+ ],
+ "middle_share": 0.0081,
+ "shares": {
+  "monaco": 0.0816,
+  "azerbaijan": 0.0276,
+  "qatar": 0.0266,
+  "singapore": 0.0258,
+  "sao-paulo": 0.0116,
+  "saudi-arabian": 0.0111,
+  "spanish": 0.0101,
+  "austrian": 0.0101,
+  "japanese": 0.01,
+  "las-vegas": 0.0092,
+  "hungarian": 0.007,
+  "canadian": 0.0069,
+  "united-states": 0.0064,
+  "mexico-city": 0.0063,
+  "italian": 0.0045,
+  "chinese": 0.0031,
+  "dutch": 0.003,
+  "emilia-romagna": 0.0021,
+  "bahrain": 0.0021,
+  "abu-dhabi": 0.0009
+ },
+ "rain": [
+  "australian",
+  "belgian",
+  "british",
+  "miami"
+ ]
 }

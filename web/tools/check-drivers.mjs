@@ -4,7 +4,7 @@ import { chromium } from "playwright-core";
 import { readFileSync } from "node:fs";
 
 const URL = process.env.SITE ?? "http://127.0.0.1:4173/f1-race-investigator/", GROUPS = ["incidents", "drivers", "constructors", "races"];
-const homes = JSON.parse(readFileSync("public/data/home.json", "utf8")), LAST = JSON.parse(readFileSync("src/lib/last-names.json", "utf8")), GRID = JSON.parse(readFileSync("src/lib/grid.json", "utf8"));
+const homes = JSON.parse(readFileSync("public/data/rosters.json", "utf8")), LAST = JSON.parse(readFileSync("src/lib/last-names.json", "utf8")), GRID = JSON.parse(readFileSync("src/lib/grid.json", "utf8"));
 
 /** Runs in the page: whom the opening feature shows as chosen, read from its lists, buttons and big names, and whom the questions ask about. */
 function read({ codes, names, plates }) {

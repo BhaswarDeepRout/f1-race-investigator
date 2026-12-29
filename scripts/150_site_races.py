@@ -176,7 +176,7 @@ def outline(points, w=260, h=112, pad=8, most=150):
 def nothing_for(i):
     """The pages that rightly have nothing to show for a race, read from the files of the pages."""
     f = lambda name: read(PUBLIC / "races" / f"{i}-{name}.json")  # noqa: E731
-    return [k for k, none in dict(fit=not f("fit")["teams"], forecast=not f("forecast")["dry"],
+    return [k for k, none in dict({"driver-or-car": not any(d["driver"] and d["car"] for d in f("drivercar")["drivers"])}, fit=not f("fit")["teams"], forecast=not f("forecast")["dry"],
                                   following=not any(t["close"] for t in f("following")["teams"].values()), setup=not f("setup")["teams"], safety=not f("safety")["periods"],
                                   **{"what-if": f("strategy")["mixed"], "strategist": f("strategy")["mixed"]}).items() if none]
 
@@ -229,12 +229,30 @@ def share():
     write(ROOT / "web" / "src" / "lib" / "simulated-more.json", {i: v | dict(within_range=held(i)) for i, v in json.loads(out).items()})
     path = ROOT / "results" / "site_races.json"
     write(path, dict(note="Data checks of the races that only the website shows. The limits are in DECISIONS.md, 2026-12-29. No published score uses this file.", races=checks))
+    for f in ("96_season_points.py", "27_grid.py"):  # the season page links to every circuit in the app, and every driver needs a name, a number and a helmet
+        subprocess.run([sys.executable, str(ROOT / "scripts" / f)], cwd=ROOT, env=os.environ | {"PYTHONUTF8": "1"}, stdin=subprocess.DEVNULL, capture_output=True, check=True)
     print(len(shown), "races:", ", ".join(r["id"] for r in shown))
 
 
 def small(p, data):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+
+
+def unusual():
+    """The caution of DECISIONS.md, 2026-12-29: races of 2025 in which far more laps than usual were slow on a clear, dry track."""
+    import pandas as pd
+    d = pd.read_parquet(MAIN / "shared" / "laps.parquet", filters=[("year", "==", 2025)])
+    wet = set(d[d.compound.isin(["INTERMEDIATE", "WET"])].event)
+    d = d[d.time.notna() & (d.lap > 1) & ~d.in_lap & ~d.out_lap & (d.flag == "clear") & d.compound.isin(["SOFT", "MEDIUM", "HARD"])]
+    share = (d.time > 1.03 * d.groupby(["event", "drv"]).time.transform("median")).groupby(d.event).mean()
+    dry = share[~share.index.isin(wet)].sort_values(ascending=False)
+    middle = float(dry.median())
+    found = [[2025, e.replace("-grand-prix", "")] for e in dry.index if dry[e] >= 0.05 and dry[e] > 3 * middle]
+    write(ROOT / "configs" / "site" / "unusual.json", dict(why="Races with a caution, because far more laps than usual were slow on a clear, dry track. "
+          "The rule is in DECISIONS.md, 2026-12-29. Made by scripts/150_site_races.py unusual.",
+          slowed=found, middle_share=round(middle, 4), shares={e.replace("-grand-prix", ""): round(float(v), 4) for e, v in dry.items()}, rain=sorted(e.replace("-grand-prix", "") for e in wet)))
+    print(json.dumps(read(ROOT / "configs" / "site" / "unusual.json"), indent=1))
 
 
 # --- The parts that run inside the copy ---
@@ -320,6 +338,8 @@ if __name__ == "__main__":
         prepare()
     elif todo == "share":
         share()
+    elif todo == "unusual":
+        unusual()
     elif todo == "add":
         listed = {r["id"]: r for r in read(ROOT / "configs" / "site" / "races.json")["races"]}
         for name in rest:

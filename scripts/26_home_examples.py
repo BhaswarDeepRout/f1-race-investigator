@@ -44,7 +44,7 @@ def choices(race, key, who):
         return [INCIDENT[race["id"]]]
     here = (inc.year == race["year"]) & (inc.event.map(lambda e: t.event_key(race["year"], e)) == key)
     q = inc[here & (inc.session == "Race") & inc.found.notna() & (inc.cars.map(len) == 2) & (inc.turns.map(len) > 0)]
-    q = q[[len(c) == 2 and set(c) <= set(who) for c in ([c for _, c in t.CAR.findall(n)] for n in q.note)] if len(q) else []]
+    q = q[np.array([len(c) == 2 and set(c) <= set(who) for c in ([c for _, c in t.CAR.findall(n)] for n in q.note)], dtype=bool)]
     return list(q.assign(none=q.outcome == "none", early=~(q.lap > 1)).sort_values(["none", "early", "found"], kind="stable").index)
 
 

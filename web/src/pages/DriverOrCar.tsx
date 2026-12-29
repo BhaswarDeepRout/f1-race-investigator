@@ -5,12 +5,14 @@ import { useSettings } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
+import { Nothing } from "../ui/Nothing";
 import { Pick, useDriver } from "../ui/Pick";
 import { useTrack } from "../ui/useTrack";
 
 const TITLE = "Is it the driver or the car?", LAPS = 10, RED = "#ff3b2e", WHITE = "#f7f5f4";
 export default function DriverOrCar({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<DriverCar>(shown && `races/${shown.race.id}-drivercar.json`);
+  if (shown && data && !data.drivers.some((d) => d.driver && d.car)) return <Nothing key={shown.race.id} id="driver-or-car" title={TITLE} {...shown} word="Too early in the season." say="The part of the car comes from the dry races of the season before this one, and there were none yet." />;
   return shown && data ? <Page key={shown.race.id} {...shown} data={data} query={query} /> : <Loading race={race} title={TITLE} />;
 }
 /** As in timing: a minus is quicker. */

@@ -58,7 +58,8 @@ def drivercar():
         before, today = everything[everything.date < date].reset_index(drop=True), everything[everything.race == f"{y} {e}"].set_index("drv")
         earlier = timed[timed.date < date].reset_index(drop=True)
         own = D.own_part(earlier)
-        cars, clean = D.car_part(before, own, y), D.car_part(before[before.race != MONACO], own, y)
+        # Before the first dry race of a season nothing is known about its cars.
+        cars, clean = [D.car_part(b, own, y) if (b.year == y).any() else {} for b in (before, before[before.race != MONACO])]
         rows = []
         teams = read(DATA / "home" / f"{race}.json")["teams"]
         for c, team in teams.items():
@@ -69,7 +70,7 @@ def drivercar():
                        day=num(today.y.get(c)) if c in today.index else None)
             row["apart"] = bool(row["driver"] and d[1] * d[2] > 0)  # the range leaves out "the same as the usual driver"
             rows.append(row)
-        moved = max(abs(clean[t][0] - v[0]) for t, v in cars.items()) if (before.race == MONACO).any() else None
+        moved = max(abs(clean[t][0] - v[0]) for t, v in cars.items()) if clean and (before.race == MONACO).any() else None
         write(DATA / "races" / f"{race}-drivercar.json", dict(dry=len(today) > 0,
               least=D.KNOWN, checked=[checked["inside"], checked["pairs"]], links=D.links(earlier), slowed=(y, e) == N.SLOWED, without_monaco=num(moved), drivers=rows))
     seasons = D.table(pace[pace.year <= 2021])

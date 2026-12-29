@@ -142,7 +142,8 @@ def test_too_few_laps_give_no_switch_point():
 def test_the_rain_page_shows_what_was_driven_and_names_no_best_lap():
     now, rain = read(RESULTS / "rain_check_2.json"), read(DATA / "rain.json")
     assert now["changes_measured"] >= now["least"] == 10 and now["better_than_most"]["low"] < 0
-    assert rain["clear"] == read(RESULTS / "round2_part2_choices.json")["rain"]["setting"]["clear"] and set(rain["app"]) == set(APP)
+    assert rain["clear"] == read(RESULTS / "round2_part2_choices.json")["rain"]["setting"]["clear"]
+    assert set(rain["app"]) == {r["id"] for r in read(ROOT / "web" / "src" / "lib" / "races.json")} >= set(APP)
     seen = [c for r in rain["races"] for c in r["changes"]]
     assert all(("lines" in c) is c["laps"]["ok"] and not {"point", "known", "low", "high"} & set(c) for c in seen)
     for c in seen:

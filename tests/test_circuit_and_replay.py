@@ -6,7 +6,6 @@ import pandas as pd
 import pytest
 
 from f1ri import circuit as C
-from f1ri import laps as L
 from f1ri import replay as R
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,9 +134,10 @@ def test_repeated_messages_are_found_but_steady_speeds_are_kept():
 def test_every_driver_and_team_in_the_app_has_an_entry():
     grid = json.loads((ROOT / "web" / "src" / "lib" / "grid.json").read_text(encoding="utf-8"))
     data = ROOT / "web" / "public" / "data"
-    seen = [(d["year"], x["code"], x["team"], int(x["number"])) for f in (data / "races" / f"{r['id']}.json" for r in L.races("replay_races"))
+    shown = [r["id"] for r in json.loads((ROOT / "web" / "src" / "lib" / "races.json").read_text(encoding="utf-8"))]
+    seen = [(d["year"], x["code"], x["team"], int(x["number"])) for f in (data / "races" / f"{i}.json" for i in shown)
             for d in [json.loads(f.read_text(encoding="utf-8"))] for x in d["drivers"]]
-    only_a_map = {r["circuit"] for r in json.loads((data / "rain.json").read_text(encoding="utf-8"))["races"]} - {r["id"] for r in L.races("replay_races")}  # the rain page shows no driver of these
+    only_a_map = {r["circuit"] for r in json.loads((data / "rain.json").read_text(encoding="utf-8"))["races"]} - set(shown)  # the rain page shows no driver of these
     seen += [(d["year"], d["lap"]["driver"], d["lap"]["team"], None) for f in FILES if f.stem not in only_a_map for d in [json.loads(f.read_text(encoding="utf-8"))]]
     assert len(seen) > 80
     for y, code, team, number in seen:

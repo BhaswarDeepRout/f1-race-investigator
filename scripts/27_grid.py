@@ -22,7 +22,7 @@ for y in range(2018, 2026):
         names |= {x["driver"]: f"{x['fn']} {x['ln']}" for x in d["drivers"] if x.get("ln") and x["driver"] not in own["names"]}
 order = {y: {r["event"]: i for i, r in enumerate(json.loads((WEB / "public" / "data" / "seasons" / f"{y}.json").read_text(encoding="utf-8"))["races"])} for y in (2024, 2025)}
 need = {}  # season -> driver -> events shown in the app
-for r in json.loads((g.ROOT / "configs" / "replay_races.json").read_text(encoding="utf-8")):
+for r in json.loads((WEB / "src" / "lib" / "races.json").read_text(encoding="utf-8")):
     race, ghosts = (json.loads((WEB / "public" / "data" / k / f"{r['id']}.json").read_text(encoding="utf-8")) for k in ("races", "ghosts"))
     for d, codes in ((race, [x["code"] for x in race["drivers"]]), (ghosts["then"], ghosts["then"]["laps"])):
         for c in codes:
