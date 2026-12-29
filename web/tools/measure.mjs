@@ -1,4 +1,4 @@
-// Frame rates, loading and behaviour of the built site: node tools/measure.mjs frames, then node tools/measure.mjs behaviour. Needs `npm run preview -- --port 4173`. Writes results/site_checks.json.
+// Frame rates and behaviour of the built site (loading: measure-loading.mjs): node tools/measure.mjs frames, then node tools/measure.mjs behaviour. Needs `npm run preview -- --port 4173`. Writes results/site_checks.json.
 // Frame rates are measured in a real browser window on this computer, so windows open for about a minute.
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -9,7 +9,7 @@ import { chromium } from "playwright-core";
 const URL = "http://127.0.0.1:4173/f1-race-investigator/";
 const SIMULATED = JSON.parse(readFileSync("src/lib/simulated.json", "utf8"));
 const part = process.argv[2] ?? "all", RESULT = "../results/site_checks.json", before = JSON.parse(readFileSync(RESULT, "utf8"));
-const rate = {}, loading = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost", "drivers/tyres", "races/forecast", "constructors/pits", "races/what-if", "races/strategist",
+const rate = {}, behaviour = {}, PAGES = ["drivers/teammates", "constructors/strengths", "drivers/pace", "drivers/ghost", "drivers/tyres", "races/forecast", "constructors/pits", "races/what-if", "races/strategist",
   "incidents/stewards", "incidents/consistency", "incidents/slow", "incidents/mistakes", "incidents/limits",
   "drivers/fingerprint", "drivers/similar", "drivers/perfect", "drivers/progress", "drivers/pressure",
   "drivers/racecraft", "races/overtake", "constructors/following", "races/safety", "races/turning",
@@ -91,30 +91,8 @@ await real.close();
 
 if (part !== "frames") {
 const hidden = await chromium.launch({ channel: "msedge" }), phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
-// Loading on a normal mobile connection: 1.6 Mbit/s, 150 ms delay, slow processor, nothing cached.
 // The three races that were first in the app. Every other race is opened page by page by check-races.mjs.
 const HOMES = ["2024-sao-paulo", "2025-abu-dhabi", "2025-monaco"];
-const LOADS = [["home", ""], ["how well", "#/how-well"], ["incidents", "#/incidents/2024-sao-paulo"], ["drivers", "#/drivers/2025-monaco"], ["constructors", "#/constructors/2025-abu-dhabi"], ["races", "#/races/2024-sao-paulo"], ["replay", "#/replay/2024-sao-paulo"], ["teammates", "#/drivers/teammates/2024-sao-paulo"], ["car strengths", "#/constructors/strengths/2024-sao-paulo"], ["race pace", "#/drivers/pace/2024-sao-paulo"], ["ghost lap", "#/drivers/ghost/2024-sao-paulo"], ["tyres", "#/drivers/tyres/2025-abu-dhabi"], ["forecast", "#/races/forecast/2025-abu-dhabi"], ["pit lane", "#/constructors/pits/2025-abu-dhabi"], ["what if", "#/races/what-if/2025-abu-dhabi"], ["strategist", "#/races/strategist/2025-abu-dhabi"],
-  ["steward agent", "#/incidents/stewards/2025-monaco"], ["consistency", "#/incidents/consistency/2025-monaco"], ["why slow", "#/incidents/slow/2025-monaco"], ["mistakes", "#/incidents/mistakes/2025-monaco"], ["track limits", "#/incidents/limits/2025-monaco"],
-  ["fingerprint", "#/drivers/fingerprint/2025-monaco"], ["similar laps", "#/drivers/similar/2025-monaco"], ["perfect lap", "#/drivers/perfect/2025-monaco"], ["progress", "#/drivers/progress/2025-monaco"], ["pressure", "#/drivers/pressure/2025-monaco"],
-  ["racecraft", "#/drivers/racecraft/2025-abu-dhabi"], ["overtake chance", "#/races/overtake/2025-abu-dhabi"], ["following", "#/constructors/following/2025-abu-dhabi"], ["safety car luck", "#/races/safety/2024-sao-paulo"], ["turning points", "#/races/turning/2024-sao-paulo"],
-  ["track fit", "#/constructors/fit/2025-monaco"], ["upgrade tracker", "#/constructors/upgrades/2025-monaco"], ["development race", "#/constructors/development/2025-monaco"], ["set-up guess", "#/constructors/setup/2025-monaco"], ["reliability", "#/constructors/reliability/2025-monaco"],
-  ["driver or car", "#/constructors/driver-or-car/2025-monaco"], ["rain switch point", "#/races/rain-switch/2024-sao-paulo"], ["season what-if", "#/races/season/2024-sao-paulo"], ["ask", "#/races/ask/2024-sao-paulo"], ["race report", "#/races/report/2024-sao-paulo"]];
-const one = async ([name, hash]) => {
-  const ctx = await hidden.newContext(phone), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);
-  await cdp.send("Network.enable");
-  await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 94_000 });
-  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  const began = Date.now();
-  await page.goto(URL + hash, { waitUntil: "commit" });
-  await page.waitForSelector("h1");
-  const title = Date.now() - began;
-  await page.waitForFunction(() => { if (document.querySelector(".checks-table tbody tr, .paces li, .feature .stints, .feature .graph, .feature .morph path, .lane li")) return true; const c = document.querySelector("canvas"); if (!c || !c.width) return false; const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; for (let i = 3; i < d.length; i += 4 * 97) if (d[i] > 200) return true; return false; });
-  loading[name] = { title_ms: title, circuit_visible_ms: Date.now() - began };
-  await ctx.close();
-};
-await Promise.all(Array.from({ length: 4 }, async () => { while (LOADS.length) await one(LOADS.shift()); }));
-
 // Pages that rightly say there is nothing to compare, so there is little to press.
 const QUESTIONS = JSON.parse(readFileSync("../configs/questions.json", "utf8")).questions.map((q) => q.q);
 const EMPTY = ["races/forecast 2024-sao-paulo", "constructors/following 2024-sao-paulo", "races/safety 2025-abu-dhabi", "races/safety 2025-monaco", "constructors/setup 2024-sao-paulo", "races/report 2024-sao-paulo", "races/report 2025-abu-dhabi", "races/report 2025-monaco"];
@@ -385,8 +363,8 @@ await hidden.close();
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const sizes = {};
 for (const f of walk("dist")) sizes[f.replaceAll("\\", "/").replace("dist/", "").replace(/-[\w-]{8}\./, ".")] = { kb: Math.round(statSync(f).size / 102.4) / 10, compressed_kb: f.endsWith("woff2") ? undefined : Math.round(gzipSync(readFileSync(f)).length / 102.4) / 10 };
-const out = { frames: part === "behaviour" ? before.frames : rate, loading: part === "frames" ? before.loading : loading, behaviour: part === "frames" ? before.behaviour : behaviour, sizes, total_kb: Math.round(walk("dist").reduce((s, f) => s + statSync(f).size, 0) / 1024) };
+const out = { frames: part === "behaviour" ? before.frames : rate, loading: before.loading, behaviour: part === "frames" ? before.behaviour : behaviour, sizes, total_kb: Math.round(walk("dist").reduce((s, f) => s + statSync(f).size, 0) / 1024) };
 writeFileSync(RESULT, JSON.stringify(out, null, 1) + "\n");
 for (const [k, v] of Object.entries(rate)) console.log(k, "\n   ", "fps" in v ? JSON.stringify(v) : Object.entries(v).map(([n, x]) => `${n}: ${x.fps} fps, slowest 5% ${x.slowest_5_percent_fps}, drawing ${x.drawing_ms} ms (${x.drawing_ms_slowest_5_percent})`).join("\n    "));
 console.log(Math.round((Date.now() - began) / 1000), "seconds");
-console.log(JSON.stringify({ loading, behaviour, total_kb: out.total_kb }, null, 1));
+console.log(JSON.stringify({ behaviour, total_kb: out.total_kb }, null, 1));
