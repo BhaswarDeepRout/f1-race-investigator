@@ -24,6 +24,11 @@ WEB = g.ROOT / "web" / "public" / "data"
 AROUND, LEAST = 10, 3  # laps in which a clear lap may be compared, and how many of each kind a driver needs
 
 
+def kind(tyre):
+    """The first letter of a tyre, or "?" where the source has none."""
+    return tyre[0] if isinstance(tyre, str) and tyre else "?"
+
+
 def of(name, y, e):
     d = X.table(name)
     return d[(d.year == y) & (d.event == e)].reset_index(drop=True)
@@ -61,7 +66,7 @@ def overtake(race, y, e, f, laps):
     x = (C.pass_inputs(d, usual) - m.middle) / m.scale * m.model.coef_[0]
     push = dict(usual=[0], pace=[1, 2], gap=[3], tyres=[4, 5], queue=[6])
     out = [dict(lap=int(r.lap), front=r.front, back=r.back, gap=r.gap, edge=r.edge if r.edge == r.edge else None, front_age=r.front_age, back_age=r.back_age,
-                front_kind=(r.front_kind or "?")[0], back_kind=(r.back_kind or "?")[0],
+                front_kind=kind(r.front_kind), back_kind=kind(r.back_kind),
                 queue=bool(r.front_gap < 1),
                 chance=float(p[i]), usual=float(usual[i]), passed=bool(r.passed),
                 push={k: float(x[i, v].sum()) for k, v in push.items()}) for i, r in enumerate(d.itertuples())]

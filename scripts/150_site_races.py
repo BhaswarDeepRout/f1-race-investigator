@@ -225,12 +225,16 @@ def share():
             continue
         for f in folder.glob(f"{i}*.json"):
             shutil.copy2(f, PUBLIC / "races" / f.name)
-        film, ends = read(folder / f"{i}.json"), {c["drv"]: c["end"] for c in read(folder / f"{i}-reliability.json")["cars"]}
+        film, cars = read(folder / f"{i}.json"), read(folder / f"{i}-reliability.json")["cars"]
+        ends, homes[i] = {c["drv"]: c["end"] for c in cars}, read(folder / "home.json")
+        if also := {c["drv"]: c["team"] for c in cars if c["drv"] not in homes[i]["teams"]}:  # no full lap, but an incident may be about them
+            homes[i]["also"] = film["also"] = also
+            small(PUBLIC / "races" / f"{i}.json", film)
         if out := [c for c in film["did_not_start"] if ends.get(c, "did not start") != "did not start"]:  # without a full lap, but they did start
             small(PUBLIC / "races" / f"{i}.json", film | dict(did_not_start=[c for c in film["did_not_start"] if c not in out], out_on_lap_1=out))
         shutil.copy2(folder / "circuit.json", PUBLIC / "circuits" / f"{i}.json")
         shutil.copy2(folder / "ghost.json", PUBLIC / "ghosts" / f"{i}.json")
-        homes[i], rain["app"][i] = read(folder / "home.json"), read(folder / "rain-here.json")
+        rain["app"][i] = read(folder / "rain-here.json")
         small(PUBLIC / "home" / f"{i}.json", homes[i])
     shown, slowed = [r for r in listed if r["id"] in homes], {tuple(x) for x in read(ROOT / "configs" / "site" / "unusual.json")["slowed"]}
     index = []

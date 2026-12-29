@@ -14,7 +14,7 @@ export type DriverFile = {
 export type Message = { at: number; text: string; kind: string; flag: string | null };
 export type RaceFile = {
   id: string; event: string; year: number; why: string; date: string; total_laps: number; hz: number; unit: number; length: number; moments: number;
-  drivers: DriverFile[]; did_not_start: string[]; out_on_lap_1?: string[]; status: { at: number; status: string }[]; messages: Message[];
+  drivers: DriverFile[]; did_not_start: string[]; out_on_lap_1?: string[]; also?: Record<string, string>; status: { at: number; status: string }[]; messages: Message[];
   weather: { at: number; air: number; track: number; rain: boolean }[];
 };
 /** One lap: `first` and `speed` are packed speeds, `gaps` the parts without a real speed reading, `splits` the official times at the end of sectors 1 and 2. */
@@ -48,6 +48,7 @@ export type Pace = { drivers: PaceRow[]; too_few: Record<string, number>; least:
 /** Who drove for whom in a race of the app. */
 export type Roster = { id: string; year: number; teams: Record<string, string> };
 export type HomeRace = {
+  also?: Record<string, string>;
   id: string; event: string; year: number; why: string; teams: Record<string, string>;
   /** Two cars that race control noted together. Not every race has such a case. */
   incident: null | { cars: string[]; turn: number; at: number; noted: number; place: number; outcome: string; penalty: boolean; offence: string; who?: string; reason?: string };

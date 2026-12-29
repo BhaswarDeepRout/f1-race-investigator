@@ -5,7 +5,7 @@ import { ENTRIES, fan, featuresOf, nameOf, oneDriver, turn, word, type Id, type 
 import { BEHIND, Replay as Engine } from "../lib/replay";
 import { featureLink, groupLink, type Group } from "../lib/route";
 import { hint, hinted, keep, recall, useKept } from "../lib/settings";
-import { Helmet, lineUp, Outline, pathOf, useData } from "../ui/bits";
+import { Helmet, lineUpOf, Outline, pathOf, useData } from "../ui/bits";
 import { nameOfRace, raceOf, raceOfDay } from "../lib/races";
 import { RacePicker } from "../ui/RacePicker";
 import { Inside } from "../ui/Feature";
@@ -32,7 +32,7 @@ export default function GroupPage({ group, race }: { group: Group; race: string 
   const shows = told?.by === opener ? told.shows : null, code = it ? oneDriver(kept && it.teams[kept] ? kept : it.climb.code, shows) : null;
   if (code) hint("driver", code);
   const choice = it ? Object.keys(it.teams).filter((c) => !shows?.able.length || shows.able.includes(c)) : [], who = it && code ? { driver: personOf(it.year, code).last, team: it.teams[code], place } : { place };
-  const people = useMemo(() => (it ? lineUp(it.year, it.teams) : null), [it]);
+  const people = useMemo(() => (it ? lineUpOf(it) : null), [it]);
   return (
     <>
       <header className="banner">

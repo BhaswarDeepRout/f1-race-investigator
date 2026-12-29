@@ -5,7 +5,7 @@ import { personOf, teamOf } from "../lib/grid";
 import { MapView } from "../lib/mapview";
 import { BEHIND, Replay as Engine, type Car, type Snapshot } from "../lib/replay";
 import { useSettings } from "../lib/settings";
-import { Helmet, lineUp, Plate, Roll, Tyre } from "./bits";
+import { Helmet, lineUpOf, Plate, Roll, Tyre } from "./bits";
 
 const SPEEDS = [1, 10, 30, 60];
 /** The order is always as high as the map: with more cars the lines are a little lower. */
@@ -32,7 +32,7 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
   const canvas = useRef<HTMLCanvasElement>(null);
   const map = useRef<MapView | null>(null);
   const latest = useRef(snap);
-  const people = useMemo(() => lineUp(file.year, Object.fromEntries(file.drivers.map((d) => [d.code, d.team]))), [file]);
+  const people = useMemo(() => lineUpOf({ year: file.year, teams: Object.fromEntries(file.drivers.map((d) => [d.code, d.team])), also: file.also }), [file]);
 
   const show = useCallback((t: number) => {
     clock.current = Math.min(engine.end, Math.max(0, t));
@@ -195,7 +195,7 @@ function gapText(c: Car, ahead: boolean): string {
   return !ahead && c.lapsDown ? `+${c.lapsDown} lap${c.lapsDown > 1 ? "s" : ""}` : "–";
 }
 
-type People = ReturnType<typeof lineUp>;
+type People = ReturnType<typeof lineUpOf>;
 function Order({ snap, people, year, picked, pick, ahead }: { snap: Snapshot; people: People; year: number; picked: string; pick: (c: string) => void; ahead: boolean }) {
   const cars = useMemo(() => [...snap.cars].sort((a, b) => a.code.localeCompare(b.code)), [snap]);
   return (

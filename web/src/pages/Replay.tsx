@@ -8,7 +8,7 @@ import { keep, recall, useSettings } from "../lib/settings";
 import drawn from "../lib/drawn.json";
 import accuracy from "../lib/accuracy.json";
 import { speedOf } from "../lib/telemetry";
-import { Helmet, lineUp, Outline, useData } from "../ui/bits";
+import { Helmet, lineUpOf, Outline, useData } from "../ui/bits";
 import { nameOfRace, placeOf } from "../lib/races";
 import { RacePicker } from "../ui/RacePicker";
 import { list, replaySay } from "../lib/say";
@@ -48,7 +48,7 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
     const lap = Number(query.get("lap")), t = Number(query.get("t"));
     return Math.min(engine.end, lap > 1 ? engine.startOfLap(lap) : t > 0 ? t + BEHIND : 0);
   }, [engine, query]);
-  const people = useMemo(() => lineUp(file.year, Object.fromEntries(file.drivers.map((d) => [d.code, d.team]))), [file]);
+  const people = useMemo(() => lineUpOf({ year: file.year, teams: Object.fromEntries(file.drivers.map((d) => [d.code, d.team])), also: file.also }), [file]);
   const [snap, setSnap] = useState<Snapshot>(() => engine.at(begin));
   const [picked, setPicked] = useState(() => {
     const d = query.get("d") ?? recall("driver");

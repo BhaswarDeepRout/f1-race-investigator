@@ -6,7 +6,7 @@ import { teamOf } from "../lib/grid";
 import { featureLink } from "../lib/route";
 import { useSettings } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
-import { lineUp, useData } from "../ui/bits";
+import { lineUpOf, useData } from "../ui/bits";
 import { nameOfRace } from "../lib/races";
 import { personOf } from "../lib/grid";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
@@ -96,7 +96,7 @@ function Page({ race, homes }: Shown & { homes: Roster[] }) {
 /** The real circuit of the race that the answer is about, with the driver it names. */
 function Place({ id, homes, code }: { id: string; homes: Roster[]; code: string | null }) {
   const map = useData<Circuit>(`circuits/${id}.json`), home = homes.find((h) => h.id === id)!, { year } = home;
-  const cars = useMemo<Runner[]>(() => { const who = code ? lineUp(home.year, home.teams).get(code) : undefined; return who ? [{ code: who.code, team: teamOf(year, who.team), second: who.second, ghost: false, at: 0.02 }] : []; }, [code, home, year]);
+  const cars = useMemo<Runner[]>(() => { const who = code ? lineUpOf(home).get(code) : undefined; return who ? [{ code: who.code, team: teamOf(year, who.team), second: who.second, ghost: false, at: 0.02 }] : []; }, [code, home, year]);
   return map ? <Drawn map={map} cars={cars} label={`The circuit of ${nameOfRace(id)}`} /> : <div className="field" />;
 }
 function Drawn({ map, cars, label }: { map: Circuit; cars: Runner[]; label: string }) {

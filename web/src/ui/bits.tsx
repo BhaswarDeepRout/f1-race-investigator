@@ -27,6 +27,12 @@ export function lineUp(year: number, teams: Record<string, string>): Map<string,
 }
 
 /** Everyone of a season. Whoever is in a race of the app comes first, in its order, so that a driver has the same helmet on every page. */
+/** The drivers of one race. Those without a full lap come last: an incident can be about them, and their teammate keeps the same helmet as in every other race. */
+export function lineUpOf({ year, teams, also }: { year: number; teams: Record<string, string>; also?: Record<string, string> }): ReturnType<typeof lineUp> {
+  if (!also) return lineUp(year, teams);
+  const all = { ...teams, ...also }, who = lineUp(year, Object.fromEntries(Object.keys(all).sort().map((c) => [c, all[c]])));
+  return new Map([...Object.keys(teams), ...Object.keys(also)].map((c) => [c, who.get(c)!]));
+}
 export function everyone(year: number, teams: Record<string, string>, homes: { year: number; teams: Record<string, string> }[]): ReturnType<typeof lineUp> {
   const shown = homes.filter((r) => r.year === year).flatMap((r) => Object.keys(r.teams)).filter((c) => c in teams);
   return lineUp(year, Object.fromEntries([...new Set([...shown, ...Object.keys(teams).sort()])].map((c) => [c, teams[c]])));

@@ -11,7 +11,7 @@ import { keep, recall } from "../lib/settings";
 import { read, Surface, type } from "../lib/surface";
 import { Track } from "../lib/track";
 import { daysUntil, nextWeekend } from "../lib/weekend";
-import { Helmet, lineUp, Plate, useData } from "../ui/bits";
+import { Helmet, lineUpOf, Plate, useData } from "../ui/bits";
 import { placeOf as place, raceOf, raceOfDay } from "../lib/races";
 import { RacePicker } from "../ui/RacePicker";
 import { PaceNote } from "../ui/Feature";
@@ -20,7 +20,7 @@ import { Telemetry } from "../ui/Telemetry";
 import { useWall } from "../ui/useWall";
 
 const ordinal = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
-type People = ReturnType<typeof lineUp>;
+type People = ReturnType<typeof lineUpOf>;
 
 export default function Home() {
   const calendar = useData<Calendar>("calendar.json");
@@ -104,7 +104,7 @@ function RaceSection({ race, picker }: { race: HomeRace; picker: React.ReactNode
   const traces = useData<Traces>(near ? `races/${race.id}-traces.json` : null);
   const circuit = useData<Circuit>(near ? `circuits/${race.id}.json` : null);
   const engine = useMemo(() => file && new Engine(file), [file]);
-  const people = useMemo(() => lineUp(race.year, race.teams), [race]);
+  const people = useMemo(() => lineUpOf(race), [race]);
   const [picked, choose] = useState(() => { const d = recall("driver"); return d && race.teams[d] ? d : race.climb.code; }), pick = useCallback((c: string) => { choose(c); keep("driver", c); }, []);
   const { climb } = race, [a, b] = race.close.map((code) => ({ code, trace: traces?.laps[code].at(-1) }));
   const gap = a.trace && b.trace ? b.trace.time - a.trace.time : 0;
@@ -151,7 +151,7 @@ function More({ group, race }: { group: string; race: string }) {
 }
 
 function Four({ race }: { race: HomeRace }) {
-  const people = useMemo(() => lineUp(race.year, race.teams), [race]);
+  const people = useMemo(() => lineUpOf(race), [race]);
   const { pair, stops, climb, id, year } = race, last = (c: string) => personOf(year, c).last;
   const best = stops[0], from = Math.floor(best.seconds - 0.05), most = stops.at(-1)!.seconds - from;
   return (

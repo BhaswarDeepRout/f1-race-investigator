@@ -6,7 +6,7 @@ import { featureLink, type Page } from "../lib/route";
 import { lapAndPaceSay } from "../lib/say";
 import { keep, recall } from "../lib/settings";
 import { raceOf, raceOfDay } from "../lib/races";
-import { lineUp, Outline, useData } from "./bits";
+import { lineUpOf, Outline, useData } from "./bits";
 import { RacePicker } from "./RacePicker";
 
 /** One line under two compared laps: what true race pace over the whole race says about the same two drivers. */
@@ -17,7 +17,7 @@ export function PaceNote({ race, year, a, b, gap }: { race: string; year: number
 
 /** The long texts are far down on the page, so they are loaded after it. */
 export const Trust = lazy(() => import("./Trust"));
-export type Shown = { race: HomeRace; circuit: Circuit; people: ReturnType<typeof lineUp> };
+export type Shown = { race: HomeRace; circuit: Circuit; people: ReturnType<typeof lineUpOf> };
 /** True where a feature runs inside the page of its group: without the choice of a race, the red band and the check, which its own page has. */
 export const Inside = createContext(false);
 const start = (race: string | null) => raceOf(race)?.id ?? raceOf(recall("race"))?.id ?? raceOfDay();
@@ -25,7 +25,7 @@ const start = (race: string | null) => raceOf(race)?.id ?? raceOf(recall("race")
 /** What every feature page needs: the race, its circuit as raced that year, and everyone in it. */
 export function useShown(race: string | null): Shown | null {
   const id = start(race), it = useData<HomeRace>(`home/${id}.json`), circuit = useData<Circuit>(`circuits/${id}.json`);
-  const people = useMemo(() => (it ? lineUp(it.year, it.teams) : null), [it]);
+  const people = useMemo(() => (it ? lineUpOf(it) : null), [it]);
   return it && circuit && people ? { race: it, circuit, people } : null;
 }
 
