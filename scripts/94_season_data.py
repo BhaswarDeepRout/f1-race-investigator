@@ -54,6 +54,9 @@ def fit(year, event, date, level, quali, circuits, raw, rain, uses_circuit):
         f = A.of_race(a, b, circuits, A.seen_there(a), year, event, date, [s])
         return f.assign(forecast=f.forecast - (0 if uses_circuit else f.suits)).sort_values("forecast")
 
+    sofar = level[(level.year == year) & (level.date < date)]
+    if sofar.event.nunique() < N.LEARN:  # early in a season nothing is foretold
+        return dict(few=dict(needed=N.LEARN, races=int(sofar.event.nunique())), slowed=False, teams=[])
     f, less = ahead(level, quali), ahead(normal(level), normal(quali)).set_index("team").forecast
     slowed = (year, event) == N.SLOWED or bool(len(f) and (f.set_index("team").forecast - less).abs().max() > 0)
     real = level[(level.year == year) & (level.event == event)].set_index("team").v
@@ -178,7 +181,9 @@ def one(race, year, event, write):
     parts = json.loads((g.DATA / "shared" / "season_parts.json").read_text(encoding="utf-8"))
     write(race, "fit", fit(year, event, date, level, timed, C, circuits, bool(wet.get((year, event), False)), helps))
     if write is save:
-        outline_before(race, year, circuits[(circuits.year == year) & (circuits.date < date)].sort_values("date").event.iloc[-1])
+        earlier = circuits[(circuits.year == year) & (circuits.date < date)].sort_values("date").event
+        if len(earlier):
+            outline_before(race, year, earlier.iloc[-1])
     write(race, "upgrades", upgrades(year, days, done, less, quali, parts), 6)  # six digits, so that the page rounds only once
     write(race, "development", development(days, season, timed[timed.year == year], done, less, quali), 6)
     write(race, "setup", setup(year, event, lean, race))

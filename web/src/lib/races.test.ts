@@ -7,7 +7,7 @@ import { LIST, nothingFor, placeOf, raceOfDay, seeOne } from "./races";
 import { Replay } from "./replay";
 import grid from "./grid.json";
 
-const read = <T,>(p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8")) as T, KINDS = ["forecast", "following", "setup", "safety", "what-if", "strategist"];
+const read = <T,>(p: string) => JSON.parse(readFileSync(`public/data/${p}`, "utf8")) as T, KINDS = ["fit", "forecast", "following", "setup", "safety", "what-if", "strategist"];
 const src = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? src(`${dir}/${f.name}`) : /\.tsx?$/.test(f.name) && !/\.test\./.test(f.name) ? [`${dir}/${f.name}`] : []));
 
 describe("the list of races", () => {

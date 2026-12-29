@@ -3,6 +3,7 @@ import { fitSay, fitWarn, middle, orderBy, pc, type By, type Fit } from "../lib/
 import { ordinal, signed } from "../lib/say";
 import { useSettings } from "../lib/settings";
 import { Plate, useData } from "../ui/bits";
+import { Nothing } from "../ui/Nothing";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { Morph, useTeam } from "../ui/Season";
 
@@ -10,7 +11,8 @@ type Before = { name: string; points: number[] };
 const TITLE = "Who should be quick at this circuit?";
 const KIND = [["full", "of the lap at full throttle"], ["slow", "of the lap in slow corners"], ["fast", "of the lap in fast corners"]] as const;
 export default function TrackFit({ race, query }: { race: string | null; query: URLSearchParams }) {
-  const shown = useShown(race), data = useData<Fit>(shown && `races/${shown.race.id}-fit.json`), before = useData<Before>(shown && `races/${shown.race.id}-before.json`);
+  const shown = useShown(race), data = useData<Fit>(shown && `races/${shown.race.id}-fit.json`), before = useData<Before>(shown && data && !data.few ? `races/${shown.race.id}-before.json` : null);
+  if (shown && data?.few) return <Nothing key={shown.race.id} id="fit" title={TITLE} {...shown} word="Too early in the season." say={`The expected order comes from the dry races of the season before this one. It needs at least ${data.few.needed}, and there ${data.few.races === 1 ? "was" : "were"} ${data.few.races || "none"}.`} />;
   return shown && data && before ? <Page key={shown.race.id} {...shown} data={data} before={before} query={query} /> : <Loading race={race} title={TITLE} />;
 }
 

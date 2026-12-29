@@ -1,14 +1,19 @@
-import { lazy, StrictMode, Suspense } from "react";
+import { lazy, StrictMode, Suspense, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "./app.css";
 import { GROUPS, useRoute } from "./lib/route";
 import { keep, recall, SettingsProvider, useSettings } from "./lib/settings";
-import { Home } from "./pages/Home";
 import { Moves, Still } from "./ui/bits";
 import { FEATURES } from "./ui/pages";
 
-const Replay = lazy(() => import("./pages/Replay")), GroupPage = lazy(() => import("./pages/Group")), HowWell = lazy(() => import("./pages/HowWell"));
+const Home = lazy(() => import("./pages/Home")), Replay = lazy(() => import("./pages/Replay")), GroupPage = lazy(() => import("./pages/Group")), HowWell = lazy(() => import("./pages/HowWell"));
 
+/** What index.html wrote stays until the first page is there. After that a page that is still on its way says so. */
+let first: string | null = (window as { __first?: string }).__first ?? null;
+function Waiting() {
+  useEffect(() => () => { first = null; }, []);
+  return first ? <div dangerouslySetInnerHTML={{ __html: first }} /> : <div className="wait">Loading</div>;
+}
 function App() {
   const route = useRoute(), { motion, setMotion } = useSettings();
   const here = route.page === "replay" ? "races" : route.page === "group" || route.page === "feature" ? route.group : null, One = route.page === "feature" ? FEATURES[route.feature] : null;
@@ -26,11 +31,10 @@ function App() {
         </div>
       </nav>
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
-        {route.page === "home" ? <Home />
-          : <Suspense fallback={<div className="wait">Loading</div>}>
-            {route.page === "group" ? <GroupPage key={route.group} group={route.group} race={route.race} /> : route.page === "works" ? <HowWell query={route.query} />
+        <Suspense fallback={<Waiting />}>
+            {route.page === "home" ? <Home /> : route.page === "group" ? <GroupPage key={route.group} group={route.group} race={route.race} /> : route.page === "works" ? <HowWell query={route.query} />
               : route.page === "replay" ? <Replay key={route.race} race={route.race} query={route.query} /> : One && <One key={`${route.feature} ${route.race}`} race={route.race} query={route.query} />}
-          </Suspense>}
+        </Suspense>
       </main>
       <footer className="foot">
         <div className="in">

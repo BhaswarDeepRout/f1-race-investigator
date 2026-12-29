@@ -470,7 +470,11 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
         row |= dict(state="not started", points={p: "to do" for p in POINTS})
     out.append(row)
 (ROOT / "results" / "features.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-(ROOT / "web" / "src" / "lib" / "features.json").write_text(json.dumps(app, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+LONG = ("check", "here", "least", "weakness", "tests")  # read at the foot of a page only, so they are a file of their own that comes after the page
+long = {i: {k: f[k] for k in LONG if k in f} for i, f in app.items()}
+short = {i: {k: ({a: b for a, b in v.items() if a != "said"} if k == "tests" and v else v) for k, v in f.items() if k not in LONG or k == "tests"} for i, f in app.items()}
+for name, data in (("features", short), ("features-long", long)):
+    (ROOT / "web" / "src" / "lib" / f"{name}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 (ROOT / "web" / "src" / "lib" / "drawn.json").write_text(json.dumps({i: dict(middle=round(DRAWN[i]["drawn"]["middle_m"]), nine=round(DRAWN[i]["drawn"]["nine_of_ten_within_m"]),
                                                                               ghost=round(P3["ghost"]["app_races"][i]["1.0"], 2)) for i in P3["ghost"]["app_races"]}, indent=1) + "\n",
                                                                                   encoding="utf-8", newline="\n")

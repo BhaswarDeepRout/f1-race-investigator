@@ -4,7 +4,7 @@ import { list, ordinal, signed } from "./say";
 
 export type Shares = { name: string; year: number; full: number; slow: number; fast: number };
 export type FitTeam = { team: string; last: number; average: number; forecast: number; suits: number; without: number | null; races: number; real: number | null };
-export type Fit = { slowed: boolean; uses_circuit: boolean; half: number; quali: number; wet: boolean; last_dry: string; previous: Shares & { event: string }; here: Shares; teams: FitTeam[] };
+export type Fit = { few?: { needed: number; races: number }; slowed: boolean; uses_circuit: boolean; half: number; quali: number; wet: boolean; last_dry: string; previous: Shares & { event: string }; here: Shares; teams: FitTeam[] };
 export type Day = { event: string; name: string; date: string; wet: boolean; here: boolean };
 /** The second half of a season's dry races against the first. `at` is where the second half begins, not where the change began. */
 export type Shift = { at: number; size: number; before: number; after: number; qualifying?: number | null };

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Cars, Circuit, Ghosts, HomeRace, Mates, Pace, RaceFile, Traces } from "./data";
 import features from "./features.json";
+import long from "./features-long.json";
 import { lapOf, leadAt, lostBy, placeAt } from "./ghost";
 import { personOf, teamOf } from "./grid";
 import { BEHIND, Replay } from "./replay";
@@ -181,8 +182,9 @@ describe("links", () => {
     expect(parse(featureLink("replay", "2025-monaco"))).toMatchObject({ page: "replay", race: "2025-monaco" });
   });
   it("every feature names its check, its needs and its weakness, and two others that exist", () => {
+    expect(Object.keys(long)).toEqual(Object.keys(features));
+    for (const f of Object.values(long)) for (const s of [f.check, f.least, f.weakness]) whole(s);
     for (const f of Object.values(features)) {
-      for (const s of [f.check, f.least, f.weakness]) whole(s);
       expect(f.related).toHaveLength(2);
       for (const r of f.related) expect(Object.keys(features)).toContain(r);
     }

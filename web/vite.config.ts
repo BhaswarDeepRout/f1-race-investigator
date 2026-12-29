@@ -2,8 +2,10 @@
 import { readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
+import { early as first } from "./src/early.js";
 
-/** A page's own code is asked for together with the main code, not after it has run: a small script in index.html looks at the address and says which files the page will need. */
+const BASE = "/f1-race-investigator/";
+/** The title of a page is there before the main code, and the page's own code and data are asked for together with it: a small script in index.html looks at the address. See src/early.js. */
 function early(): Plugin {
   return {
     name: "early", apply: "build",
@@ -23,18 +25,26 @@ function early(): Plugin {
         if (!c) throw new Error(`no file for the page ${page}`);
         return needs(c.fileName);
       };
-      const routes: Record<string, string[]> = { replay: of("Replay"), "how-well": of("HowWell"), group: of("Group") };
+      const routes: Record<string, string[]> = { home: of("Home"), replay: of("Replay"), "how-well": of("HowWell"), group: of("Group") };
       for (const [id, page] of Object.entries(file)) if (id !== "replay") routes[features[id].path] = of(page);
       const all = [...new Set(Object.values(routes).flat())], map = Object.fromEntries(Object.entries(routes).map(([k, v]) => [k, v.map((f) => all.indexOf(f))]));
       const font = Object.keys(bundle ?? {}).find((f) => /archivo-latin-wdth-normal.*\.woff2$/.test(f));
-      const say = `(()=>{const f=${JSON.stringify(all.map((f) => f.replace("assets/", "")))},r=${JSON.stringify(map)},p=location.hash.replace(/^#\\/?/,"").split("?")[0].split("/");for(const i of r[p[0]+"/"+p[1]]||r[p[0]]||(/^(incidents|drivers|constructors|races)$/.test(p[0])?r.group:[])){const l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href="/f1-race-investigator/assets/"+f[i];document.head.append(l)}})()`;
-      return { html, tags: [...(font ? [{ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `/f1-race-investigator/${font}` }, injectTo: "head" as const }] : []), { tag: "script", children: say, injectTo: "head" as const }] };
+      const titles = Object.fromEntries(Object.entries(file).filter(([id]) => id !== "replay").map(([id, page]) => {
+        const m = readFileSync(`src/pages/${page}.tsx`, "utf8").match(/const TITLE = ("[^"]+")/);
+        if (!m) throw new Error(`no title in the page ${page}`);
+        return [features[id].path, JSON.parse(m[1]) as string];
+      }));
+      const list = JSON.parse(readFileSync("src/lib/races.json", "utf8")) as { id: string; name: string; place: string; event: string }[], calendar = JSON.parse(readFileSync("public/data/calendar.json", "utf8")).races as { date: string; name: string; circuit: string | null }[];
+      const place = (event: string) => list.find((r) => r.event === event)?.place ?? event.replace(" Grand Prix", "");
+      const data = { base: BASE, files: all.map((f) => f.replace("assets/", "")), routes: map, titles, races: list.map((r) => [r.id, r.name, r.place]), calendar: calendar.map((r) => [r.date, place(r.name), r.circuit]) };
+      return { html, tags: [...(font ? [{ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `${BASE}${font}` }, injectTo: "head" as const }] : []),
+        { tag: "script", children: `(${first.toString()})(${JSON.stringify(data).replaceAll("<", "\\u003c")})`, injectTo: "body" as const }] };
     } },
   };
 }
 
 export default defineConfig({
-  base: "/f1-race-investigator/",
+  base: BASE,
   plugins: [react(), early()],
   test: { environment: "node" },
 });

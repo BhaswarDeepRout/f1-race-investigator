@@ -22,7 +22,7 @@ import { useWall } from "../ui/useWall";
 const ordinal = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
 type People = ReturnType<typeof lineUp>;
 
-export function Home() {
+export default function Home() {
   const calendar = useData<Calendar>("calendar.json");
   const [chosen, choose] = useState(() => raceOf(recall("race"))?.id ?? raceOfDay()), [first] = useState(chosen);
   const race = useData<HomeRace>(`home/${chosen}.json`);
@@ -50,23 +50,23 @@ function Hero({ calendar, race, first }: { calendar: Calendar | null; race: stri
   const circuit = useData<Circuit>(id && `circuits/${id}.json`);
   const lap = useMemo(() => circuit && { points: circuit.points, corners: circuit.corners, speed: circuit.lap.speed, length: circuit.length, time: circuit.lap.time }, [circuit]);
   const { slider, speed, place: where, open, toggle } = useWall(lap, circuit?.corners ?? []);
-  const days = next ? daysUntil(next.date, today) : 0, name = circuit ? place(circuit.event) : "";
+  const days = next ? daysUntil(next.date, today) : 0, name = !calendar ? "" : place(known ? next!.name : raceOf(first)!.event), year = Number(id?.slice(0, 4));
   const best = circuit?.lap, driver = circuit && personOf(circuit.year, circuit.lap.driver);
   return (
     <>
       <header className={open ? "hero open" : "hero"}>
         <canvas {...slider} aria-label={circuit ? `${name} circuit in 3D, as raced in ${circuit.year}. The wall is higher where the car is faster. Use the arrow keys to move along the lap.` : "Circuit loading"} />
         <div className="in">
-          {circuit && (
+          {calendar && (
             <>
               <p className="d below">{known ? (days <= 2 ? "This weekend" : `Next race, round ${next!.round}`) : `Round ${raceOf(first)?.round} of ${raceOf(first)?.year}`}</p>
               <h1 className={name.length > 9 ? "long" : undefined}>{name}</h1>
-              <p className="d below">{known ? `${day(next!.date)}, ${days === 0 ? "today" : days === 1 ? "tomorrow" : `${days} days to go`}` : `${circuit.year} race`}</p>
+              <p className="d below">{known ? `${day(next!.date)}, ${days === 0 ? "today" : days === 1 ? "tomorrow" : `${days} days to go`}` : `${year} race`}</p>
               <div className="cta">
                 <button className="b" onClick={toggle}>{open ? "Roll it back up" : "Unroll the lap"}</button>
                 <a className="b dark" href={replayLink(race)}>Watch a replay</a>
               </div>
-              <p className="note below">The wall is as high as the car is fast. Drag to turn it. Layout as raced in {circuit.year}.{next && !known ? ` ${next.name} is next, on a circuit without race data yet.` : ""}</p>
+              <p className="note below">The wall is as high as the car is fast. Drag to turn it. Layout as raced in {year}.{next && !known ? ` ${next.name} is next, on a circuit without race data yet.` : ""}</p>
             </>
           )}
         </div>

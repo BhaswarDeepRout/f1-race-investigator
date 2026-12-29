@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { featureLink, type Page } from "../lib/route";
 import { LIST, nameOfRace, raceOf, seeOne, type Race } from "../lib/races";
 import { Outline, useData } from "./bits";
@@ -11,15 +11,23 @@ export const matching = (typed: string, list: Race[] = LIST) => {
 };
 const SEASONS = [...new Set(LIST.map((r) => r.year))].sort((a, b) => b - a);
 
+/** True after a choice: the page of the new race puts the focus back on this button. */
+let back = false;
 /** The chosen race, and behind it all races: the season first, then its circuits in the order of the calendar. */
 export function RacePicker({ chosen, choose }: { chosen: string; choose: (id: string) => void }) {
-  const box = useRef<HTMLDialogElement>(null), [open, set] = useState(false), it = raceOf(chosen);
-  const show = () => { set(true); requestAnimationFrame(() => box.current?.showModal()); };
+  const box = useRef<HTMLDialogElement>(null), [open, set] = useState(false), it = raceOf(chosen), now = useRef<HTMLButtonElement>(null);
+  useEffect(() => { if (back) { back = false; now.current!.focus({ preventScroll: true }); } }, [chosen]);
+  // With a mouse and a keyboard, typing searches at once. On a touch screen the keyboard would cover the circuits, so there the heading gets the focus.
+  useEffect(() => {
+    if (!open) return;
+    box.current!.showModal();
+    box.current!.querySelector<HTMLElement>(matchMedia("(pointer: coarse)").matches ? "h2" : "input")?.focus();
+  }, [open]);
   return (
     <>
-      <button className="race-now" onClick={show} aria-haspopup="dialog"><Outline id={chosen} /><span><b>{it?.name ?? "Choose a race"}</b><small>Change race</small></span></button>
+      <button ref={now} className="race-now" onClick={() => set(true)} aria-haspopup="dialog"><Outline id={chosen} /><span><b>{it?.name ?? "Choose a race"}</b><small>Change race</small></span></button>
       <dialog ref={box} className="races" aria-label="Choose a race" onClose={() => set(false)} onClick={(e) => { if (e.target === box.current) box.current!.close(); }}>
-        {open && <Races chosen={chosen} choose={(id) => { box.current!.close(); if (id !== chosen) choose(id); }} close={() => box.current!.close()} />}
+        {open && <Races chosen={chosen} choose={(id) => { box.current!.close(); if (id !== chosen) { back = true; choose(id); } }} close={() => box.current!.close()} />}
       </dialog>
     </>
   );
@@ -42,10 +50,10 @@ function Races({ chosen, choose, close }: { chosen: string; choose: (id: string)
   return (
     <div className="inner" onKeyDown={move}>
       <div className="top">
-        <h2>Choose a race</h2>
+        <h2 tabIndex={-1}>Choose a race</h2>
         <button className="b dark" onClick={close}>Close</button>
         <form onSubmit={(e) => { e.preventDefault(); if (typed.trim() && found.length) choose(found[0].id); }}>
-          <label><span className="hide">Search by circuit, country or year</span><input autoFocus type="search" value={typed} onChange={(e) => type(e.target.value)} placeholder="Type a circuit or country" autoComplete="off" enterKeyHint="go" /></label>
+          <label><span className="hide">Search by circuit, country or year</span><input type="search" value={typed} onChange={(e) => type(e.target.value)} placeholder="Type a circuit or country" autoComplete="off" enterKeyHint="go" /></label>
         </form>
         <div className="zoom" role="group" aria-label="Season">{SEASONS.map((y) => <button key={y} aria-pressed={!typed.trim() && y === year} onClick={() => { go(y); type(""); }}>{y}<small>{word(LIST.filter((r) => r.year === y).length)}</small></button>)}</div>
       </div>

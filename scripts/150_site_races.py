@@ -176,7 +176,7 @@ def outline(points, w=260, h=112, pad=8, most=150):
 def nothing_for(i):
     """The pages that rightly have nothing to show for a race, read from the files of the pages."""
     f = lambda name: read(PUBLIC / "races" / f"{i}-{name}.json")  # noqa: E731
-    return [k for k, none in dict(forecast=not f("forecast")["dry"],
+    return [k for k, none in dict(fit=not f("fit")["teams"], forecast=not f("forecast")["dry"],
                                   following=not any(t["close"] for t in f("following")["teams"].values()), setup=not f("setup")["teams"], safety=not f("safety")["periods"],
                                   **{"what-if": f("strategy")["mixed"], "strategist": f("strategy")["mixed"]}).items() if none]
 
@@ -329,7 +329,11 @@ if __name__ == "__main__":
                 sys.exit("less than 12.3 GB free: stopped before the next race")
             began = time.time()
             TIMES.clear()
-            add(listed[name])
+            try:
+                add(listed[name])
+            except RuntimeError as e:  # the next race does not wait for this one
+                print(name, 'STOPPED', str(e)[-1500:], flush=True)
+                continue
             print(name, keep(listed[name]), "files,", round(time.time() - began), "s", TIMES, flush=True)
             print(json.dumps(check(listed[name]), ensure_ascii=False), flush=True)
             for f in (WORK / "races" / f"{name}.parquet", WORK / "shared" / "full" / f"{name}.npz"):  # the largest working files; the download itself stays

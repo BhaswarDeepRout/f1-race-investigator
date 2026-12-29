@@ -10,21 +10,12 @@
    "replay"
   ],
   "state": "did not beat its baseline",
-  "least": "A race control note that names the cars. If the note names the offence, the answer rests on earlier incidents for the same offence. Telemetry of both cars is shown when it exists.",
-  "check": "In 2024 and 2025, 570 incidents were predicted from earlier seasons only. The usual outcome for the offence puts a case with a penalty above one without in 68% of pairs, where 50% is a coin toss. Two learned models with more details were tried. The first reached 71% (95% range of the gain −0.1 to +5.7 points), the second, built after that, 68% (−5.2 to +3.1). Neither is reliably better, so the usual outcome is used. The agent answered 66% of the cases and was right in 74% of those; always saying \"no penalty\" would be right in 68% of them.",
-  "weakness": "It knows how often an offence is punished, not what happened on track. Two very different crashes get the same chance, and it never sees the videos, radio or hearings that the stewards have.",
-  "here": {
-   "2024-sao-paulo": "The agent answered 5 of 10 incidents and was right in 2 of them. Always saying \"no penalty\" would be right in 2. Here it is no better than that.",
-   "2025-abu-dhabi": "The agent answered 12 of 19 incidents and was right in 10 of them. Always saying \"no penalty\" would be right in 8.",
-   "2025-monaco": "The agent answered 13 of 15 incidents and was right in 9 of them. Always saying \"no penalty\" would be right in 9. Here it is no better than that."
-  },
   "brief": "The usual outcome for the offence sorts 68% of pairs rightly. The first learned model reached 71%, which could be chance.",
   "limit": "It knows how often an offence is punished, not what happened on track.",
   "fan": "Penalty or not: what usually happens?",
   "tests": {
    "before": "did not beat its baseline",
    "locked": "failed",
-   "said": "23 weekends of 2026 were used, once, after everything was frozen. Share of pairs in which a case with a penalty is put above one without, higher is better. The learned model: 0.678; the usual outcome for the offence, which the page shows: 0.687. By the rule written before, that is no pass: it was no better than the usual outcome for the offence. The same rule on 2025 alone gives \"failed\" (the learned model: 0.730; the usual outcome for the offence, which the page shows: 0.712).",
    "line": "On 2026 a learned model sorted 68% of pairs rightly, and the usual outcome for the offence, which this page uses, 69%. The model was no better."
   },
   "result": "failed"
@@ -40,14 +31,6 @@
    "limits"
   ],
   "state": "did not beat its baseline",
-  "least": "At least 6 older incidents for the same offence, from 2022 on. With fewer, only the cases that exist are listed.",
-  "check": "In 2024 and 2025, the 5 most similar older cases of 519 incidents ended the same way in 63% of comparisons, against 62% for any older case with the same offence. The difference could be chance (95% range −0.7 to +3.3 points). A second way to say what is similar was built after that, and did no better: 62.6% against 62.7%. So being similar in this data says little more than having the same offence.",
-  "weakness": "Similar here means similar in the note and, for some pairs of cars, in the telemetry. What decides a case, such as who was ahead at the apex, is mostly not in this data. So a different ending does not show that decisions are inconsistent.",
-  "here": {
-   "2024-sao-paulo": "For 10 incidents with enough older cases, similar ones ended the same way in 60%, and any with the same offence in 45%.",
-   "2025-abu-dhabi": "For 16 incidents with enough older cases, similar ones ended the same way in 65%, and any with the same offence in 64%.",
-   "2025-monaco": "For 13 incidents with enough older cases, similar ones ended the same way in 49%, and any with the same offence in 59%. Here similar cases say less than that."
-  },
   "brief": "The most similar older cases ended the same way in 63% of comparisons, against 62% for any case with the same offence.",
   "limit": "What decides a case, such as who was ahead at the apex, is mostly not in this data.",
   "fan": "Did incidents like this one end the same way before?",
@@ -64,21 +47,12 @@
    "reliability"
   ],
   "state": "checked on artificial faults only",
-  "least": "A lap at least 0.8 s slower than at least three good laps by the same driver on the same kind of tyre. The timing data must not explain the lap already. Four of the ten checks need telemetry on at least 90% of the lap.",
-  "check": "On unseen races, checked on artificial faults only. The page was tested exactly as it runs, on 1,008 artificial faults in 3 races: the four timing checks are open, and nothing is said that the timing data can show or rules out. Above 50% certainty it says what a lap looks most like. It does so for 77% of these faults and is right in 86% of those. Over all of them, the small decision tree is right in 80%, against 66% for a hand-written rule and 70% for the neural network with its agent. One kind could be tried on real laps, all from 2018 to 2023: of 30 on which race control noted a spin or a car off the track, the tree calls 21 most like a driver mistake, the rule 10. Of 56 other laps it is 5 and 1. The facts of the timing data are not counted as a success.",
-  "weakness": "Only the driver mistake could be tried on real laps, and not in unseen seasons, because race control stopped sending such messages early in 2024. For the other kinds no real lap has a known cause. The tree only knows faults that we made ourselves. In the three races of the app, it finds 202 of 656 unexplained laps alike to one of them, and for the rest the page only lists what was measured differently.",
-  "here": {
-   "2024-sao-paulo": "The timing data explains 237 of 324 slow laps. Of the other 87, 29 look most like one of our artificial faults, and for 58 the page only lists what was measured differently. The track was wet, so no artificial faults could be made here to test it.",
-   "2025-abu-dhabi": "The timing data explains 113 of 305 slow laps. Of the other 192, 28 look most like one of our artificial faults, and for 164 the page only lists what was measured differently. On 336 artificial faults at this circuit, it is right in 88% of those for which it says something.",
-   "2025-monaco": "The timing data explains 386 of 763 slow laps. Of the other 377, 145 look most like one of our artificial faults, and for 232 the page only lists what was measured differently. On 336 artificial faults at this circuit, it is right in 79% of those for which it says something."
-  },
   "brief": "It named 80% of our artificial faults, against 66% for a hand-written rule. No real lap has a known cause to check.",
   "limit": "Being right about faults that we made says nothing certain about real cars.",
   "fan": "Why was {driver} suddenly slow on that lap?",
   "tests": {
    "before": "checked on artificial faults only",
    "locked": "holds, on artificial faults only",
-   "said": "2 races of 2026 were used, once, after everything was frozen. Share of artificial faults named rightly, higher is better. The page: 0.832; the hand-written rule: 0.692. By the rule written before, it holds on artificial faults, which is no pass. The same rule on 2025 alone gives \"holds\" (the page: 0.781; the hand-written rule: 0.660).",
    "line": "On 2 races of 2026 it named 83% of our artificial faults, against 69% for a hand-written rule. No real cause can be checked."
   },
   "result": "artificial"
@@ -94,21 +68,12 @@
    "teammates"
   ],
   "state": "failed on 2026",
-  "least": "A driver with at least five race weekends in the two seasons before, and a corner without missing readings. Newcomers get no answer.",
-  "check": "On 49,828 corners of 2024 and 2025, each season learned from the two before it, the network names the right driver in 48.8%. LightGBM on hand-made features reaches 25.8%, guessing the team and tossing a coin 32.2%, and guessing a driver 5 to 6%. Between two teammates it prefers the right one in 73%. This is the saved score of the first and only run. The page shows the average of three such networks, which names the right driver in 52.1%. That was scored later, after the first score was known. Mixing in the hand-made features gives 52.1%, no real gain, so they are left out.",
-  "weakness": "It knows a driver in a familiar car, not a driving style. When a driver joins a new team, it mostly picks the teammate who was already there. Small differences between the two cars of a team may also help it.",
-  "here": {
-   "2024-sao-paulo": "It names the right driver in 36% of 1,241 corners, against 13% for LightGBM and 5% by guessing. Between teammates it prefers the right one in 74%.",
-   "2025-abu-dhabi": "It names the right driver in 49% of 770 corners, against 29% for LightGBM and 6% by guessing. Between teammates it prefers the right one in 68%.",
-   "2025-monaco": "It names the right driver in 52% of 705 corners, against 26% for LightGBM and 6% by guessing. Between teammates it prefers the right one in 70%."
-  },
   "brief": "The network named the right driver in 48.8% of the corners, against 25.8% for LightGBM on hand-made features.",
   "limit": "It knows a driver in a familiar car, not a driving style.",
   "fan": "Could one corner give {driver} away?",
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "20 weekends of 2026 were used, once, after everything was frozen. Share of corners with the wrong driver, lower is better. The network: 0.953; LightGBM: 0.957; the right team and a coin toss: 0.974. By the rule written before, that is no pass: it was better than LightGBM, but that can be chance. The same rule on 2025 alone gives \"passed\" (the network: 0.499; LightGBM: 0.729; the right team and a coin toss: 0.651).",
    "line": "On 2026 it named the right driver in 4.7% of the corners. A blind guess among 22 drivers gets 4.5%."
   },
   "result": "failed"
@@ -124,14 +89,6 @@
    "perfect"
   ],
   "state": "passed",
-  "least": "At least 5 laps that both drove on the same lap number, both clean, on the same kind of tyre.",
-  "check": "On three unseen races, the gap at the end of a sector is typically 0.04 s off the official one. Spreading the lap gap evenly over the lap is 0.19 s off. In 22 of 22 sectors with a clear gap, the right teammate is ahead. In a second look at the same seasons, made after the first score was known, 24 pairs of teammates were used, over a whole season each: 0.045 s off, against 0.204 s for the even spread (95% range of the gain +0.138 to +0.188).",
-  "weakness": "Tyre age, traffic and team orders are not taken out of the shared laps, so that gap is not proof of who drives better. The true race pace beside it takes out tyres, fuel and traffic, and the page says when the two disagree.",
-  "here": {
-   "2024-sao-paulo": "Sector gaps are 0.04 s off on 313 pairs of laps, against 0.17 s for an even spread.",
-   "2025-abu-dhabi": "Sector gaps are 0.07 s off on 268 pairs of laps, against 0.22 s for an even spread.",
-   "2025-monaco": "Sector gaps are 0.05 s off on 266 pairs of laps, against 0.20 s for an even spread."
-  },
   "brief": "Over 24 pairs of teammates, the gap at the end of a sector is 0.045 s off, against 0.204 s when it is spread evenly.",
   "limit": "Tyre age, traffic and team orders are not taken out of the laps that are compared.",
   "fan": "Where did {driver} beat the car next door?",
@@ -148,14 +105,6 @@
    "tyres"
   ],
   "state": "passed",
-  "least": "At least 10 clean laps for a driver.",
-  "check": "In 45 unseen races, the average lap of a stint that was left out is predicted to 0.33 s. The plain average lap time is 2.32 s off, and 0.46 s when it is moved by what the other drivers gained or lost. In a second look at the same seasons, made after the first score was known, every part of the method was left out in turn, over 45 races. With all of them it is 0.33 s off, without tyres 0.43, without fuel and track 1.24, and without traffic 0.35.",
-  "weakness": "Fuel is not published, so it is an estimate and cannot be told apart from the track getting faster or slower. A driver who saves tyres or holds others up on purpose looks slow.",
-  "here": {
-   "2024-sao-paulo": "15 stints that were left out are predicted to 0.35 s, against 2.20 s for the plain average and 0.31 s for the average moved with the others.",
-   "2025-abu-dhabi": "20 stints that were left out are predicted to 0.24 s, against 1.34 s for the plain average and 0.51 s for the average moved with the others.",
-   "2025-monaco": "17 stints that were left out are predicted to 0.84 s, against 1.09 s for the plain average and 0.93 s for the average moved with the others."
-  },
   "brief": "It foretells a stint that was left out to 0.33 s a lap. The plain average lap time is 2.32 s off.",
   "limit": "Fuel is not published, so its part is an estimate.",
   "fan": "Take away fuel, tyres and traffic: who was quickest?",
@@ -172,20 +121,12 @@
    "pits"
   ],
   "state": "did not beat its baseline",
-  "least": "A dry race, and stints of at least 6 clean laps over 5 laps of tyre age. In rain the track changes faster than the tyres, so no wear is shown.",
-  "check": "It did not work. In 38 unseen races, a driver's wear so far that season predicted the next race to 0.17 s for 10 laps, no better than the 0.17 s of one line for every driver. A second try let the driver and the car each move the line a little, and learned from earlier seasons too. It was built after the first result and did no better: 0.167 s against 0.166 s. So the page shows the field's line, and a driver's own laps beside it.",
-  "weakness": "We could not show that drivers differ in tyre wear. A steeper or flatter stint is what happened that day, not proof of looking after tyres better. Traffic, saving tyres on purpose and set-up all look the same here.",
-  "here": {
-   "2025-abu-dhabi": "The season so far predicts a driver's wear here to 0.15 s for 10 laps, against 0.16 s for one line for everybody.",
-   "2025-monaco": "The season so far predicts a driver's wear here to 0.43 s for 10 laps, against 0.43 s for one line for everybody."
-  },
   "brief": "A driver's own wear foretells the next race to 0.17 s over 10 laps, no better than one line for every driver.",
   "limit": "It could not be shown that drivers differ in tyre wear.",
   "fan": "Whose tyres faded first?",
   "tests": {
    "before": "did not beat its baseline",
    "locked": "passed",
-   "said": "18 races of 2026 were used, once, after everything was frozen. Miss in seconds over 10 laps, lower is better. Each driver's own wear: 0.184; one line for every driver: 0.190. By the rule written before, that is a pass. The same rule on 2025 alone gives \"failed\" (each driver's own wear: 0.155; one line for every driver: 0.150).",
    "line": "On 2026 each driver's own wear missed by 0.184 s over 10 laps, against 0.190 s for one line for every driver. A small gain."
   },
   "result": "failed"
@@ -201,14 +142,6 @@
    "following"
   ],
   "state": "no better than a simpler count",
-  "least": "For the start, a place on the FIA's grid and a finished lap 1. A share of laps defended needs at least ten laps that began with another car less than a second behind.",
-  "check": "Before it was run, 30 changes of order and close fights from three unseen races were picked by a written rule and labelled from drawings, by the AI assistant and not by a person. It agrees with 28 of 30; at least 27 were asked for. 11 of the 13 events labelled as overtakes are counted as one. The order at the end of lap 1 agrees with the positions published by Jolpica for 930 of 930 cars in 2024 and 2025. In a second look at the same seasons, made after the first score was known, the speed that each car measured itself was compared for 264 changes of order in 45 races. It agrees with 86% of what this page said. Simply counting every change without a pit stop did as well or better (range −0.017 to +0.000). So the page now uses that count, and this is not a pass. Only laps with a yellow flag and teammates who moved over are still left out.",
-  "weakness": "Passes in the first corners after a safety car are missed when a yellow flag was shown on that lap, which happens in wild races such as São Paulo 2024. Two cars that swap places twice on one lap count as no overtake.",
-  "here": {
-   "2024-sao-paulo": "It agrees with 7 of 10 events labelled in this race. 1 of the 4 labelled overtakes are counted. The others fell on laps with a yellow flag or right after a restart, so here it misses passes.",
-   "2025-abu-dhabi": "It agrees with 10 of 10 events labelled in this race. 5 of the 5 labelled overtakes are counted.",
-   "2025-monaco": "It agrees with 9 of 9 events labelled in this race. 2 of the 2 labelled overtakes are counted."
-  },
   "brief": "The cars' own speed agrees with 86% of the overtakes. Counting every change without a stop does as well or better.",
   "limit": "Passes in the first corners after a safety car can be missed.",
   "fan": "Who did {driver} overtake?",
@@ -225,14 +158,6 @@
    "rain-switch"
   ],
   "state": "did not beat its baseline",
-  "least": "Three such laps and five others in a race, or five shared laps on tyres for the wet. A season figure needs five races, or three for rain.",
-  "check": "No difference between drivers could be shown that beats both simple guesses. With a car less than a second behind, the average driver lost 0.10 s a lap in 45 unseen races. A second try, built after the first had failed, takes figures of all earlier races apart into driver and car. It misses the next race by 0.216 s, against 0.225 s for the field's average, but 0.219 s for assuming no change, which could be chance (95% range of the gain −0.008 to +0.014 s). For the last 10 laps it is 0.246 s against 0.247 s, which could be chance too. Only 7 wet weekends could be checked, and nothing was found there. So the page shows what happened and foretells nothing.",
-  "weakness": "A car is often followed closely because it is already slow, and the last laps are often driven to save the car. So a loss of time here has many possible reasons besides pressure.",
-  "here": {
-   "2024-sao-paulo": "With a car close behind, 16 drivers lost 0.13 s a lap on average. A driver's earlier figure misses this by 0.15 s, no change by 0.17 s. For the last 10 laps it is 0.27 s and 0.24 s, and in the rain 0.50 s and 0.48 s.",
-   "2025-abu-dhabi": "With a car close behind, 18 drivers lost 0.23 s a lap on average. A driver's earlier figure misses this by 0.17 s, no change by 0.26 s. For the last 10 laps it is 0.19 s and 0.21 s. It did not rain.",
-   "2025-monaco": "With a car close behind, 19 drivers lost 0.51 s a lap on average. A driver's earlier figure misses this by 0.55 s, no change by 0.63 s. For the last 10 laps it is 0.81 s and 0.83 s. It did not rain."
-  },
   "brief": "It misses the next race by 0.216 s a lap, against 0.219 s for assuming no change. That could be chance.",
   "limit": "A car is often followed because it is slow already, so the reason stays open.",
   "fan": "Does {driver} lose time with a car in the mirrors?",
@@ -249,14 +174,6 @@
    "fit"
   ],
   "state": "too few laps to tell",
-  "least": "At least 10 clean laps from the two cars of a team together, each more than 2 seconds behind the car ahead when it began.",
-  "check": "In 42 unseen races, the order of top speeds agrees with the official speed trap with a rank correlation of 0.69 (1 is the same order, 0 is chance). The first half of a race predicts the second half to 0.152 s, against 0.223 s when every car is called average. On 122 races of 2018 to 2023 the split by kind of place is 0.133 s off, against 0.182 s for the team's gap spread evenly over the lap and 0.236 s for \"average\". Whether that holds in 2024 and 2025 could not be shown: for most of those races we have only about six laps of each car, and with so few laps the test fails even on the older races.",
-  "weakness": "It measures the car, its drivers and its set-up together. In the three races of the app together, the first half of a race predicts the second hardly better than calling every car average (0.186 against 0.201 s), and worse in slow corners. In rain the order can be wrong, as in Australia in 2025.",
-  "here": {
-   "2024-sao-paulo": "The first half predicts the second to 0.15 s, against 0.27 s when every car is called average.",
-   "2025-abu-dhabi": "The first half predicts the second to 0.13 s, against 0.21 s when every car is called average.",
-   "2025-monaco": "The first half predicts the second to 0.29 s, against 0.14 s when every car is called average. Here it is no better than that."
-  },
   "brief": "Over 122 races of 2018 to 2023 it is 0.133 s off, against 0.182 s for an even gap. 2024 and 2025 have too few laps to tell.",
   "limit": "It measures the car, its drivers and its set-up together.",
   "fan": "Where on the lap does {team} win time?",
@@ -273,21 +190,12 @@
    "setup"
   ],
   "state": "did not beat a simpler baseline",
-  "least": "Three dry races of the season before this one, and an older race at the circuit. For the check, a dry race.",
-  "check": "The kind of circuit, which was the idea of this page, does not help. On 35 unseen dry races, a forecast that counts the circuit misses a team's race pace by 0.256% of a lap, and the same forecast without it by 0.254%. So the page uses the one without. That one clearly beats the last race's result (0.343%) and the average of the season so far (0.266%), but because it follows recent races and qualifying, not because of the circuit. In round 1 it was the same: 0.27% with the circuit and 0.26% without.",
-  "weakness": "It cannot say which team a circuit suits. Ten teams and some 20 races a season are too few to learn that, and what a team gained at a circuit hardly came back a year later. The expected order is the order of the season so far.",
-  "here": {
-   "2024-sao-paulo": "It rained, so there is no race pace to check the expected order with.",
-   "2025-abu-dhabi": "The expected pace misses a team by 0.21% of a lap, against 0.38% for the last race and 0.21% for the season so far. With the circuit it would be 0.21%.",
-   "2025-monaco": "The expected pace misses a team by 0.60% of a lap, against 0.56% for the last race and 0.58% for the season so far. With the circuit it would be 0.60%. Here it is not better than both."
-  },
   "brief": "A forecast that counts the circuit misses by 0.256% of a lap. The same one without the circuit misses by 0.254%.",
   "limit": "It cannot say which team a circuit suits.",
   "fan": "Who should be quick in {place}?",
   "tests": {
    "before": "did not beat a simpler baseline",
    "locked": "passed",
-   "said": "19 races of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. The forecast that counts the circuit: 0.375; the one without it, which the page uses: 0.379. By the rule written before, that is a pass. Our source has no qualifying results for 2026, so every form in this test was worked out from race pace alone. The same rule on 2025 alone gives \"failed\" (the forecast that counts the circuit: 0.269; the one without it, which the page uses: 0.267).",
    "line": "On 2026 counting the circuit missed by 0.375% of a lap, against 0.379% without it. A very small gain."
   },
   "result": "failed"
@@ -303,14 +211,6 @@
    "reliability"
   ],
   "state": "found changes, but not the race they began",
-  "least": "Twelve dry races of a season, with four on each side of a change.",
-  "check": "Since 2018, 11 of 79 team seasons have a change of pace that stands out, and all 11 go the same way in qualifying, which was never used. In random orders of the races a change is reported in 4.1% of cases (limit 5%). But the race after which it changed is not found: it explains 20% of the differences in qualifying, and simply taking the middle of the season explains 15% (95% range of the gain −2 to +12 points). So the page compares the two halves of a season and names no race. Without Monaco 2025, where some cars drove slowly on purpose, it is the same with 12 changes. Round 1 had only 4 changes in 20 team seasons, too few to tell.",
-  "weakness": "It says that pace changed, not when and not why. After weekends with three or more kinds of new part, pace changed by −0.04% over three races, and after weekends without any by −0.02%: no difference could be shown. The others change too, and most seasons show no clear change.",
-  "here": {
-   "2024-sao-paulo": "The whole season of 2024 is used, not this race alone. In it, 3 teams have a change that stands out, second half against first: Aston Martin (+0.14%, in qualifying +0.14%), Mercedes (−0.10%, in qualifying −0.02%), Red Bull Racing (+0.38%, in qualifying +0.16%).",
-   "2025-abu-dhabi": "The whole season of 2025 is used, not this race alone. In it, 1 team has a change that stands out, second half against first: Kick Sauber (−0.18%, in qualifying −0.13%). Without Monaco: Ferrari, Kick Sauber.",
-   "2025-monaco": "The whole season of 2025 is used, not this race alone. In it, 1 team has a change that stands out, second half against first: Kick Sauber (−0.18%, in qualifying −0.13%). Without Monaco: Ferrari, Kick Sauber."
-  },
   "brief": "11 of 79 team seasons since 2018 have a clear change of pace, but the race it began at is not found.",
   "limit": "It says that the pace changed, not when and not why.",
   "fan": "Did {team} find pace during the season?",
@@ -327,21 +227,12 @@
    "what-if"
   ],
   "state": "passed",
-  "least": "5 normal stops of a team that season. Left out: the first stop after a time penalty, one within 10 seconds of a teammate's, and one more than 10 seconds over the middle stop.",
-  "check": "In 43 unseen races, a team's stops so far that season predict its next race to 0.43 s, against 0.47 s for calling every team average. The gain is small, but it holds over the races. The page now does the same as this check: only stops before the race, and at least five. That gives 0.44 s against 0.48 s over 42 races (95% range of the gain +0.03 to +0.05). Counting last season's stops too gives 0.43 s, no clear gain.",
-  "weakness": "The source has the time in the pit lane, from entry to exit, not how long the car stood still. So driving in and out counts too, and most teams are closer together than one stop differs from the next.",
-  "here": {
-   "2024-sao-paulo": "The stops before this race predict it to 0.61 s, against 0.66 s for calling every team average.",
-   "2025-abu-dhabi": "The stops before this race predict it to 0.29 s, against 0.35 s for calling every team average.",
-   "2025-monaco": "The stops before this race predict it to 0.31 s, against 0.39 s for calling every team average."
-  },
   "brief": "A team's stops so far foretell its next race to 0.44 s, against 0.48 s for calling every team average.",
   "limit": "Only the whole time in the pit lane is known, not how long the car stood still.",
   "fan": "Whose stops cost the least time?",
   "tests": {
    "before": "passed",
    "locked": "passed",
-   "said": "21 races of 2026 were used, once, after everything was frozen. Miss in seconds in the pit lane, lower is better. A team's stops of the season so far: 0.546; calling every team average: 0.604. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (a team's stops of the season so far: 0.502; calling every team average: 0.536).",
    "line": "On 2026 a team's stops so far missed the next race by 0.55 s, against 0.60 s for calling every team average."
   },
   "result": "passed"
@@ -357,21 +248,12 @@
    "replay"
   ],
   "state": "did not beat a simpler baseline",
-  "least": "One race of this season or the two before. A failure only counts if F1DB names a part of the car or something mechanical.",
-  "check": "In 45 unseen races, a failure ended 30 of 894 starts. A team's own record foretells failures no better than the average of all teams (log loss 0.153 against 0.154, 95% range of the gain −0.001 to +0.004). So every car gets the same chance on this page. Failures and crashes are now apart in every season: F1DB's reasons agree with the published ones for 303 of 323 stops up to 2023. Round 1 had to count both together for 2024 and 2025, and did no better (0.308 against 0.310). Our own count of laps agrees with the published one for 947 of 952 cars.",
-  "weakness": "No team can be called more reliable than another. Failures are rare, so three seasons of one team hold only a few. The reasons are short words from one source, and a team may give another reason than the real one.",
-  "here": {
-   "2024-sao-paulo": "Of 18 cars that started, none stopped because the car failed. The average of all teams gave 1.2.",
-   "2025-abu-dhabi": "Of 20 cars that started, none stopped because the car failed. The average of all teams gave 0.9.",
-   "2025-monaco": "Of 20 cars that started, 1 stopped because the car failed. The average of all teams gave 1.0."
-  },
   "brief": "A team's own record foretells failures no better than the average of all teams (log loss 0.153 against 0.154).",
   "limit": "Failures are rare, so three seasons of one team hold only a few.",
   "fan": "How often does {team} break down?",
   "tests": {
    "before": "did not beat a simpler baseline",
    "locked": "passed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. A team's own record: 0.374; the same chance for every car, which the page gives: 0.401. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (a team's own record: 0.129; the same chance for every car, which the page gives: 0.132).",
    "line": "On 2026 a team's own record did better than one chance for every car (log loss 0.374 against 0.401, lower is better)."
   },
   "result": "failed"
@@ -387,21 +269,12 @@
    "pace"
   ],
   "state": "passed",
-  "least": "A dry race, and a driver with at least 5 dry races before it. Only teammates and drivers who changed teams tell the two apart.",
-  "check": "When two known drivers become teammates, the difference of their parts, learned from earlier qualifyings only, should predict their gap in the races of that season. For the 23 such pairs since 2019 it misses by 0.21% of a lap. \"Teammates are equal\" misses by 0.27% (95% range of the gain 0.02% to 0.11%), and the gaps to old teammates by 0.49%, or by 0.27% if only a tenth of them is believed. But 19 of the 23 pairs come from the seasons that the model was built on, 2019 to 2023, each with a setting that was chosen without its season. Only 4 pairs are newer. On those, the gaps to old teammates did better (0.15% against 0.23%). Round 1 had 4 pairs, too few to tell.",
-  "weakness": "Most of a gap between new teammates still comes as a surprise. So the ranges are wide, and nearly no driver can be told apart from a usual one. Few drivers change teams, so most are only compared through a chain of teammates. It says nothing about who is better in the rain or in a fight.",
-  "here": {
-   "2024-sao-paulo": "It rained, so the pace of this day is not split. The parts come from the races and qualifyings before it.",
-   "2025-abu-dhabi": "The gaps between 10 pairs of teammates on this day are missed by 0.25%, against 0.31% if teammates were equal.",
-   "2025-monaco": "The gaps between 9 pairs of teammates on this day are missed by 0.61%, against 0.67% if teammates were equal. Some cars drove slowly on purpose here, so these gaps are not normal ones."
-  },
   "brief": "Over 23 pairs of new teammates since 2019 it misses the gap by 0.21% of a lap. Calling them equal misses by 0.27%.",
   "limit": "Few drivers change teams, so the ranges are wide.",
   "fan": "Is it {driver}, or is it the car?",
   "tests": {
    "before": "passed",
    "locked": "too few cases to tell",
-   "said": "3 pairs of teammates of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Half the difference of the drivers' parts: 0.546; \"teammates are equal\": 0.603; the gaps to old teammates: 0.850; a tenth of those gaps: 0.549. At least 10 are needed, so this neither confirms nor refutes the page. The same rule on 2025 alone gives \"too few cases to tell\" (half the difference of the drivers' parts: 0.230; \"teammates are equal\": 0.394; the gaps to old teammates: 0.151; a tenth of those gaps: 0.351).",
    "line": "On 2026 there were only 3 new pairs of teammates, too few to tell."
   },
   "result": "passed"
@@ -417,14 +290,6 @@
    "turning"
   ],
   "state": "passed",
-  "least": "Every car needs positions and official lap times. A car without data for a lap is shown as \"no data\", never guessed.",
-  "check": "On three races that were not used to build it, the order at the end of each lap agrees with the published one for 3,510 of 3,515 positions. The drawn place was also compared with the one that the car's own speed gives. In three unseen races, half of the moments are within 4 to 6 m and nine of ten within 14 m. A car that went round at one speed would be 61 to 139 m off.",
-  "weakness": "Cars are drawn on one line, because the source cannot show where on the track's width they were. Positions arrive about four times a second, so a close pass can look a little early or late. The positions are published ready-made, and how they were processed is not known.",
-  "here": {
-   "2024-sao-paulo": "1,131 of 1,133 positions agree. Half the time a car is drawn within 4 m of the place that its own speed gives, and nine times of ten within 9 m.",
-   "2025-abu-dhabi": "1,156 of 1,156 positions agree. Half the time a car is drawn within 6 m of the place that its own speed gives, and nine times of ten within 15 m.",
-   "2025-monaco": "1,423 of 1,423 positions agree. Half the time a car is drawn within 4 m of the place that its own speed gives, and nine times of ten within 9 m."
-  },
   "brief": "The order at the end of each lap agrees with the published one for 3,510 of 3,515 positions.",
   "limit": "Cars are drawn on one line, and a close pass can look a little early or late.",
   "fan": "Can I watch the whole race again?",
@@ -441,20 +306,12 @@
    "what-if"
   ],
   "state": "did not beat the same forecast without tyres",
-  "least": "A dry race, and 4 clean laps on the same set of tyres.",
-  "check": "On 230,938 forecasts in 40 unseen races, it is typically 0.448 s off. The straight line through the stint is 0.811 s off, and no change at all 0.482 s. The range held 80% of the real laps, and should hold 80%. The first version also knew the kind, the age and the earlier wear of the tyres. It is 0.441 s off, not clearly better (95% range of the gain −0.007 to +0.024), so the page now does without them. A tyre forecast that gains nothing from knowing the tyres is not a pass.",
-  "weakness": "It is only a little better than saying that nothing changes. It cannot foresee a sudden drop in grip, a driver starting to push, or traffic. How it splits the change into tyres and fuel is an estimate, because fuel is not published.",
-  "here": {
-   "2025-abu-dhabi": "On 6,923 forecasts it is 0.43 s off, against 0.69 s for the straight line and 0.45 s for no change. The range held 84% of the real laps.",
-   "2025-monaco": "On 7,758 forecasts it is 1.02 s off, against 1.55 s for the straight line and 1.10 s for no change. The range held 48% of the real laps. It should hold 80%, so do not rely on it in this race."
-  },
   "brief": "It is 0.448 s a lap off. A version that knows the tyres is 0.441 s off, not clearly better.",
   "limit": "It cannot foresee a sudden drop in grip, a push or traffic.",
   "fan": "How slow will these tyres be in ten laps?",
   "tests": {
    "before": "did not beat the same forecast without tyres",
    "locked": "failed",
-   "said": "20 races of 2026 were used, once, after everything was frozen. Miss in seconds a lap, lower is better. The forecast without tyres, which the page uses: 0.483; no change: 0.536; the straight line: 0.894. By the rule written before, that is no pass: knowing the tyres did not clearly help. The same rule on 2025 alone gives \"failed\" (the forecast without tyres, which the page uses: 0.406; no change: 0.446; the straight line: 0.802).",
    "line": "On 2026 it was 0.48 s a lap off. A version that knows the tyres did no better (0.48 s), so what the page is about could not be shown."
   },
   "result": "failed"
@@ -470,21 +327,12 @@
    "forecast"
   ],
   "state": "failed on 2026",
-  "least": "A car that reached the flag, in a race on dry-weather tyres only or on wet-weather tyres only. The simulation must give the real result for the real plan, with a range of at most 6 places. Otherwise no place is shown for a changed plan.",
-  "check": "In 40 unseen races, 721 cars drove their real plan again, just as this page does it. The finishing place is 0.9 places off, against 2.3 for \"nothing changes from the order before the stop\". The real place was within the range 87% of the time; the aim was 80%. When pace is judged only from the laps before a stop, it is 1.4 places off. The race time is typically 7 s off. In a second look at the same seasons, made after the first score was known, the simulation was run with and without tyre wear, over 40 races: 0.88 places off with it, 1.07 without it (95% range of the gain +0.07 to +0.32), and 2.28 if nothing changes.",
-  "weakness": "All other cars keep the times they really drove. In a real race they would have reacted, for example by stopping earlier themselves. About one car in 6 cannot be simulated at all. New tyres are assumed to be there, and in rain the simulation knows nothing about tyre wear.",
-  "here": {
-   "2024-sao-paulo": "10 of 15 cars finish within the range of their real plan, and the middle of it is 1.3 places off, against 2.3 for \"nothing changes\". No place is shown for 5 cars that cannot be simulated. Without tyre wear the simulation is 1.7 places off here, with it 1.3.",
-   "2025-abu-dhabi": "20 of 20 cars finish within the range of their real plan, and the middle of it is 0.3 places off, against 3.0 for \"nothing changes\". No place is shown for 6 cars that cannot be simulated. Without tyre wear the simulation is 1.4 places off here, with it 0.3.",
-   "2025-monaco": "13 of 18 cars finish within the range of their real plan, and the middle of it is 1.7 places off, against 2.0 for \"nothing changes\". No place is shown for 6 cars that cannot be simulated. Without tyre wear the simulation is 1.8 places off here, with it 1.7."
-  },
   "brief": "The finishing place is 0.88 places off, against 1.07 for the same simulation without tyre wear.",
   "limit": "All other cars keep the times they really drove. Nobody reacts.",
   "fan": "What if {driver} had stopped earlier?",
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "20 races of 2026 were used, once, after everything was frozen. Miss in places, lower is better. The simulation: 1.073; \"nothing changes\": 2.054; the simulation without tyre wear: 1.070. By the rule written before, that is no pass: it was no better than the simulation without tyre wear. The same rule on 2025 alone gives \"failed\" (the simulation: 0.943; \"nothing changes\": 2.348; the simulation without tyre wear: 1.109).",
    "line": "On 2026 it was 1.07 places off, no better than the same simulation without tyre wear (1.07). \"Nothing changes\" was 2.05 off."
   },
   "result": "failed"
@@ -500,14 +348,6 @@
    "season"
   ],
   "state": "passed",
-  "least": "A question about one of the three races, with words that the page knows. It has 64 kinds of answers. If a word is left over that carries meaning, it says that it can't answer, and suggests three questions that it can.",
-  "check": "The AI assistant wrote 60 questions with their answers before the matching was built, and the same assistant then built the matching. On the first run, 39 of the 45 questions with an answer were answered right, 1 wrong, and 5 were refused. Of the 15 questions without an answer, 15 were refused and none got a wrong answer. Picking the page whose name and question share most words finds the right page for 12 of 45, and never refuses a question that shares a word. Then another AI assistant wrote 60 questions after reading the matching, some of them to find weak spots: 19 got an answer to another question than the one asked, 11 were answered, 2 were unclear and 28 were refused. That was a fail. Since then a question is refused if a word that carries meaning is left over. A second set of 60 outside questions, written without looking at the new matching, gave 12 right, 1 wrong, 1 unclear and 46 refused. A third set of 60, again written without looking at the matching, gave 26 right, none wrong and 34 refused. 56 of its questions have an answer in our data, so less than half of those got one, and that was not a pass either. After each of these sets more kinds of answers were added. A fourth set of 60 gave 36 right, none wrong and 24 refused. That is 64% of the 56 questions with an answer, so by the rule written before it (at least half, and at most 3 wrong) it passed, and nothing was added since. But all four sets were written by another AI assistant. No real visitor has tested this page yet.",
-  "weakness": "It matches words and does not understand language. Its test questions came from AI assistants, and real visitors may ask in other ways. It still refuses many questions that the pages could answer. Then it suggests the closest questions that it knows.",
-  "here": {
-   "2024-sao-paulo": "Of 15 test questions about this race, the first run answered 12 right and none wrong. The outside questions were not counted by race.",
-   "2025-abu-dhabi": "Of 17 test questions about this race, the first run answered 15 right and 1 wrong. The outside questions were not counted by race.",
-   "2025-monaco": "Of 13 test questions about this race, the first run answered 12 right and none wrong. The outside questions were not counted by race."
-  },
   "brief": "Of 56 outside questions with an answer, 36 were answered right, none wrong, and the others refused.",
   "limit": "It matches words and does not understand language.",
   "fan": "Can I just ask?",
@@ -524,14 +364,6 @@
    "ask"
   ],
   "state": "too few lead changes to check",
-  "least": "The results of the race, the timing data of every lap and the saved results of the other pages.",
-  "check": "Checked on 172 races of 2018 to 2025. Every number, name and lap in 2,156 sentences was read again from its saved result, with no mismatches. Compared with results published elsewhere, 172 of 172 podiums are right. The order in which the cars crossed the line, without penalties, gives 158. The leader is right on 3,284 of 3,284 laps, and the laps of the winner's stops are the same in 159 races. The published results and ours go back to the same timing, so the leader was worked out again from the cars' own speed. It is the same on 197 of 197 laps in three unseen races. But the lead never changed on these laps, so this shows little, and it is not a pass.",
-  "weakness": "It only tells what the data holds, in the same few sentences for every race. It does not know why something happened, and it cannot tell which moment people will remember.",
-  "here": {
-   "2024-sao-paulo": "The report's plain facts take 18 sentences here. The winner and the podium are right, the leader is right on 69 of 69 laps, and the laps of the winner's stops are the same as the published ones.",
-   "2025-abu-dhabi": "The report's plain facts take 11 sentences here. The winner and the podium are right, the leader is right on 58 of 58 laps, and the laps of the winner's stops are the same as the published ones.",
-   "2025-monaco": "The report's plain facts take 15 sentences here. The winner and the podium are right, the leader is right on 78 of 78 laps, and the laps of the winner's stops are the same as the published ones."
-  },
   "brief": "Every number in 2,156 sentences was read again without a mismatch, but no second source could confirm who was leading.",
   "limit": "It does not know why something happened.",
   "fan": "What did I miss?",
@@ -548,21 +380,12 @@
    "ghost"
   ],
   "state": "too few cases to tell",
-  "least": "Telemetry on at least 90% of a lap without a safety car or a pit stop, and at least three good laps by the same driver on the same kind of tyre.",
-  "check": "Too few cases to tell in unseen seasons. Race control stopped writing early in 2024 that a car \"spun and continued\", so no such lap of 2024 or 2025 can be used. On 2018 to 2023, with each season read by limits set on the others, the finder finds 49 of 68 noted laps and picks 8 of 137 other laps. The limits of the first version found 18 and picked 9. Calling every lap at least 0.7 s slow a mistake finds 60, but picks 85 others. In three unseen races the AI assistant, not a person, labelled 60 laps from drawings: 2 looked like a mistake, and the finder picked 4 laps, 2 of them among these. At least 10 are needed to judge.",
-  "weakness": "The data has every car on one line, so running wide cannot be seen, and there is no data about locked wheels. Only the speed hints at a mistake. A car held up in one corner, or letting another one by, looks the same.",
-  "here": {
-   "2024-sao-paulo": "Of 10 laps labelled here, 4 looked like a mistake. The finder picked 3, 2 of them labelled as one.",
-   "2025-abu-dhabi": "Of 10 laps labelled here, none looked like a mistake. The finder picked none.",
-   "2025-monaco": "Of 10 laps labelled here, 1 looked like a mistake. The finder picked 1, 1 of them labelled as one."
-  },
   "brief": "No noted lap of 2024 or 2025 can be used. On 2018 to 2023 it found 49 of 68 noted laps and picked 8 of 137 others.",
   "limit": "Only the speed hints at a mistake. Running wide or locked wheels cannot be seen.",
   "fan": "Who made a mistake, and where?",
   "tests": {
    "before": "too few cases to tell",
    "locked": "too few cases to tell",
-   "said": "0 noted laps of 2026 were used, once, after everything was frozen. At least 10 are needed, so this neither confirms nor refutes the page.",
    "line": "On 2026 race control noted no lap that could be used, so nothing could be tested."
   },
   "result": "few"
@@ -578,14 +401,6 @@
    "consistency"
   ],
   "state": "nothing could confirm the turn",
-  "least": "Race control's messages about deleted lap times, which name the car, the turn and the lap time. They exist for every race weekend from 2020.",
-  "check": "The FIA publishes its own lists of deleted lap times. For 100 sessions in 2024 and 2025, 798 of 804 lap times on these lists are on this map (99%). Another 50 were deleted in race control's messages but are not on the lists. In a second look at the same seasons, made after the first score was known, 99.2% of the listed laps of 45 weekends are on the map, and 1.2 laps a weekend are wrong, against 1.7 when the messages are taken as they are. Nothing could confirm the turn: on 94 deleted laps, the car was unusually quick at the named turn above all in 5%, and chance alone gives 7%. The lists and the messages both come from the FIA, so this is not a pass.",
-  "weakness": "It shows laps that were deleted, not every car that left the track. The rules, the way they are enforced, the kerbs and the gravel changed from year to year, so seasons cannot be compared.",
-  "here": {
-   "2024-sao-paulo": "45 of 45 lap times on the FIA's lists are on this map.",
-   "2025-abu-dhabi": "41 of 41 lap times on the FIA's lists are on this map. On 1 of 4 deleted race laps that could be checked, the car was unusually quick at the named turn above all.",
-   "2025-monaco": "34 of 34 lap times on the FIA's lists are on this map. On none of 2 deleted race laps that could be checked, the car was unusually quick at the named turn above all."
-  },
   "brief": "798 of 804 lap times on the FIA's lists are on the map, but nothing could confirm the turn that is named.",
   "limit": "It shows laps that were deleted, not every car that left the track.",
   "fan": "Which corner cost the most lap times?",
@@ -602,14 +417,6 @@
    "perfect"
   ],
   "state": "passed",
-  "least": "A lap with at most 10% of its speed readings missing. Lap 1 is never used, because it starts from a standstill.",
-  "check": "On 3,019 unseen laps, the time at the end of sector 2 is typically 0.03 s off the official one when it is kept hidden, about 2 m on the road. The field's usual lap would be 0.15 s off. In a second look at the same seasons, made after the first score was known, 45 races were used: 0.030 s off, against 0.163 s for the field's usual lap.",
-  "weakness": "Both cars are drawn on the same line, so it shows time, not two driving lines. Fuel, tyres, wind and traffic differ between the laps, most of all between seasons.",
-  "here": {
-   "2024-sao-paulo": "Sector 2 is 0.03 s off on 768 laps, against 0.15 s for the field's usual lap.",
-   "2025-abu-dhabi": "Sector 2 is 0.07 s off on 1,047 laps, against 0.28 s for the field's usual lap.",
-   "2025-monaco": "Sector 2 is 0.04 s off on 1,175 laps, against 0.15 s for the field's usual lap."
-  },
   "brief": "The time at the end of sector 2, kept hidden, is 0.03 s off. The field's usual lap would be 0.15 s off.",
   "limit": "Both cars are drawn on one line, so it shows time, not two driving lines.",
   "fan": "Two best laps at once: who is ahead at the flag?",
@@ -626,14 +433,6 @@
    "similar"
   ],
   "state": "passed",
-  "least": "One whole lap and at least one official time in each of the three sectors, all from one session.",
-  "check": "The FIA's lists of best sector times for 2018 were compared with ours: 2,082 of 2,097 values agree to the thousandth (99.3%). The first try gave 98.9%, just under the 99% asked for beforehand. The pit lane at Silverstone is shorter than the track, and sectors that end there are now left out. Most of the rest are the last laps in Canada, where the flag was shown too early and the FIA did not count them. As a second source, 162 best sectors of three unseen races were worked out from the car's own speed: they are typically 0.04 s off the official ones, and nine of ten within 0.07 s.",
-  "weakness": "It is a best case, not a lap that was certainly possible. A quick sector can cost tyre grip for the next one, and a tow or a drying track helps on one lap only.",
-  "here": {
-   "2024-sao-paulo": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 15 of 15 in the race. By the cars' own speed, the best sectors of this race are typically 0.02 s off the official ones.",
-   "2025-abu-dhabi": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 20 of 20 in the race. By the cars' own speed, the best sectors of this race are typically 0.04 s off the official ones.",
-   "2025-monaco": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 18 of 18 in the race. By the cars' own speed, the best sectors of this race are typically 0.03 s off the official ones."
-  },
   "brief": "2,082 of 2,097 best sector times on the FIA's lists of 2018 agree to the thousandth.",
   "limit": "It is a best case. Nobody knows whether all three sectors were possible in one lap.",
   "fan": "How fast was the perfect lap by {driver}?",
@@ -650,21 +449,12 @@
    "ghost"
   ],
   "state": "passed",
-  "least": "Two clean laps, without a flag or a pit stop, with at most 10% missing readings and all three sector times, and at least 20 such laps by other teams on the same kind of tyre to choose from.",
-  "check": "In 45 unseen races, the five closest laps lose their time in the same sectors: they are 0.15 s apart in how the time splits over the sectors, against 0.24 s for random laps of the same race and 0.19 s for laps with the same lap time. The closest laps were nearer than random ones in 45 of 45 races. Sector times are not read by the distance. Comparing laps by time instead of speed was tried on 122 races of 2018 to 2023 and is not better (0.163 against 0.158 s), so nothing was changed.",
-  "weakness": "Alike in speed does not mean driven alike. The pedals agree only a little better than on random laps: they differ on 12.9% of the lap, against 14.1%.",
-  "here": {
-   "2024-sao-paulo": "For the 304 laps offered here, the closest ones are 0.13 s apart in how the time splits over the sectors, against 0.18 s for random laps and 0.15 s for laps with the same lap time.",
-   "2025-abu-dhabi": "For the 173 laps offered here, the closest ones are 0.16 s apart in how the time splits over the sectors, against 0.27 s for random laps and 0.21 s for laps with the same lap time.",
-   "2025-monaco": "For the 181 laps offered here, the closest ones are 0.14 s apart in how the time splits over the sectors, against 0.19 s for random laps and 0.16 s for laps with the same lap time."
-  },
   "brief": "The laps it finds split their time over the sectors within 0.15 s, against 0.19 s for laps with the same lap time.",
   "limit": "Alike in speed does not mean driven alike.",
   "fan": "Who drove a lap just like {driver}?",
   "tests": {
    "before": "passed",
    "locked": "passed",
-   "said": "22 races of 2026 were used, once, after everything was frozen. Seconds between how two laps split over the sectors, lower is better. The laps that the page finds: 0.180; laps with the same lap time: 0.227; random laps: 0.280. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (the laps that the page finds: 0.152; laps with the same lap time: 0.185; random laps: 0.234).",
    "line": "On 2026 the laps it finds were 0.18 s apart in how they split over the sectors, against 0.23 s for laps with the same lap time."
   },
   "result": "passed"
@@ -680,21 +470,12 @@
    "teammates"
   ],
   "state": "did not beat a simpler baseline",
-  "least": "At least five races in a season in which both teammates have ten usable laps. A season figure counts each race once.",
-  "check": "No progress could be shown. For 30 driver seasons in 2024 and 2025, the seasons before foretell the gap to the teammate, and count how strong each teammate was. With levels that move from season to season they miss by 0.117% of the lap time. The same model in which no driver ever changes misses by 0.128%. That gain of 0.011 can be chance (95% range −0.018 to 0.041, 17 pairs of teammates, each counted once). So what helps is counting how strong each teammate was. This page uses the simpler version, without change. The seasons in shuffled order miss by 0.147%, and the plain average of the earlier seasons by 0.175%. At first we compared only with those two and called it passed. That was wrong. The first version of round 1, a straight line, missed by 0.24% against 0.27% shuffled.",
-  "weakness": "It cannot show that a driver got better or worse. It shows the gap to each teammate, and the teammate changes too. A car that suits one of two teammates better looks like a quicker driver. Drivers who never changed teams are hard to compare with others.",
-  "here": {
-   "2024-sao-paulo": "For 8 pairs of teammates, the season so far misses the gap in this race by 0.46% of the lap time, against 0.53% for calling them level.",
-   "2025-abu-dhabi": "For 10 pairs of teammates, the season so far misses the gap in this race by 0.21% of the lap time, against 0.31% for calling them level.",
-   "2025-monaco": "For 9 pairs of teammates, the season so far misses the gap in this race by 0.55% of the lap time, against 0.67% for calling them level."
-  },
   "brief": "It misses the gap to a teammate by 0.117% of a lap, against 0.128% if no driver ever changes. That could be chance.",
   "limit": "The teammate changes too, so a smaller gap is no proof of a better driver.",
   "fan": "Is {driver} pulling away from the teammate?",
   "tests": {
    "before": "did not beat a simpler baseline",
    "locked": "failed",
-   "said": "10 pairs of teammates of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Levels that move from season to season: 0.273; a model in which no driver ever changes, which the page uses: 0.228; the seasons in shuffled order: 0.256; the plain average: 0.244. By the rule written before, that is no pass: it was no better than a model in which no driver ever changes, and it was no better than the seasons in shuffled order, and it was no better than the plain average, and it does not hold without Monaco 2025. The same rule on 2025 alone gives \"too few cases to tell\" (levels that move from season to season: 0.129; a model in which no driver ever changes, which the page uses: 0.147; the seasons in shuffled order: 0.167; the plain average: 0.148).",
    "line": "On 2026 it missed the gap to a teammate by 0.27% of a lap. A model in which no driver ever changes missed by 0.23%."
   },
   "result": "failed"
@@ -710,21 +491,12 @@
    "strengths"
   ],
   "state": "failed on 2026",
-  "least": "Five laps close behind another car and five on a clear road by the same car in one race, on tyres for the dry.",
-  "check": "In 43 unseen races, a car less than a second behind another one lost 0.34 s a lap on average (95% range 0.27 to 0.40), against its own laps on a clear road. The average loss of earlier seasons predicts a team's loss in a race to 0.27 s, against 0.38 s for assuming no loss. A team's own earlier loss does no better than the average of all teams (0.27 s), so no difference between teams could be shown. It also does better than the pace of the car ahead alone (0.37 s against 0.18 s). Taking a part of that pace, learned from earlier seasons, gives 0.23 s, which is not clearly worse.",
-  "weakness": "It cannot tell why time is lost. The pace of the slower car ahead alone would explain 0.55 s a lap, more than the whole loss, so what the air behind another car costs cannot be measured this way.",
-  "here": {
-   "2024-sao-paulo": "The race was driven on tyres for the wet, so nothing is compared.",
-   "2025-abu-dhabi": "The average team lost 0.43 s a lap less than a second behind another car. The average of earlier seasons misses a team's loss here by 0.14 s, no loss by 0.43 s.",
-   "2025-monaco": "The average team lost 1.70 s a lap less than a second behind another car. The average of earlier seasons misses a team's loss here by 1.28 s, no loss by 1.70 s."
-  },
   "brief": "The average loss of earlier seasons is 0.27 s a lap off, against 0.38 s for assuming no loss.",
   "limit": "It cannot tell why time is lost behind another car.",
   "fan": "What does it cost to be stuck behind someone?",
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Miss in seconds a lap, lower is better. The average loss of earlier seasons: 0.285; \"no loss\": 0.376; \"it is all the pace of the car ahead\": 0.519. By the rule written before, that is no pass: it was better than \"no loss\", but that can be chance, and it was better than \"it is all the pace of the car ahead\", but that can be chance. The same rule on 2025 alone gives \"passed\" (the average loss of earlier seasons: 0.177; \"no loss\": 0.375; \"it is all the pace of the car ahead\": 0.320).",
    "line": "On 2026 it missed a team's loss by 0.29 s a lap, against 0.38 s for \"no loss\". The gain could be chance (95% range −0.04 to 0.22 s)."
   },
   "result": "failed"
@@ -740,14 +512,6 @@
    "strengths"
   ],
   "state": "did not beat a simpler baseline",
-  "least": "Four laps on a clear road by a team, in a dry race.",
-  "check": "The page no longer guesses a set-up. A lean, made from the speed on the straights and the speed in corners, should agree with official times better than either speed alone. In 42 unseen races of 2024 and 2025 it did: a rank correlation of 0.46, against 0.41 for the straights and 0.15 for the corners (1 is the same order, 0 is chance). But over all 160 races since 2018 the gain on the straights is only 0.013 (95% range −0.004 to +0.028), so it can be chance. We count the stricter answer. In round 1 the guess was worse than the straights alone (0.31 against 0.41).",
-  "weakness": "The two speeds are measured, but they do not show a choice of the team. Engine, drag and grip of the car itself look the same as a set-up, and teams do not publish theirs.",
-  "here": {
-   "2024-sao-paulo": "It rained, so there is nothing to compare.",
-   "2025-abu-dhabi": "The order on the straights agrees with the official speed trap in qualifying at +0.07 (1 is the same order, 0 is chance).",
-   "2025-monaco": "The order on the straights agrees with the official speed trap in qualifying at +0.35 (1 is the same order, 0 is chance)."
-  },
   "brief": "A guess from two speeds agrees with official times no better than the speed on the straights alone, over 160 races since 2018.",
   "limit": "Two speeds are measured. What the team chose is not known.",
   "fan": "Was {team} quick on the straights or in the corners?",
@@ -764,21 +528,12 @@
    "season"
   ],
   "state": "failed on 2026",
-  "least": "Twelve dry races of a season.",
-  "check": "Teams do move over a season, and counting that helps to foretell the next race. On 35 unseen races, recent form misses a team's race pace by 0.254% of a lap. The same forecast in which nothing develops misses by 0.264% (95% range of the gain 0.004 to 0.015), the plain season average by 0.266%, and the last race by 0.343%. The gain is small, about a twenty-fifth of the miss. In round 1, without qualifying, it could still be chance (0.261% against 0.266%). A clear trend over a whole season was found in 3 of 20 team seasons, where random orders would give 0.8, and is wrongly named in 3.9% of them (limit 5%).",
-  "weakness": "Most teams move less over a season than from one race to the next, so the order after each race is mostly noise. Carrying a trend on into the next race did not help. Everything is against the middle team, which changes too.",
-  "here": {
-   "2024-sao-paulo": "The whole season of 2024 is used, not this race alone. In it, 2 teams have a clear trend: Aston Martin (+0.43%, in qualifying +0.38%), Red Bull Racing (+0.72%, in qualifying +0.40%). It rained in this race, so it cannot test recent form.",
-   "2025-abu-dhabi": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.21%, a form in which nothing develops by 0.21%. So here it does not help.",
-   "2025-monaco": "The whole season of 2025 is used, not this race alone. In it, 1 team has a clear trend: Kick Sauber (−0.50%, in qualifying −0.25%). Without Monaco: Kick Sauber (−0.50%). Recent form misses a team's pace in this race by 0.60%, a form in which nothing develops by 0.59%. So here it does not help."
-  },
   "brief": "Recent form misses a team's pace by 0.254% of a lap, against 0.264% if nothing develops.",
   "limit": "Most teams move less over a season than from one race to the next.",
   "fan": "Who got quicker as the season went on?",
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "19 races of 2026 were used, once, after everything was frozen. Miss in percent of a lap, lower is better. Recent form: 0.379; a form in which nothing develops: 0.383; the season's average: 0.383; the last race: 0.478. By the rule written before, that is no pass: it was better than a form in which nothing develops, but that can be chance, and it was better than the season's average, but that can be chance, and it does not hold without Monaco 2025. Our source has no qualifying results for 2026, so every form in this test was worked out from race pace alone. The same rule on 2025 alone gives \"failed\" (recent form: 0.267; a form in which nothing develops: 0.273; the season's average: 0.277; the last race: 0.386).",
    "line": "On 2026 it missed by 0.379% of a lap, against 0.383% if nothing develops. The gain could be chance (95% range −0.009 to 0.018)."
   },
   "result": "failed"
@@ -794,21 +549,12 @@
    "report"
   ],
   "state": "beat its baseline, but its chances are too low",
-  "least": "A race with at least one lap on a clear track. Chances are given for every car that is still running.",
-  "check": "The chances predict the winner of 45 unseen races better than the place and the stage of the race do (log loss 0.73 against 0.83, lower is better). The favourite won on 79% of the laps and the leader on 78%, so no difference between the two could be shown. But the chances of a favourite are too low, so this part of the check failed: a chance of 60% to 80%, 71% on average, came true in 82% (95% range 71 to 92%). Round 2 tried to correct that with one number learned from earlier seasons. It did not help: log loss 0.735 against 0.734, and where 71% was said, 82% won. So the chances are shown as they were. Of 269 moves of 20 points or more, 110 were mostly undone within two laps and are not called turning points.",
-  "weakness": "A favourite is safer than the page says, and simply naming the leader is right about as often. The seasons up to 2023 did not show that error clearly, so it could not be learned from them. The page also does not know about stops, rain or safety cars still to come, so a chance can jump when they arrive.",
-  "here": {
-   "2024-sao-paulo": "The favourite was the later winner on 38% of the laps, the leader on 38%. Log loss 1.86, against 2.41 for place and stage. None of 5 moves of 20 points or more were mostly undone and left out.",
-   "2025-abu-dhabi": "The favourite was the later winner on 98% of the laps, the leader on 70%. Log loss 0.50, against 0.83 for place and stage. 6 of 9 moves of 20 points or more were mostly undone and left out.",
-   "2025-monaco": "The favourite was the later winner on 82% of the laps, the leader on 53%. Log loss 0.87, against 1.29 for place and stage. 4 of 15 moves of 20 points or more were mostly undone and left out."
-  },
   "brief": "Better than the place alone (log loss 0.73 against 0.83), but a chance of 71% came true in 82%.",
   "limit": "A favourite is safer than the page says.",
   "fan": "When was this race decided?",
   "tests": {
    "before": "beat its baseline, but its chances are too low",
    "locked": "passed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. The chances of the page: 0.787; the place alone: 1.113. By the rule written before, that is a pass. The same rule on 2025 alone gives \"passed\" (the chances of the page: 0.627; the place alone: 0.746).",
    "line": "On 2026 its chances were better than the place alone (log loss 0.79 against 1.11, lower is better)."
   },
   "result": "failed"
@@ -824,21 +570,12 @@
    "safety"
   ],
   "state": "passed",
-  "least": "A race on dry-weather tyres only or on wet-weather tyres only, a car that reached the flag, and enough clean laps to judge the pace: the game starts then. The game must give the real result for the real plan, with a range of at most 6 places.",
-  "check": "In 40 unseen races, 721 cars drove their real plan in this game. The real finishing place was within the range 89% of the time; the aim was 80%. The middle of the range is 1.0 places off, against 2.2 when the places at the start of the game are kept. In a second look at the same seasons, made after the first score was known, the game was run with and without tyre wear, over 40 races: 1.02 places off with it, 1.40 without it (95% range of the gain +0.23 to +0.54), and 2.22 when the places are kept.",
-  "weakness": "Nobody reacts to you: the other cars keep the times they really drove. A real team also knows its fuel, its tyre sets and its driver's radio, which are not published. At Monaco the game is not better than keeping the places at its start.",
-  "here": {
-   "2024-sao-paulo": "9 of 15 cars finish within the range of their real plan, and the middle of it is 1.4 places off, against 3.4 for keeping the places at the start of the game. No place is shown for 6 cars that cannot be simulated. Without tyre wear the simulation is 1.4 places off here, with it 1.4. So here tyre wear does not help it.",
-   "2025-abu-dhabi": "20 of 20 cars finish within the range of their real plan, and the middle of it is 1.1 places off, against 2.6 for keeping the places at the start of the game. No place is shown for 10 cars that cannot be simulated. Without tyre wear the simulation is 2.4 places off here, with it 1.1.",
-   "2025-monaco": "16 of 18 cars finish within the range of their real plan, and the middle of it is 1.8 places off, against 1.5 for keeping the places at the start of the game. Here it is no better than that. No place is shown for 3 cars that cannot be simulated. Without tyre wear the simulation is 1.9 places off here, with it 1.8."
-  },
   "brief": "The place is 1.02 places off, against 1.40 for the same game without tyre wear.",
   "limit": "Nobody reacts to you: the other cars keep the times they really drove.",
   "fan": "Could you call this race from the pit wall?",
   "tests": {
    "before": "passed",
    "locked": "no verdict of its own",
-   "said": "This game uses the simulation of \"What if they'd pitted earlier?\" and has no verdict of its own. In 20 races of 2026 it is 1.0 places off, against 2.3 when the places at the start of the game are kept. In 2025 it was 1.1 against 2.2. On 2026 it was 0.22 places better than the same simulation without tyre wear (95% range −0.002 to 0.41), so that part could be chance.",
    "line": "On 2026 it was 0.22 places better than the same simulation without tyre wear (95% range −0.002 to 0.41), so that part could be chance."
   },
   "result": "passed"
@@ -854,21 +591,12 @@
    "following"
   ],
   "state": "failed on 2026",
-  "least": "A lap on a clear track that a car begins less than a second behind the next one, without a stop by either.",
-  "check": "In 45 unseen races, 9,470 such laps were predicted from earlier seasons only, and 1,077 ended with a pass. The chances are better than the usual rate for that gap and circuit (log loss 0.220 against 0.293, lower is better). When a chance of 60% to 80% was given, 70% on average, a pass followed in 67% (95% range 59 to 75%). It is also better than each of its measurements alone; the best of them, pace, gives 0.295.",
-  "weakness": "Where nobody can pass, it still expects a few passes: at Monaco 2025 the chances add up to 5.4, and there was one. It does not know about damage, orders from the pit wall or drivers who save their tyres.",
-  "here": {
-   "2024-sao-paulo": "The chances add up to 11.1 passes on 221 laps, and there were 13. Log loss 0.215, against 0.199 for the usual rate. Here it is no better than that.",
-   "2025-abu-dhabi": "The chances add up to 52.3 passes on 287 laps, and there were 50. Log loss 0.250, against 0.453 for the usual rate.",
-   "2025-monaco": "The chances add up to 5.4 passes on 331 laps, and there was 1. Log loss 0.020, against 0.019 for the usual rate. Here it is no better than that."
-  },
   "brief": "Better than the usual rate (log loss 0.220 against 0.293). A chance of 70% came true in 67%.",
   "limit": "Where nobody can pass, it still expects a few passes.",
   "fan": "Is {driver} about to get past?",
   "tests": {
    "before": "passed",
    "locked": "failed",
-   "said": "23 races of 2026 were used, once, after everything was frozen. Log loss, lower is better. The chances of the page: 0.330; the usual rate: 0.367; the pace alone: 0.389; the gap alone: 0.366; the tyres alone: 0.420; the queue alone: 0.442. By the rule written before, that is no pass: what it calls 60% to 80% does not happen that often. The same rule on 2025 alone gives \"passed\" (the chances of the page: 0.234; the usual rate: 0.298; the pace alone: 0.290; the gap alone: 0.293; the tyres alone: 0.303; the queue alone: 0.333).",
    "line": "On 2026, when it said 60% to 80% (70% on average), a pass followed in only 51% (95% range 42% to 65%)."
   },
   "result": "failed"
@@ -884,14 +612,6 @@
    "rain-switch"
   ],
   "state": "a second source agreed too rarely",
-  "least": "A safety car, virtual safety car or red flag that began after lap 2 and ended before the flag, and a car that ended the laps before and after it.",
-  "check": "In 2024 and 2025, the order before and after 27 unseen periods agrees with the positions published by Jolpica for 979 of 979 cars. From the lap before a stop to the end of the lap out of the pits, a stop cost 2.3 places during such a period and 4.4 on a clear track, 2.2 fewer (95% range 0.9 to 3.4, 17 races). In a second look, one average for all such periods foretells what a stop costs to 1.92 places, against 2.76 for \"as on a clear track\", over 18 races. An own figure for a virtual safety car gives 1.83, no clear gain. As a second source, the order was worked out from the cars' own speed. The one unseen race that could be used gave 33 of 35 places the same, just under the 95% asked for beforehand, so this is not a pass.",
-  "weakness": "It shows places at the end of the period, or one lap later when a car stopped on its last lap, and not at the flag. A car that stopped may win places back later, when others still have to stop, and one that gained places may lose them again.",
-  "here": {
-   "2024-sao-paulo": "The places before and after 3 periods agree with the positions published by Jolpica for 101 of 101 cars. By the cars' own speed, 55 of the 59 places that could be checked are the same.",
-   "2025-abu-dhabi": "There was no period that can be measured in this race.",
-   "2025-monaco": "There was no period that can be measured in this race."
-  },
   "brief": "The order agrees with the published places for 979 of 979 cars, but a second source gave only 33 of 35.",
   "limit": "Places can still change after the period, when others have to stop.",
   "fan": "Who got lucky with the safety car?",
@@ -908,14 +628,6 @@
    "strategist"
   ],
   "state": "did not beat a simpler baseline",
-  "least": "At least 5 laps by 3 cars on each kind of tyre, without flags and not close behind another car, around the lap on which most cars had changed. Both kinds together on at least 2 laps.",
-  "check": "Our own calculation should say which of two cars on different tyres was quicker, without having seen them. For 10 changes of tyres in 8 races since 2018 it was right in 76% of the pairs. \"The tyre that most cars are on\" was right in 64%. The gain can be chance (95% range −6.8 to +32.0 points). So the page uses the simpler sign: it shows the lap from which most cars were on the other tyre, and the lap times on both, and names no best lap. Only 2 of the changes are from 2024 and 2025. Round 1 had just those 2, too few to tell.",
-  "weakness": "When the track dries, most cars change within a few laps, often behind a safety car. So there are seldom enough laps on both tyres. The field can also be late: most cars on a tyre does not prove that it was the quicker one. The three races of the app have no such change.",
-  "here": {
-   "2024-sao-paulo": "Most cars never changed to another kind of tyre in this race, so there is nothing to check.",
-   "2025-abu-dhabi": "Most cars never changed to another kind of tyre in this race, so there is nothing to check.",
-   "2025-monaco": "Most cars never changed to another kind of tyre in this race, so there is nothing to check."
-  },
   "brief": "It named the quicker tyre in 76% of pairs, against 64% for \"what most cars use\". That could be chance.",
   "limit": "The field can be late too, so it names no best lap.",
   "fan": "When was the moment to change tyres?",
@@ -932,14 +644,6 @@
    "ask"
   ],
   "state": "passed",
-  "least": "The places of every race and sprint of a season. Seasons 2018 to 2025 are complete.",
-  "check": "With the real rules, all 253 places and totals in the official drivers' and teams' standings of 2018 to 2025 come out exactly, with none wrong. One wrong point would be a fail. Counting only 25 points down to 1 for every race gets 154 of them wrong. The official totals are from the FIA's points documents, which this calculation does not use.",
-  "weakness": "Teams and drivers would have raced differently under other rules. So this shows how the same results would have been counted, not what would have happened.",
-  "here": {
-   "2024-sao-paulo": "The page shows the season of 2024. All 24 drivers and 10 teams have their official place and total.",
-   "2025-abu-dhabi": "The page shows the season of 2025. All 21 drivers and 10 teams have their official place and total.",
-   "2025-monaco": "The page shows the season of 2025. All 21 drivers and 10 teams have their official place and total."
-  },
   "brief": "All 253 places and totals of 2018 to 2025 come out exactly, with none wrong.",
   "limit": "Teams and drivers would have raced differently under other rules.",
   "fan": "Who wins the title under other points rules?",
