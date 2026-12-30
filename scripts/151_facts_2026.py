@@ -87,7 +87,7 @@ def good_points():
     """List B: the middle saved lap misses at most 5% of its speed readings, and the length of the circuit is right within 2%."""
     file = g.ROOT / "results" / "circuits.json" if YEAR <= 2025 else g.DATA.parent / "calendar" / "circuits.json"
     d = json.loads(file.read_text(encoding="utf-8"))
-    off = {x["id"]: x["difference_%"] for x in d} if YEAR <= 2025 else {k: x["off_percent"] for k, x in d.items()}
+    off = {x["id"]: x["difference_%"] for x in d} if YEAR <= 2025 else {k: x["off_percent"] for k, x in d.items() if "off_percent" in x}  # Monaco 2026 has no positions, so no outline
     out, left = [], {}
     for y, e in O.files([YEAR]):
         miss = float(np.median(np.isnan(O.V.unpack(np.load(g.DATA / "points" / str(y) / f"{e}.npz")["points"])[:, :, 0]).mean(1)))

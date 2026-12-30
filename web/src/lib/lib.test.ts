@@ -144,6 +144,16 @@ describe("small things", () => {
     expect(nextWeekend(cal, new Date(2027, 11, 13, 1))).toBeNull();
     expect(daysUntil("2027-03-14", new Date(2026, 11, 26, 1))).toBe(78);
   });
+  it("has a circuit for every weekend of the calendar, Madrid too, with a length close to the official one", () => {
+    const cal = read<Calendar & { note: string }>("calendar.json");
+    expect(cal.note).not.toMatch(/locked/);
+    for (const r of cal.races) {
+      const c = read<Circuit & { outline_length: number }>(`circuits/${r.circuit}.json`);
+      expect(Math.abs(c.outline_length / c.length - 1), r.circuit!).toBeLessThan(0.02);
+    }
+    const madrid = read<Circuit>(`circuits/${cal.races.find((r) => r.place === "Madrid")!.circuit}.json`);
+    expect([madrid.event, madrid.year, madrid.own]).toEqual(["Spanish Grand Prix", 2026, true]);
+  });
   it("groups the corners of São Paulo as a fan would", () => {
     expect(cornerGroups(read<Circuit>("circuits/2024-sao-paulo.json").corners).map((g) => g.name)).toEqual(["Turns 1 to 3", "Turns 4 and 5", "Turns 6 to 9", "Turns 10 and 11", "Turns 12 to 15"]);
   });

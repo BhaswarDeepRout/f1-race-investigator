@@ -1437,3 +1437,7 @@ The program ([151_facts_2026.py](scripts/151_facts_2026.py)) was first run on 20
 | 12 | too few to tell (1 reported change) | 33 | agrees (614 of 614 places) |
 | 16 | agrees (nine of ten moments within 15 m) | 34 | too few to tell (none measured) |
 | 19 | agrees (172 of 176 right, 4 wrong) | 35 | agrees (all 31 rows) |
+
+## 2026-12-30: the run of the 18 checks on 2026
+
+**One stop, before the results were saved.** The first start stopped with a program error in the second check. The list of circuits holds Monaco 2026 without an outline, because the source has no car positions for that race, and the step that reads the lengths of the outlines did not expect that. By then the first check (2, consistency) had printed its answer, "does not agree". It does not use that step. The step now passes over a race without an outline. No race enters or leaves a list by this: Monaco has no saved quickest laps at all, so it was never on list B. No rule and no limit was changed, and all 18 checks then ran in one go.
