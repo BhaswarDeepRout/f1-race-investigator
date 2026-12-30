@@ -59,12 +59,12 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Turning; q
         <div className="diagnose">
           <div className="field"><canvas ref={canvas} className="plan" role="img" aria-label={`The first cars on the circuit when the leader ended lap ${lap}`} /><p className="cap">The first cars as lap {lap} ended.</p></div>
           <div className="moves-list">
-            <h3 className="sub">After lap {lap}</h3>
+            <h2 className="sub">After lap {lap}</h2>
             <ol className="win">{now.map(([c, v]) => <li key={c}>{people.get(c) ? <Helmet who={people.get(c)!} /> : <span />}<b>{last(c)}</b><i><em style={{ width: `${v * 100}%`, background: color(c) }} /></i><b>{v < 0.01 ? "<1%" : `${Math.round(v * 100)}%`}</b></li>)}</ol>
             <div className="cta"><a className="b dark" href={replayLink(race.id, { lap, d: top })}>Watch the lap</a></div>
           </div>
         </div>
-        <h3 className="sub pad">{turns.length ? "Turning points" : "No turning point"}</h3>
+        <h2 className="sub pad">{turns.length ? "Turning points" : "No turning point"}</h2>
         <p className="cap pad">Made after the race: moves that were mostly undone within {data.back} laps, such as around a pit stop, are left out{data.undone.length ? `, ${data.undone.length} here` : ""}.</p>
         {turns.length ? <ol className="turns-list">{turns.map((t) => <li key={t.lap}><button aria-pressed={t.lap === lap} onClick={() => go(t.lap)}><span className="n">{t.lap}</span><span><b>{last(t.code)}: {Math.round(t.before * 100)}% to {Math.round(t.after * 100)}%</b><small>{factsOf(t, last)}</small></span></button></li>)}</ol>
           : <p className="cap pad">No car's chance moved by {Math.round(data.swing * 100)} points on one lap and stayed there.</p>}

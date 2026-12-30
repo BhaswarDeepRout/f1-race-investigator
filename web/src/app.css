@@ -64,7 +64,7 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
 .plate { display: inline-flex; align-items: center; height: 26px; background: var(--b); clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); padding-right: 14px; gap: 8px; flex: none; }
 .plate i { width: 16px; height: 100%; background: linear-gradient(100deg, var(--a) 0 62%, var(--c) 63%); }
 .plate b { font-weight: 900; font-stretch: 112%; font-size: 13px; color: #fff; }
-.ty { width: 19px; height: 19px; border-radius: 50%; border: 2.5px solid; display: grid; place-items: center; font-size: 10px; font-weight: 850; line-height: 1; }
+.ty { width: 19px; height: 19px; border-radius: 50%; border: 2.5px solid; display: grid; place-items: center; font-size: 12px; font-weight: 850; line-height: 1; }
 
 /* Home: the speed wall */
 .hero { position: relative; height: clamp(600px, calc(100svh - 118px), 860px); overflow: hidden; background: linear-gradient(180deg, #0a0a0b 0 58%, #160302 100%); }
@@ -149,7 +149,8 @@ body:has(.races[open]) { overflow: hidden; }
 .row .age { font-size: 13px; color: var(--quiet); }
 .row .gap { text-align: right; color: #d6d3d5; white-space: nowrap; }
 .row[aria-pressed="true"] :is(.n, .gap, .age) { color: #fff; }
-.row.away > * { opacity: 0.45; }
+.row.away > * { opacity: 0.8; }
+.row.away > .hm { opacity: 0.4; }
 .map { position: relative; height: var(--high); isolation: isolate; overflow: hidden; }
 .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .now { position: absolute; left: 24px; top: 18px; display: flex; align-items: end; gap: 16px; pointer-events: none; }
@@ -162,12 +163,12 @@ body:has(.races[open]) { overflow: hidden; }
 .stop .now { top: 60px; }
 .big { position: absolute; left: 24px; bottom: 20px; display: grid; grid-template-columns: 104px auto; column-gap: 16px; align-items: center; pointer-events: none; }
 .big .hm { height: 92px; }
-.big h3 { font-size: 30px; font-stretch: 72%; margin-bottom: 7px; }
+.big :is(h2, h3) { font-size: 30px; font-stretch: 72%; margin-bottom: 7px; }
 .big p { font-size: 15px; font-weight: 650; margin-top: 5px; }
 .big .tm { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; }
 .big .quickest { color: var(--fastest); }
 .feed { border-left: 1px solid var(--line); padding: 18px 18px 0; height: var(--high); overflow: hidden; display: flex; flex-direction: column; }
-.feed h3 { font-size: 18px; font-stretch: 90%; margin-bottom: 12px; }
+.feed h2 { font-size: 18px; font-stretch: 90%; margin-bottom: 12px; }
 .feed ol { overflow-y: auto; flex: 1; margin-inline: -18px; padding-inline: 18px; scrollbar-width: thin; scrollbar-color: #44444c transparent; }
 .feed li { font-size: 14px; line-height: 1.4; padding: 11px 0; border-top: 1px solid var(--line); }
 .feed time { color: var(--quiet); display: block; font-size: 13px; }
@@ -360,8 +361,8 @@ body:has(.races[open]) { overflow: hidden; }
 .sub { font-size: 30px !important; font-stretch: 72%; margin-bottom: 8px; }
 .season .sub + .cap, .season ol + .sub { margin-top: 26px; }
 .season .sub:first-child + .cap { margin-top: 0; }
-.stints { position: relative; display: block; height: 20px; background: #26262b; }
-.stints i { position: absolute; inset-block: 0; border-right: 2px solid var(--black); color: #0a0a0b; font-style: normal; font-weight: 850; font-size: 13px; line-height: 20px; padding-left: 6px; overflow: hidden; }
+.stints { position: relative; display: block; height: max(20px, 1.3em); background: #26262b; }
+.stints i { position: absolute; inset-block: 0; border-right: 2px solid var(--black); color: #0a0a0b; font-style: normal; font-weight: 850; font-size: 13px; line-height: max(20px, 1.3em); padding-left: 6px; overflow: hidden; }
 .stints em { position: absolute; inset-block: -5px; width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px var(--black); }
 .sets li button, .sets p { width: 100%; display: grid; grid-template-columns: 30px 44px minmax(0, 1fr); gap: 10px; align-items: center; padding: 5px 12px; }
 .sets li button { min-height: 32px; }
@@ -570,7 +571,7 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .changes { padding-top: 26px; }
 .changes > div { padding: 12px 18px 14px; background: var(--panel2); margin-bottom: 10px; }
 .changes > .me { background: var(--red4); }
-.changes h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; font-stretch: 80%; margin-bottom: 8px; }
+.changes :is(h2, h3) { display: flex; align-items: center; gap: 12px; font-size: 22px; font-stretch: 80%; margin-bottom: 8px; }
 .changes .hm { width: 40px; height: 36px; }
 .changes div > p { display: grid; grid-template-columns: 74px minmax(0, 1fr) 62px; gap: 12px; align-items: center; min-height: 32px; font-weight: 650; }
 .changes .axis { background: linear-gradient(#a3a1a6, #a3a1a6) no-repeat center / 1px 100%; }
@@ -728,7 +729,7 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .wx { font-size: 13px; }
   .big { left: 16px; right: 12px; bottom: 12px; grid-template-columns: 76px minmax(0, 1fr); }
   .big .hm { height: 68px; }
-  .big h3 { font-size: 24px; margin-bottom: 5px; }
+  .big :is(h2, h3) { font-size: 24px; margin-bottom: 5px; }
   .big p { font-size: 14px; margin-top: 3px; }
   .tower { height: 340px; overflow-y: auto; border: 0; }
   .feed { height: 240px; }
@@ -1134,7 +1135,7 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .play-all { height: 44px; margin-top: 12px; }
 .past + .zoom, .sub + .zoom.left { margin: 10px 0 14px; }
 .said .more { display: inline; }
-.said .more, .warned > button { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 4px 6px; margin: -4px 0; white-space: nowrap; }
+.said .more, .warned > button { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 5px 0; margin: -5px 0; white-space: nowrap; }
 .said .more:hover, .warned > button:hover { color: #ff8d83; }
 @media (max-width: 700px) {
   /* The map takes the height of its own circuit, so the page below it starts sooner. */
@@ -1167,3 +1168,13 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .lost-page li span { color: #cfccce; font-size: 16px; }
 .lost-page li a:hover span { color: #fff; }
 .lost-page > svg { display: block; width: min(100%, 560px); height: 240px; margin: 34px 0 0; color: #36363d; }
+.odd { padding: 4px 0; }
+.odd summary { font-weight: 700; padding: 12px 0; min-height: 44px; }
+.no-plan .none-here a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; font-size: 17px; }
+.trust .more, .checks-table td .more { display: inline; font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 3px; padding: 5px 0; white-space: nowrap; }
+.checks-table td.tap .more { min-height: 32px; font-size: 15px; }
+@media (max-width: 700px) {
+  .none-here { padding: 6px 16px 24px; }
+  .none-here .none { padding: 14px 0 6px; }
+  .feed { height: auto; max-height: 240px; min-height: 96px; padding-bottom: 14px; }
+}

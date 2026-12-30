@@ -50,7 +50,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Developmen
           <p className="cap">{order[0]}{order[0] === team ? " has the best recent form here." : ` and ${team} after ${LAPS} laps at the form they had then.`}</p>
         </div>
         <div className="bars">
-          <div className="who"><h3 className="sub">After {data.days[i].name}</h3><button className="b dark" onClick={() => { if (!running && i >= end) go(first); run(!running); }}>{running ? "Stop" : "Play the season"}</button></div>
+          <div className="who"><h2 className="sub">After {data.days[i].name}</h2><button className="b dark" onClick={() => { if (!running && i >= end) go(first); run(!running); }}>{running ? "Stop" : "Play the season"}</button></div>
           <p className="cap">Percent of a lap against the middle team. Left is quicker. {team} is {ordinal(at)}.</p>
           <ol style={{ height: names.length * 42 }}>
             {names.map((n) => { const v = form(n); return <li key={n} style={{ transform: `translateY(${order.indexOf(n) * 100}%)` }}><button aria-pressed={n === team} onClick={() => pick(n)} aria-label={`${n}: ${v === null ? "no race yet" : middle(v)}`}>

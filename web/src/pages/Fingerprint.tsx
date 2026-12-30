@@ -69,8 +69,8 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Prints; qu
           <div className="field"><canvas ref={canvas} className="plan" role="img" aria-label={`The circuit. White: turn ${data.corners[corner].name}.${data.silent ? "" : ` The redder a corner, the more often the network names ${last(code)} there`}`} />
             <p className="cap">{data.silent ? "White: the turn shown." : "More red: named right more often there. White: the turn shown."}</p></div>
           <div className="causes" aria-live="polite">
-            {data.silent ? <><h3 className="sub">It names nobody</h3><p className="none">On this season it was no better than guessing. Choose a turn to see how {last(code)} drove through it{mate ? `, next to ${last(mate)} in the same car` : ""}.</p></> : <>
-            <h3 className="sub">{answers ? `Turn ${data.corners[corner].name}: who does it name?` : "Not learned"}</h3>
+            {data.silent ? <><h2 className="sub">It names nobody</h2><p className="none">On this season it was no better than guessing. Choose a turn to see how {last(code)} drove through it{mate ? `, next to ${last(mate)} in the same car` : ""}.</p></> : <>
+            <h2 className="sub">{answers ? `Turn ${data.corners[corner].name}: who does it name?` : "Not learned"}</h2>
             {top.length ? <ol className="named">{top.map(([c, v]) => <li key={c} className={c === code ? "top" : undefined}><span className="nm">{people.get(c) ? <Helmet who={people.get(c)!} /> : null}{c}</span><i><em style={{ width: `${v * 100}%` }} /></i><b>{Math.round(v * 100)}%</b></li>)}</ol>
               : <p className="none">{answers ? "No lap without missing readings here." : "The network has not learned this driver."}</p>}
             {top.length > 0 && <p className="cap">Average over {here.length} {here.length === 1 ? "lap" : "laps"}. The real driver is in red.{mateWins > 0 ? ` It named the teammate ${mateWins === 1 ? "once" : `${mateWins} times`}.` : ""}</p>}

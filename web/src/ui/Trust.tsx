@@ -8,6 +8,7 @@ import { nameOfRace } from "../lib/races";
 import { featureLink } from "../lib/route";
 import { useKept } from "../lib/settings";
 import { useData } from "./bits";
+import { Longer } from "./Longer";
 
 /** The texts are part of the sealed results, written when the app had three races. The numbers stay theirs, so the page says which races are meant. */
 const today = (s: string) => s.replace(/the three races of the app/, "the first three races of the app (São Paulo 2024, Monaco 2025 and Abu Dhabi 2025)").replace("The three races of the app have", "The first three races of the app have").replace("one of the three races,", "one of the races in the app,");
@@ -27,19 +28,19 @@ export default function Trust({ id, race, notes }: { id: Id; race: string; notes
         <p className={state === "passed" ? "verdict" : "verdict not"}>Its check: <b>{state}</b> <a href="#/how-well">See all 35 checks</a></p>
         {tests && (
           <dl className="twice">
-            <div className={tests.locked === "failed" ? "fell" : undefined}><dt>2026, never seen before and used once</dt><dd className="gave">{tests.locked}</dd><dd>{sourced((f as { tests?: { said: string } }).tests!.said)}</dd></div>
-            <div><dt>2024 and 2025, looked at many times</dt><dd className="gave">{tests.before}</dd><dd>{f.check}</dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>
+            <div className={tests.locked === "failed" ? "fell" : undefined}><dt>2026, never seen before and used once</dt><dd className="gave">{tests.locked}</dd><dd><Longer about="the test on 2026" text={sourced((f as { tests?: { said: string } }).tests!.said)} /></dd></div>
+            <div><dt>2024 and 2025, looked at many times</dt><dd className="gave">{tests.before}</dd><dd><Longer about="the check" text={f.check} /></dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>
           </dl>
         )}
         {FACTS[id] && (
           <dl className="facts">
             <div className={FACTS[id].answer === "does not agree" ? "fell" : undefined}>
-              <dt>Facts of 2026, looked at once</dt><dd className="gave">{FACTS[id].answer}</dd><dd>{FACTS[id].said}</dd><dd className="here"><b>Held against:</b> {FACTS[id].against} {NOT_A_TEST}</dd>
+              <dt>Facts of 2026, looked at once</dt><dd className="gave">{FACTS[id].answer}</dd><dd><Longer about="the facts of 2026" text={FACTS[id].said} /></dd><dd className="here"><b>Held against:</b> <Longer about="what it was held against" text={`${FACTS[id].against} ${NOT_A_TEST}`} /></dd>
             </div>
           </dl>
         )}
         <dl className={tests ? "rest" : undefined}>
-          {!tests && <div><dt>How it was checked</dt><dd>{f.check}</dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>}
+          {!tests && <div><dt>How it was checked</dt><dd><Longer about="the check" text={f.check} /></dd>{here && <dd className="here"><b>{name}:</b> {here}</dd>}</div>}
           <div><dt>What it needs</dt><dd>{today(f.least)}</dd></div>
           <div className="weak"><dt>Main weakness</dt><dd>{today(f.weakness)}</dd></div>
         </dl>

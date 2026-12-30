@@ -1,4 +1,4 @@
-import { createContext, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Circuit, HomeRace, Pace } from "../lib/data";
 import { personOf } from "../lib/grid";
 import { ENTRIES } from "../lib/groups";
@@ -8,6 +8,7 @@ import { lapAndPaceSay } from "../lib/say";
 import { hint, hinted, keep, recall } from "../lib/settings";
 import winners from "../lib/winners.json";
 import { useArrivals } from "./arrive";
+import { useWide } from "./Longer";
 import { raceOf, raceOfDay, untimedSay } from "../lib/races";
 import { lineUpOf, Outline, useData } from "./bits";
 import { RacePicker } from "./RacePicker";
@@ -35,9 +36,6 @@ export function useShown(race: string | null): Shown | null {
   return it && circuit && people ? { race: it, circuit, people } : null;
 }
 
-const wide = matchMedia("(min-width: 701px)");
-/** True on anything wider than a phone. */
-export const useWide = () => useSyncExternalStore((f) => (wide.addEventListener("change", f), () => wide.removeEventListener("change", f)), () => wide.matches);
 /** A caution that is always named. On a phone its text opens with a tap, so that the chart is not pushed off the screen. */
 function Warned({ word, text }: { word: string; text: string }) {
   const [open, set] = useState(false), all = useWide() || open;

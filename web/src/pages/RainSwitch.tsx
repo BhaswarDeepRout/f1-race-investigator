@@ -41,7 +41,7 @@ function Page({ race, circuit, data }: Shown & { data: Rain }) {
         {r.changes.length > 1 && <div className="who"><div className="zoom left" role="group" aria-label="Change of tyres">{r.changes.map((q, i) => <button key={q.at} aria-pressed={q === c} onClick={() => pick(i)}>Lap {q.at}: {TYRE[q.old]} to {TYRE[q.new]}</button>)}</div></div>}
         {c?.lines?.length ? <Cross key={`${key(r)}${c.at}`} c={c} map={map} /> : <div className="diagnose">
           <div className="field">{map ? <Still map={map} /> : <p className="none">No outline of this circuit in our data.</p>}</div>
-          <div className="causes"><h3 className="sub">Laps on each kind of tyre</h3>
+          <div className="causes"><h2 className="sub">Laps on each kind of tyre</h2>
             <ol>{Object.entries(r.kinds).sort((a, b) => b[1].laps - a[1].laps).map(([k, v]) => <li key={k}><span>{TYRE[k][0].toUpperCase() + TYRE[k].slice(1)}, {v.cars} cars</span><i><em style={{ width: `${(v.laps / Math.max(...Object.values(r.kinds).map((x) => x.laps))) * 100}%`, background: color(k) }} /></i><b>{v.laps.toLocaleString("en")}</b></li>)}</ol>
             <p className="cap">{own ? `This page has nothing to compare for ${here}. ${found.length} other wet races have enough laps on two tyres: choose one above.` : "Too few laps on both kinds of tyre at the same time to compare them."}</p></div>
         </div>}
@@ -63,7 +63,7 @@ function Cross({ c, map }: { c: Change; map: Circuit | null }) {
   return (
     <div className="diagnose">
       <div className="pad-top">
-        <h3 className="sub">Lap time on each tyre</h3>
+        <h2 className="sub">Lap time on each tyre</h2>
         <div className="plot year cross">
           <span className="up">Quicker</span><span className="down">Slower</span>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={changeOfTyres(c)}>

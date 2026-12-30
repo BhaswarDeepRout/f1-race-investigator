@@ -42,7 +42,7 @@ function Page({ race, circuit, people, data, begin }: Shown & { data: Data; begi
             <span className="heads big-heads">{c.cars.slice(0, 2).map((x) => x.code && people.get(x.code) && <Helmet key={x.n} who={people.get(x.code)!} number />)}</span>
           </div>
           <CaseMap c={c} circuit={circuit} people={people} year={race.year} />
-          <h3 className="sub">The {c.similar.length || ""} most similar older cases</h3>
+          <h2 className="sub">The {c.similar.length || ""} most similar older cases</h2>
           {c.similar.length > 1 && <div className="zoom left" role="group" aria-label="Order of the cases"><button aria-pressed={by === "close"} onClick={() => sort("close")}>Closest first</button><button aria-pressed={by === "end"} onClick={() => sort("end")}>By outcome</button></div>}
           {c.similar.length ? (
             <ol className="past" key={at} ref={list}>

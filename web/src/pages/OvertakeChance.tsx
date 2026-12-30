@@ -48,7 +48,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Overtake; 
         <div className="diagnose">
           <div className="field"><canvas ref={canvas} className="plan" role="img" aria-label={`The circuit at the start of lap ${q.lap}: ${last(q.back)} ${secs(q.gap, 1)} behind ${last(q.front)}`} /><p className="cap">Both cars when lap {q.lap} began.</p></div>
           <div className="moves-list">
-            <h3 className="sub">{run.length} {run.length === 1 ? "lap" : "laps"} in a row</h3>
+            <h2 className="sub">{run.length} {run.length === 1 ? "lap" : "laps"} in a row</h2>
             <div className="odds" role="group" aria-label="Laps of this duel">
               {run.map((r, i) => <button key={r.lap} aria-pressed={r === q} onClick={() => look(i)} aria-label={`Lap ${r.lap}: ${pct(r.chance)}${r.passed ? ", passed" : ""}`}><i style={{ height: `${Math.max(2, r.chance * 100)}%` }} className={r.passed ? "hit" : undefined} /><b>{pct(r.chance)}</b><small>{r.lap}</small></button>)}
             </div>
@@ -56,7 +56,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Overtake; 
             <div className="cta"><a className="b dark" href={replayLink(race.id, { lap: q.lap, d: q.back })}>Watch the lap</a></div>
           </div>
         </div>
-        <h3 className="sub pad">{who ? `Duels of ${last(who)}` : `The ${list.length} duels with the highest chances, of ${runs.length}`}</h3>
+        <h2 className="sub pad">{who ? `Duels of ${last(who)}` : `The ${list.length} duels with the highest chances, of ${runs.length}`}</h2>
         <ol className="duels">
           {list.map((r) => { const best = r.reduce((a, b) => (b.chance > a.chance ? b : a)), end = r[r.length - 1]; return (
             <li key={`${r[0].lap}${r[0].back}${r[0].front}`}><button aria-pressed={r === run} onClick={() => take(r)}><span className="n">{r[0].lap}{r.length > 1 ? `–${end.lap}` : ""}</span><b>{r[0].back} behind {r[0].front}</b><span className="axis"><i style={{ left: 0, width: `${best.chance * 100}%` }} /></span><small>{pct(best.chance)}</small><b>{end.passed ? "passed" : "held"}</b></button></li>

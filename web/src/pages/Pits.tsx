@@ -51,16 +51,18 @@ function Page({ race, people, data, tyres }: Shown & { data: File; tyres: Tyres 
               <Helmet who={people.get(s.code)!} /><Plate year={year} team={s.team} /><small>lap {s.lap}</small><span className="axis"><i style={{ left: 0, "--long": `${Math.round((s.seconds! - low) * 260)}ms`, width: `${((s.seconds! - low) / (high - low)) * 100}%`, background: s.team === team ? "#fff" : teamOf(year, s.team).main } as React.CSSProperties} /></span><b>{s.seconds!.toFixed(1)}</b>
             </button></li>)}
           </ol>
-          {odd.length > 0 && <p className="cap">Not counted: {odd.map((s) => `${last(s.code)} on lap ${s.lap}${s.seconds ? `, ${s.seconds.toFixed(1)} s` : ""} (${WHY[s.why] ?? s.why})`).join("; ")}.</p>}
+          {odd.length > 3 ? <details className="odd"><summary>{odd.length} stops not counted</summary><p className="cap">{odd.map((s) => `${last(s.code)} on lap ${s.lap}${s.seconds ? `, ${s.seconds.toFixed(1)} s` : ""} (${WHY[s.why] ?? s.why})`).join("; ")}.</p></details> : odd.length > 0 && <p className="cap">Not counted: {odd.map((s) => `${last(s.code)} on lap ${s.lap}${s.seconds ? `, ${s.seconds.toFixed(1)} s` : ""} (${WHY[s.why] ?? s.why})`).join("; ")}.</p>}
         </div>
         <div className="bars season">
           <h2 className="sub">The season before this race</h2>
+          {crews.every(([, c]) => c.over === undefined) ? <p className="cap">Too early in the season: no team has enough stops yet.</p> : <>
           <p className="cap">Against the middle stop of each race. Left loses less time.</p>
           <ol style={{ height: crews.length * 42 }}>
             {crews.map(([name, c], i) => <li key={name} style={{ transform: `translateY(${i * 100}%)` }}><button aria-pressed={name === team} onClick={() => pick(name)} aria-label={`${name}: ${c.over === undefined ? "too few stops" : `${secs(c.over)} ${c.over < 0 ? "less" : "more"} than the middle, from ${c.stops} stops`}`}>
               <Plate year={year} team={name} /><span className="axis">{c.over !== undefined && <><i style={{ left: `${Math.min(50, X(c.over))}%`, width: `${Math.abs(X(c.over) - 50)}%`, background: name === team ? "#fff" : teamOf(year, name).main }} /><em style={{ left: `${X(c.low!)}%`, width: `${X(c.high!) - X(c.low!)}%` }} /></>}</span><b>{c.over === undefined ? "–" : signed(c.over)}</b><small>{c.stops}</small>
             </button></li>)}
           </ol>
+          </>}
           <h2 className="sub">{team}'s strategy</h2>
           <div className="sets">{crew.map((p) => <p key={p.code}><Helmet who={p} /><b>{p.code}</b><StintBar stints={tyres.stints[p.code]} total={tyres.total} /></p>)}</div>
           <p className="cap">{mine.length ? mine.map((s) => `${last(s.code)} came in on lap ${s.lap}${s.seconds ? ` (${s.seconds.toFixed(1)} s)` : ""}`).join(", ") : "No tyre stops in this race"}.</p>

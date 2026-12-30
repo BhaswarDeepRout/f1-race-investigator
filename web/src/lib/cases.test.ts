@@ -41,7 +41,7 @@ describe.each(ids)("incident pages of %s", (id) => {
       const s = consistencySay(c, last);
       whole(s);
       if (c.older < 6) expect(s).toContain("too few");
-      else expect(s).toContain(` ${c.similar.filter((q) => q.penalty === c.penalty).length} ended the same way`);
+      else expect(s).toContain(` ${c.similar.filter((q) => q.penalty === c.penalty).length || "none"} ended the same way`);
       for (const q of c.similar) { expect(pastSay(q)).toContain(String(q.year)); expect(offence(c.offence).length).toBeGreaterThan(5); }
     }
   });

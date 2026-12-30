@@ -67,7 +67,7 @@ export function consistencySay(c: StewardCase, last: Name): string {
   const start = `The case of ${who} ended with ${[outcome(c), whoSay(c, last)].filter(Boolean).join(" ")}.${unclear(c) ? UNCLEAR : ""}`;
   if (c.older < 6) return `${start} There ${c.older === 1 ? "is only 1 older case" : `are only ${c.older || "no"} older cases`} for ${offence(c.offence)}, too few to compare.`;
   const all = (c.penalty ? c.older_penalties : c.older - c.older_penalties) / c.older;
-  return `${start} Of the ${c.similar.length} most similar older cases, ${same} ended the same way ${c.penalty ? "with a penalty" : "without a penalty"}. Among all ${c.older} older cases for ${offence(c.offence)} it was ${pct(all)}.`;
+  return `${start} Of the ${c.similar.length} most similar older cases, ${same || "none"} ended the same way ${c.penalty ? "with a penalty" : "without a penalty"}. Among all ${c.older} older cases for ${offence(c.offence)} it was ${pct(all)}.`;
 }
 export const pastSay = (p: PastCase) => `${p.event} ${p.year}, ${list(p.cars.map((c) => carName(c)))}`;
 

@@ -5,7 +5,7 @@ import { cap, CHECK, differences, fact, LOOKS, readingSay, slowSay, slowest } fr
 import score from "../lib/looks.json";
 import { personOf } from "../lib/grid";
 import { replayLink } from "../lib/route";
-import { keep, recall, useSettings } from "../lib/settings";
+import { hinted, keep, recall, useSettings } from "../lib/settings";
 import { secs } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
@@ -22,7 +22,11 @@ const lossColor = (v: number) => (v > 0.4 ? "#ff3b2e" : v > 0.15 ? "#c91008" : v
 function Page({ race, circuit, people, data, brain, query }: Shown & { data: Slow; brain: Brain; query: URLSearchParams }) {
   const { year } = race, last = (c: string) => personOf(year, c).last, { motion } = useSettings();
   const codes = useMemo(() => [...people.keys()].filter((c) => data.laps.some((l) => l.code === c)), [people, data]);
-  const [code, driver] = useState(() => [query.get("d"), recall("driver"), codes[0]].find((c) => c && codes.includes(c))!);
+  const [code, driver] = useState(() => {
+    const open = (c: string) => slowest(data, c).some((q) => !q.facts.length && q.where), asked = [query.get("d"), recall("driver")].find((c) => c && codes.includes(c));
+    // Nobody chosen yet: a driver with a lap that the timing data does not explain, if the winner has none.
+    return asked && (query.get("d") || !hinted("driver") || open(asked)) ? asked : codes.find(open) ?? asked ?? codes[0];
+  });
   useShows([code], codes);
   const laps = useMemo(() => slowest(data, code), [data, code]);
   // Opens on a lap that the timing data does not explain, when there is one: those are the ones worth asking about.
@@ -72,14 +76,14 @@ function Page({ race, circuit, people, data, brain, query }: Shown & { data: Slo
           <div className="causes" aria-live="polite">
             {explained ? (
               <>
-                <h3 className="sub">The timing data shows it</h3>
+                <h2 className="sub">The timing data shows it</h2>
                 <ul className="shown">{l.facts.map((f) => <li key={f}>{cap(fact(f))}</li>)}</ul>
                 <p className="cap">These are facts of this lap, so nothing is guessed. The checks below still show what each one reads.</p>
                 <div className="cta"><a className="b" href={replayLink(race.id, { lap: l.lap, d: code })}>Watch the lap</a></div>
               </>
             ) : (
               <>
-                <h3 className="sub">{looks ? `Looks most like our artificial ${LOOKS[looks]}` : finished ? "Like none of our artificial faults" : "What it looks like so far"}</h3>
+                <h2 className="sub">{looks ? `Looks most like our artificial ${LOOKS[looks]}` : finished ? "Like none of our artificial faults" : "What it looks like so far"}</h2>
                 {looks && kind ? <p className="cap">When this was said about an artificial fault in three unseen races, it was right {kind.right} of {kind.said} times. {looks === "driver mistake" ? `On real laps of 2018 to 2023, it said this for ${score.real.named} of ${score.real.noted} on which race control noted a spin or a car off the track, and for ${score.real.others_named} of ${score.real.others} others.` : "No real lap has a known cause of this kind to check it against."}</p> : !finished && <p className="cap">Shares of our artificial faults with the same answers so far.</p>}
                 {finished && <><p className="cap">Measured differently on this lap:</p><ul className="differs">{differences(l).map((x) => <li key={x}>{x}.</li>)}</ul></>}
                 {!finished && <ol>{order.slice(0, 5).map(([c, v]) => <li key={c}><span>{cap(LOOKS[c] ?? "none of them")}</span><i><em style={{ width: `${v * 100}%` }} /></i><b>{Math.round(v * 100)}%</b></li>)}</ol>}

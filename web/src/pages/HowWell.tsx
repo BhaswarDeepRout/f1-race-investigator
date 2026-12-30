@@ -4,6 +4,7 @@ import { afterTheTest, ALL, count, ENTRIES, GROUPS, nameOf, word, type Id, type 
 import { featureLink, type Group } from "../lib/route";
 import { raceOf, raceOfDay } from "../lib/races";
 import { recall, useSettings } from "../lib/settings";
+import { Longer, useWide } from "../ui/Longer";
 import { Mark } from "../ui/Mark";
 
 const RESULTS: [Result, string, string][] = [["passed", "Passed", "passed"], ["failed", "Failed", "failed"], ["few", "Too few cases", "had too few cases to tell"], ["artificial", "Artificial only", "could be tried on artificial faults only"]];
@@ -64,8 +65,8 @@ export default function HowWell({ query }: { query: URLSearchParams }) {
             <tr key={id} role="row" className={FACTS[id].answer === "agrees" ? "passed" : FACTS[id].answer === "does not agree" ? "failed" : "few"}>
               <th role="rowheader" scope="row"><a href={featureLink(id, race)}>{ENTRIES[id].name}</a><small>Its check: {ENTRIES[id].state}</small></th>
               <td role="cell" className="res"><b><Mark of={FACTS[id].answer === "agrees" ? "passed" : FACTS[id].answer === "does not agree" ? "failed" : "few"} />{big(FACTS[id].answer)}</b></td>
-              <td role="cell" data-on="Held against">{FACTS[id].against}</td>
-              <td role="cell" data-on="What came out">{FACTS[id].said}</td>
+              <td role="cell" data-on="Held against"><Longer about={`${ENTRIES[id].name}, held against`} text={FACTS[id].against} /></td>
+              <td role="cell" data-on="What came out"><Longer about={`${ENTRIES[id].name}, what came out`} text={FACTS[id].said} /></td>
             </tr>))}</tbody>
         </table>
       </section>
@@ -75,13 +76,16 @@ export default function HowWell({ query }: { query: URLSearchParams }) {
 
 function Row({ id, race }: { id: Id; race: string }) {
   const f = ENTRIES[id], name = RESULTS.find(([r]) => r === f.result)![1], said = f.state.toLowerCase() !== name.toLowerCase() && f.state;
+  // On a phone a row begins with its result of 2026. The older numbers and the limit come with a tap.
+  const whole = useWide(), [open, set] = useState(false), all = whole || open;
   return (
     <tr role="row" className={f.result}>
       <th role="rowheader" scope="row"><a href={featureLink(id, race)}>{f.name}</a><small>{f.group}</small></th>
       <td role="cell" className="res"><b><Mark of={f.result} />{name}</b>{said && <small>{big(said)}</small>}</td>
-      <td role="cell" data-on="On 2024 and 2025">{f.brief}</td>
+      {all && <td role="cell" data-on="On 2024 and 2025">{f.brief}</td>}
       <td role="cell" data-on="On 2026, used once">{f.tests ? <>{!f.tests.locked.startsWith("no verdict") && <b className="then">{big(f.tests.locked)}. </b>}{f.tests.line}</> : <span className={ENTRIES[id].lost ? undefined : "quiet"}>Not in the locked test. {ENTRIES[id].lost ?? <>Against facts of 2026: {FACTS[id].answer}.</>}</span>}</td>
-      <td role="cell" data-on="Main limit">{f.limit}</td>
+      {all && <td role="cell" data-on="Main limit">{f.limit}</td>}
+      {!whole && <td role="cell" className="tap"><button className="more" aria-expanded={open} onClick={() => set(!open)}>{open ? "Less" : "2024, 2025 and its limit"}<span className="hide"> of {f.name}</span></button></td>}
     </tr>
   );
 }

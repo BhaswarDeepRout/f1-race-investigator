@@ -66,7 +66,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
           <p className="cap">Each dot is the middle race of a season, and the grey line its 95% range. {d.seasons.some((s) => s.said !== null) && "A ring is what the seasons before it say, if no driver ever changed. "}Below are the teammates and the gap in percent of the lap time.</p>
         </div>
         <div className="field pad">
-          <h3 className="sub">{here ? `${LAPS} laps at this race's pace` : "No comparison in this race"}</h3>
+          <h2 className="sub">{here ? `${LAPS} laps at this race's pace` : "No comparison in this race"}</h2>
           <p className="cap">{here ? `${last(here.gap < 0 ? code : here.mate)} would be about ${metres} metres ahead of ${last(here.gap < 0 ? here.mate : code)}. ${here.before === null ? "" : `In the races before this one, ${last(code)} was in the middle ${side(here.before)}, and in this one ${side(here.gap)}.`}` : `${last(code)} or the teammate had fewer than ${data.used} usable laps.`}</p>
           <canvas ref={canvas} className="plan" role="img" aria-label={here ? `The circuit with both teammates, ${metres} metres apart` : "The circuit"} />
         </div>

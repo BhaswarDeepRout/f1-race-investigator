@@ -53,7 +53,7 @@ function Page({ race, people, data }: Shown & { data: File }) {
           {data.dry ? <>
             <div className="zoom" role="group" aria-label="Kind of tyre">{[null, ...kinds].map((k) => <button key={k ?? "all"} aria-pressed={kind === k} onClick={() => look(k)}>{k ? TYRES[k] : "All tyres"}</button>)}</div>
             <div className="wear" key={`${me}${kind}`}>{shown.map((k) => { const cost = data.wear![k], left = Math.min(1, Math.max(0, 1 - cost / RING)); return <div key={k}>
-              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" /><circle cx="32" cy="32" r="25" pathLength="1" strokeDasharray={`${left} 1`} transform="rotate(-90 32 32)" stroke={tyreColor(k)} style={{ "--gone": left - 1 } as React.CSSProperties} /><text x="32" y="39" textAnchor="middle">{k}</text></svg>
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" /><circle cx="32" cy="32" r="25" pathLength="1" strokeDasharray={`${left} 1`} transform="rotate(-90 32 32)" style={{ stroke: tyreColor(k), "--gone": left - 1 } as React.CSSProperties} /><text x="32" y="39" textAnchor="middle">{k}</text></svg>
               <p><b>{cost < 0.005 ? "No loss seen" : `${cost.toFixed(2)} s a lap`}</b><span>lost after 10 laps on {TYRES[k].toLowerCase()} tyres</span></p>
             </div>; })}</div>
             <svg className="graph trace-in" key={`graph${me}${kind}`} viewBox="0 0 700 600" role="img" aria-label={`Seconds lost with tyre age. ${tyresSay(data, me, last)}`}>

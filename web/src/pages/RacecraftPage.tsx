@@ -53,7 +53,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Racecraft;
             <p className="cap">{p ? p.at === null ? "Too much telemetry is missing to show where this pass happened." : `Lap ${p.lap}: ${last(p.by)} gets past ${last(p.on)}. Red marks are places won, grey ones places lost.` : `${last(code)} was in no overtake on a clear track.`}</p>
           </div>
           <div className="moves-list">
-            <h3 className="sub">{mine.length ? "Overtakes in order" : "No overtakes"}</h3>
+            <h2 className="sub">{mine.length ? "Overtakes in order" : "No overtakes"}</h2>
             <ol>
               {mine.map((q, i) => { const made = q.by === code, o = made ? q.on : q.by; return (
                 <li key={`${q.lap}${o}${made}`}><button aria-pressed={q === p} onClick={() => look(i)}>

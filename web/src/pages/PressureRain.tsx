@@ -58,7 +58,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Pressure; 
             <p className="ends-of"><span>Gained time</span><span>Lost time</span></p>
             {who.map((c) => { const q = data.drivers[c].kinds[kind]; return (
               <div key={c} className={c === code ? "me" : undefined}>
-                <h3>{people.get(c) && <Helmet who={people.get(c)!} />}{last(c)}</h3>
+                <h2>{people.get(c) && <Helmet who={people.get(c)!} />}{last(c)}</h2>
                 <p><span>This race</span>{bar(q.here, null, c === code)}<b>{q.here === null ? "too few" : signed(q.here)}</b></p>
                 <p><span>{year}</span>{bar(q.season?.change ?? null, q.season && [q.season.low, q.season.high], c === code)}<b>{q.season ? signed(q.season.change) : "too few"}</b></p>
               </div>

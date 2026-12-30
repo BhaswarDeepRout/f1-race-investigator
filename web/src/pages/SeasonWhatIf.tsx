@@ -8,7 +8,8 @@ import { hadFastest, hadSprints, isReal, realRules, standings, TABLES, withTable
 import type { Runner } from "../lib/trackview";
 import grid from "../lib/grid.json";
 import { everyone, Helmet, Plate, useData } from "../ui/bits";
-import { useWide, Feature, Loading, useShown, type Shown } from "../ui/Feature";
+import { useWide } from "../ui/Longer";
+import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
 
 const TITLE = "Would someone else be champion?", YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], ROW = 38, ORDER: Table[] = ["real", 2003, 1991, "wins"];
@@ -35,14 +36,14 @@ function Page({ race, circuit, data, choose }: Shown & { data: SeasonFile; choos
   // On a phone the table comes first, and the rules that change it follow.
   const choices = (
           <div className="rules stays">
-            <h3 className="sub">The rules</h3>
+            <h2 className="sub">The rules</h2>
             <div className="tables" role="group" aria-label="Points table">{ORDER.map((t) => <button key={t} aria-pressed={rules.table === t} onClick={() => set(withTable(rules, t, year))}><b>{TABLE_NAME[t]}</b><small>{t === "wins" ? "No points at all" : TABLES[t].join(" ")}</small></button>)}</div>
             {(hadSprints(year) || hadFastest(year)) && <div className="switches">
               {hadSprints(year) && <label><input type="checkbox" checked={rules.sprints} onChange={(e) => set({ ...rules, sprints: e.target.checked })} />Count sprints</label>}
               {hadFastest(year) && <label><input type="checkbox" checked={rules.fastest} onChange={(e) => set({ ...rules, fastest: e.target.checked })} />Point for the fastest lap</label>}
             </div>}
             {changed && <button className="b dark" onClick={() => set(realRules(year))}>Back to the real rules</button>}
-            <h3 className="sub after-race">After {it.name}</h3>
+            <h2 className="sub after-race">After {it.name}</h2>
             <p className="cap" aria-live="polite">Race {after} of {end}. {first.map((c) => data.drivers[c[0]].name).join(", ").replace(/, ([^,]*)$/, " and $1")} finished first, second and third.{extra ? ` ${extra} got the point for the fastest lap.` : ""}{it.sprint.length ? ` This weekend had a sprint${rules.sprints ? "" : ", which is not counted"}.` : ""}</p>
             {map ? <Where key={it.event} map={map} cars={people ? first.slice(0, 1).flatMap(([d, t]) => { const who = people.get(data.drivers[d].code); return who ? [{ code: who.code, team: teamOf(year, data.teams[t]), second: who.second, ghost: false, at: 0.01 }] : []; }) : []} name={it.name} /> : <p className="cap quiet">We have no outline of this circuit as it was in {year}.</p>}
           </div>

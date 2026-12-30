@@ -50,7 +50,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Perfect; q
             ))}
           </ol>
         </div>
-        <h3 className="sub pad">Who left most behind in {session === "Race" ? "the race" : "qualifying"}?</h3>
+        <h2 className="sub pad">Who left most behind in {session === "Race" ? "the race" : "qualifying"}?</h2>
         <ol className="left-over">
           {real.map((x, i) => (
             <li key={x.code}><button aria-pressed={x.code === code} disabled={!codes.includes(x.code)} onClick={() => pick(x.code)} aria-label={`${last(x.code)}: best lap ${lapTime(x.real)}, best sectors ${lapTime(x.perfect)}`}>

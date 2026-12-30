@@ -161,7 +161,7 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
           <div className="big">
             <Helmet who={people.get(picked)!} number />
             <div>
-              <h3>{driver.name}</h3>
+              <h2>{driver.name}</h2>
               <div className="tm"><Plate year={file.year} team={team} />{team}</div>
               <p>P{me.order}, last lap {me.last === null ? "none yet" : lapTime(me.last)}</p>
               <p className={quickest ? "quickest" : "quiet"}>{me.best === null ? `${TYRES[me.tyre]} tyres` : quickest ? `${lapTime(me.best)}, fastest lap so far` : `Best ${lapTime(me.best)}, ${me.stops} ${me.stops === 1 ? "stop" : "stops"}`}</p>
@@ -172,7 +172,7 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
           )}
         </div>
         <div className="feed">
-          <h3>Race control</h3>
+          <h2>Race control</h2>
           <Feed messages={snap.messages} count={snap.messages.length} />
         </div>
       </div>

@@ -1,6 +1,6 @@
 import features from "./features.json";
 import { GROUPS, type Group, type Page } from "./links";
-import { nothingFor, RACES } from "./races";
+import { nothingFor, raceOf, RACES } from "./races";
 
 
 export type Id = Page | "replay";
@@ -15,7 +15,7 @@ export const featuresOf = (g: Group) => ALL.filter((id) => ENTRIES[id].group ===
 /** The features of a group in the order for one race. The first one opens the group's page, the next ones are its questions.
  *  Every race starts one feature later than the race before, so none becomes the main one. Those with nothing to show come last. */
 export function turn(g: Group, race: string): Id[] {
-  const all = featuresOf(g), from = Math.max(0, RACES.findIndex(([id]) => id === race)) % all.length, order = [...all.slice(from), ...all.slice(0, from)], none = (id: Id) => nothingFor(id, race);
+  const all = featuresOf(g), from = Math.max(0, RACES.findIndex(([id]) => id === race)) % all.length, order = [...all.slice(from), ...all.slice(0, from)], none = (id: Id) => nothingFor(id, race) || (id === "rain-switch" && !raceOf(race)?.wet);
   return [...order.filter((id) => !none(id)), ...order.filter(none)];
 }
 
