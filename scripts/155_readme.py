@@ -64,7 +64,7 @@ def body():
 
 ## What makes it different
 
-- **One season was locked away.** The rules, models and settings were frozen and published first. Then the test on 2026 ran once, and every result was kept.
+- **One season was locked away.** The rules, models and settings were frozen and published first. Then the test on 2026 ran once, and every result was kept. One crash in the test script was [repaired before any score existed](DECISIONS.md#2026-12-29-the-locked-test-on-2026).
 - **Failures stay on the page.** {count['passed']} features passed, {count['failed']} failed, {count['few']} had too few cases to tell, and {count['artificial']} can only be tested on artificial faults.
 - **Every feature is held against something simple,** such as the average, the last race or a coin toss. Where the simple answer did as well, the page says so.
 - **No language model runs in the app.** Sentences are fixed templates, filled in from saved numbers or from a simulation.
@@ -115,7 +115,7 @@ More in [docs/results.md](docs/results.md#limits-in-detail).
 - **React, TypeScript and canvas** show them. The site is static, on GitHub Pages.
 - **In the browser** run a race simulation and a decision tree with {len(tree['nodes'])} nodes, which gives the same answers as Python on {same} test cases. The neural network does not run there: its answers were worked out beforehand.
 - **Tests** run on every push, for [Python](.github/workflows/tests.yml) and for [the website](.github/workflows/pages.yml). One of them fails if any published score changes.
-- **An AI assistant (Claude Code) wrote most of the code and the texts.** The owner planned the project, set its rules and approved each step.
+- Built with an AI assistant (Claude): it helped to plan the project and its rules, wrote most of the code and the texts, and checked the results. The owner chose the project, its direction, its look and its limits, and approved each step.
 
 Every rule and every choice, with its date: [DECISIONS.md](DECISIONS.md). Calculations: [docs/how-it-is-worked-out.md](docs/how-it-is-worked-out.md).
 

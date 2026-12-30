@@ -217,6 +217,8 @@ All are built to the same standard, in rounds. Round 1 is a simple version that 
 A lap is compared with others only if at most 10% of its speed readings are missing. Laps removed by this in each race with full telemetry: São Paulo 2024 0 of 1,115, Abu Dhabi 2025 34 of 1,136, Monaco 2025 0 of 1,403, São Paulo 2025 0 of 1,230, Abu Dhabi 2024 0 of 1,014, Monaco 2024 0 of 1,217.
 <!-- /results -->
 
+**About the locked test:** one step of the test script crashed on Monaco 2026, which has almost no car positions. It was repaired before any score existed, and no rule, setting or model changed. The entry in [DECISIONS.md](../DECISIONS.md#2026-12-29-the-locked-test-on-2026) has the details and the checksums before and after.
+
 `penalty` means that the stewards imposed anything on the official list, including a reprimand, warning or fine.
 
 ## Limits in detail
