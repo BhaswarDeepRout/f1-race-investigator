@@ -34,6 +34,7 @@ export async function races(ids, only = "") {
         await page.goto(`${URL}#/${path}`);
         await page.waitForSelector(path.startsWith("replay") ? ".map .now" : !path ? ".four .stops" : /^\w+\/\d/.test(path) ? ".asks .hm" : ".trust", { timeout: 20000 });
         await page.waitForTimeout(350);
+        await page.waitForFunction(() => !document.querySelector(".wait"), null, { timeout: 10000 }).catch(() => {}); // over the internet the data takes longer
         await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
         for (const s of await page.evaluate(text)) for (const h of HALF) { const m = h.exec(s); if (m && !(h === HALF[5] && FINE.test(s))) say(`"${s.slice(Math.max(0, m.index - 60), m.index + 50)}"`); }
         if (await page.locator(".wait").count()) say("still loading");
