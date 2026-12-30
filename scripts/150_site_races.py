@@ -387,6 +387,12 @@ def share():
     # The season page links to every circuit in the app, and every driver needs a name, a number and a helmet. The names of new drivers come from the second one, so the first runs again.
     for f in ("96_season_points.py", "27_grid.py", "96_season_points.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / f)], cwd=ROOT, env=ENV | ({} if YEAR > 2025 else {"F1DATA": str(MAIN)}), stdin=subprocess.DEVNULL, capture_output=True, check=True)
+    # The slowed races of a season after 2025 count in its figures, as in the locked test, so the pages of that season name them. Monaco 2025 has a text of its own.
+    days = {y: read(PUBLIC / "seasons" / f"{y}.json")["races"] for y in {r["year"] for r in index} if y > 2025}
+    for r in index:
+        if odd := [[d["name"], d["round"]] for d in days.get(r["year"], []) if (r["year"], d["event"].replace("-grand-prix", "")) in slowed]:
+            r["odd"] = odd
+    write(ROOT / "web" / "src" / "lib" / "races.json", index)
     print(len(shown), "races:", ", ".join(r["id"] for r in shown))
 
 
@@ -420,19 +426,23 @@ def small(p, data):
 
 
 def unusual():
-    """The caution of DECISIONS.md, 2026-12-29: races of 2025 in which far more laps than usual were slow on a clear, dry track."""
+    """The caution of DECISIONS.md, 2026-12-29: races in which far more laps than usual of that season were slow on a clear, dry track."""
     import pandas as pd
-    d = pd.read_parquet(MAIN / "shared" / "laps.parquet", filters=[("year", "==", 2025)])
-    d = d[d.session == "Race"]  # a sprint is another race
-    wet = set(d[d.compound.isin(["INTERMEDIATE", "WET"])].event)
-    d = d[d.time.notna() & (d.lap > 1) & ~d.in_lap & ~d.out_lap & (d.flag == "clear") & d.compound.isin(["SOFT", "MEDIUM", "HARD"])]
-    share = (d.time > 1.03 * d.groupby(["event", "drv"]).time.transform("median")).groupby(d.event).mean()
-    dry = share[~share.index.isin(wet)].sort_values(ascending=False)
-    middle = float(dry.median())
-    found = [[2025, e.replace("-grand-prix", "")] for e in dry.index if dry[e] >= 0.05 and dry[e] > 3 * middle]
+
+    def of(year, folder):
+        d = pd.read_parquet(folder / "shared" / "laps.parquet", filters=[("year", "==", year)])
+        d = d[d.session == "Race"]  # a sprint is another race
+        wet = set(d[d.compound.isin(["INTERMEDIATE", "WET"])].event)
+        d = d[d.time.notna() & (d.lap > 1) & ~d.in_lap & ~d.out_lap & (d.flag == "clear") & d.compound.isin(["SOFT", "MEDIUM", "HARD"])]
+        share = (d.time > 1.03 * d.groupby(["event", "drv"]).time.transform("median")).groupby(d.event).mean()
+        dry = share[~share.index.isin(wet)].sort_values(ascending=False)
+        middle = float(dry.median())
+        found = [[year, e.replace("-grand-prix", "")] for e in dry.index if dry[e] >= 0.05 and dry[e] > 3 * middle]
+        return found, dict(middle_share=round(middle, 4), shares={e.replace("-grand-prix", ""): round(float(v), 4) for e, v in dry.items()}, rain=sorted(e.replace("-grand-prix", "") for e in wet))
+
+    (one, first), (two, second) = of(2025, MAIN), of(2026, SITE / "2026" / "data")
     write(ROOT / "configs" / "site" / "unusual.json", dict(why="Races with a caution, because far more laps than usual were slow on a clear, dry track. "
-          "The rule is in DECISIONS.md, 2026-12-29. Made by scripts/150_site_races.py unusual.",
-          slowed=found, middle_share=round(middle, 4), shares={e.replace("-grand-prix", ""): round(float(v), 4) for e, v in dry.items()}, rain=sorted(e.replace("-grand-prix", "") for e in wet)))
+          "The rule is in DECISIONS.md, 2026-12-29. Made by scripts/150_site_races.py unusual.", slowed=one + two, **first, **{"2026": second}))
     print(json.dumps(read(ROOT / "configs" / "site" / "unusual.json"), indent=1))
 
 

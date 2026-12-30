@@ -3,8 +3,9 @@ import list from "./races.json";
 
 /** The races of the app, in the order of the calendar. Written by scripts/150_site_races.py from the data: no page names a race by itself.
  *  `words`: how people call it. `empty`: pages that rightly have nothing to show for it. `slowed`: some cars drove slowly on purpose, so its pace is not a normal one.
- *  `circuit` and `land`: where it was run, if not on the usual circuit. `own`: its corners have our own letters. `untimed`: no table of official qualifying times for its season. */
-export type Race = { id: string; name: string; place: string; event: string; year: number; round: number; date: string; words: string[]; empty: string[]; wet?: true; slowed?: true; circuit?: string; land?: string; own?: true; untimed?: true };
+ *  `circuit` and `land`: where it was run, if not on the usual circuit. `own`: its corners have our own letters. `untimed`: no table of official qualifying times for its season.
+ *  `odd`: races of its season, with their rounds, in which far more laps than usual were slow on a clear, dry track. */
+export type Race = { id: string; name: string; place: string; event: string; year: number; round: number; date: string; words: string[]; empty: string[]; wet?: true; slowed?: true; circuit?: string; land?: string; own?: true; untimed?: true; odd?: [string, number][] };
 /** Races whose data failed the checks, with the reason. */
 export const LEFT_OUT = left as { id: string; place: string; event: string; year: number; round: number; words: string[]; why: string }[];
 export const LIST = list as Race[];
@@ -28,6 +29,11 @@ const UNTIMED: Record<string, string> = {
 export function untimedSay(page: string, id: string, list = LIST): string | null {
   const r = list.find((x) => x.id === id), last = Math.max(...list.filter((x) => !x.untimed).map((x) => x.year));
   return r?.untimed && UNTIMED[page] ? `This page reads official qualifying times from ready-made tables, and in our source those end with ${last}. ${UNTIMED[page]}` : null;
+}
+/** Slow races behind the figures of a page: of the whole season, or only of the part before this race. */
+export function oddSay(page: string, r: Race | undefined): string | undefined {
+  const of = (r?.odd ?? []).filter(([, round]) => page === "upgrades" || page === "development" || round < r!.round).map(([place]) => place);
+  return of.length ? `In ${of.join(" and in ")} ${r!.year}, far more laps than usual were slow on a clear, dry track. ${of.length > 1 ? "Both races count" : "That race counts"} in these figures, so their pace is not a normal one.` : undefined;
 }
 export const isSlowed = (id: string) => !!BY.get(id)?.slowed;
 /** Pages that rightly have nothing to show for a race: no dry race pace, no safety car, too few laps. */

@@ -4,7 +4,7 @@ import { list, ordinal, signed } from "./say";
 
 export type Shares = { name: string; year: number; full: number; slow: number; fast: number };
 export type FitTeam = { team: string; last: number; average: number; forecast: number; suits: number; without: number | null; races: number; real: number | null };
-export type Fit = { few?: { needed: number; races: number }; slowed: boolean; uses_circuit: boolean; half: number; quali: number; wet: boolean; last_dry: string; previous: Shares & { event: string }; here: Shares; teams: FitTeam[] };
+export type Fit = { few?: { needed: number; races: number }; slowed: boolean; uses_circuit: boolean; half: number; quali: number; wet: boolean; last_dry: string; previous: Shares & { event: string }; here: Shares | null; teams: FitTeam[] };
 export type Day = { event: string; name: string; date: string; wet: boolean; here: boolean };
 /** The second half of a season's dry races against the first. `at` is where the second half begins, not where the change began. */
 export type Shift = { at: number; size: number; before: number; after: number; qualifying?: number | null };
@@ -32,7 +32,7 @@ export const SLOWED = "At Monaco 2025 some cars drove slowly on purpose. So its 
 export const slowed = (race: string) => (isSlowed(race) ? SLOWED : undefined);
 export function fitWarn(d: Fit): string | undefined {
   if (!d.slowed) return undefined;
-  if (d.here.name === "Monaco") return `${SLOWED} The order "In the race" cannot show how good the expected order was.`;
+  if (d.here?.name === "Monaco") return `${SLOWED} The order "In the race" cannot show how good the expected order was.`;
   const by = (k: "forecast" | "without") => [...d.teams].sort((a, b) => a[k]! - b[k]!).map((t) => t.team).join(), most = Math.max(...d.teams.map((t) => Math.abs(t.forecast - t.without!)));
   return `${SLOWED} It is one of the races behind this order. Without it, no team moves by more than ${pc(most)} of a lap${by("forecast") === by("without") ? ", and the order stays the same" : ", but the order changes"}.`;
 }
@@ -47,12 +47,13 @@ export const growthWarn = (d: Development) => (d.slowed ? holds(d.teams, "trend"
 // --- Track fit ---
 export type By = "last" | "forecast" | "real";
 export const orderBy = (d: Fit, by: By): FitTeam[] => [...d.teams].sort((a, b) => (a[by] ?? 99) - (b[by] ?? 99));
-export function fitSay(d: Fit, team: string, untimed = false): string {
+/** `place`: the name of the race. `here` is empty for a circuit on which nobody has raced before. */
+export function fitSay(d: Fit, team: string, untimed = false, place = d.here?.name ?? "this race"): string {
   const order = orderBy(d, "forecast"), first = order[0], me = d.teams.find((t) => t.team === team) ?? first, at = order.indexOf(me) + 1;
-  const lead = `Before ${the(d.here.name)}, ${first.team} was expected to be the quickest car, ${middle(first.forecast)}.`;
+  const lead = `Before ${the(place)}, ${first.team} was expected to be the quickest car, ${middle(first.forecast)}.`;
   const mine = me === first ? "" : ` ${me.team} was expected to be ${ordinal(at)}, ${middle(me.forecast)}.`;
   const real = d.wet ? " It rained in the race, so it cannot show whether that was right." : me.real === null ? ` ${me.team} has too few clean laps in the race to compare.` : ` In the race ${me.team} was ${ordinal(orderBy(d, "real").indexOf(me) + 1)}, ${middle(me.real)}.`;
-  return `${lead}${mine}${real}${d.uses_circuit ? "" : ` This comes from the ${untimed ? "races" : "races and qualifyings"} of this season so far. The kind of circuit is shown, but counting it did not make the expected order better.`}`;
+  return `${lead}${mine}${real}${d.uses_circuit ? "" : ` This comes from the ${untimed ? "races" : "races and qualifyings"} of this season so far. ${d.here ? "The kind of circuit is shown, but counting it" : "Nobody had raced on this circuit before, so its kind was not known. Counting the kind"} did not make the expected order better.`}`;
 }
 
 // --- Upgrade tracker ---

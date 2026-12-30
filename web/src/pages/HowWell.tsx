@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FACTS, NOT_A_TEST } from "../lib/facts";
 import { afterTheTest, ALL, count, ENTRIES, GROUPS, nameOf, word, type Id, type Result } from "../lib/groups";
 import { featureLink, type Group } from "../lib/route";
 import { raceOf, raceOfDay } from "../lib/races";
@@ -6,6 +7,7 @@ import { recall, useSettings } from "../lib/settings";
 import { Mark } from "../ui/Mark";
 
 const RESULTS: [Result, string, string][] = [["passed", "Passed", "passed"], ["failed", "Failed", "failed"], ["few", "Too few cases", "had too few cases to tell"], ["artificial", "Artificial only", "could be tried on artificial faults only"]];
+const facts = (answer: string) => Object.values(FACTS).filter((f) => f.answer === answer).length;
 const big = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export default function HowWell({ query }: { query: URLSearchParams }) {
@@ -49,6 +51,24 @@ export default function HowWell({ query }: { query: URLSearchParams }) {
         </table>
         {!shown.length && <p className="none">No feature of {group && nameOf(group)} has this result. <button className="b dark" onClick={() => only(null)}>Show every result</button></p>}
       </section>
+      <section className="in block checks-table facts-table">
+        <h2>The other {word(Object.keys(FACTS).length)}, held against facts of 2026</h2>
+        <div className="explain">
+          <p>{NOT_A_TEST} The rules were written before any result, and the check ran once.</p>
+          <p>{big(word(facts("agrees")))} agree, {word(facts("does not agree"))} do not agree and {word(facts("too few to tell"))} had too few cases to tell. An answer covers only the part for which another source has a fact.</p>
+        </div>
+        <table role="table">
+          <caption className="hide">The features that were not in the locked test, with what each was held against in 2026 and what came out</caption>
+          <thead role="rowgroup"><tr role="row">{["Feature", "Against facts of 2026", "Held against", "What came out"].map((h) => <th key={h} role="columnheader" scope="col">{h}</th>)}</tr></thead>
+          <tbody role="rowgroup">{ALL.filter((id) => FACTS[id]).map((id) => (
+            <tr key={id} role="row" className={FACTS[id].answer === "agrees" ? "passed" : FACTS[id].answer === "does not agree" ? "failed" : "few"}>
+              <th role="rowheader" scope="row"><a href={featureLink(id, race)}>{ENTRIES[id].name}</a><small>Its check: {ENTRIES[id].state}</small></th>
+              <td role="cell" className="res"><b><Mark of={FACTS[id].answer === "agrees" ? "passed" : FACTS[id].answer === "does not agree" ? "failed" : "few"} />{big(FACTS[id].answer)}</b></td>
+              <td role="cell" data-on="Held against">{FACTS[id].against}</td>
+              <td role="cell" data-on="What came out">{FACTS[id].said}</td>
+            </tr>))}</tbody>
+        </table>
+      </section>
     </>
   );
 }
@@ -60,7 +80,7 @@ function Row({ id, race }: { id: Id; race: string }) {
       <th role="rowheader" scope="row"><a href={featureLink(id, race)}>{f.name}</a><small>{f.group}</small></th>
       <td role="cell" className="res"><b><Mark of={f.result} />{name}</b>{said && <small>{big(said)}</small>}</td>
       <td role="cell" data-on="On 2024 and 2025">{f.brief}</td>
-      <td role="cell" data-on="On 2026, used once">{f.tests ? <>{!f.tests.locked.startsWith("no verdict") && <b className="then">{big(f.tests.locked)}. </b>}{f.tests.line}</> : <span className="quiet">Not in the test.</span>}</td>
+      <td role="cell" data-on="On 2026, used once">{f.tests ? <>{!f.tests.locked.startsWith("no verdict") && <b className="then">{big(f.tests.locked)}. </b>}{f.tests.line}</> : <span className="quiet">Not in the locked test. Against facts of 2026: {FACTS[id].answer}.</span>}</td>
       <td role="cell" data-on="Main limit">{f.limit}</td>
     </tr>
   );

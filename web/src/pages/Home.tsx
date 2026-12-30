@@ -75,7 +75,7 @@ function Hero({ calendar, race, first }: { calendar: Calendar | null; race: stri
       <div className="strip">
         <div className="in">
           <div><b>{circuit ? `${(circuit.length / 1000).toFixed(3)} km` : "–"}</b><span>One lap</span></div>
-          <div><b>{circuit?.corners.length ?? "–"}</b><span>Corners</span></div>
+          <div><b>{circuit?.turns ?? circuit?.corners.length ?? "–"}</b><span>Corners</span></div>
           <div><b>{best ? `${Math.max(...best.speed)} km/h` : "–"}</b><span>Top speed on this lap</span></div>
           <div><b>{best ? lapTime(best.time) : "–"}</b><span>{driver && circuit ? `${driver.last}, fastest race lap ${circuit.year}` : "Fastest race lap"}</span>
             {circuit && best && <Helmet who={{ year: circuit.year, code: best.driver, team: best.team, second: best.second }} number />}

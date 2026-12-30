@@ -4,6 +4,14 @@
   [
    2025,
    "monaco"
+  ],
+  [
+   2026,
+   "spanish"
+  ],
+  [
+   2026,
+   "monaco"
   ]
  ],
  "middle_share": 0.0063,
@@ -34,5 +42,35 @@
   "australian",
   "belgian",
   "british"
- ]
+ ],
+ "2026": {
+  "middle_share": 0.0098,
+  "shares": {
+   "spanish": 0.0703,
+   "monaco": 0.0629,
+   "italian": 0.033,
+   "australian": 0.03,
+   "las-vegas": 0.0179,
+   "austrian": 0.0164,
+   "barcelona": 0.0136,
+   "singapore": 0.0113,
+   "qatar": 0.0108,
+   "dutch": 0.0101,
+   "chinese": 0.0095,
+   "japanese": 0.0054,
+   "miami": 0.0051,
+   "hungarian": 0.0049,
+   "belgian": 0.0044,
+   "british": 0.0036,
+   "azerbaijan": 0.0029,
+   "united-states": 0.0011,
+   "abu-dhabi": 0.001,
+   "mexico-city": 0.0009
+  },
+  "rain": [
+   "bahrain",
+   "canadian",
+   "sao-paulo"
+  ]
+ }
 }

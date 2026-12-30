@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { personOf, teamOf } from "../lib/grid";
+import { oddSay, raceOf } from "../lib/races";
 import { linksSay, span, splitSay, splitWarn, type DriverCar, type Part, type Split } from "../lib/round";
 import { useSettings } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
@@ -34,7 +35,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: DriverCar;
   const none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars), sum = me.driver && me.car ? me.driver[0] + me.car[0] : 0, metres = Math.round(((Math.abs(sum) / 100) * LAPS * circuit.length) / 10) * 10;
   const rows: Split[] = of === "driver" ? [...known].sort((a, b) => a.driver![0] - b.driver![0]) : known.filter((d, i) => known.findIndex((x) => x.team === d.team) === i).sort((a, b) => a.car![0] - b.car![0]);
   return (
-    <Feature id="driver-or-car" race={race.id} title={TITLE} say={splitSay(data, code, last)} warn={splitWarn(data)}
+    <Feature id="driver-or-car" race={race.id} title={TITLE} say={splitSay(data, code, last)} warn={splitWarn(data) ?? oddSay("driver-or-car", raceOf(race.id))}
       facts={[{ value: val(me.driver), label: me.driver ? `${last(code)}'s own part, ${word(me.driver)}` : `${last(code)}: too few races` }, { value: val(me.car), label: me.car ? `The part of the car, ${me.team}: ${word(me.car)}` : "No part for the car" },
         { value: data.links.changed, label: "Drivers who changed teams, which tells driver and car apart" }, { value: `${known.filter((d) => d.apart).length} of ${data.drivers.length}`, label: "Drivers here who can be told apart from a usual driver" }]}
       notes={<details>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { teamOf } from "../lib/grid";
+import { oddSay, raceOf } from "../lib/races";
 import { changeSay, changeWarn, dayBefore, partsSay, way, type Upgrades } from "../lib/season";
 import { signed } from "../lib/say";
 import type { Runner } from "../lib/trackview";
@@ -24,7 +25,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Upgrades; 
   const pieces = useMemo(() => (c ? [{ from: 0.02, to: 0.02 + lead, color: "#ff3b2e", wide: 9 }] : []), [c, lead]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars);
   const end = data.days.length - 1, before = c ? dayBefore(t.pace, c.at) : 0, metres = Math.round((lead * circuit.length) / 10) * 10;
   return (
-    <Feature id="upgrades" race={race.id} title={TITLE} say={changeSay(data, team)} warn={changeWarn(data)}
+    <Feature id="upgrades" race={race.id} title={TITLE} say={changeSay(data, team)} warn={changeWarn(data) ?? oddSay("upgrades", raceOf(race.id))}
       facts={[{ value: found.length, label: `Teams of ${year} with a change that stands out` }, { value: c ? `${signed(c.size)}%` : "–", label: c ? `Of a lap: ${team}, second half of the season against the first` : `${team}: no change stands out` },
         { value: c && typeof c.qualifying === "number" ? `${signed(c.qualifying)}%` : "–", label: "The same comparison in qualifying, which the page does not use" }, { value: t.parts[here]?.length ?? "–", label: `Kinds of part ${team} declared for this weekend` }]}
       notes={<details>

@@ -1,6 +1,8 @@
 export type Corner = { name: string; at: number };
 export type Circuit = {
   id: string; event: string; year: number; length: number; outline_length: number; points: number[]; corners: Corner[];
+  /** `own`: the source has no corner numbers for this circuit, so its bends have our own letters. `turns` is the official number of corners. */
+  own?: boolean; turns?: number;
   lap: { driver: string; team: string; second: boolean; number: number; time: number; speed: number[] };
 };
 export type CalendarRace = { round: number; name: string; place: string; date: string; circuit: string | null };

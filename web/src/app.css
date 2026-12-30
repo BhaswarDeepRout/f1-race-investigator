@@ -1076,3 +1076,11 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .checks-table tbody td[data-on] { grid-column: 1 / -1; }
 }
 .sums button:focus-visible { position: relative; z-index: 1; }
+/* The features that were not in the locked test, against facts of 2026. */
+.trust dl.facts { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
+.trust dl.facts > div { background: var(--panel2); }
+.trust dl.facts > .fell.fell { background: var(--red4); }
+.trust dl.facts + dl { margin-top: 0; }
+.facts-table h2 { font-size: clamp(30px, 3.4vw, 50px); }
+.facts-table thead th:nth-child(3) { width: 27%; }
+.facts-table thead th:nth-child(4) { width: auto; }
