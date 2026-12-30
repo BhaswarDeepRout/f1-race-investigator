@@ -388,5 +388,218 @@
    "too_wide": []
   },
   "within_range": 0.82
+ },
+ "2026-miami": {
+  "what_if": {
+   "cars": 18,
+   "outside": [
+    "LEC"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 18,
+   "outside": [
+    "BOR"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.75
+ },
+ "2026-canadian": {
+  "within_range": null
+ },
+ "2026-british": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "ALO",
+    "ANT",
+    "BOR",
+    "BOT",
+    "GAS",
+    "HAD",
+    "HAM",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "ALO",
+    "ANT",
+    "BOT",
+    "GAS",
+    "HAD",
+    "HAM",
+    "OCO",
+    "PER",
+    "PIA",
+    "RUS",
+    "SAI",
+    "STR"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.69
+ },
+ "2026-belgian": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "BOR",
+    "HAD"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "BOR",
+    "HAD",
+    "SAI"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.75
+ },
+ "2026-italian": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "ANT",
+    "BEA",
+    "COL",
+    "GAS",
+    "HUL",
+    "NOR",
+    "PIA",
+    "RUS",
+    "SAI",
+    "TSU"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "ANT",
+    "BEA",
+    "COL",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.82
+ },
+ "2026-azerbaijan": {
+  "what_if": {
+   "cars": 16,
+   "outside": [
+    "BOR",
+    "HAD",
+    "HAM",
+    "LAW",
+    "LEC",
+    "PIA",
+    "VER"
+   ],
+   "too_wide": [
+    "OCO"
+   ]
+  },
+  "game": {
+   "cars": 16,
+   "outside": [
+    "HAD",
+    "LAW",
+    "PER",
+    "PIA",
+    "SAI",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.87
+ },
+ "2026-mexico-city": {
+  "what_if": {
+   "cars": 17,
+   "outside": [
+    "BOR",
+    "LAW"
+   ],
+   "too_wide": [
+    "GAS"
+   ]
+  },
+  "game": {
+   "cars": 17,
+   "outside": [
+    "BOR",
+    "LAW"
+   ],
+   "too_wide": [
+    "COL",
+    "GAS"
+   ]
+  },
+  "within_range": 0.79
+ },
+ "2026-sao-paulo": {
+  "within_range": null
+ },
+ "2026-las-vegas": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "ANT",
+    "GAS",
+    "HAD",
+    "LAW",
+    "LEC",
+    "NOR",
+    "PIA",
+    "SAI",
+    "STR",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [
+    "HAD",
+    "LAW",
+    "NOR",
+    "PIA",
+    "SAI",
+    "STR",
+    "VER"
+   ],
+   "too_wide": []
+  },
+  "within_range": 0.67
+ },
+ "2026-abu-dhabi": {
+  "what_if": {
+   "cars": 19,
+   "outside": [
+    "LAW"
+   ],
+   "too_wide": []
+  },
+  "game": {
+   "cars": 19,
+   "outside": [],
+   "too_wide": []
+  },
+  "within_range": 0.71
  }
 }

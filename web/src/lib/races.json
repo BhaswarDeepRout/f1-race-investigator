@@ -395,5 +395,274 @@
   "empty": [
    "safety"
   ]
+ },
+ {
+  "id": "2026-miami",
+  "name": "Miami 2026",
+  "place": "Miami",
+  "event": "Miami Grand Prix",
+  "year": 2026,
+  "round": 4,
+  "date": "2026-05-03",
+  "words": [
+   "miami"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-canadian",
+  "name": "Canada 2026",
+  "place": "Canada",
+  "event": "Canadian Grand Prix",
+  "year": 2026,
+  "round": 5,
+  "date": "2026-05-24",
+  "words": [
+   "canada",
+   "canadian",
+   "montreal"
+  ],
+  "empty": [
+   "forecast",
+   "what-if",
+   "strategist"
+  ],
+  "untimed": true,
+  "wet": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-british",
+  "name": "Britain 2026",
+  "place": "Britain",
+  "event": "British Grand Prix",
+  "year": 2026,
+  "round": 9,
+  "date": "2026-07-05",
+  "words": [
+   "britain",
+   "british",
+   "silverstone"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-belgian",
+  "name": "Belgium 2026",
+  "place": "Belgium",
+  "event": "Belgian Grand Prix",
+  "year": 2026,
+  "round": 10,
+  "date": "2026-07-19",
+  "words": [
+   "belgium",
+   "belgian",
+   "spa"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-italian",
+  "name": "Italy 2026",
+  "place": "Italy",
+  "event": "Italian Grand Prix",
+  "year": 2026,
+  "round": 13,
+  "date": "2026-09-06",
+  "words": [
+   "italy",
+   "italian",
+   "monza"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-azerbaijan",
+  "name": "Azerbaijan 2026",
+  "place": "Azerbaijan",
+  "event": "Azerbaijan Grand Prix",
+  "year": 2026,
+  "round": 15,
+  "date": "2026-09-26",
+  "words": [
+   "azerbaijan",
+   "baku"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-mexico-city",
+  "name": "Mexico City 2026",
+  "place": "Mexico City",
+  "event": "Mexico City Grand Prix",
+  "year": 2026,
+  "round": 19,
+  "date": "2026-11-01",
+  "words": [
+   "mexico city",
+   "mexico",
+   "mexican"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-sao-paulo",
+  "name": "São Paulo 2026",
+  "place": "São Paulo",
+  "event": "São Paulo Grand Prix",
+  "year": 2026,
+  "round": 20,
+  "date": "2026-11-08",
+  "words": [
+   "sao paulo",
+   "brazil",
+   "brasil",
+   "brazilian",
+   "interlagos"
+  ],
+  "empty": [
+   "forecast",
+   "safety",
+   "what-if",
+   "strategist"
+  ],
+  "untimed": true,
+  "wet": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-las-vegas",
+  "name": "Las Vegas 2026",
+  "place": "Las Vegas",
+  "event": "Las Vegas Grand Prix",
+  "year": 2026,
+  "round": 21,
+  "date": "2026-11-22",
+  "words": [
+   "las vegas",
+   "vegas"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
+ },
+ {
+  "id": "2026-abu-dhabi",
+  "name": "Abu Dhabi 2026",
+  "place": "Abu Dhabi",
+  "event": "Abu Dhabi Grand Prix",
+  "year": 2026,
+  "round": 23,
+  "date": "2026-12-06",
+  "words": [
+   "abu dhabi",
+   "yas marina",
+   "abudhabi"
+  ],
+  "empty": [],
+  "untimed": true,
+  "odd": [
+   [
+    "Monaco",
+    6
+   ],
+   [
+    "Spain",
+    14
+   ]
+  ]
  }
 ]

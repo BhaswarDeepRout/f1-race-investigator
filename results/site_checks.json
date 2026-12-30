@@ -1,39 +1,39 @@
 {
  "frames": {
   "empty page, for comparison": {
-   "fps": 29,
-   "slowest_5_percent_fps": 3.6,
+   "fps": 51.2,
+   "slowest_5_percent_fps": 14,
    "drawing_ms": 0,
    "drawing_ms_slowest_5_percent": 0
   },
   "laptop, normal resolution": {
    "replay at 10 times": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.1,
-    "drawing_ms": 0.4,
-    "drawing_ms_slowest_5_percent": 0.7
+    "slowest_5_percent_fps": 58.6,
+    "drawing_ms": 0.6,
+    "drawing_ms_slowest_5_percent": 1
    },
    "replay at 60 times": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 58.9,
-    "drawing_ms": 0.5,
-    "drawing_ms_slowest_5_percent": 0.8
+    "fps": 59.6,
+    "slowest_5_percent_fps": 53.4,
+    "drawing_ms": 0.6,
+    "drawing_ms_slowest_5_percent": 1.1
    },
    "zoom in the telemetry chart": {
-    "fps": 57.9,
-    "slowest_5_percent_fps": 39.9,
-    "drawing_ms": 1.8,
-    "drawing_ms_slowest_5_percent": 3.1
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.5,
+    "drawing_ms": 3,
+    "drawing_ms_slowest_5_percent": 6
    },
    "ghost lap": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.4,
-    "drawing_ms": 0.5,
-    "drawing_ms_slowest_5_percent": 0.8
+    "slowest_5_percent_fps": 58.8,
+    "drawing_ms": 0.7,
+    "drawing_ms_slowest_5_percent": 0.9
    },
    "race pace, rows changing places": {
-    "fps": 48.5,
-    "slowest_5_percent_fps": 12,
+    "fps": 44.2,
+    "slowest_5_percent_fps": 9.2,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
@@ -44,182 +44,244 @@
     "drawing_ms_slowest_5_percent": 0
    },
    "how well, 35 marks move to their result": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.5,
+    "fps": 59,
+    "slowest_5_percent_fps": 47.2,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "speed wall turning": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.5,
-    "drawing_ms": 3.7,
-    "drawing_ms_slowest_5_percent": 4.9
+    "slowest_5_percent_fps": 58.9,
+    "drawing_ms": 4.9,
+    "drawing_ms_slowest_5_percent": 6.1
    },
    "track to trace": {
     "fps": 59.9,
     "slowest_5_percent_fps": 59.2,
-    "drawing_ms": 2.6,
-    "drawing_ms_slowest_5_percent": 3.5
+    "drawing_ms": 4.4,
+    "drawing_ms_slowest_5_percent": 6.4
    },
    "rolling back up": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.3,
-    "drawing_ms": 3,
-    "drawing_ms_slowest_5_percent": 4.4
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 4,
+    "drawing_ms_slowest_5_percent": 5.1
    }
   },
   "laptop, high resolution": {
    "replay at 10 times": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 58.9,
-    "drawing_ms": 0.3,
-    "drawing_ms_slowest_5_percent": 0.6
+    "slowest_5_percent_fps": 59.3,
+    "drawing_ms": 0.6,
+    "drawing_ms_slowest_5_percent": 1
    },
    "replay at 60 times": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 58.5,
-    "drawing_ms": 0.5,
-    "drawing_ms_slowest_5_percent": 0.9
+    "fps": 59.6,
+    "slowest_5_percent_fps": 53.4,
+    "drawing_ms": 0.6,
+    "drawing_ms_slowest_5_percent": 1.1
    },
    "zoom in the telemetry chart": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.5,
-    "drawing_ms": 3.4,
-    "drawing_ms_slowest_5_percent": 6.6
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 2.9,
+    "drawing_ms_slowest_5_percent": 5
    },
    "ghost lap": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 58.7,
-    "drawing_ms": 0.5,
-    "drawing_ms_slowest_5_percent": 0.8
+    "fps": 59.1,
+    "slowest_5_percent_fps": 47.5,
+    "drawing_ms": 0.7,
+    "drawing_ms_slowest_5_percent": 1.1
    },
    "race pace, rows changing places": {
-    "fps": 60,
+    "fps": 59.9,
     "slowest_5_percent_fps": 59.3,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "group page, the circuit draws itself": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 58.9,
+    "slowest_5_percent_fps": 59.2,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "how well, 35 marks move to their result": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 58.9,
+    "slowest_5_percent_fps": 58.6,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "speed wall turning": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 58.9,
-    "drawing_ms": 5.4,
-    "drawing_ms_slowest_5_percent": 7
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 4.9,
+    "drawing_ms_slowest_5_percent": 5.9
    },
    "track to trace": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.2,
-    "drawing_ms": 5.9,
-    "drawing_ms_slowest_5_percent": 7.8
+    "slowest_5_percent_fps": 59,
+    "drawing_ms": 5.3,
+    "drawing_ms_slowest_5_percent": 6.5
    },
    "rolling back up": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 58.9,
+    "slowest_5_percent_fps": 59.3,
     "drawing_ms": 5.1,
-    "drawing_ms_slowest_5_percent": 7.2
+    "drawing_ms_slowest_5_percent": 6
    }
   },
   "4 times slower, normal resolution": {
    "replay at 10 times": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.4,
-    "drawing_ms": 2.6,
-    "drawing_ms_slowest_5_percent": 4.1
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 2.2,
+    "drawing_ms_slowest_5_percent": 3.7
    },
    "replay at 60 times": {
-    "fps": 56.5,
-    "slowest_5_percent_fps": 28.3,
-    "drawing_ms": 2.9,
-    "drawing_ms_slowest_5_percent": 5
+    "fps": 58.6,
+    "slowest_5_percent_fps": 41.2,
+    "drawing_ms": 2.2,
+    "drawing_ms_slowest_5_percent": 3.7
    },
    "zoom in the telemetry chart": {
-    "fps": 53.9,
-    "slowest_5_percent_fps": 29.9,
-    "drawing_ms": 13.6,
-    "drawing_ms_slowest_5_percent": 19.5
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.5,
+    "drawing_ms": 6.5,
+    "drawing_ms_slowest_5_percent": 10.9
    },
    "ghost lap": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.4,
-    "drawing_ms": 2.7,
-    "drawing_ms_slowest_5_percent": 4.4
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 1.4,
+    "drawing_ms_slowest_5_percent": 2.3
    },
    "race pace, rows changing places": {
-    "fps": 57,
-    "slowest_5_percent_fps": 29.9,
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "group page, the circuit draws itself": {
-    "fps": 49.9,
-    "slowest_5_percent_fps": 16,
+    "fps": 53.5,
+    "slowest_5_percent_fps": 20,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "how well, 35 marks move to their result": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.3,
+    "slowest_5_percent_fps": 59.1,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "speed wall turning": {
-    "fps": 58.4,
-    "slowest_5_percent_fps": 39.7,
-    "drawing_ms": 7.5,
-    "drawing_ms_slowest_5_percent": 9.2
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 6.9,
+    "drawing_ms_slowest_5_percent": 8.3
    },
    "track to trace": {
-    "fps": 52.4,
-    "slowest_5_percent_fps": 29.9,
-    "drawing_ms": 7.1,
-    "drawing_ms_slowest_5_percent": 9.9
+    "fps": 58.3,
+    "slowest_5_percent_fps": 39.8,
+    "drawing_ms": 6.1,
+    "drawing_ms_slowest_5_percent": 10.6
    },
    "rolling back up": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 58.3,
-    "drawing_ms": 7.1,
-    "drawing_ms_slowest_5_percent": 8.9
+    "slowest_5_percent_fps": 59.3,
+    "drawing_ms": 6.7,
+    "drawing_ms_slowest_5_percent": 7.9
    }
   },
   "4 times slower, high resolution": {
    "replay at 10 times": {
-    "fps": 58.1,
-    "slowest_5_percent_fps": 37.6,
-    "drawing_ms": 3.6,
-    "drawing_ms_slowest_5_percent": 5.8
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 2.3,
+    "drawing_ms_slowest_5_percent": 3.9
    },
    "replay at 60 times": {
-    "fps": 54.6,
-    "slowest_5_percent_fps": 21.6,
-    "drawing_ms": 3.7,
-    "drawing_ms_slowest_5_percent": 5.8
+    "fps": 58.6,
+    "slowest_5_percent_fps": 41.2,
+    "drawing_ms": 1.8,
+    "drawing_ms_slowest_5_percent": 2.8
    },
    "zoom in the telemetry chart": {
-    "fps": 53.7,
-    "slowest_5_percent_fps": 29.9,
-    "drawing_ms": 12.9,
-    "drawing_ms_slowest_5_percent": 18.3
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 8.5,
+    "drawing_ms_slowest_5_percent": 11
    },
    "ghost lap": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.4,
-    "drawing_ms": 3.3,
-    "drawing_ms_slowest_5_percent": 4.9
+    "slowest_5_percent_fps": 59.2,
+    "drawing_ms": 3.1,
+    "drawing_ms_slowest_5_percent": 4.8
    },
    "race pace, rows changing places": {
-    "fps": 57.1,
-    "slowest_5_percent_fps": 35.8,
+    "fps": 58.5,
+    "slowest_5_percent_fps": 44.6,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "group page, the circuit draws itself": {
+    "fps": 53.5,
+    "slowest_5_percent_fps": 20,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "how well, 35 marks move to their result": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 0,
+    "drawing_ms_slowest_5_percent": 0
+   },
+   "speed wall turning": {
+    "fps": 59.4,
+    "slowest_5_percent_fps": 50.6,
+    "drawing_ms": 6.9,
+    "drawing_ms_slowest_5_percent": 9.9
+   },
+   "track to trace": {
+    "fps": 59.1,
+    "slowest_5_percent_fps": 47.5,
+    "drawing_ms": 7.6,
+    "drawing_ms_slowest_5_percent": 9.4
+   },
+   "rolling back up": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.3,
+    "drawing_ms": 5.5,
+    "drawing_ms_slowest_5_percent": 7.2
+   }
+  },
+  "phone size, 4 times slower, high resolution": {
+   "replay at 10 times": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.1,
+    "drawing_ms": 1.8,
+    "drawing_ms_slowest_5_percent": 2.9
+   },
+   "replay at 60 times": {
+    "fps": 58.9,
+    "slowest_5_percent_fps": 44.6,
+    "drawing_ms": 1.6,
+    "drawing_ms_slowest_5_percent": 2.5
+   },
+   "zoom in the telemetry chart": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59.3,
+    "drawing_ms": 2.5,
+    "drawing_ms_slowest_5_percent": 4.7
+   },
+   "ghost lap": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 59,
+    "drawing_ms": 2.6,
+    "drawing_ms_slowest_5_percent": 3.7
+   },
+   "race pace, rows changing places": {
+    "fps": 59.9,
+    "slowest_5_percent_fps": 58.6,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
@@ -231,260 +293,198 @@
    },
    "how well, 35 marks move to their result": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59,
+    "slowest_5_percent_fps": 58.7,
     "drawing_ms": 0,
     "drawing_ms_slowest_5_percent": 0
    },
    "speed wall turning": {
     "fps": 59.9,
-    "slowest_5_percent_fps": 59.3,
-    "drawing_ms": 7.2,
-    "drawing_ms_slowest_5_percent": 8.8
+    "slowest_5_percent_fps": 59,
+    "drawing_ms": 5.6,
+    "drawing_ms_slowest_5_percent": 7.5
    },
    "track to trace": {
-    "fps": 59.1,
-    "slowest_5_percent_fps": 47.6,
-    "drawing_ms": 7.8,
-    "drawing_ms_slowest_5_percent": 9.9
+    "fps": 54.1,
+    "slowest_5_percent_fps": 29.9,
+    "drawing_ms": 6.5,
+    "drawing_ms_slowest_5_percent": 10.3
    },
    "rolling back up": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.3,
-    "drawing_ms": 6.9,
-    "drawing_ms_slowest_5_percent": 9.1
-   }
-  },
-  "phone size, 4 times slower, high resolution": {
-   "replay at 10 times": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.3,
-    "drawing_ms": 2.3,
-    "drawing_ms_slowest_5_percent": 3.4
-   },
-   "replay at 60 times": {
-    "fps": 58.9,
-    "slowest_5_percent_fps": 44.7,
-    "drawing_ms": 1.8,
-    "drawing_ms_slowest_5_percent": 3.1
-   },
-   "zoom in the telemetry chart": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.3,
-    "drawing_ms": 2.8,
-    "drawing_ms_slowest_5_percent": 6.2
-   },
-   "ghost lap": {
     "fps": 59.9,
     "slowest_5_percent_fps": 59.2,
-    "drawing_ms": 1.8,
-    "drawing_ms_slowest_5_percent": 2.8
-   },
-   "race pace, rows changing places": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.4,
-    "drawing_ms": 0,
-    "drawing_ms_slowest_5_percent": 0
-   },
-   "group page, the circuit draws itself": {
-    "fps": 50.3,
-    "slowest_5_percent_fps": 19.9,
-    "drawing_ms": 0,
-    "drawing_ms_slowest_5_percent": 0
-   },
-   "how well, 35 marks move to their result": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.4,
-    "drawing_ms": 0,
-    "drawing_ms_slowest_5_percent": 0
-   },
-   "speed wall turning": {
-    "fps": 59.4,
-    "slowest_5_percent_fps": 51.1,
-    "drawing_ms": 6.5,
-    "drawing_ms_slowest_5_percent": 8.7
-   },
-   "track to trace": {
-    "fps": 57.4,
-    "slowest_5_percent_fps": 34.1,
-    "drawing_ms": 6.7,
-    "drawing_ms_slowest_5_percent": 9.3
-   },
-   "rolling back up": {
-    "fps": 59.9,
-    "slowest_5_percent_fps": 59.4,
-    "drawing_ms": 5.4,
+    "drawing_ms": 4.9,
     "drawing_ms_slowest_5_percent": 6.9
    }
   }
  },
  "loading": {
   "home": {
-   "title_ms": 778,
-   "usable_ms": 2669
+   "title_ms": 781,
+   "usable_ms": 2585
   },
   "how-well": {
-   "title_ms": 758,
-   "usable_ms": 2031
+   "title_ms": 771,
+   "usable_ms": 2210
   },
   "incidents/2025-monaco": {
-   "title_ms": 740,
-   "usable_ms": 2833
+   "title_ms": 763,
+   "usable_ms": 3002
   },
   "drivers/2025-monaco": {
-   "title_ms": 770,
-   "usable_ms": 2986
+   "title_ms": 753,
+   "usable_ms": 2910
   },
   "constructors/2025-abu-dhabi": {
-   "title_ms": 779,
-   "usable_ms": 3012
+   "title_ms": 767,
+   "usable_ms": 2855
   },
   "races/2024-sao-paulo": {
-   "title_ms": 768,
-   "usable_ms": 3913
+   "title_ms": 769,
+   "usable_ms": 3771
   },
   "incidents/stewards/2025-monaco": {
-   "title_ms": 790,
-   "usable_ms": 2485
+   "title_ms": 766,
+   "usable_ms": 2456
   },
   "incidents/consistency/2025-monaco": {
-   "title_ms": 804,
-   "usable_ms": 2478
+   "title_ms": 785,
+   "usable_ms": 2526
   },
   "incidents/slow/2025-monaco": {
-   "title_ms": 792,
-   "usable_ms": 2929
+   "title_ms": 755,
+   "usable_ms": 2792
   },
   "drivers/fingerprint/2025-monaco": {
-   "title_ms": 772,
-   "usable_ms": 2632
+   "title_ms": 787,
+   "usable_ms": 2620
   },
   "drivers/teammates/2025-monaco": {
-   "title_ms": 783,
-   "usable_ms": 2436
+   "title_ms": 775,
+   "usable_ms": 2385
   },
   "drivers/pace/2025-monaco": {
-   "title_ms": 777,
-   "usable_ms": 2336
+   "title_ms": 779,
+   "usable_ms": 2429
   },
   "drivers/tyres/2025-monaco": {
-   "title_ms": 749,
-   "usable_ms": 2399
+   "title_ms": 784,
+   "usable_ms": 2548
   },
   "drivers/racecraft/2025-monaco": {
-   "title_ms": 795,
-   "usable_ms": 2516
+   "title_ms": 777,
+   "usable_ms": 2422
   },
   "drivers/pressure/2025-monaco": {
-   "title_ms": 774,
-   "usable_ms": 2470
+   "title_ms": 772,
+   "usable_ms": 2474
   },
   "constructors/strengths/2025-abu-dhabi": {
-   "title_ms": 803,
-   "usable_ms": 2437
+   "title_ms": 811,
+   "usable_ms": 2564
   },
   "constructors/fit/2025-abu-dhabi": {
-   "title_ms": 793,
-   "usable_ms": 2533
+   "title_ms": 784,
+   "usable_ms": 2598
   },
   "constructors/upgrades/2025-abu-dhabi": {
-   "title_ms": 788,
-   "usable_ms": 2546
+   "title_ms": 793,
+   "usable_ms": 2454
   },
   "constructors/pits/2025-abu-dhabi": {
-   "title_ms": 782,
-   "usable_ms": 2387
+   "title_ms": 781,
+   "usable_ms": 2396
   },
   "constructors/reliability/2025-abu-dhabi": {
-   "title_ms": 792,
-   "usable_ms": 2576
+   "title_ms": 778,
+   "usable_ms": 2425
   },
   "constructors/driver-or-car/2025-abu-dhabi": {
-   "title_ms": 775,
-   "usable_ms": 2468
+   "title_ms": 780,
+   "usable_ms": 2502
   },
   "replay/2024-sao-paulo": {
-   "title_ms": 785,
-   "usable_ms": 4124
+   "title_ms": 771,
+   "usable_ms": 4177
   },
   "races/forecast/2025-abu-dhabi": {
-   "title_ms": 792,
-   "usable_ms": 2608
+   "title_ms": 769,
+   "usable_ms": 2489
   },
   "races/what-if/2025-abu-dhabi": {
-   "title_ms": 771,
-   "usable_ms": 2865
+   "title_ms": 776,
+   "usable_ms": 2721
   },
   "races/ask/2024-sao-paulo": {
-   "title_ms": 788,
-   "usable_ms": 2522
+   "title_ms": 775,
+   "usable_ms": 2504
   },
   "races/report/2024-sao-paulo": {
-   "title_ms": 780,
-   "usable_ms": 2622
+   "title_ms": 776,
+   "usable_ms": 2607
   },
   "incidents/mistakes/2025-monaco": {
-   "title_ms": 778,
-   "usable_ms": 2640
+   "title_ms": 779,
+   "usable_ms": 2606
   },
   "incidents/limits/2025-monaco": {
    "title_ms": 779,
-   "usable_ms": 2406
+   "usable_ms": 2393
   },
   "drivers/ghost/2025-monaco": {
-   "title_ms": 786,
-   "usable_ms": 2615
+   "title_ms": 768,
+   "usable_ms": 2657
   },
   "drivers/perfect/2025-monaco": {
-   "title_ms": 799,
-   "usable_ms": 2510
+   "title_ms": 762,
+   "usable_ms": 2444
   },
   "drivers/similar/2025-monaco": {
-   "title_ms": 783,
-   "usable_ms": 3812
+   "title_ms": 778,
+   "usable_ms": 3921
   },
   "drivers/progress/2025-monaco": {
-   "title_ms": 802,
-   "usable_ms": 2481
+   "title_ms": 791,
+   "usable_ms": 2466
   },
   "constructors/following/2025-abu-dhabi": {
-   "title_ms": 784,
-   "usable_ms": 2347
+   "title_ms": 771,
+   "usable_ms": 2543
   },
   "constructors/setup/2025-abu-dhabi": {
-   "title_ms": 782,
-   "usable_ms": 2404
+   "title_ms": 766,
+   "usable_ms": 2477
   },
   "constructors/development/2025-abu-dhabi": {
-   "title_ms": 795,
-   "usable_ms": 2535
+   "title_ms": 762,
+   "usable_ms": 2522
   },
   "races/turning/2024-sao-paulo": {
-   "title_ms": 794,
-   "usable_ms": 2434
+   "title_ms": 778,
+   "usable_ms": 2457
   },
   "races/strategist/2025-abu-dhabi": {
-   "title_ms": 789,
-   "usable_ms": 2525
+   "title_ms": 774,
+   "usable_ms": 2512
   },
   "races/overtake/2025-abu-dhabi": {
-   "title_ms": 791,
-   "usable_ms": 2556
+   "title_ms": 779,
+   "usable_ms": 2498
   },
   "races/safety/2024-sao-paulo": {
-   "title_ms": 772,
-   "usable_ms": 2586
+   "title_ms": 764,
+   "usable_ms": 2426
   },
   "races/rain-switch/2024-sao-paulo": {
-   "title_ms": 793,
-   "usable_ms": 2452
+   "title_ms": 781,
+   "usable_ms": 2460
   },
   "races/season/2024-sao-paulo": {
-   "title_ms": 771,
-   "usable_ms": 2807
+   "title_ms": 772,
+   "usable_ms": 2889
   }
  },
  "behaviour": {
-  "what if: milliseconds until the answer changes, on a processor 4 times slower": 377,
+  "what if: milliseconds until the answer changes, on a processor 4 times slower": 307,
   "the chosen race and driver stay when moving between features": true,
   "steward agent: no outcome before the visitor has decided, then every step and the real one": true,
   "why is this car slow: a visitor can open a check, and the questions open as many as it says and stop": true,
@@ -508,8 +508,8 @@
    "kb": 90.4
   },
   "assets/ask.js": {
-   "kb": 61.1,
-   "compressed_kb": 20.1
+   "kb": 61.3,
+   "compressed_kb": 20.2
   },
   "assets/AskRace.js": {
    "kb": 7.7,
@@ -532,15 +532,15 @@
    "compressed_kb": 1.5
   },
   "assets/DevelopmentRace.js": {
-   "kb": 5.6,
-   "compressed_kb": 2.5
+   "kb": 5.7,
+   "compressed_kb": 2.6
   },
   "assets/drawn.js": {
    "kb": 0.2,
    "compressed_kb": 0.1
   },
   "assets/DriverOrCar.js": {
-   "kb": 8.1,
+   "kb": 8.2,
    "compressed_kb": 3.2
   },
   "assets/DriverProgress.js": {
@@ -548,16 +548,20 @@
    "compressed_kb": 2.6
   },
   "assets/drivers.js": {
-   "kb": 4.8,
-   "compressed_kb": 2.2
+   "kb": 5.1,
+   "compressed_kb": 2.3
+  },
+  "assets/facts.js": {
+   "kb": 6.5,
+   "compressed_kb": 2.4
   },
   "assets/Feature.js": {
    "kb": 24.7,
-   "compressed_kb": 10
+   "compressed_kb": 9.9
   },
   "assets/Fingerprint.js": {
-   "kb": 5.7,
-   "compressed_kb": 2.6
+   "kb": 6.5,
+   "compressed_kb": 2.9
   },
   "assets/FollowingCar.js": {
    "kb": 4.8,
@@ -576,24 +580,24 @@
    "compressed_kb": 2
   },
   "assets/groups.js": {
-   "kb": 5.7,
-   "compressed_kb": 1.9
+   "kb": 10.2,
+   "compressed_kb": 3
   },
   "assets/Home.js": {
-   "kb": 12.8,
-   "compressed_kb": 5
+   "kb": 12.9,
+   "compressed_kb": 5.1
   },
   "assets/HowWell.js": {
-   "kb": 4.6,
-   "compressed_kb": 1.9
-  },
-  "assets/index.css": {
-   "kb": 62.4,
-   "compressed_kb": 14
+   "kb": 6.3,
+   "compressed_kb": 2.3
   },
   "assets/index.js": {
-   "kb": 256.1,
-   "compressed_kb": 81.2
+   "kb": 258.3,
+   "compressed_kb": 81.5
+  },
+  "assets/index.css": {
+   "kb": 62.9,
+   "compressed_kb": 14.1
   },
   "assets/mapview.js": {
    "kb": 7.1,
@@ -629,7 +633,7 @@
   },
   "assets/Pits.js": {
    "kb": 5.4,
-   "compressed_kb": 2.2
+   "compressed_kb": 2.1
   },
   "assets/PressureRain.js": {
    "kb": 4.7,
@@ -667,13 +671,13 @@
    "kb": 5.5,
    "compressed_kb": 2.4
   },
-  "assets/season.js": {
-   "kb": 5.8,
-   "compressed_kb": 2.5
-  },
   "assets/Season.js": {
    "kb": 4.2,
    "compressed_kb": 1.9
+  },
+  "assets/season.js": {
+   "kb": 5.9,
+   "compressed_kb": 2.5
   },
   "assets/SeasonWhatIf.js": {
    "kb": 7,
@@ -696,8 +700,8 @@
    "compressed_kb": 0.6
   },
   "assets/simulated-more.js": {
-   "kb": 3.7,
-   "compressed_kb": 0.9
+   "kb": 5.1,
+   "compressed_kb": 1.1
   },
   "assets/Stewards.js": {
    "kb": 6.2,
@@ -728,16 +732,16 @@
    "compressed_kb": 1.9
   },
   "assets/TrackFit.js": {
-   "kb": 5.2,
-   "compressed_kb": 2.2
+   "kb": 5.5,
+   "compressed_kb": 2.3
   },
   "assets/TrackLimits.js": {
-   "kb": 3.9,
+   "kb": 4.1,
    "compressed_kb": 1.8
   },
   "assets/Trust.js": {
-   "kb": 64,
-   "compressed_kb": 17.3
+   "kb": 64.9,
+   "compressed_kb": 17.5
   },
   "assets/TurningPoints.js": {
    "kb": 6.6,
@@ -748,7 +752,7 @@
    "compressed_kb": 2.2
   },
   "assets/UpgradeTracker.js": {
-   "kb": 4.8,
+   "kb": 4.9,
    "compressed_kb": 2.3
   },
   "assets/useTrack.js": {
@@ -768,7 +772,7 @@
    "compressed_kb": 3.7
   },
   "data/calendar.json": {
-   "kb": 3.8,
+   "kb": 3.6,
    "compressed_kb": 0.9
   },
   "data/circuits/2020-turkish.json": {
@@ -903,6 +907,70 @@
    "kb": 11.7,
    "compressed_kb": 4.8
   },
+  "data/circuits/2026-abu-dhabi.json": {
+   "kb": 11.6,
+   "compressed_kb": 4.8
+  },
+  "data/circuits/2026-australian.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.7
+  },
+  "data/circuits/2026.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.8
+  },
+  "data/circuits/2026-azerbaijan.json": {
+   "kb": 11.8,
+   "compressed_kb": 4.9
+  },
+  "data/circuits/2026-belgian.json": {
+   "kb": 11.9,
+   "compressed_kb": 4.9
+  },
+  "data/circuits/2026-british.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.8
+  },
+  "data/circuits/2026-chinese.json": {
+   "kb": 11.6,
+   "compressed_kb": 4.6
+  },
+  "data/circuits/2026-italian.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.5
+  },
+  "data/circuits/2026-las-vegas.json": {
+   "kb": 11.8,
+   "compressed_kb": 4.7
+  },
+  "data/circuits/2026-mexico-city.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.9
+  },
+  "data/circuits/2026-miami.json": {
+   "kb": 11.8,
+   "compressed_kb": 4.6
+  },
+  "data/circuits/2026-qatar.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.6
+  },
+  "data/circuits/2026-sao-paulo.json": {
+   "kb": 11.4,
+   "compressed_kb": 4.6
+  },
+  "data/circuits/2026-singapore.json": {
+   "kb": 11.6,
+   "compressed_kb": 4.8
+  },
+  "data/circuits/2026-spanish.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.9
+  },
+  "data/circuits/2026-united-states.json": {
+   "kb": 11.7,
+   "compressed_kb": 4.8
+  },
   "data/ghosts/2024-sao-paulo.json": {
    "kb": 56.9,
    "compressed_kb": 33.1
@@ -985,6 +1053,46 @@
   },
   "data/ghosts/2025-united-states.json": {
    "kb": 61,
+   "compressed_kb": 36.1
+  },
+  "data/ghosts/2026-abu-dhabi.json": {
+   "kb": 64.4,
+   "compressed_kb": 37.3
+  },
+  "data/ghosts/2026-azerbaijan.json": {
+   "kb": 64.4,
+   "compressed_kb": 36.7
+  },
+  "data/ghosts/2026-belgian.json": {
+   "kb": 64.8,
+   "compressed_kb": 36.7
+  },
+  "data/ghosts/2026-british.json": {
+   "kb": 62.8,
+   "compressed_kb": 36
+  },
+  "data/ghosts/2026.json": {
+   "kb": 63.9,
+   "compressed_kb": 37.7
+  },
+  "data/ghosts/2026-italian.json": {
+   "kb": 62.7,
+   "compressed_kb": 34.8
+  },
+  "data/ghosts/2026-las-vegas.json": {
+   "kb": 63.4,
+   "compressed_kb": 35.7
+  },
+  "data/ghosts/2026-mexico-city.json": {
+   "kb": 65.4,
+   "compressed_kb": 38.5
+  },
+  "data/ghosts/2026-miami.json": {
+   "kb": 64.4,
+   "compressed_kb": 36.6
+  },
+  "data/ghosts/2026-sao-paulo.json": {
+   "kb": 62,
    "compressed_kb": 36.1
   },
   "data/home/2024-sao-paulo.json": {
@@ -1071,9 +1179,49 @@
    "kb": 3.4,
    "compressed_kb": 1.4
   },
+  "data/home/2026-abu-dhabi.json": {
+   "kb": 3.3,
+   "compressed_kb": 1.4
+  },
+  "data/home/2026-azerbaijan.json": {
+   "kb": 3.3,
+   "compressed_kb": 1.3
+  },
+  "data/home/2026-belgian.json": {
+   "kb": 3.3,
+   "compressed_kb": 1.4
+  },
+  "data/home/2026-british.json": {
+   "kb": 3.4,
+   "compressed_kb": 1.4
+  },
+  "data/home/2026.json": {
+   "kb": 3.5,
+   "compressed_kb": 1.4
+  },
+  "data/home/2026-italian.json": {
+   "kb": 3.3,
+   "compressed_kb": 1.3
+  },
+  "data/home/2026-las-vegas.json": {
+   "kb": 3.4,
+   "compressed_kb": 1.4
+  },
+  "data/home/2026-mexico-city.json": {
+   "kb": 3.5,
+   "compressed_kb": 1.5
+  },
+  "data/home/2026-miami.json": {
+   "kb": 3.3,
+   "compressed_kb": 1.4
+  },
+  "data/home/2026-sao-paulo.json": {
+   "kb": 3.4,
+   "compressed_kb": 1.4
+  },
   "data/outlines.json": {
-   "kb": 23.2,
-   "compressed_kb": 9.2
+   "kb": 33.2,
+   "compressed_kb": 10.8
   },
   "data/races/2024-sao-paulo-before.json": {
    "kb": 6.8,
@@ -2120,7 +2268,7 @@
    "compressed_kb": 237.2
   },
   "data/races/2025-hungarian-limits.json": {
-   "kb": 1.4,
+   "kb": 1.3,
    "compressed_kb": 0.4
   },
   "data/races/2025-hungarian-mates.json": {
@@ -2212,8 +2360,8 @@
    "compressed_kb": 173.1
   },
   "data/races/2025-italian-limits.json": {
-   "kb": 1.9,
-   "compressed_kb": 0.5
+   "kb": 1.7,
+   "compressed_kb": 0.4
   },
   "data/races/2025-italian-mates.json": {
    "kb": 6.5,
@@ -2720,7 +2868,7 @@
    "compressed_kb": 18.3
   },
   "data/races/2025-qatar-traces.json": {
-   "kb": 547.1,
+   "kb": 547.2,
    "compressed_kb": 322.3
   },
   "data/races/2025-qatar-turning.json": {
@@ -3191,13 +3339,937 @@
    "kb": 21,
    "compressed_kb": 5.7
   },
+  "data/races/2026-abu-dhabi-before.json": {
+   "kb": 6.8,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-abu-dhabi-cars.json": {
+   "kb": 3.4,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-abu-dhabi-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-abu-dhabi-drivercar.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-abu-dhabi-fingerprint.json": {
+   "kb": 184.2,
+   "compressed_kb": 24.4
+  },
+  "data/races/2026-abu-dhabi-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-abu-dhabi-following.json": {
+   "kb": 3.2,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-abu-dhabi.json": {
+   "kb": 342.2,
+   "compressed_kb": 223.5
+  },
+  "data/races/2026-abu-dhabi-limits.json": {
+   "kb": 12.7,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-abu-dhabi-mates.json": {
+   "kb": 9.5,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-abu-dhabi-pace.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-abu-dhabi-perfect.json": {
+   "kb": 7.5,
+   "compressed_kb": 1.6
+  },
+  "data/races/2026-abu-dhabi-pits.json": {
+   "kb": 4.1,
+   "compressed_kb": 1
+  },
+  "data/races/2026-abu-dhabi-racecraft.json": {
+   "kb": 5.2,
+   "compressed_kb": 1.2
+  },
+  "data/races/2026-abu-dhabi-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-abu-dhabi-report.json": {
+   "kb": 13.8,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-abu-dhabi-safety.json": {
+   "kb": 3,
+   "compressed_kb": 0.6
+  },
+  "data/races/2026-abu-dhabi-setup.json": {
+   "kb": 0.9,
+   "compressed_kb": 0.3
+  },
+  "data/races/2026-abu-dhabi-similar.json": {
+   "kb": 11.7,
+   "compressed_kb": 2.8
+  },
+  "data/races/2026-abu-dhabi-slow.json": {
+   "kb": 169,
+   "compressed_kb": 32.6
+  },
+  "data/races/2026-abu-dhabi-traces.json": {
+   "kb": 185.2,
+   "compressed_kb": 108.9
+  },
+  "data/races/2026-abu-dhabi-turning.json": {
+   "kb": 12.5,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-abu-dhabi-tyres.json": {
+   "kb": 23.4,
+   "compressed_kb": 6.3
+  },
+  "data/races/2026-azerbaijan-before.json": {
+   "kb": 7,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-azerbaijan-cars.json": {
+   "kb": 3.5,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-azerbaijan-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-azerbaijan-drivercar.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-azerbaijan-fingerprint.json": {
+   "kb": 206.5,
+   "compressed_kb": 26.5
+  },
+  "data/races/2026-azerbaijan-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.6
+  },
+  "data/races/2026-azerbaijan-following.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-azerbaijan.json": {
+   "kb": 380.6,
+   "compressed_kb": 235.7
+  },
+  "data/races/2026-azerbaijan-limits.json": {
+   "kb": 5.3,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-azerbaijan-mates.json": {
+   "kb": 10.4,
+   "compressed_kb": 3.1
+  },
+  "data/races/2026-azerbaijan-pace.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-azerbaijan-perfect.json": {
+   "kb": 7.7,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-azerbaijan-pits.json": {
+   "kb": 2.7,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-azerbaijan-racecraft.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-azerbaijan-reliability.json": {
+   "kb": 3.6,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-azerbaijan-report.json": {
+   "kb": 10,
+   "compressed_kb": 2.2
+  },
+  "data/races/2026-azerbaijan-safety.json": {
+   "kb": 2.5,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-azerbaijan-setup.json": {
+   "kb": 1,
+   "compressed_kb": 0.3
+  },
+  "data/races/2026-azerbaijan-similar.json": {
+   "kb": 31.1,
+   "compressed_kb": 7
+  },
+  "data/races/2026-azerbaijan-slow.json": {
+   "kb": 115.7,
+   "compressed_kb": 25
+  },
+  "data/races/2026-azerbaijan-traces.json": {
+   "kb": 440.4,
+   "compressed_kb": 251.3
+  },
+  "data/races/2026-azerbaijan-turning.json": {
+   "kb": 10,
+   "compressed_kb": 2
+  },
+  "data/races/2026-azerbaijan-tyres.json": {
+   "kb": 17.2,
+   "compressed_kb": 4.3
+  },
+  "data/races/2026-belgian-before.json": {
+   "kb": 6.7,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-belgian-cars.json": {
+   "kb": 4,
+   "compressed_kb": 1.3
+  },
+  "data/races/2026-belgian-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-belgian-drivercar.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-belgian-fingerprint.json": {
+   "kb": 225.8,
+   "compressed_kb": 29.4
+  },
+  "data/races/2026-belgian-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-belgian-following.json": {
+   "kb": 3.4,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-belgian.json": {
+   "kb": 323,
+   "compressed_kb": 212.8
+  },
+  "data/races/2026-belgian-limits.json": {
+   "kb": 4.2,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-belgian-mates.json": {
+   "kb": 10.9,
+   "compressed_kb": 3.2
+  },
+  "data/races/2026-belgian-pace.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-belgian-perfect.json": {
+   "kb": 7.6,
+   "compressed_kb": 1.6
+  },
+  "data/races/2026-belgian-pits.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-belgian-racecraft.json": {
+   "kb": 5.8,
+   "compressed_kb": 1.3
+  },
+  "data/races/2026-belgian-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-belgian-report.json": {
+   "kb": 11.9,
+   "compressed_kb": 2.6
+  },
+  "data/races/2026-belgian-safety.json": {
+   "kb": 6.3,
+   "compressed_kb": 1
+  },
+  "data/races/2026-belgian-setup.json": {
+   "kb": 0.9,
+   "compressed_kb": 0.4
+  },
+  "data/races/2026-belgian-similar.json": {
+   "kb": 15.7,
+   "compressed_kb": 3.8
+  },
+  "data/races/2026-belgian-slow.json": {
+   "kb": 122.6,
+   "compressed_kb": 26
+  },
+  "data/races/2026-belgian-traces.json": {
+   "kb": 287,
+   "compressed_kb": 170.3
+  },
+  "data/races/2026-belgian-turning.json": {
+   "kb": 9.6,
+   "compressed_kb": 2.2
+  },
+  "data/races/2026-belgian-tyres.json": {
+   "kb": 17.1,
+   "compressed_kb": 4.6
+  },
+  "data/races/2026-british-before.json": {
+   "kb": 6.6,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-british-cars.json": {
+   "kb": 3.8,
+   "compressed_kb": 1.3
+  },
+  "data/races/2026-british-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-british-drivercar.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-british-fingerprint.json": {
+   "kb": 203.7,
+   "compressed_kb": 27.8
+  },
+  "data/races/2026-british-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-british-following.json": {
+   "kb": 3.4,
+   "compressed_kb": 1
+  },
+  "data/races/2026-british.json": {
+   "kb": 355.4,
+   "compressed_kb": 234.6
+  },
+  "data/races/2026-british-limits.json": {
+   "kb": 3.7,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-british-mates.json": {
+   "kb": 11.6,
+   "compressed_kb": 3.4
+  },
+  "data/races/2026-british-pace.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-british-perfect.json": {
+   "kb": 7.7,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-british-pits.json": {
+   "kb": 5.5,
+   "compressed_kb": 1.2
+  },
+  "data/races/2026-british-racecraft.json": {
+   "kb": 5.1,
+   "compressed_kb": 1.2
+  },
+  "data/races/2026-british-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-british-report.json": {
+   "kb": 11.8,
+   "compressed_kb": 2.6
+  },
+  "data/races/2026-british-safety.json": {
+   "kb": 6.7,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-british-setup.json": {
+   "kb": 0.9,
+   "compressed_kb": 0.4
+  },
+  "data/races/2026-british-similar.json": {
+   "kb": 16.2,
+   "compressed_kb": 3.8
+  },
+  "data/races/2026-british-slow.json": {
+   "kb": 156,
+   "compressed_kb": 32.9
+  },
+  "data/races/2026-british-traces.json": {
+   "kb": 267,
+   "compressed_kb": 153.8
+  },
+  "data/races/2026-british-turning.json": {
+   "kb": 10.3,
+   "compressed_kb": 2.2
+  },
+  "data/races/2026-british-tyres.json": {
+   "kb": 21,
+   "compressed_kb": 5.3
+  },
+  "data/races/2026-canadian-before.json": {
+   "kb": 6.8,
+   "compressed_kb": 2.6
+  },
+  "data/races/2026-canadian-cars.json": {
+   "kb": 3.6,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-canadian-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-canadian-drivercar.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-canadian-fingerprint.json": {
+   "kb": 117.1,
+   "compressed_kb": 17.5
+  },
+  "data/races/2026-canadian-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-canadian-following.json": {
+   "kb": 3.3,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-canadian.json": {
+   "kb": 16.2,
+   "compressed_kb": 3.1
+  },
+  "data/races/2026-canadian-limits.json": {
+   "kb": 6.3,
+   "compressed_kb": 1
+  },
+  "data/races/2026-canadian-mates.json": {
+   "kb": 8.6,
+   "compressed_kb": 2.6
+  },
+  "data/races/2026-canadian-pace.json": {
+   "kb": 2.6,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-canadian-perfect.json": {
+   "kb": 7.5,
+   "compressed_kb": 1.6
+  },
+  "data/races/2026-canadian-pits.json": {
+   "kb": 3.9,
+   "compressed_kb": 1
+  },
+  "data/races/2026-canadian-racecraft.json": {
+   "kb": 4.6,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-canadian-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-canadian-report.json": {
+   "kb": 13.7,
+   "compressed_kb": 2.8
+  },
+  "data/races/2026-canadian-safety.json": {
+   "kb": 5.4,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-canadian-setup.json": {
+   "kb": 1,
+   "compressed_kb": 0.3
+  },
+  "data/races/2026-canadian-similar.json": {
+   "kb": 34.8,
+   "compressed_kb": 8
+  },
+  "data/races/2026-canadian-slow.json": {
+   "kb": 150.9,
+   "compressed_kb": 30.6
+  },
+  "data/races/2026-canadian-traces.json": {
+   "kb": 506.5,
+   "compressed_kb": 297.2
+  },
+  "data/races/2026-canadian-turning.json": {
+   "kb": 13.9,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-canadian-tyres.json": {
+   "kb": 2.4,
+   "compressed_kb": 0.4
+  },
+  "data/races/2026.json": {
+   "kb": 358,
+   "compressed_kb": 206.8
+  },
+  "data/races/2026-italian-before.json": {
+   "kb": 6.6,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-italian-cars.json": {
+   "kb": 3.6,
+   "compressed_kb": 1.2
+  },
+  "data/races/2026-italian-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-italian-drivercar.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-italian-fingerprint.json": {
+   "kb": 104.5,
+   "compressed_kb": 15.5
+  },
+  "data/races/2026-italian-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-italian-following.json": {
+   "kb": 3.1,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-italian.json": {
+   "kb": 433.8,
+   "compressed_kb": 203.9
+  },
+  "data/races/2026-italian-limits.json": {
+   "kb": 5.3,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-italian-mates.json": {
+   "kb": 5.2,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-italian-pace.json": {
+   "kb": 2.7,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-italian-perfect.json": {
+   "kb": 7.7,
+   "compressed_kb": 1.6
+  },
+  "data/races/2026-italian-pits.json": {
+   "kb": 1.3,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-italian-racecraft.json": {
+   "kb": 7.7,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-italian-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-italian-report.json": {
+   "kb": 13.2,
+   "compressed_kb": 2.6
+  },
+  "data/races/2026-italian-safety.json": {
+   "kb": 6.2,
+   "compressed_kb": 1
+  },
+  "data/races/2026-italian-setup.json": {
+   "kb": 1,
+   "compressed_kb": 0.4
+  },
+  "data/races/2026-italian-similar.json": {
+   "kb": 23.3,
+   "compressed_kb": 5.6
+  },
+  "data/races/2026-italian-slow.json": {
+   "kb": 103.8,
+   "compressed_kb": 21.5
+  },
+  "data/races/2026-italian-traces.json": {
+   "kb": 316.5,
+   "compressed_kb": 173.6
+  },
+  "data/races/2026-italian-turning.json": {
+   "kb": 12.1,
+   "compressed_kb": 2.5
+  },
+  "data/races/2026-italian-tyres.json": {
+   "kb": 20.1,
+   "compressed_kb": 5.3
+  },
+  "data/races/2026-las-vegas-before.json": {
+   "kb": 6.5,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-las-vegas-cars.json": {
+   "kb": 2.7,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-las-vegas-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-las-vegas-drivercar.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-las-vegas-fingerprint.json": {
+   "kb": 158.5,
+   "compressed_kb": 21.1
+  },
+  "data/races/2026-las-vegas-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.6
+  },
+  "data/races/2026-las-vegas-following.json": {
+   "kb": 2.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-las-vegas.json": {
+   "kb": 330.7,
+   "compressed_kb": 216.3
+  },
+  "data/races/2026-las-vegas-limits.json": {
+   "kb": 6.1,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-las-vegas-mates.json": {
+   "kb": 9.1,
+   "compressed_kb": 2.8
+  },
+  "data/races/2026-las-vegas-pace.json": {
+   "kb": 2.7,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-las-vegas-perfect.json": {
+   "kb": 7.5,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-las-vegas-pits.json": {
+   "kb": 3,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-las-vegas-racecraft.json": {
+   "kb": 10.4,
+   "compressed_kb": 2.2
+  },
+  "data/races/2026-las-vegas-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-las-vegas-report.json": {
+   "kb": 10.9,
+   "compressed_kb": 2.4
+  },
+  "data/races/2026-las-vegas-safety.json": {
+   "kb": 3,
+   "compressed_kb": 0.6
+  },
+  "data/races/2026-las-vegas-setup.json": {
+   "kb": 0.7,
+   "compressed_kb": 0.3
+  },
+  "data/races/2026-las-vegas-similar.json": {
+   "kb": 24.4,
+   "compressed_kb": 5.8
+  },
+  "data/races/2026-las-vegas-slow.json": {
+   "kb": 147.1,
+   "compressed_kb": 30.3
+  },
+  "data/races/2026-las-vegas-traces.json": {
+   "kb": 356.7,
+   "compressed_kb": 198.7
+  },
+  "data/races/2026-las-vegas-turning.json": {
+   "kb": 12.2,
+   "compressed_kb": 2.6
+  },
+  "data/races/2026-las-vegas-tyres.json": {
+   "kb": 18,
+   "compressed_kb": 4.6
+  },
+  "data/races/2026-mexico-city-before.json": {
+   "kb": 6.8,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-mexico-city-cars.json": {
+   "kb": 3.8,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-mexico-city-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-mexico-city-drivercar.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-mexico-city-fingerprint.json": {
+   "kb": 139.9,
+   "compressed_kb": 23.2
+  },
+  "data/races/2026-mexico.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.6
+  },
+  "data/races/2026-mexico-city-following.json": {
+   "kb": 3.6,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-mexico-city.json": {
+   "kb": 543.5,
+   "compressed_kb": 251.8
+  },
+  "data/races/2026-mexico-city-limits.json": {
+   "kb": 5.6,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-mexico-city-mates.json": {
+   "kb": 10,
+   "compressed_kb": 3
+  },
+  "data/races/2026-mexico-city-pace.json": {
+   "kb": 2.7,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-mexico-city-perfect.json": {
+   "kb": 7.7,
+   "compressed_kb": 1.6
+  },
+  "data/races/2026-mexico-city-pits.json": {
+   "kb": 3.8,
+   "compressed_kb": 1
+  },
+  "data/races/2026-mexico-city-racecraft.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-mexico-city-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-mexico-city-report.json": {
+   "kb": 12.7,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-mexico-city-safety.json": {
+   "kb": 8.7,
+   "compressed_kb": 1.2
+  },
+  "data/races/2026-mexico-city-setup.json": {
+   "kb": 0.8,
+   "compressed_kb": 0.3
+  },
+  "data/races/2026-mexico-city-similar.json": {
+   "kb": 18,
+   "compressed_kb": 4.2
+  },
+  "data/races/2026-mexico-city-slow.json": {
+   "kb": 145.1,
+   "compressed_kb": 30.8
+  },
+  "data/races/2026-mexico-city-traces.json": {
+   "kb": 251.8,
+   "compressed_kb": 149.5
+  },
+  "data/races/2026-mexico-city-turning.json": {
+   "kb": 14.3,
+   "compressed_kb": 2.8
+  },
+  "data/races/2026-mexico-city-tyres.json": {
+   "kb": 25.8,
+   "compressed_kb": 6.5
+  },
+  "data/races/2026-miami-before.json": {
+   "kb": 6.8,
+   "compressed_kb": 2.8
+  },
+  "data/races/2026-miami-cars.json": {
+   "kb": 3.7,
+   "compressed_kb": 1.2
+  },
+  "data/races/2026-miami-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-miami-drivercar.json": {
+   "kb": 2.9,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-miami-fingerprint.json": {
+   "kb": 196.2,
+   "compressed_kb": 27.5
+  },
+  "data/races/2026-miami-fit.json": {
+   "kb": 1.5,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-miami-following.json": {
+   "kb": 3.4,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-miami.json": {
+   "kb": 373.4,
+   "compressed_kb": 218.9
+  },
+  "data/races/2026-miami-limits.json": {
+   "kb": 5,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-miami-mates.json": {
+   "kb": 8.6,
+   "compressed_kb": 2.7
+  },
+  "data/races/2026-miami-pace.json": {
+   "kb": 2.5,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-miami-perfect.json": {
+   "kb": 7.7,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-miami-pits.json": {
+   "kb": 2.6,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-miami-racecraft.json": {
+   "kb": 5.9,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-miami-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-miami-report.json": {
+   "kb": 11.4,
+   "compressed_kb": 2.5
+  },
+  "data/races/2026-miami-safety.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.6
+  },
+  "data/races/2026-miami-setup.json": {
+   "kb": 1.1,
+   "compressed_kb": 0.4
+  },
+  "data/races/2026-miami-similar.json": {
+   "kb": 11.4,
+   "compressed_kb": 2.8
+  },
+  "data/races/2026-miami-slow.json": {
+   "kb": 119.7,
+   "compressed_kb": 25.6
+  },
+  "data/races/2026-miami-traces.json": {
+   "kb": 158.1,
+   "compressed_kb": 90.8
+  },
+  "data/races/2026-miami-turning.json": {
+   "kb": 12,
+   "compressed_kb": 2.4
+  },
+  "data/races/2026-miami-tyres.json": {
+   "kb": 18.6,
+   "compressed_kb": 5
+  },
+  "data/races/2026-sao-paulo-before.json": {
+   "kb": 6.8,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-sao-paulo-cars.json": {
+   "kb": 3.5,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-sao-paulo-development.json": {
+   "kb": 4.8,
+   "compressed_kb": 1.4
+  },
+  "data/races/2026-sao-paulo-drivercar.json": {
+   "kb": 2.7,
+   "compressed_kb": 0.8
+  },
+  "data/races/2026-sao-paulo-fingerprint.json": {
+   "kb": 191.7,
+   "compressed_kb": 28.7
+  },
+  "data/races/2026-sao-paulo-fit.json": {
+   "kb": 1.6,
+   "compressed_kb": 0.5
+  },
+  "data/races/2026-sao-paulo-following.json": {
+   "kb": 3.2,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-sao-paulo.json": {
+   "kb": 379.1,
+   "compressed_kb": 250.2
+  },
+  "data/races/2026-sao-paulo-limits.json": {
+   "kb": 3.4,
+   "compressed_kb": 0.6
+  },
+  "data/races/2026-sao-paulo-mates.json": {
+   "kb": 9.9,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-sao-paulo-pace.json": {
+   "kb": 2.8,
+   "compressed_kb": 0.9
+  },
+  "data/races/2026-sao-paulo-perfect.json": {
+   "kb": 7.5,
+   "compressed_kb": 1.7
+  },
+  "data/races/2026-sao-paulo-pits.json": {
+   "kb": 6.1,
+   "compressed_kb": 1.3
+  },
+  "data/races/2026-sao-paulo-racecraft.json": {
+   "kb": 4.7,
+   "compressed_kb": 1.1
+  },
+  "data/races/2026-sao-paulo-reliability.json": {
+   "kb": 3.5,
+   "compressed_kb": 0.7
+  },
+  "data/races/2026-sao-paulo-report.json": {
+   "kb": 11.4,
+   "compressed_kb": 2.4
+  },
+  "data/races/2026-sao-paulo-safety.json": {
+   "kb": 0.1,
+   "compressed_kb": 0.1
+  },
+  "data/races/2026-sao-paulo-setup.json": {
+   "kb": 0.8,
+   "compressed_kb": 0.3
+  },
+  "data/races/2026-sao-paulo-similar.json": {
+   "kb": 47.2,
+   "compressed_kb": 10.6
+  },
+  "data/races/2026-sao-paulo-slow.json": {
+   "kb": 255.5,
+   "compressed_kb": 49.5
+  },
+  "data/races/2026-sao-paulo-traces.json": {
+   "kb": 659.4,
+   "compressed_kb": 391.5
+  },
+  "data/races/2026-sao-paulo-turning.json": {
+   "kb": 14.2,
+   "compressed_kb": 2.9
+  },
+  "data/races/2026-sao-paulo-tyres.json": {
+   "kb": 3.4,
+   "compressed_kb": 0.4
+  },
   "data/rain.json": {
-   "kb": 41.8,
-   "compressed_kb": 9.8
+   "kb": 43.7,
+   "compressed_kb": 10
   },
   "data/rosters.json": {
-   "kb": 9.2,
-   "compressed_kb": 0.6
+   "kb": 13.4,
+   "compressed_kb": 0.7
   },
   "data/seasons/2018.json": {
    "kb": 18.7,
@@ -3231,14 +4303,18 @@
    "kb": 24.7,
    "compressed_kb": 3.2
   },
+  "data/seasons/2026.json": {
+   "kb": 25.7,
+   "compressed_kb": 3.3
+  },
   "data/slow-reader.json": {
    "kb": 6.2,
    "compressed_kb": 1.9
   },
   "index.html": {
-   "kb": 10.3,
-   "compressed_kb": 4.4
+   "kb": 10.8,
+   "compressed_kb": 4.5
   }
  },
- "total_kb": 36116
+ "total_kb": 51489
 }

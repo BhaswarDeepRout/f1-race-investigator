@@ -64,7 +64,7 @@ function Page({ race, circuit, people, data }: Shown & { data: Cars }) {
                       {v !== null && <i style={{ left: `${Math.min(50, X(v))}%`, width: `${Math.abs(X(v) - 50)}%`, background: name === team ? "#fff" : teamOf(year, name).main }} />}
                       {r && <em style={{ left: `${X(r[0])}%`, width: `${X(r[1]) - X(r[0])}%` }} />}
                     </span>
-                    <b>{v === null ? "too few" : signed(v)}</b><small>{t.laps} laps</small>
+                    <b>{v === null ? "too few" : signed(v)}</b><small>{t.laps} {t.laps === 1 ? "lap" : "laps"}</small>
                   </button>
                 </li>
               );

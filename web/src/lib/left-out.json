@@ -21,5 +21,32 @@
    "miami"
   ],
   "why": "too many of its readings are missing"
+ },
+ {
+  "id": "2026-dutch",
+  "place": "Netherlands",
+  "event": "Dutch Grand Prix",
+  "year": 2026,
+  "round": 12,
+  "words": [
+   "netherlands",
+   "dutch",
+   "zandvoort"
+  ],
+  "why": "its timing data does not fit the published order"
+ },
+ {
+  "id": "2026-bahrain",
+  "place": "Bahrain",
+  "event": "Bahrain Grand Prix",
+  "year": 2026,
+  "round": 16,
+  "words": [
+   "bahrain",
+   "sepang",
+   "malaysia",
+   "kuala lumpur"
+  ],
+  "why": "its timing data does not fit the published order"
  }
 ]

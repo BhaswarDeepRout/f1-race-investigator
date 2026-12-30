@@ -391,5 +391,202 @@
     "number": 1
    }
   }
+ },
+ "2026": {
+  "teams": {
+   "Alpine": {
+    "code": "ALP",
+    "main": "#ff87bc",
+    "dark": "#0c2a55",
+    "accent": "#3aa0ff"
+   },
+   "Aston Martin": {
+    "code": "AMR",
+    "main": "#2bb58a",
+    "dark": "#08231b",
+    "accent": "#d8ff3e"
+   },
+   "Audi": {
+    "code": "AUD",
+    "main": "#b0705f",
+    "dark": "#151314",
+    "accent": "#ece6df"
+   },
+   "Cadillac": {
+    "code": "CAD",
+    "main": "#f0d060",
+    "dark": "#0d0d0f",
+    "accent": "#ffffff"
+   },
+   "Ferrari": {
+    "code": "FER",
+    "main": "#ff2a3c",
+    "dark": "#12090a",
+    "accent": "#ffe14a"
+   },
+   "Haas F1 Team": {
+    "code": "HAA",
+    "main": "#d2d6da",
+    "dark": "#17181b",
+    "accent": "#ff3b30"
+   },
+   "McLaren": {
+    "code": "MCL",
+    "main": "#ff8000",
+    "dark": "#16181c",
+    "accent": "#ffffff"
+   },
+   "Mercedes": {
+    "code": "MER",
+    "main": "#27f4d2",
+    "dark": "#0f1416",
+    "accent": "#d5dade"
+   },
+   "Racing Bulls": {
+    "code": "RCB",
+    "main": "#6c98ff",
+    "dark": "#11172c",
+    "accent": "#ffffff"
+   },
+   "Red Bull Racing": {
+    "code": "RBR",
+    "main": "#4f8dff",
+    "dark": "#0c1430",
+    "accent": "#ffc21f"
+   },
+   "Williams": {
+    "code": "WIL",
+    "main": "#64c4ff",
+    "dark": "#0a1c4a",
+    "accent": "#ffffff"
+   }
+  },
+  "drivers": {
+   "ALB": {
+    "name": "Alexander Albon",
+    "last": "Albon",
+    "number": 23
+   },
+   "ALO": {
+    "name": "Fernando Alonso",
+    "last": "Alonso",
+    "number": 14
+   },
+   "ANT": {
+    "name": "Kimi Antonelli",
+    "last": "Antonelli",
+    "number": 12
+   },
+   "BEA": {
+    "name": "Oliver Bearman",
+    "last": "Bearman",
+    "number": 87
+   },
+   "BOR": {
+    "name": "Gabriel Bortoleto",
+    "last": "Bortoleto",
+    "number": 5
+   },
+   "BOT": {
+    "name": "Valtteri Bottas",
+    "last": "Bottas",
+    "number": 77
+   },
+   "CAM": {
+    "name": "Rafael Câmara",
+    "last": "Câmara",
+    "number": 51
+   },
+   "COL": {
+    "name": "Franco Colapinto",
+    "last": "Colapinto",
+    "number": 43
+   },
+   "GAS": {
+    "name": "Pierre Gasly",
+    "last": "Gasly",
+    "number": 10
+   },
+   "HAD": {
+    "name": "Isack Hadjar",
+    "last": "Hadjar",
+    "number": 6
+   },
+   "HAM": {
+    "name": "Lewis Hamilton",
+    "last": "Hamilton",
+    "number": 44
+   },
+   "HIR": {
+    "name": "Ryo Hirakawa",
+    "last": "Hirakawa",
+    "number": 50
+   },
+   "HUL": {
+    "name": "Nico Hülkenberg",
+    "last": "Hülkenberg",
+    "number": 27
+   },
+   "LAW": {
+    "name": "Liam Lawson",
+    "last": "Lawson",
+    "number": 30
+   },
+   "LEC": {
+    "name": "Charles Leclerc",
+    "last": "Leclerc",
+    "number": 16
+   },
+   "LIN": {
+    "name": "Arvid Lindblad",
+    "last": "Lindblad",
+    "number": 41
+   },
+   "NOR": {
+    "name": "Lando Norris",
+    "last": "Norris",
+    "number": 1
+   },
+   "OCO": {
+    "name": "Esteban Ocon",
+    "last": "Ocon",
+    "number": 31
+   },
+   "PER": {
+    "name": "Sergio Pérez",
+    "last": "Pérez",
+    "number": 11
+   },
+   "PIA": {
+    "name": "Oscar Piastri",
+    "last": "Piastri",
+    "number": 81
+   },
+   "RUS": {
+    "name": "George Russell",
+    "last": "Russell",
+    "number": 63
+   },
+   "SAI": {
+    "name": "Carlos Sainz",
+    "last": "Sainz",
+    "number": 55
+   },
+   "STR": {
+    "name": "Lance Stroll",
+    "last": "Stroll",
+    "number": 18
+   },
+   "TSU": {
+    "name": "Yuki Tsunoda",
+    "last": "Tsunoda",
+    "number": 22
+   },
+   "VER": {
+    "name": "Max Verstappen",
+    "last": "Verstappen",
+    "number": 3
+   }
+  }
  }
 }

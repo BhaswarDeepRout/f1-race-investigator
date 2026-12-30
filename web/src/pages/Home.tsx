@@ -66,7 +66,7 @@ function Hero({ calendar, race, first }: { calendar: Calendar | null; race: stri
                 <button className="b" onClick={toggle}>{open ? "Roll it back up" : "Unroll the lap"}</button>
                 <a className="b dark" href={replayLink(race)}>Watch a replay</a>
               </div>
-              <p className="note below">The wall is as high as the car is fast. Drag to turn it. Layout as raced in {year}.{next && !known ? ` ${next.name} is next, on a circuit without race data yet.` : ""}</p>
+              <p className="note below">The wall is as high as the car is fast. Drag to turn it. Layout as raced in {year}.{circuit?.own && " Our source has no corner numbers for this circuit, so the corners have our own letters."}{next && !known ? ` ${next.name} is next, on a circuit without race data yet.` : ""}</p>
             </>
           )}
         </div>

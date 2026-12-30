@@ -348,13 +348,13 @@ await Promise.all([
     behaviour["group pages: the chosen driver is in the questions, and stays on the page behind them"] = asked.some((q) => /Hamilton/.test(q)) && (await p.locator(".who .versus select").first().inputValue()) === "HAM" ? true : asked.join(" | ");
     await p.goto(`${URL}#/how-well`);
     await p.waitForSelector(".checks-table tbody tr");
-    const rows = () => p.locator(".checks-table tbody tr").count(), wrong = [], all = await rows();
+    const rows = () => p.locator(".checks-table:not(.facts-table) tbody tr").count(), wrong = [], all = await rows();
     let sum = 0;
     for (const b of await p.locator(".sums button").all()) { const n = Number(await b.locator("b").innerText()); sum += n; await b.focus(); await p.keyboard.press("Enter"); if ((await rows()) !== n) wrong.push(`${n} against ${await rows()}`); await p.keyboard.press("Enter"); }
     await p.locator(".sums button").nth(1).click();
-    await p.locator(".checks-table .zoom button", { hasText: "Drivers" }).click();
+    await p.locator(".checks-table:not(.facts-table) .zoom button", { hasText: "Drivers" }).click();
     const some = await rows(), link = await p.evaluate(() => location.hash), q = await start(hidden, { viewport: { width: 1440, height: 900 } }, link);
-    if (all !== 35 || sum !== 35 || (await q.locator(".checks-table tbody tr").count()) !== some || !some) wrong.push(`${all} ${sum} ${some} ${link}`);
+    if (all !== 35 || sum !== 35 || (await q.locator(".checks-table:not(.facts-table) tbody tr").count()) !== some || !some) wrong.push(`${all} ${sum} ${some} ${link}`);
     behaviour["how well: every number shows as many rows, and the address opens the same rows again"] = wrong.length ? wrong.join() : true;
     await q.context().close();
     await p.context().close();

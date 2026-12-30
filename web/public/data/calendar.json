@@ -1,7 +1,7 @@
 {
  "source": "Formula 1, 16 September 2026, as listed on Wikipedia (2027 Formula One World Championship), read on 26 December 2026",
  "source_url": "https://en.wikipedia.org/wiki/2027_Formula_One_World_Championship",
- "note": "Outlines come from the latest race up to 2025 held on that circuit, because 2026 data is still locked. Madrid is new, so it has none.",
+ "note": "Outlines come from the latest race held on that circuit whose data passes the outline check, up to the season of 2026.",
  "races": [
   {
    "round": 1,
@@ -22,35 +22,35 @@
    "name": "Australian Grand Prix",
    "place": "Melbourne",
    "date": "2027-04-04",
-   "circuit": "2025-australian"
+   "circuit": "2026-australian"
   },
   {
    "round": 4,
    "name": "Japanese Grand Prix",
    "place": "Suzuka",
    "date": "2027-04-11",
-   "circuit": "2025-japanese"
+   "circuit": "2026-japanese"
   },
   {
    "round": 5,
    "name": "Chinese Grand Prix",
    "place": "Shanghai",
    "date": "2027-04-18",
-   "circuit": "2025-chinese"
+   "circuit": "2026-chinese"
   },
   {
    "round": 6,
    "name": "Miami Grand Prix",
    "place": "Miami",
    "date": "2027-05-02",
-   "circuit": "2025-miami"
+   "circuit": "2026-miami"
   },
   {
    "round": 7,
    "name": "Canadian Grand Prix",
    "place": "Montreal",
    "date": "2027-05-23",
-   "circuit": "2025-canadian"
+   "circuit": "2026-canadian"
   },
   {
    "round": 8,
@@ -71,21 +71,21 @@
    "name": "British Grand Prix",
    "place": "Silverstone",
    "date": "2027-07-04",
-   "circuit": "2025-british"
+   "circuit": "2026-british"
   },
   {
    "round": 11,
    "name": "Austrian Grand Prix",
    "place": "Spielberg",
    "date": "2027-07-11",
-   "circuit": "2025-austrian"
+   "circuit": "2026-austrian"
   },
   {
    "round": 12,
    "name": "Belgian Grand Prix",
    "place": "Spa-Francorchamps",
    "date": "2027-07-25",
-   "circuit": "2025-belgian"
+   "circuit": "2026-belgian"
   },
   {
    "round": 13,
@@ -99,21 +99,21 @@
    "name": "Italian Grand Prix",
    "place": "Monza",
    "date": "2027-09-05",
-   "circuit": "2025-italian"
+   "circuit": "2026-italian"
   },
   {
    "round": 15,
    "name": "Spanish Grand Prix",
    "place": "Madrid",
    "date": "2027-09-12",
-   "circuit": null
+   "circuit": "2026-spanish"
   },
   {
    "round": 16,
    "name": "Azerbaijan Grand Prix",
    "place": "Baku",
    "date": "2027-09-26",
-   "circuit": "2025-azerbaijan"
+   "circuit": "2026-azerbaijan"
   },
   {
    "round": 17,
@@ -127,49 +127,49 @@
    "name": "Singapore Grand Prix",
    "place": "Singapore",
    "date": "2027-10-10",
-   "circuit": "2025-singapore"
+   "circuit": "2026-singapore"
   },
   {
    "round": 19,
    "name": "United States Grand Prix",
    "place": "Austin",
    "date": "2027-10-24",
-   "circuit": "2025-united-states"
+   "circuit": "2026-united-states"
   },
   {
    "round": 20,
    "name": "Mexico City Grand Prix",
    "place": "Mexico City",
    "date": "2027-10-31",
-   "circuit": "2025-mexico-city"
+   "circuit": "2026-mexico-city"
   },
   {
    "round": 21,
    "name": "São Paulo Grand Prix",
    "place": "São Paulo",
    "date": "2027-11-07",
-   "circuit": "2025-sao-paulo"
+   "circuit": "2026-sao-paulo"
   },
   {
    "round": 22,
    "name": "Las Vegas Grand Prix",
    "place": "Las Vegas",
    "date": "2027-11-20",
-   "circuit": "2025-las-vegas"
+   "circuit": "2026-las-vegas"
   },
   {
    "round": 23,
    "name": "Qatar Grand Prix",
    "place": "Lusail",
    "date": "2027-12-05",
-   "circuit": "2025-qatar"
+   "circuit": "2026-qatar"
   },
   {
    "round": 24,
    "name": "Abu Dhabi Grand Prix",
    "place": "Yas Island",
    "date": "2027-12-12",
-   "circuit": "2025-abu-dhabi"
+   "circuit": "2026-abu-dhabi"
   }
  ]
 }

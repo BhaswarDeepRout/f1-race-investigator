@@ -489,6 +489,521 @@
     "opened": 40,
     "wrong": []
    }
+  },
+  "2026-miami": {
+   "flag_order_as_published": true,
+   "at_the_flag": 18,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.2,
+   "worst_corner_m": 8.2,
+   "corners": 19,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.4,
+   "laps_over_10_percent": 1.2,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-canadian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 16,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.1,
+   "worst_corner_m": 1.1,
+   "corners": 14,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.2,
+   "laps_over_10_percent": 0.6,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-british": {
+   "flag_order_as_published": true,
+   "at_the_flag": 19,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.09,
+   "worst_corner_m": 1.9,
+   "corners": 18,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.5,
+   "laps_over_10_percent": 0.3,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-belgian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 19,
+   "places_wrong_percent": 0.23,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.81,
+   "worst_corner_m": 1.2,
+   "corners": 19,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.4,
+   "laps_over_10_percent": 0.8,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-dutch": {
+   "flag_order_as_published": true,
+   "at_the_flag": 16,
+   "places_wrong_percent": 8.13,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.06,
+   "worst_corner_m": 5.9,
+   "corners": 14,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3,
+   "laps_over_10_percent": 3.1,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": false,
+    "outline": true,
+    "readings": true
+   }
+  },
+  "2026-italian": {
+   "flag_order_as_published": true,
+   "at_the_flag": 19,
+   "places_wrong_percent": 0.19,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.57,
+   "worst_corner_m": 0.8,
+   "corners": 11,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.2,
+   "laps_over_10_percent": 7.6,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-azerbaijan": {
+   "flag_order_as_published": true,
+   "at_the_flag": 15,
+   "places_wrong_percent": 0.2,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.8,
+   "worst_corner_m": 1.6,
+   "corners": 20,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3,
+   "laps_over_10_percent": 0.2,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-bahrain": {
+   "flag_order_as_published": false,
+   "at_the_flag": 19,
+   "places_wrong_percent": 32.31,
+   "swapped_without_a_penalty": [
+    [
+     "LEC",
+     "HAD"
+    ],
+    [
+     "LEC",
+     "PIA"
+    ],
+    [
+     "LEC",
+     "LAW"
+    ],
+    [
+     "LEC",
+     "ALO"
+    ],
+    [
+     "LEC",
+     "LIN"
+    ],
+    [
+     "LEC",
+     "STR"
+    ],
+    [
+     "LEC",
+     "COL"
+    ],
+    [
+     "LEC",
+     "BEA"
+    ],
+    [
+     "LEC",
+     "OCO"
+    ],
+    [
+     "LEC",
+     "GAS"
+    ]
+   ],
+   "outline_difference_percent": -0.9,
+   "worst_corner_m": 0,
+   "corners": 9,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.3,
+   "laps_over_10_percent": 0.7,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 5.1,
+   "passed": {
+    "flag": false,
+    "outline": true,
+    "readings": true
+   }
+  },
+  "2026-mexico-city": {
+   "flag_order_as_published": true,
+   "at_the_flag": 17,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.37,
+   "worst_corner_m": 0.2,
+   "corners": 17,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.8,
+   "laps_over_10_percent": 0,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-sao-paulo": {
+   "flag_order_as_published": true,
+   "at_the_flag": 20,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -1.81,
+   "worst_corner_m": 0.9,
+   "corners": 15,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 2.9,
+   "laps_over_10_percent": 0.8,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-las-vegas": {
+   "flag_order_as_published": true,
+   "at_the_flag": 18,
+   "places_wrong_percent": 0,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.81,
+   "worst_corner_m": 0.5,
+   "corners": 17,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 4.9,
+   "laps_over_10_percent": 14.6,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  },
+  "2026-abu-dhabi": {
+   "flag_order_as_published": true,
+   "at_the_flag": 19,
+   "places_wrong_percent": 0.26,
+   "swapped_without_a_penalty": [],
+   "outline_difference_percent": -0.97,
+   "worst_corner_m": 5.6,
+   "corners": 16,
+   "corners_left_out": [],
+   "middle_lap_missing_percent": 3.3,
+   "laps_over_10_percent": 0.5,
+   "laps_with_telemetry_percent": 100,
+   "laps_without_tyre_percent": 0,
+   "passed": {
+    "flag": true,
+    "outline": true,
+    "readings": true,
+    "pages": true
+   },
+   "pages": {
+    "opened": 40,
+    "wrong": []
+   }
+  }
+ },
+ "circuits": {
+  "2026-abu-dhabi": {
+   "official_m": 5281,
+   "off_percent": -0.97,
+   "worst_corner_m": 5.6,
+   "corners": 16,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-australian": {
+   "official_m": 5278,
+   "off_percent": -0.7,
+   "worst_corner_m": 1.1,
+   "corners": 14,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-austrian": {
+   "official_m": 4318,
+   "off_percent": -0.6,
+   "worst_corner_m": 3.5,
+   "corners": 10,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-azerbaijan": {
+   "official_m": 6003,
+   "off_percent": -0.8,
+   "worst_corner_m": 1.6,
+   "corners": 20,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-bahrain": {
+   "official_m": 5543,
+   "off_percent": -0.9,
+   "worst_corner_m": 0,
+   "corners": 9,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-barcelona": {
+   "official_m": 4657,
+   "off_percent": -0.97,
+   "worst_corner_m": 4.4,
+   "corners": 14,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-belgian": {
+   "official_m": 7004,
+   "off_percent": -0.81,
+   "worst_corner_m": 1.2,
+   "corners": 19,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-british": {
+   "official_m": 5891,
+   "off_percent": -1.09,
+   "worst_corner_m": 1.9,
+   "corners": 18,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-canadian": {
+   "official_m": 4361,
+   "off_percent": -1.1,
+   "worst_corner_m": 1.1,
+   "corners": 14,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-chinese": {
+   "official_m": 5451,
+   "off_percent": -0.17,
+   "worst_corner_m": 1.6,
+   "corners": 16,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-dutch": {
+   "official_m": 4259,
+   "off_percent": -1.06,
+   "worst_corner_m": 5.9,
+   "corners": 14,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-hungarian": {
+   "official_m": 4381,
+   "off_percent": -25.18,
+   "worst_corner_m": 17.4,
+   "corners": 4,
+   "corners_left_out": [
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "8",
+    "9",
+    "11",
+    "12",
+    "12A",
+    "13",
+    "14"
+   ],
+   "ok": false
+  },
+  "2026-italian": {
+   "official_m": 5793,
+   "off_percent": -0.57,
+   "worst_corner_m": 0.8,
+   "corners": 11,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-japanese": {
+   "official_m": 5807,
+   "off_percent": -0.6,
+   "worst_corner_m": 1.4,
+   "corners": 18,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-las-vegas": {
+   "official_m": 6201,
+   "off_percent": -0.81,
+   "worst_corner_m": 0.5,
+   "corners": 17,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-mexico-city": {
+   "official_m": 4304,
+   "off_percent": -1.37,
+   "worst_corner_m": 0.2,
+   "corners": 17,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-miami": {
+   "official_m": 5412,
+   "off_percent": -1.2,
+   "worst_corner_m": 8.2,
+   "corners": 19,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-monaco": {
+   "corners": 0,
+   "ok": false,
+   "why": "no car positions in the source"
+  },
+  "2026-qatar": {
+   "official_m": 5419,
+   "off_percent": -0.55,
+   "worst_corner_m": 0.5,
+   "corners": 16,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-singapore": {
+   "official_m": 4940,
+   "off_percent": -1.6,
+   "worst_corner_m": 2.4,
+   "corners": 19,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-spanish": {
+   "official_m": 5416,
+   "off_percent": -1.4,
+   "worst_corner_m": 0,
+   "corners": 10,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-sao-paulo": {
+   "official_m": 4309,
+   "off_percent": -1.81,
+   "worst_corner_m": 0.9,
+   "corners": 15,
+   "corners_left_out": [],
+   "ok": true
+  },
+  "2026-united-states": {
+   "official_m": 5513,
+   "off_percent": -1.61,
+   "worst_corner_m": 0.6,
+   "corners": 20,
+   "corners_left_out": [],
+   "ok": true
   }
  }
 }
