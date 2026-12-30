@@ -2,10 +2,13 @@
 
     python scripts/154_clocks.py list      every car that the rule would touch, over all races in the app and all that were left out. Repairs nothing
 
+It also compares every clock with the lights and with the sector clocks. That showed on the same day that the rule picks the wrong car at Sepang, so it was never used.
+
 For the website only: no score, no locked test and no check against facts uses it. The published order is never read here.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -32,25 +35,28 @@ def shifts(race):
     return out
 
 
-def repaired(race, stops):
-    """The two tables of one race with the shift taken out, and the cars that were repaired."""
-    done = {d: r["shift"] for d, r in shifts(race).items() if r["repair"]}
-    race, stops = race.copy(), stops.copy()
-    for drv, by in done.items():
-        mine = race.drv == drv
-        for c in ("sesT", "pin", "pout"):
-            race.loc[mine, c] -= by
-        race.loc[mine & (race.lap > 1), "lST"] -= by
-        for c in ("pit_in", "pit_out"):
-            stops.loc[stops.drv == drv, c] -= by
-    return race, stops, done
+def against_lights(year, event):
+    """Which clock is the right one: the middle of own start minus the lights for each car, and the middle of the sector clock minus the lap clock. Both are close to zero for a right clock."""
+    import pandas as pd
+
+    from f1ri import gitstore as g
+    from f1ri import telemetry as tel
+    w = f"{event}/Race"
+    raw = tel.read_json(str(year), g.tree(str(year)), [f"{w}/session_laptimes.json", f"{w}/session_info.json"])
+    x, lights = raw[f"{w}/session_laptimes.json"], float(raw[f"{w}/session_info.json"]["session_start_time"])
+    d = pd.DataFrame({k: x[k] for k in ("drv", "lap", "time", "sesT", "s3T")})
+    for c in ("lap", "time", "sesT", "s3T"):
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    first = d[d.lap == 1].set_index("drv")
+    return pd.DataFrame(dict(start=first.sesT - first.time - lights, sector=(d.s3T - d.sesT).groupby(d.drv).median()))
 
 
 def main():
     import pandas as pd
+    data = Path.home() / "f1data"
+    os.environ |= dict(F1_LAST="2026", F1DATA=str(data / "site" / "2026" / "data"), F1_REPOS=str(data / "repos"))
     sys.path.insert(0, str(ROOT / "src"))
     from f1ri.text import event_key
-    data = Path.home() / "f1data"
     laps = pd.read_parquet(data / "site" / "2026" / "data" / "shared" / "laps.parquet", filters=[("year", ">=", 2024), ("session", "==", "Race")])
     listed = json.loads((ROOT / "configs" / "site" / "races.json").read_text(encoding="utf-8"))["races"]
     shown = {r["id"] for r in json.loads((ROOT / "web" / "src" / "lib" / "races.json").read_text(encoding="utf-8"))}
@@ -69,6 +75,13 @@ def main():
     print(len(listed), "races,", sum(r["id"] in shown for r in listed), "in the app;", cars, "cars; the largest shift that is left alone:", most, "s")
     print("touched:", *touched, sep="\n  ")
     print("cannot be judged:", len(unknown), unknown)
+    print("\nagainst the lights and the sector clocks: cars that are 5 s or more off")
+    for r in listed:
+        x = against_lights(r["year"], r["event"])
+        off = x[(x.start.abs() >= LEAST) | (x.sector.abs() >= LEAST)]
+        if len(off):
+            print(" ", r["id"], len(off), "of", len(x), "cars:", " ".join(off.index))
+            print("   start", round(off.start.median(), 2), "s, sector", round(off.sector.median(), 2), "s; right:", " ".join(x.index.difference(off.index)))
 
 
 if __name__ == "__main__":

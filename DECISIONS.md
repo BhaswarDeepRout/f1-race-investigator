@@ -1511,3 +1511,18 @@ For the website only. Locked test, facts check and published scores stay as they
 **One condition changed after the list was seen (2026-12-30), before any car was repaired and before any data check.** On the first run the rule found one car, Leclerc's at Sepang, with a shift of 19.565 s, and refused to repair it because of condition 3a. The reason is not a jump. On laps 2 and 3 the clock differs from the lap time by +0.202 and −0.225 s, which cancels out, and five other cars do the same on the same two laps by a little over 0.1 s. The limit of 0.1 s for a single lap was too tight for what the condition is for: that one shift fits the whole race. It now reads: **the differences after lap 1, added up lap by lap, never exceed 0.5 s**, which is one reading of the replay. Nothing else in the rule changed. This is a choice made after seeing a result, and it lets the repair through. What decides about the race is still the data check with its old limits.
 
 **The list, with the changed condition, over 37 races (33 in the app, 4 left out) and 760 cars:** one car, Leclerc's at Sepang. The largest shift of any other car is 0.188 s. 61 cars have no time for lap 1 and cannot be judged: cars that stopped on it, and all cars of the Netherlands and Las Vegas 2026, where the source has no time for lap 1.
+
+**The rule is not used: it picks the wrong car (2026-12-30).** Before anything was built, every clock was compared with other clocks of the same source.
+
+| At Sepang | Leclerc's car | the 21 others | the other races |
+|---|---|---|---|
+| own clock begins, against the lights | 0.33 s after | about 19.2 s before | 0.15 to 0.5 s after |
+| sector clock minus lap clock, end of the lap | 0.0 s | 19.5 to 19.7 s | 0.0 to 0.2 s (Netherlands 2026: 1.6 s) |
+| pit entry | 6.4 s before the end of the lap | 13.2 s after it | before it (Netherlands 2026: 0.4 s after) |
+| where the car is when its clock says "at the line" | on the pit straight, 290 km/h | elsewhere on the track, about 220 km/h | |
+
+The winner's lap clock ends at 15,176.3 s, and the source has the race finished at 15,195.8 s: 19.5 s later. So Leclerc's clock is right and 21 clocks are early. The mistake in the rule is its first point: it takes the middle of the other cars as the truth, which fails when most cars are wrong. The earlier entries that call Leclerc's clock late are wrong about the car, though not about the size.
+
+Taking 19.565 s from Leclerc's car would give the published order and could pass the data checks, because they compare the cars only with each other. But it would make the one right clock wrong too: every lap would then end 19.6 s before the pit stops, the messages of race control and the positions on the track. That is not a repair.
+
+A true repair moves 21 cars later and cuts their speed and position readings into laps again. It touches more than one car, so by the order it is shown to the owner before it is used. Until then the race stays out. Nothing was repaired and no file for the race was built with a changed clock. The locked test ran on the data as it is, and its scores stay.
