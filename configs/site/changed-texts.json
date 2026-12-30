@@ -1,0 +1,35 @@
+{
+ "why": "Decision of the owner, 2026-12-30: Perfect lap loses \"passed\", because it missed a limit that was written before (DECISIONS.md). Only its state and the sentences about it changed. Each pair is the text now and the text that was sealed. tests/test_scores_unchanged.py puts the sealed texts back and must then find the old checksums.",
+ "changed": {
+  "results/features.json": [
+   [
+    "  \"state\": \"round 2 tried, missed its limit in one race of 2026\",\n  \"passed_its_check\": false,",
+    "  \"state\": \"round 2 tried, passed\",\n  \"passed_its_check\": true,"
+   ],
+   [
+    "  },\n  \"line_2026\": \"Not in the locked test. On 2026, 566 of 567 best laps were right. But in Las Vegas nine of ten best sectors were within 0.201 s of the official ones, and the limit written before was 0.2 s.\"\n",
+    "  }\n"
+   ]
+  ],
+  "what the site says about the 35 features": [
+   [
+    "\"lost\": \"On 2026, 566 of 567 best laps were right. But in Las Vegas nine of ten best sectors were within 0.201 s of the official ones, and the limit written before was 0.2 s.\", ",
+    ""
+   ],
+   [
+    "\"result\": \"failed\", \"state\": \"missed its limit in one race of 2026\"",
+    "\"result\": \"passed\", \"state\": \"passed\""
+   ]
+  ],
+  "the results in the README": [
+   [
+    " One of them, Perfect lap, lost it afterwards in a check against facts of 2026. On 2026, 566 of 567 best laps were right. But in Las Vegas nine of ten best sectors were within 0.201 s of the official ones, and the limit written before was 0.2 s.",
+    ""
+   ],
+   [
+    "| Perfect lap | Drivers | Round 2 tried, missed its limit in one race of 2026 | Not in the locked test. On 2026, 566 of 567 best laps were right. But in Las Vegas nine of ten best sectors were within 0.201 s of the official ones, and the limit written before was 0.2 s. |",
+    "| Perfect lap | Drivers | Round 2 tried, passed | Not in the test. |"
+   ]
+  ]
+ }
+}

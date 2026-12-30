@@ -10,6 +10,7 @@ from f1ri.gitstore import ROOT
 from f1ri.laps import races
 
 LOCKED = importlib.import_module("145_locked_words")
+FACTS = importlib.import_module("152_facts_words")
 POINTS = ["question", "data", "baseline", "unseen", "explanation", "page", "tests"]
 FILES = ("compare_checks", "pace_check", "replay_checks", "wear_check", "forecast_check", "pit_check", "strategy_check", "steward_check", "consistency_check", "limits_check", "mistake_check",
          "slow_looks", "slow_page_check", "fingerprint", "fingerprint_races", "similar_check", "perfect_check", "perfect_check_first", "progress_check", "pressure_check",
@@ -465,6 +466,9 @@ for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf
             elif i == "strategist":
                 page["tests"] = dict(before=page["state"], locked="no verdict of its own", said=LOCKED.game(*TWICE), line=LOCKED.wear(TWICE[0]["what-if"]["beat_the_strategist_for_information"]))
                 row |= dict(line_2026=page["tests"]["line"])
+        if app[f["id"]]["state"] == "passed" and (gone := FACTS.lost(f["id"])):  # it missed a limit of the check against facts of 2026
+            app[f["id"]] |= dict(state=gone["state"], lost=gone["line"])
+            row |= dict(state=f"{so_far}, {gone['state']}", passed_its_check=False, line_2026=f"Not in the locked test. {gone['line']}")
         app[f["id"]]["result"] = {True: "passed", False: "failed", None: "artificial" if made else "few"}[row["passed_its_check"]]
     else:
         row |= dict(state="not started", points={p: "to do" for p in POINTS})

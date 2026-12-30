@@ -657,8 +657,8 @@
   "group": "Drivers",
   "starts_with": "Calculation",
   "checked_against": "Official best sectors",
-  "state": "round 2 tried, passed",
-  "passed_its_check": true,
+  "state": "round 2 tried, missed its limit in one race of 2026",
+  "passed_its_check": false,
   "points": {
    "question": "done",
    "data": "done",
@@ -676,7 +676,8 @@
    "2024-sao-paulo": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 15 of 15 in the race. By the cars' own speed, the best sectors of this race are typically 0.02 s off the official ones.",
    "2025-abu-dhabi": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 20 of 20 in the race. By the cars' own speed, the best sectors of this race are typically 0.04 s off the official ones.",
    "2025-monaco": "There is no official list of best sectors for this weekend in our source. Every best lap in the FIA's classification agrees with ours: 20 of 20 in qualifying and 18 of 18 in the race. By the cars' own speed, the best sectors of this race are typically 0.03 s off the official ones."
-  }
+  },
+  "line_2026": "Not in the locked test. On 2026, 566 of 567 best laps were right. But in Las Vegas nine of ten best sectors were within 0.201 s of the official ones, and the limit written before was 0.2 s."
  },
  {
   "n": 25,

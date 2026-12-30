@@ -15,7 +15,9 @@ describe("how well it works", () => {
     expect(count("passed") + count("failed") + count("few") + count("artificial")).toBe(35);
     const had = saved.filter((x) => x.before_2026 === "passed");
     expect(afterTheTest()).toEqual({ had: had.length, held: had.filter((x) => x.in_2026 === "passed").length, failed: had.filter((x) => x.in_2026 === "failed").length, few: had.filter((x) => x.in_2026?.startsWith("too few")).length,
-      others: of((x) => x.passed_its_check === true && x.before_2026 === undefined) });
+      others: of((x) => x.passed_its_check === true && x.before_2026 === undefined) + 1, lost: ["perfect"] });
+    expect([count("passed"), count("failed"), count("few"), count("artificial")]).toEqual([10, 21, 3, 1]);
+    expect(ENTRIES.perfect.state).toBe("missed its limit in one race of 2026");
   });
   it("gives all 35 about the same space, with whole sentences and no gap in them", () => {
     for (const id of ALL) {

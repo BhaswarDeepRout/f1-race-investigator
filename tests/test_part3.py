@@ -45,7 +45,8 @@ def test_a_feature_gets_passed_back_only_with_every_failed_question_put_right():
         failed, a = {q for q, x in v["answers"].items() if x in ("no", "not shown")}, AFTER[k]
         if a["passed_now"]:
             assert a["old_check_holds"] and all(a["put_right"][q] for q in failed), k
-        assert (state[v["n"]]["passed_its_check"] is True) == (a["passed_now"] and state[v["n"]].get("in_2026") != "failed"), k  # 2026 can only take it away
+        assert (state[v["n"]]["passed_its_check"] is True) == (a["passed_now"] and state[v["n"]].get("in_2026") != "failed"
+                                                                and "missed its limit" not in state[v["n"]]["state"]), k  # 2026 can only take it away
     assert AFTER["ask"]["passed_now"]  # only since the fourth set of outside questions
 
 

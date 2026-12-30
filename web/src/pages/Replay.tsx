@@ -12,6 +12,8 @@ import { Helmet, lineUpOf, Outline, useData } from "../ui/bits";
 import { nameOfRace, placeOf } from "../lib/races";
 import { RacePicker } from "../ui/RacePicker";
 import { list, replaySay } from "../lib/say";
+import { officialSay } from "../lib/official";
+import { Official } from "../ui/Official";
 import { PaceNote, Trust } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry, type Entry } from "../ui/Telemetry";
@@ -81,7 +83,8 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
           <RacePicker chosen={file.id} choose={go} />
         </div>
         <ReplayPanel file={file} circuit={circuit} engine={engine} begin={begin} picked={picked} pick={pick} onSnap={setSnap} />
-        <p className="lead said">{replaySay(snap, picked, last, file.total_laps)}</p>
+        <p className="lead said">{replaySay(snap, picked, last, file.total_laps)}{snap.over && ` ${officialSay(file.id, picked, last) ?? ""}`}</p>
+        {snap.over && <Official race={file.id} people={people} last={last} picked={picked} pick={pick} />}
       </div>
       <div className="strip" style={{ marginTop: "clamp(40px, 5vw, 72px)" }}>
         <div className="in">

@@ -1,5 +1,5 @@
 {
- "note": "These are checks against facts, not a second locked test. They change no result of a check.",
+ "note": "These are checks against facts, not a second locked test. They give no feature \"passed\", but one that missed its limit lost it.",
  "features": {
   "consistency": {
    "answer": "does not agree",

@@ -200,7 +200,8 @@ def readme():
     states = {f["n"]: f for f in json.loads((ROOT / "results" / "features.json").read_text(encoding="utf-8"))}
     before = {k: states[rule[k]["n"]]["before_2026"] for k in new if rule[k]["n"]} | {"telemetry": "failed"}
     had = [new[k]["verdict"] for k in new if before[k] == "passed"]
-    others = sum(f["passed_its_check"] is True for f in states.values() if "in_2026" not in f)
+    late = [f for f in states.values() if "of 2026" in f["state"] and "in_2026" not in f]  # lost "passed" in the check against facts of 2026
+    others = sum(f["passed_its_check"] is True for f in states.values() if "in_2026" not in f) + len(late)
     names = {f["id"]: f["name"] for f in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")) if "id" in f} | {"telemetry": "Milestone 2: does telemetry help?"}
     out = ["", "### The locked test: 2026, opened once", "",
            "The season 2026 was used for nothing but the race replay until every rule, setting and model was frozen. "
@@ -208,7 +209,8 @@ def readme():
            "whose 95% range stays above zero. The rules were published before the results.", "",
            f"**Of the {COUNT[len(had)]} features that had passed before and were in the test, {COUNT[had.count('passed')]} held, {COUNT[had.count('failed')]} failed "
            f"and {COUNT[had.count(FEW)]} had too few cases.** "
-           f"The other {COUNT[others]} with \"passed\" were not in it.", "",
+           f"The other {COUNT[others]} with \"passed\" were not in it."
+           + "".join(f" One of them, {f['name']}, lost it afterwards in a check against facts of 2026. {f['line_2026'].split('. ', 1)[1]}" for f in late), "",
            "| Feature | Before the test, from 2024 and 2025 together | Cases in 2026 | Verdict in 2026 | Ours and the baselines that count, 2026 | The same in 2025 alone | Verdict in 2025 alone |",
            "|---|---|---|---|---|---|---|"]
     for k, r in sorted(new.items(), key=lambda q: rule[q[0]]["n"] or 99):

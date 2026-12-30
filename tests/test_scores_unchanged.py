@@ -15,6 +15,18 @@ MEASURED_AGAIN = {"results/site_checks.json"}  # loading times and frame rates o
 SHOWN = ("accuracy", "ask-score", "chain-scores", "drawn", "looks", "simulated")
 
 
+CHANGED = json.loads((ROOT / "configs" / "site" / "changed-texts.json").read_text(encoding="utf-8"))["changed"]  # texts that the owner had changed, with the sealed ones
+
+
+def as_sealed(name, b):
+    """The text with the listed changes undone. Every change must be there exactly once, so nothing else can hide behind them."""
+    text = b.replace(b"\r\n", b"\n").decode("utf-8") if name in CHANGED else None
+    for new, old in CHANGED.get(name, []):
+        assert text.count(new) == 1, (name, new)
+        text = text.replace(new, old)
+    return b if text is None else text.encode("utf-8")
+
+
 def checksum(b):
     return hashlib.sha256(b.replace(b"\r\n", b"\n")).hexdigest()
 
@@ -32,9 +44,10 @@ def now():
     """Every file as it is now."""
     files = [f for f in (ROOT / "results").rglob("*") if f.is_file()] + [ROOT / "configs" / n for n in ("replay_races.json", "check_races.json", "frozen.json", "locked_test_opened.json")]
     files += [ROOT / "web" / "src" / "lib" / f"{n}.json" for n in SHOWN]
-    out = {p: checksum(f.read_bytes()) for f in files if (p := f.relative_to(ROOT).as_posix()) not in MEASURED_AGAIN}
-    out["what the site says about the 35 features"] = checksum(shown_features())
-    out["the results in the README"] = checksum(re.search(r"<!-- results -->\r?\n(.*)<!-- /results -->", (ROOT / "README.md").read_text(encoding="utf-8"), re.S)[1].encode())
+    out = {p: checksum(as_sealed(p, f.read_bytes())) for f in files if (p := f.relative_to(ROOT).as_posix()) not in MEASURED_AGAIN}
+    site, readme = "what the site says about the 35 features", "the results in the README"
+    out[site] = checksum(as_sealed(site, shown_features()))
+    out[readme] = checksum(as_sealed(readme, re.search(r"<!-- results -->\r?\n(.*)<!-- /results -->", (ROOT / "README.md").read_text(encoding="utf-8"), re.S)[1].encode()))
     return dict(sorted(out.items()))
 
 
@@ -49,6 +62,16 @@ def test_the_score_is_the_same_to_the_last_digit(name):
 def test_the_seal_holds_every_file_of_the_results():
     added = {"results/site_races.json", "results/facts_2026.json"}  # the data checks of the added races, and the 18 checks against facts of 2026
     assert len(sealed) > 110 and {k for k in now_once() if k.startswith("results/")} - set(sealed) <= added
+
+
+def test_the_changed_texts_are_about_perfect_lap_only():
+    assert set(CHANGED) == {"results/features.json", "what the site says about the 35 features", "the results in the README"}
+    d = {f["n"]: f for f in json.loads((ROOT / "results" / "features.json").read_text(encoding="utf-8"))}
+    facts = json.loads((ROOT / "results" / "facts_2026.json").read_text(encoding="utf-8"))["checks"]
+    site = json.loads((ROOT / "web" / "src" / "lib" / "features.json").read_text(encoding="utf-8"))
+    assert [k for k, r in facts.items() if r["answer"] == "does not agree" and site[k]["result"] == "passed"] == []
+    assert [k for k, f in site.items() if "lost" in f] == ["perfect"] and "566 of 567" in site["perfect"]["lost"] and "0.201 s" in site["perfect"]["lost"]
+    assert sorted([sum(f["result"] == r for f in site.values()) for r in ("passed", "failed", "few", "artificial")]) == [1, 3, 10, 21] and d[24]["passed_its_check"] is False
 
 
 def test_the_three_races_left_out_of_the_scores_are_the_same():

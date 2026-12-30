@@ -712,7 +712,9 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .races .inner { padding: 0 16px 40px; }
   .races .top { padding: 14px 0 12px; gap: 10px 12px; }
   .races .top form, .races .zoom { grid-column: 1 / -1; }
-  .races .zoom button { flex: 1; height: 46px; }
+  .races .zoom { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .races .zoom button { height: 54px; padding: 0 4px; line-height: 1.15; }
+  .races .zoom small { display: block; margin: 0; }
   .races ul { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-inline: -8px; }
   .races li button { padding: 10px 8px; }
   .races li svg { height: 54px; margin-bottom: 5px; }
@@ -1084,3 +1086,20 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .facts-table h2 { font-size: clamp(30px, 3.4vw, 50px); }
 .facts-table thead th:nth-child(3) { width: 27%; }
 .facts-table thead th:nth-child(4) { width: auto; }
+
+/* After the flag: official places that differ from the road */
+.official { margin-top: 26px; padding: 22px 24px 20px; background: var(--red4); }
+.official h2 { font-size: clamp(26px, 3vw, 40px); }
+.official ol { margin: 14px 0 0; }
+.official li button { display: grid; grid-template-columns: 64px minmax(0, 300px) minmax(0, 1fr); gap: 4px 18px; align-items: center; width: 100%; padding: 8px 12px; text-align: left; border-top: 1px solid #ffffff2e; }
+.official li button:hover { background: var(--red3); }
+.official li button[aria-pressed="true"] { background: var(--red3); box-shadow: inset 4px 0 #fff; }
+.official .hm { width: 58px; height: 52px; }
+.official .from b { display: block; font-size: 21px; font-weight: 800; font-stretch: 80%; line-height: 1.15; }
+.official .up { margin-top: 12px; padding-top: 12px; border-top: 1px solid #ffffff2e; max-width: 100ch; }
+@media (max-width: 720px) {
+  .official { margin-inline: -16px; padding: 18px 16px; }
+  .official li button { grid-template-columns: 50px minmax(0, 1fr); padding: 10px 4px; }
+  .official .hm { width: 46px; height: 42px; align-self: start; }
+  .official .why { grid-column: 2; }
+}

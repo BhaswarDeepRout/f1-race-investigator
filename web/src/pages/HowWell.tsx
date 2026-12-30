@@ -36,7 +36,7 @@ export default function HowWell({ query }: { query: URLSearchParams }) {
       <section className="in block checks-table">
         <div className="explain">
           <p>A check compares a feature with facts that it did not see. It passes only if it also beats a simpler way of doing the same.</p>
-          <p>The season 2026 was kept back and used once, after everything was frozen. Of the {word(t.had)} features that had passed before and were in that test, {word(t.held)} held, {word(t.failed)} failed and {word(t.few)} had too few cases. The other {word(t.others)} with "passed" were not in it.</p>
+          <p>The season 2026 was kept back and used once, after everything was frozen. Of the {word(t.had)} features that had passed before and were in that test, {word(t.held)} held, {word(t.failed)} failed and {word(t.few)} had too few cases. The other {word(t.others)} with "passed" were not in it.{t.lost.map((id) => <span key={id}> One of them, {ENTRIES[id].name}, lost it later. {ENTRIES[id].lost}</span>)}</p>
         </div>
         <div className="tools">
           <div className="zoom" role="group" aria-label="Show one group">
@@ -80,7 +80,7 @@ function Row({ id, race }: { id: Id; race: string }) {
       <th role="rowheader" scope="row"><a href={featureLink(id, race)}>{f.name}</a><small>{f.group}</small></th>
       <td role="cell" className="res"><b><Mark of={f.result} />{name}</b>{said && <small>{big(said)}</small>}</td>
       <td role="cell" data-on="On 2024 and 2025">{f.brief}</td>
-      <td role="cell" data-on="On 2026, used once">{f.tests ? <>{!f.tests.locked.startsWith("no verdict") && <b className="then">{big(f.tests.locked)}. </b>}{f.tests.line}</> : <span className="quiet">Not in the locked test. Against facts of 2026: {FACTS[id].answer}.</span>}</td>
+      <td role="cell" data-on="On 2026, used once">{f.tests ? <>{!f.tests.locked.startsWith("no verdict") && <b className="then">{big(f.tests.locked)}. </b>}{f.tests.line}</> : <span className={ENTRIES[id].lost ? undefined : "quiet"}>Not in the locked test. {ENTRIES[id].lost ?? <>Against facts of 2026: {FACTS[id].answer}.</>}</span>}</td>
       <td role="cell" data-on="Main limit">{f.limit}</td>
     </tr>
   );

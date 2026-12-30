@@ -432,11 +432,12 @@
    "ghost",
    "similar"
   ],
-  "state": "passed",
+  "state": "missed its limit in one race of 2026",
   "brief": "2,082 of 2,097 best sector times on the FIA's lists of 2018 agree to the thousandth.",
   "limit": "It is a best case. Nobody knows whether all three sectors were possible in one lap.",
   "fan": "How fast was the perfect lap by {driver}?",
-  "result": "passed"
+  "lost": "On 2026, 566 of 567 best laps were right. But in Las Vegas nine of ten best sectors were within 0.201 s of the official ones, and the limit written before was 0.2 s.",
+  "result": "failed"
  },
  "similar": {
   "n": 25,

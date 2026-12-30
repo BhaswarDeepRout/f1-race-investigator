@@ -6,7 +6,7 @@ import { nothingFor, RACES } from "./races";
 export type Id = Page | "replay";
 export type Result = "passed" | "failed" | "few" | "artificial";
 export type Tests = { before: string; locked: string; said: string; line: string };
-export type Entry = { n: number; name: string; group: string; path: string; question: string; related: string[]; state: string; result: Result; brief: string; limit: string; fan: string; tests?: Tests };
+export type Entry = { n: number; name: string; group: string; path: string; question: string; related: string[]; state: string; result: Result; brief: string; limit: string; fan: string; tests?: Tests; lost?: string };
 export const ENTRIES = features as unknown as Record<Id, Entry>;
 export const ALL = (Object.keys(ENTRIES) as Id[]).sort((a, b) => ENTRIES[a].n - ENTRIES[b].n);
 export const nameOf = (g: Group) => g[0].toUpperCase() + g.slice(1);
@@ -35,6 +35,6 @@ export const count = (r: Result) => ALL.filter((id) => ENTRIES[id].result === r)
 /** What became of the features that had passed before 2026 was opened. */
 export function afterTheTest() {
   const had = ALL.filter((id) => { const t = ENTRIES[id].tests; return t?.before === "passed" && !t.locked.startsWith("no verdict"); }), of = (w: string) => had.filter((id) => ENTRIES[id].tests!.locked.startsWith(w)).length;
-  return { had: had.length, held: of("passed"), failed: of("failed"), few: of("too few"), others: ALL.filter((id) => ENTRIES[id].result === "passed" && !had.includes(id)).length };
+  return { had: had.length, held: of("passed"), failed: of("failed"), few: of("too few"), others: ALL.filter((id) => (ENTRIES[id].result === "passed" || ENTRIES[id].lost) && !had.includes(id)).length, lost: ALL.filter((id) => ENTRIES[id].lost) };
 }
 export { GROUPS };

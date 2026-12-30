@@ -106,7 +106,7 @@ export function replaySay(s: Snapshot, code: string, last: Name, total: number):
   if (me.state === "out") return `${who} is out of the race, after ${me.lap} ${me.lap === 1 ? "lap" : "laps"}.`;
   if (me.state === "no data") return `There is no data for ${who} on this lap.`;
   const stops = me.stops ? `${me.stops} ${me.stops === 1 ? "stop" : "stops"}` : "no stop yet";
-  if (me.state === "finished") return `${who} finishes ${ordinal(me.order)}, after ${stops.replace(" yet", "")}. Penalties given after the race are not included.`;
+  if (me.state === "finished") return `${who} finishes ${ordinal(me.order)}, after ${stops.replace(" yet", "")}.`;
   const front = s.cars[i - 1], back = s.cars[i + 1], near: string[] = [];
   if (front && me.toAhead !== null) near.push(`${me.toAhead.toFixed(1)} s behind ${last(front.code)}`);
   if (back && back.toAhead !== null) near.push(`${back.toAhead.toFixed(1)} s ahead of ${last(back.code)}`);

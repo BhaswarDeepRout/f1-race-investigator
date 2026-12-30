@@ -44,7 +44,7 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
   useEffect(() => { keep("race", at); }, [at]);
   useEffect(() => { if (!inside) document.title = `${f.name} | Race Investigator`; }, [f, inside]);
   const words = <p className="lead said" aria-live="polite">{typeof say === "string" ? say.replace(/(\d) (s|laps?|km\/h)\b/g, "$1\u00a0$2") : say}</p>;
-  const fell = tests?.locked === "failed" && <p className="warned fell"><b>Failed on 2026</b><span>{tests.line}</span></p>, careful = warn && <p className="warned"><b>Caution</b><span>{warn}</span></p>;
+  const fell = tests?.locked === "failed" && <p className="warned fell"><b>Failed on 2026</b><span>{tests.line}</span></p> || f.lost && <p className="warned fell"><b>Missed its limit on 2026</b><span>{f.lost}</span></p>, careful = warn && <p className="warned"><b>Caution</b><span>{warn}</span></p>;
   const gone = untimedSay(id, at), less = gone && <p className="warned"><b>Missing</b><span>{gone}</span></p>;
   if (inside) return <div className="feature" ref={page}><h2 className="title">{title}</h2>{words}{fell}{less}{careful}{children}</div>;
   return (

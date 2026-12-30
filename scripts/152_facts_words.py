@@ -149,8 +149,19 @@ def words(k, r):  # noqa: PLR0911, PLR0912
     raise KeyError(k)
 
 
+def lost(k):
+    """The owner's decision of 2026-12-30: a feature with "passed" that missed a limit written before the run loses it. Its state and one sentence with the figures, from the result file."""
+    if C.get(k, {}).get("answer") != "does not agree" or "sectors_ok" not in C[k]:
+        return None
+    r, own = C[k], C[k]["sectors"]
+    miss = [i for i, ok in r["sectors_ok"].items() if not ok]
+    where = " and ".join(f"in {place(i)} nine of ten best sectors were within {own[i]['nine_of_ten_within_s']:.3f} s of the official ones" for i in miss)
+    return dict(state=f"missed its limit in {'one race' if len(miss) == 1 else f'{len(miss)} races'} of 2026",
+                line=f"On 2026, {r['best_laps']['same']:,} of {r['cases']:,} best laps were right. But {where}, and the limit written before was 0.2 s.")
+
+
 if __name__ == "__main__":
-    note = "These are checks against facts, not a second locked test. They change no result of a check."
+    note = "These are checks against facts, not a second locked test. They give no feature \"passed\", but one that missed its limit lost it."
     out = {k: dict(zip(("answer", "against", "said"), (C[k]["answer"], *words(k, C[k])))) for k in NUMBER}
     f = ROOT / "web" / "src" / "lib" / "facts.json"
     f.write_text(json.dumps(dict(note=note, features=out), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

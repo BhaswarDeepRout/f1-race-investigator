@@ -1,0 +1,774 @@
+{
+ "2024-sao-paulo": {
+  "reasons": [
+   {
+    "code": "PIA",
+    "road": 7,
+    "official": 8,
+    "kind": "time",
+    "seconds": 10,
+    "why": "causing a collision"
+   },
+   {
+    "code": "HUL",
+    "road": 18,
+    "official": null,
+    "kind": "disqualified",
+    "why": "it was helped back onto the track"
+   }
+  ],
+  "others": [
+   {
+    "code": "TSU",
+    "road": 8,
+    "official": 7
+   }
+  ]
+ },
+ "2025-chinese": {
+  "reasons": [
+   {
+    "code": "LEC",
+    "road": 5,
+    "official": null,
+    "kind": "disqualified",
+    "why": "the car was too light"
+   },
+   {
+    "code": "HAM",
+    "road": 6,
+    "official": null,
+    "kind": "disqualified",
+    "why": "the plank under the car was worn too thin"
+   },
+   {
+    "code": "GAS",
+    "road": 11,
+    "official": null,
+    "kind": "disqualified",
+    "why": "the car was too light"
+   }
+  ],
+  "others": [
+   {
+    "code": "OCO",
+    "road": 7,
+    "official": 5
+   },
+   {
+    "code": "ANT",
+    "road": 8,
+    "official": 6
+   },
+   {
+    "code": "ALB",
+    "road": 9,
+    "official": 7
+   },
+   {
+    "code": "BEA",
+    "road": 10,
+    "official": 8
+   },
+   {
+    "code": "STR",
+    "road": 12,
+    "official": 9
+   },
+   {
+    "code": "SAI",
+    "road": 13,
+    "official": 10
+   },
+   {
+    "code": "HAD",
+    "road": 15,
+    "official": 11
+   },
+   {
+    "code": "LAW",
+    "road": 16,
+    "official": 12
+   },
+   {
+    "code": "DOO",
+    "road": 14,
+    "official": 13
+   },
+   {
+    "code": "BOR",
+    "road": 17,
+    "official": 14
+   },
+   {
+    "code": "HUL",
+    "road": 18,
+    "official": 15
+   },
+   {
+    "code": "TSU",
+    "road": 19,
+    "official": 16
+   }
+  ]
+ },
+ "2025-saudi-arabian": {
+  "reasons": [
+   {
+    "code": "LAW",
+    "road": 11,
+    "official": 12,
+    "kind": "time",
+    "seconds": 10,
+    "why": "leaving the track and gaining an advantage"
+   }
+  ],
+  "others": [
+   {
+    "code": "ALO",
+    "road": 12,
+    "official": 11
+   }
+  ]
+ },
+ "2025-spanish": {
+  "reasons": [
+   {
+    "code": "VER",
+    "road": 5,
+    "official": 10,
+    "kind": "time",
+    "seconds": 10,
+    "why": "causing a collision"
+   },
+   {
+    "code": "BEA",
+    "road": 13,
+    "official": 17,
+    "kind": "time",
+    "seconds": 10,
+    "why": "leaving the track and gaining an advantage"
+   }
+  ],
+  "others": [
+   {
+    "code": "HUL",
+    "road": 6,
+    "official": 5
+   },
+   {
+    "code": "HAM",
+    "road": 7,
+    "official": 6
+   },
+   {
+    "code": "HAD",
+    "road": 8,
+    "official": 7
+   },
+   {
+    "code": "GAS",
+    "road": 9,
+    "official": 8
+   },
+   {
+    "code": "ALO",
+    "road": 10,
+    "official": 9
+   },
+   {
+    "code": "TSU",
+    "road": 14,
+    "official": 13
+   },
+   {
+    "code": "SAI",
+    "road": 15,
+    "official": 14
+   },
+   {
+    "code": "COL",
+    "road": 16,
+    "official": 15
+   },
+   {
+    "code": "OCO",
+    "road": 17,
+    "official": 16
+   }
+  ]
+ },
+ "2025-hungarian": {
+  "reasons": [
+   {
+    "code": "GAS",
+    "road": 17,
+    "official": 19,
+    "kind": "time",
+    "seconds": 10,
+    "why": "causing a collision"
+   }
+  ],
+  "others": [
+   {
+    "code": "TSU",
+    "road": 18,
+    "official": 17
+   },
+   {
+    "code": "COL",
+    "road": 19,
+    "official": 18
+   }
+  ]
+ },
+ "2025-dutch": {
+  "reasons": [
+   {
+    "code": "ANT",
+    "road": 6,
+    "official": 16,
+    "kind": "time",
+    "seconds": 15,
+    "why": "causing a collision and driving too fast in the pit lane"
+   }
+  ],
+  "others": [
+   {
+    "code": "BEA",
+    "road": 7,
+    "official": 6
+   },
+   {
+    "code": "STR",
+    "road": 8,
+    "official": 7
+   },
+   {
+    "code": "ALO",
+    "road": 9,
+    "official": 8
+   },
+   {
+    "code": "TSU",
+    "road": 10,
+    "official": 9
+   },
+   {
+    "code": "OCO",
+    "road": 11,
+    "official": 10
+   },
+   {
+    "code": "COL",
+    "road": 12,
+    "official": 11
+   },
+   {
+    "code": "LAW",
+    "road": 13,
+    "official": 12
+   },
+   {
+    "code": "SAI",
+    "road": 14,
+    "official": 13
+   },
+   {
+    "code": "HUL",
+    "road": 15,
+    "official": 14
+   },
+   {
+    "code": "BOR",
+    "road": 16,
+    "official": 15
+   }
+  ]
+ },
+ "2025-italian": {
+  "reasons": [
+   {
+    "code": "ANT",
+    "road": 8,
+    "official": 9,
+    "kind": "time",
+    "seconds": 5,
+    "why": "driving erratically"
+   }
+  ],
+  "others": [
+   {
+    "code": "BOR",
+    "road": 9,
+    "official": 8
+   }
+  ]
+ },
+ "2025-azerbaijan": {
+  "reasons": [
+   {
+    "code": "ALB",
+    "road": 11,
+    "official": 13,
+    "kind": "time",
+    "seconds": 10,
+    "why": "causing a collision"
+   }
+  ],
+  "others": [
+   {
+    "code": "BOR",
+    "road": 12,
+    "official": 11
+   },
+   {
+    "code": "BEA",
+    "road": 13,
+    "official": 12
+   }
+  ]
+ },
+ "2025-singapore": {
+  "reasons": [
+   {
+    "code": "HAM",
+    "road": 7,
+    "official": 8,
+    "kind": "time",
+    "seconds": 5,
+    "why": "leaving the track too often"
+   }
+  ],
+  "others": [
+   {
+    "code": "ALO",
+    "road": 8,
+    "official": 7
+   }
+  ]
+ },
+ "2025-las-vegas": {
+  "reasons": [
+   {
+    "code": "NOR",
+    "road": 2,
+    "official": null,
+    "kind": "disqualified",
+    "why": "the plank under the car was worn too thin"
+   },
+   {
+    "code": "PIA",
+    "road": 5,
+    "official": null,
+    "kind": "disqualified",
+    "why": "the plank under the car was worn too thin"
+   }
+  ],
+  "others": [
+   {
+    "code": "RUS",
+    "road": 3,
+    "official": 2
+   },
+   {
+    "code": "ANT",
+    "road": 4,
+    "official": 3
+   },
+   {
+    "code": "LEC",
+    "road": 6,
+    "official": 4
+   },
+   {
+    "code": "SAI",
+    "road": 7,
+    "official": 5
+   },
+   {
+    "code": "HAD",
+    "road": 8,
+    "official": 6
+   },
+   {
+    "code": "HUL",
+    "road": 9,
+    "official": 7
+   },
+   {
+    "code": "HAM",
+    "road": 10,
+    "official": 8
+   },
+   {
+    "code": "OCO",
+    "road": 11,
+    "official": 9
+   },
+   {
+    "code": "BEA",
+    "road": 12,
+    "official": 10
+   },
+   {
+    "code": "ALO",
+    "road": 13,
+    "official": 11
+   },
+   {
+    "code": "TSU",
+    "road": 14,
+    "official": 12
+   },
+   {
+    "code": "GAS",
+    "road": 15,
+    "official": 13
+   },
+   {
+    "code": "LAW",
+    "road": 16,
+    "official": 14
+   },
+   {
+    "code": "COL",
+    "road": 17,
+    "official": 15
+   }
+  ]
+ },
+ "2025-qatar": {
+  "reasons": [
+   {
+    "code": "HAD",
+    "road": 17,
+    "official": 18,
+    "kind": "stopped"
+   }
+  ],
+  "others": [
+   {
+    "code": "STR",
+    "road": 18,
+    "official": 17
+   }
+  ]
+ },
+ "2025-abu-dhabi": {
+  "reasons": [
+   {
+    "code": "STR",
+    "road": 9,
+    "official": 10,
+    "kind": "time",
+    "seconds": 5,
+    "why": "changing direction more than once while defending"
+   },
+   {
+    "code": "BEA",
+    "road": 10,
+    "official": 12,
+    "kind": "time",
+    "seconds": 5,
+    "why": "changing direction more than once while defending"
+   }
+  ],
+  "others": [
+   {
+    "code": "HUL",
+    "road": 11,
+    "official": 9
+   },
+   {
+    "code": "BOR",
+    "road": 12,
+    "official": 11
+   }
+  ]
+ },
+ "2026-miami": {
+  "reasons": [
+   {
+    "code": "LEC",
+    "road": 6,
+    "official": 8,
+    "kind": "time",
+    "seconds": 20,
+    "why": "leaving the track several times and driving on with a damaged car"
+   }
+  ],
+  "others": [
+   {
+    "code": "HAM",
+    "road": 7,
+    "official": 6
+   },
+   {
+    "code": "COL",
+    "road": 8,
+    "official": 7
+   }
+  ]
+ },
+ "2026-british": {
+  "reasons": [
+   {
+    "code": "ANT",
+    "road": 9,
+    "official": 15,
+    "kind": "time",
+    "seconds": 5,
+    "why": "leaving the track too often"
+   },
+   {
+    "code": "SAI",
+    "road": 13,
+    "official": 17,
+    "kind": "lap",
+    "laps": 1,
+    "driven": 52,
+    "why": "overtaking the safety car"
+   }
+  ],
+  "others": [
+   {
+    "code": "COL",
+    "road": 10,
+    "official": 9
+   },
+   {
+    "code": "GAS",
+    "road": 11,
+    "official": 10
+   },
+   {
+    "code": "PIA",
+    "road": 12,
+    "official": 11
+   },
+   {
+    "code": "BEA",
+    "road": 14,
+    "official": 12
+   },
+   {
+    "code": "OCO",
+    "road": 15,
+    "official": 13
+   },
+   {
+    "code": "PER",
+    "road": 16,
+    "official": 14
+   },
+   {
+    "code": "BOT",
+    "road": 17,
+    "official": 16
+   }
+  ]
+ },
+ "2026-azerbaijan": {
+  "reasons": [
+   {
+    "code": "BOR",
+    "road": 13,
+    "official": 15,
+    "kind": "time",
+    "seconds": 10,
+    "why": "overtaking under yellow flags"
+   }
+  ],
+  "others": [
+   {
+    "code": "PIA",
+    "road": 14,
+    "official": 13
+   },
+   {
+    "code": "PER",
+    "road": 15,
+    "official": 14
+   }
+  ]
+ },
+ "2026-mexico-city": {
+  "reasons": [
+   {
+    "code": "PIA",
+    "road": 7,
+    "official": 13,
+    "kind": "time",
+    "seconds": 10,
+    "why": "causing a collision"
+   },
+   {
+    "code": "COL",
+    "road": 8,
+    "official": 15,
+    "kind": "time",
+    "seconds": 10,
+    "why": "not slowing down for yellow flags"
+   },
+   {
+    "code": "GAS",
+    "road": 10,
+    "official": 17,
+    "kind": "time",
+    "seconds": 30,
+    "why": "not slowing down for yellow flags"
+   }
+  ],
+  "others": [
+   {
+    "code": "LAW",
+    "road": 9,
+    "official": 7
+   },
+   {
+    "code": "BOR",
+    "road": 11,
+    "official": 8
+   },
+   {
+    "code": "HAD",
+    "road": 12,
+    "official": 9
+   },
+   {
+    "code": "HIR",
+    "road": 13,
+    "official": 10
+   },
+   {
+    "code": "ALB",
+    "road": 14,
+    "official": 11
+   },
+   {
+    "code": "SAI",
+    "road": 15,
+    "official": 12
+   },
+   {
+    "code": "HUL",
+    "road": 16,
+    "official": 14
+   },
+   {
+    "code": "PER",
+    "road": 17,
+    "official": 16
+   }
+  ]
+ },
+ "2026-sao-paulo": {
+  "reasons": [
+   {
+    "code": "LEC",
+    "road": 7,
+    "official": 8,
+    "kind": "time",
+    "seconds": 5,
+    "why": "causing a collision"
+   }
+  ],
+  "others": [
+   {
+    "code": "LAW",
+    "road": 8,
+    "official": 7
+   }
+  ]
+ },
+ "2026-las-vegas": {
+  "reasons": [
+   {
+    "code": "LEC",
+    "road": 6,
+    "official": 10,
+    "kind": "time",
+    "seconds": 10,
+    "why": "causing a collision"
+   },
+   {
+    "code": "HAD",
+    "road": 14,
+    "official": 15,
+    "kind": "time",
+    "seconds": 10,
+    "why": "driving too slowly behind the safety car"
+   }
+  ],
+  "others": [
+   {
+    "code": "COL",
+    "road": 7,
+    "official": 6
+   },
+   {
+    "code": "HAM",
+    "road": 8,
+    "official": 7
+   },
+   {
+    "code": "SAI",
+    "road": 9,
+    "official": 8
+   },
+   {
+    "code": "RUS",
+    "road": 10,
+    "official": 9
+   },
+   {
+    "code": "LAW",
+    "road": 15,
+    "official": 14
+   }
+  ]
+ },
+ "2026-abu-dhabi": {
+  "reasons": [
+   {
+    "code": "NOR",
+    "road": 4,
+    "official": 5,
+    "kind": "time",
+    "seconds": 5,
+    "why": "leaving the track and gaining an advantage"
+   },
+   {
+    "code": "LAW",
+    "road": 10,
+    "official": 13,
+    "kind": "time",
+    "seconds": 5,
+    "why": "leaving the track too often"
+   }
+  ],
+  "others": [
+   {
+    "code": "RUS",
+    "road": 5,
+    "official": 4
+   },
+   {
+    "code": "BEA",
+    "road": 11,
+    "official": 10
+   },
+   {
+    "code": "COL",
+    "road": 12,
+    "official": 11
+   },
+   {
+    "code": "HUL",
+    "road": 13,
+    "official": 12
+   }
+  ]
+ }
+}
