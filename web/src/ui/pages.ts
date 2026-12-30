@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy } from "../lib/lazy";
 
 /** Every feature is a file of its own, loaded when it is opened. */
 export const FEATURES = { teammates: lazy(() => import("../pages/Teammates")), strengths: lazy(() => import("../pages/Strengths")), pace: lazy(() => import("../pages/Pace")), ghost: lazy(() => import("../pages/Ghost")),

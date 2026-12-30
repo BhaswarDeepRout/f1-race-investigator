@@ -25,10 +25,10 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
   const cars = useMemo<Runner[]>(() => {
     if (!here) return [];
     const [a, b] = [people.get(code)!, people.get(here.mate)!], lead = Math.min(0.45, (Math.abs(here.gap) / 100) * LAPS), ahead = here.gap < 0;
-    return [a, b].map((p) => ({ code: p.code, team: teamOf(year, p.team), second: p.second, ghost: false, at: (p.code === code) === ahead ? (0.02 + lead) % 1 : 0.02 }));
+    return [a, b].map((p) => ({ code: p.code, team: teamOf(year, p.team), second: p.second, ghost: false, from: 0.02, at: (p.code === code) === ahead ? 0.02 + lead : 0.02 }));
   }, [here, code, people, year]);
   const pieces = useMemo(() => (cars.length ? [{ from: 0.02, to: Math.max(...cars.map((c) => c.at)), color: "#ff3b2e", wide: 9 }] : []), [cars]), none = useMemo(() => new Set<string>(), []);
-  const { canvas } = useTrack(circuit, pieces, none, undefined, cars), metres = here ? Math.round(((Math.abs(here.gap) / 100) * LAPS * circuit.length) / 10) * 10 : 0;
+  const { canvas } = useTrack(circuit, pieces, none, undefined, cars, { key: code, ms: 1200 }), metres = here ? Math.round(((Math.abs(here.gap) / 100) * LAPS * circuit.length) / 10) * 10 : 0;
   return (
     <Feature id="progress" race={race.id} title={TITLE} say={progressSay(data, code, year, last)} warn={slowed(race.id)}
       facts={[{ value: now ? `${now.gap < 0 ? "−" : "+"}${Math.abs(now.gap).toFixed(2)}%` : "–", label: `${year}, against the teammate. Minus is quicker` }, { value: here ? secs(here.gap_s) : "–", label: here ? `A lap ${here.gap < 0 ? "quicker" : "slower"} than ${last(here.mate)} in this race` : "Too few laps to compare in this race" },
@@ -50,7 +50,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Progress; 
         <Pick people={people} year={year} code={code} codes={codes} pick={pick} />
         <div className="pad seasons">
           {d.seasons.length ? <>
-            <div className="plot">
+            <div className="plot trace-in" key={code}>
               <span className="up">Quicker than the teammate</span><span className="down">Slower than the teammate</span>
               <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={d.seasons.map((s) => `${s.year}: ${side(s.gap)}`).join(". ")}>
                 <rect x="0" y="0" width={W} height={H / 2} fill="#1d0403" />

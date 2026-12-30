@@ -7,11 +7,14 @@ import { disagree, matesSay, secs } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { slowed } from "../lib/season";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
+import type { Runner } from "../lib/trackview";
 import { useTrack } from "../ui/useTrack";
 import { crewOf, useShows } from "../ui/shows";
 
 const EVEN = 0.01; // seconds: a smaller gap in one corner is shown as level
 
+/** How long the two cars take for the lap, in ms. The ribbon below grows as they pass. */
+const LAP = 2400;
 const TITLE = "Which teammate was faster?";
 export default function Teammates({ race, query }: { race: string | null; query: URLSearchParams }) {
   const shown = useShown(race), data = useData<Mates>(shown && `races/${shown.race.id}-mates.json`);
@@ -36,7 +39,8 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Mates; que
   const colorOf = (gap: number) => (Math.abs(gap) < EVEN ? "#5c5b63" : gap > 0 ? colors.a : colors.b);
   const pieces = useMemo(() => (t.corners ?? []).map((c, i) => ({ from: data.edges[i], to: data.edges[i + 1], color: colorOf(c.gap), wide: spot === c.name ? 13 : 7 })), [t, spot, data]); // eslint-disable-line react-hooks/exhaustive-deps
   const strong = useMemo(() => new Set(spot ? [spot] : []), [spot]);
-  const { canvas, view } = useTrack(circuit, pieces, strong), rail = useRef<HTMLOListElement>(null);
+  const cars = useMemo<Runner[]>(() => (t.gap === undefined ? [] : t.drivers.map((c, i) => ({ code: c, team: teamOf(year, team), second: people.get(c)!.second, ghost: false, from: 0, at: 1 - Math.max(0, i ? t.gap! : -t.gap!) / (circuit.lap?.time ?? 85) }))), [t, team, people, year, circuit]);
+  const { canvas, view } = useTrack(circuit, pieces, strong, undefined, cars, { key: team, ms: LAP }), rail = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const r = rail.current, on = r?.querySelector<HTMLElement>("[aria-pressed=true]");
     if (r && on && r.scrollWidth > r.clientWidth) r.scrollLeft = on.offsetLeft - r.offsetLeft - (r.clientWidth - on.offsetWidth) / 2;
@@ -92,9 +96,9 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Mates; que
           {t.corners && (
             <>
               <p className="cap" aria-live="polite">{at ? `Turn ${at.name}: ${Math.abs(at.gap) < 0.005 ? "level" : `${last(at.gap > 0 ? a : b)} faster by ${secs(at.gap)}`}. Slowest speed ${Math.round(at.a)} and ${Math.round(at.b)} km/h.` : `Seconds gained around each corner. Up is ${last(a)}, down is ${last(b)}.`}</p>
-              <div className="ribbon">
-                {t.corners.map((c) => (
-                  <button key={c.name} aria-pressed={spot === c.name} aria-label={`Turn ${c.name}: ${Math.abs(c.gap) < 0.005 ? "level" : `${last(c.gap > 0 ? a : b)} faster by ${secs(c.gap)}`}`}
+              <div className="ribbon" key={team}>
+                {t.corners.map((c, i, all) => (
+                  <button key={c.name} style={{ "--wait": `${Math.round((LAP * i) / all.length)}ms` } as React.CSSProperties} aria-pressed={spot === c.name} aria-label={`Turn ${c.name}: ${Math.abs(c.gap) < 0.005 ? "level" : `${last(c.gap > 0 ? a : b)} faster by ${secs(c.gap)}`}`}
                     onPointerEnter={() => look(c.name)} onFocus={() => look(c.name)} onClick={() => look(c.name)}>
                     <i style={{ height: `${(Math.abs(c.gap) / most) * 44}%`, [c.gap > 0 ? "bottom" : "top"]: "50%", background: colorOf(c.gap) }} />
                     <span>{c.name}</span>

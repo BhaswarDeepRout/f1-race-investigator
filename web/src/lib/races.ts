@@ -28,7 +28,7 @@ const UNTIMED: Record<string, string> = {
 };
 export function untimedSay(page: string, id: string, list = LIST): string | null {
   const r = list.find((x) => x.id === id), last = Math.max(...list.filter((x) => !x.untimed).map((x) => x.year));
-  return r?.untimed && UNTIMED[page] ? `This page reads official qualifying times from ready-made tables, and in our source those end with ${last}. ${UNTIMED[page]}` : null;
+  return r?.untimed && UNTIMED[page] ? `No official qualifying times of ${r.year}: in our source they end with ${last}. ${UNTIMED[page]}` : null;
 }
 /** Slow races behind the figures of a page: of the whole season, or only of the part before this race. */
 export function oddSay(page: string, r: Race | undefined): string | undefined {

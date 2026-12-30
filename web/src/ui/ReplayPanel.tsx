@@ -14,6 +14,8 @@ const FLAGS: Record<string, string> = { yellow: "Yellow flag", "safety car": "Sa
 
 type Props = {
   file: RaceFile; circuit: Circuit; engine: Engine; begin: number; picked: string; pick: (code: string) => void;
+  /** False while only the first minutes have arrived. */
+  whole?: boolean;
   /** Start by itself as soon as it can be seen. */
   auto?: boolean;
   /** Told about the clock at most four times a second. */
@@ -21,7 +23,7 @@ type Props = {
 };
 
 /** The race: live order, the map with every car, race control and the timeline. */
-export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto = false, onSnap }: Props) {
+export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto = false, whole = true, onSnap }: Props) {
   const { motion } = useSettings();
   const clock = useRef(begin);
   const [snap, setSnap] = useState(() => engine.at(begin));
@@ -34,7 +36,13 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
   const latest = useRef(snap);
   const people = useMemo(() => lineUpOf({ year: file.year, teams: Object.fromEntries(file.drivers.map((d) => [d.code, d.team])), also: file.also }), [file]);
 
+  // A moment that has not arrived yet is shown as soon as the rest of the race is there.
+  const wanted = useRef<number | null>(null), [waits, wait] = useState(false);
   const show = useCallback((t: number) => {
+    const late = t > engine.ready;
+    wanted.current = late ? t : null;
+    wait(late);
+    if (late) return;
     clock.current = Math.min(engine.end, Math.max(0, t));
     const s = engine.at(clock.current);
     latest.current = s;
@@ -54,6 +62,7 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
     show(clock.current);
     return () => m.destroy();
   }, [circuit, engine, file, people, show]);
+  useEffect(() => { if (whole && wanted.current !== null) show(wanted.current); }, [whole, show]);
   useEffect(() => {
     if (!map.current) return;
     map.current.picked = picked;
@@ -89,13 +98,13 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
     }
     let told = 0;
     m.step = (ms) => {
-      clock.current = Math.min(engine.end, clock.current + (ms / 1000) * speed);
+      clock.current = Math.min(engine.ready, clock.current + (ms / 1000) * speed);
       told += ms;
       if (told >= 250) {
         told = 0;
         show(clock.current);
       }
-      if (clock.current < engine.end) return true;
+      if (clock.current < engine.end) return true;  // or the rest of the race is still on its way
       show(engine.end);
       setPlaying(false);
       return false;
@@ -148,7 +157,7 @@ export function ReplayPanel({ file, circuit, engine, begin, picked, pick, auto =
             <p className="lap"><span className="hide">Lap </span><Roll value={snap.lap} /><small> / {file.total_laps}</small></p>
             <p className="wx">{snap.rain ? "Rain" : "No rain"}{snap.trackTemp !== null ? `, track ${Math.round(snap.trackTemp)} °C` : ""}</p>
           </div>
-          <p className={red ? "flag stopped" : flag ? "flag caution" : "flag"} aria-live="polite">{snap.over ? "Finished" : flag ?? (now > 0 ? "Track clear" : "On the grid")}</p>
+          <p className={red ? "flag stopped" : flag ? "flag caution" : "flag"} aria-live="polite">{waits ? "Loading the race" : snap.over ? "Finished" : flag ?? (now > 0 ? "Track clear" : "On the grid")}</p>
           <div className="big">
             <Helmet who={people.get(picked)!} number />
             <div>

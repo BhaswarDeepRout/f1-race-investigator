@@ -25,9 +25,9 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Pressure; 
   const cars = useMemo<Runner[]>(() => {
     if (!hot) return [];
     const [a, b] = [people.get(code)!, people.get(hot[1])];
-    return [{ code, team: teamOf(year, a.team), second: a.second, ghost: false, at: 0.012 }, ...(b ? [{ code: b.code, team: teamOf(year, b.team), second: b.second, ghost: false, at: (1.012 - hot[3]) % 1 }] : [])];
+    return [{ code, team: teamOf(year, a.team), second: a.second, ghost: false, from: -0.2, at: 0.012 }, ...(b ? [{ code: b.code, team: teamOf(year, b.team), second: b.second, ghost: false, from: -0.32, at: 0.012 - hot[3] }] : [])];
   }, [hot, code, people, year]);
-  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, undefined, cars);
+  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, undefined, cars, { key: `${code}${n}` });
   const bar = (v: number | null, range: [number, number] | null, red: boolean) => (
     <span className="axis">{v !== null && <i style={{ left: `${Math.min(50, X(v))}%`, width: `${Math.abs(X(v) - 50)}%`, background: red ? "#ff3b2e" : "#6a6972" }} />}{range && <em style={{ left: `${X(range[0])}%`, width: `${X(range[1]) - X(range[0])}%` }} />}</span>
   );

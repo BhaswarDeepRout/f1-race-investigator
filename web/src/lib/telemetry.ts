@@ -50,11 +50,14 @@ export class TelemetryChart {
   private to: [number, number] = [0, 1];
   private frame = 0;
   private lost = new Float32Array(2);
+  /** 1 while the second lap still lies beside the first, 0 when it has slid over it. */
+  private apart = 0;
+  private met = false;
   hover: number | null = null;
   motion = true;
 
   constructor(canvas: HTMLCanvasElement, private corners: Corner[], private a: Side, private b: Side) {
-    this.s = new Surface(canvas, () => this.paint());
+    this.s = new Surface(canvas, () => this.paint(), (seen) => { if (seen && !this.met) { this.met = true; this.slide(); } });
     this.set(a, b);
   }
   destroy() {
@@ -65,7 +68,14 @@ export class TelemetryChart {
     this.a = a;
     this.b = b;
     this.lost = a.time.map((x, i) => b.time[i] - x);
+    this.slide();
     this.paint();
+  }
+  /** The second lap slides over the first one and settles there. */
+  private slide() {
+    if (!this.motion || !this.s?.seen) return;
+    this.apart = 1;
+    if (!this.frame) this.glide();
   }
   zoom(span: Span | null) {
     this.to = span ? [span.from, span.to] : [0, 1];
@@ -82,6 +92,8 @@ export class TelemetryChart {
         moving = true;
       } else this.z[i] = this.to[i];
     }
+    this.apart = this.motion && this.apart > 0.004 ? this.apart * 0.9 : 0;
+    moving ||= this.apart > 0;
     this.paint();
     this.frame = moving ? requestAnimationFrame(this.glide) : 0;
   };
@@ -188,6 +200,8 @@ export class TelemetryChart {
     c.lineJoin = "round";
     c.lineWidth = 1.4;
     for (const s of [B, A]) {
+      c.save();
+      if (s === B) c.translate(this.apart * W * 0.22, 0);
       c.strokeStyle = s.color;
       let real = !missing(s, U(0));
       c.beginPath();
@@ -204,7 +218,7 @@ export class TelemetryChart {
           real = now;
         }
       }
-      c.globalAlpha = 1;
+      c.restore();
     }
     c.beginPath();
     c.moveTo(L, G(0));

@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Cars, Kind } from "../lib/data";
 import { teamOf } from "../lib/grid";
-import { keep, recall } from "../lib/settings";
+import { keep, recall, useSettings } from "../lib/settings";
 import { carsSay, KINDS, secs, signed } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
@@ -22,12 +22,14 @@ function Page({ race, circuit, people, data }: Shown & { data: Cars }) {
   const { year } = race, here = KINDS.filter((k) => data.sections.some((s) => s.kind === k));
   const [team, choose] = useState(() => people.get(recall("driver") ?? "")?.team ?? Object.entries(data.teams).sort((a, b) => b[1].laps - a[1].laps)[0][0]);
   useShows(crewOf(people, [team]), crewOf(people, Object.keys(data.teams)));
-  const [kind, look] = useState<Kind>(here[0]);
+  const [kind, look] = useState<Kind>(here[0]), [turn, take] = useState(0), { motion } = useSettings();
+  // The kinds of corner light up one after the other, once, and the bars grow with them. A tap ends it.
+  useEffect(() => { if (!motion || turn >= here.length) return; const t = setTimeout(() => { take(turn + 1); look(here[(turn + 1) % here.length]); }, 1100); return () => clearTimeout(t); }, [turn, motion]); // eslint-disable-line react-hooks/exhaustive-deps
   const k = KINDS.indexOf(kind), rows = Object.entries(data.teams).map(([name, t]) => ({ name, t, v: t.seconds?.[k] ?? null })).sort((a, b) => (a.v ?? 9) - (b.v ?? 9));
   const most = Math.max(0.1, ...Object.values(data.teams).flatMap((t) => [...(t.seconds ?? []), ...(t.range ?? []).flat()]).map(Math.abs));
   const pieces = useMemo(() => data.sections.map((s) => ({ from: s.start, to: s.end, color: s.kind === kind ? COLOR[s.kind] : "#4b4a52", wide: s.kind === kind ? 11 : 4 })), [data, kind]);
   const strong = useMemo(() => new Set(data.sections.filter((s) => s.kind === kind).flatMap((s) => s.corners)), [data, kind]);
-  const { canvas } = useTrack(circuit, pieces, strong);
+  const { canvas } = useTrack(circuit, pieces, strong, undefined, undefined, { key: kind, way: "swell", ms: 500 });
   const me = data.teams[team], crew = [...people.values()].filter((p) => p.team === team);
   const pick = (name: string) => { choose(name); const d = [...people.values()].find((p) => p.team === name)!; if (people.get(recall("driver") ?? "")?.team !== name) keep("driver", d.code); };
   return (
@@ -50,10 +52,10 @@ function Page({ race, circuit, people, data }: Shown & { data: Cars }) {
         </div>
         <div className="bars">
           <div className="zoom" role="group" aria-label="Part of the lap">
-            {here.map((x) => <button key={x} aria-pressed={x === kind} onClick={() => look(x)}>{x[0].toUpperCase() + x.slice(1)}</button>)}
+            {here.map((x) => <button key={x} aria-pressed={x === kind} onClick={() => { take(9); look(x); }}>{x[0].toUpperCase() + x.slice(1)}</button>)}
           </div>
           <p className="cap">{kind[0].toUpperCase() + kind.slice(1)}, {MEANS[kind]}: seconds a lap against the average car. Left is faster. The thin line is the 95% range. Only laps on a clear road count, and the last number says how many.</p>
-          <ol>
+          <ol style={{ height: rows.length * 42 }}>
             {rows.map(({ name, t, v }, i) => {
               const r = t.range?.[k], X = (s: number) => 50 + (s / most) * 48;
               return (

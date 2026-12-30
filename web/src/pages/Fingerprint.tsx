@@ -21,7 +21,7 @@ function Shape({ one, two, name, before, step, last, mate }: { one: CornerTrace;
   const all = [...one.speed, ...(two?.speed ?? [])], lo = Math.min(...all) - 5, hi = Math.max(...all) + 5, at = (before / (one.speed.length - 1)) * W;
   const rows = [["Speed", "speed", lo, hi], ["Throttle", "throttle", -3, 103]] as const;
   return (
-    <figure className="corner">
+    <figure className="corner trace-in">
       {rows.map(([word, key, a, b]) => (
         <div className="shape" key={key}><span>{word}</span>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`${word} through turn ${name}`}>
@@ -46,7 +46,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Prints; qu
   const [chosen, look] = useState<number | null>(null), corner = chosen ?? best, here = (answers ?? []).filter((a) => a[1] === corner), top = here.length ? guesses(here).slice(0, 5) : [];
   const pieces = useMemo(() => data.corners.map((c, i) => ({ from: c.at - 0.012 < 0 ? 0 : c.at - 0.012, to: Math.min(1, c.at + 0.012), color: i === corner ? "#fff" : shade(share[i] ?? 0), wide: i === corner ? 14 : 11 })), [data, share, corner]);
   const strong = useMemo(() => new Set([data.corners[corner].name]), [data, corner]);
-  const { canvas } = useTrack(circuit, pieces, strong), one = data.traces[code]?.[corner], total = (answers ?? []).filter((a) => right(a, code)).length;
+  const { canvas } = useTrack(circuit, pieces, strong, undefined, undefined, { key: code }), one = data.traces[code]?.[corner], total = (answers ?? []).filter((a) => right(a, code)).length;
   const mateWins = mate && here.length ? here.filter((a) => a[2] === mate).length : 0;
   return (
     <Feature id="fingerprint" race={race.id} title={TITLE} say={printSay(data, code, corner, mate, last)}
@@ -77,7 +77,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Prints; qu
             </>}
           </div>
         </div>
-        {one && <div className="pad"><Shape one={one} two={mate ? data.traces[mate]?.[corner] : undefined} name={data.corners[corner].name} before={data.before} step={data.step} last={last(code)} mate={mate && last(mate)} /></div>}
+        {one && <div className="pad"><Shape key={`${code}${corner}`} one={one} two={mate ? data.traces[mate]?.[corner] : undefined} name={data.corners[corner].name} before={data.before} step={data.step} last={last(code)} mate={mate && last(mate)} /></div>}
       </div>
     </Feature>
   );

@@ -22,8 +22,8 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Reliabilit
   useEffect(() => { if (!motion) return; const k = setTimeout(() => run(true), 400); return () => clearTimeout(k); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const out = data.cars.filter((c) => c.end !== "finished"), stopped = out.filter((c) => c.end !== "did not start" && c.end !== "disqualified"), started = data.cars.filter((c) => c.end !== "did not start"), most = Math.max(...names.map((n) => data.teams[n].high));
   // Once around the circuit stands for the whole race, so every car that stopped stands at its share of the distance.
-  const cars = useMemo<Runner[]>(() => stopped.flatMap((c) => { const p = people.get(c.drv); return p ? [{ code: c.drv, team: teamOf(year, p.team), second: p.second, ghost: false, at: Math.min(0.99, c.laps / data.laps) }] : []; }), [data, people, year]); // eslint-disable-line react-hooks/exhaustive-deps
-  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, [58, 34], cars);
+  const cars = useMemo<Runner[]>(() => stopped.flatMap((c) => { const p = people.get(c.drv); return p ? [{ code: c.drv, team: teamOf(year, p.team), second: p.second, ghost: false, from: 0, at: Math.min(0.99, c.laps / data.laps) }] : []; }), [data, people, year]); // eslint-disable-line react-hooks/exhaustive-deps
+  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, [58, 34], cars, { key: race.id, ms: 1600 });
   return (
     <Feature id="reliability" race={race.id} title={TITLE} say={reliabilitySay(data, team, last)}
       facts={[{ value: `${stopped.length} of ${started.length}`, label: "Cars that started this race and stopped" }, { value: out.filter((c) => c.end === "mechanical").length, label: "Of them, stopped because the car failed" },

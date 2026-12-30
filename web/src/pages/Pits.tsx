@@ -48,7 +48,7 @@ function Page({ race, people, data, tyres }: Shown & { data: File; tyres: Tyres 
           <p className="cap">Seconds from pit entry to pit exit. Bars start at {low}.</p>
           <ol className="lane">
             {good.map((s) => <li key={`${s.code}${s.lap}`}><button aria-pressed={s.team === team} onClick={() => pick(s.team)} aria-label={`${last(s.code)}, lap ${s.lap}: ${s.seconds} seconds`}>
-              <Helmet who={people.get(s.code)!} /><Plate year={year} team={s.team} /><small>lap {s.lap}</small><span className="axis"><i style={{ left: 0, width: `${((s.seconds! - low) / (high - low)) * 100}%`, background: s.team === team ? "#fff" : teamOf(year, s.team).main }} /></span><b>{s.seconds!.toFixed(1)}</b>
+              <Helmet who={people.get(s.code)!} /><Plate year={year} team={s.team} /><small>lap {s.lap}</small><span className="axis"><i style={{ left: 0, "--long": `${Math.round((s.seconds! - low) * 260)}ms`, width: `${((s.seconds! - low) / (high - low)) * 100}%`, background: s.team === team ? "#fff" : teamOf(year, s.team).main } as React.CSSProperties} /></span><b>{s.seconds!.toFixed(1)}</b>
             </button></li>)}
           </ol>
           {odd.length > 0 && <p className="cap">Not counted: {odd.map((s) => `${last(s.code)} on lap ${s.lap}${s.seconds ? `, ${s.seconds.toFixed(1)} s` : ""} (${WHY[s.why] ?? s.why})`).join("; ")}.</p>}

@@ -1,10 +1,13 @@
-import { createContext, lazy, Suspense, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { createContext, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { Circuit, HomeRace, Pace } from "../lib/data";
 import { personOf } from "../lib/grid";
 import { ENTRIES } from "../lib/groups";
 import { featureLink, type Page } from "../lib/route";
+import { opening } from "../lib/opening";
 import { lapAndPaceSay } from "../lib/say";
-import { keep, recall } from "../lib/settings";
+import { hint, hinted, keep, recall } from "../lib/settings";
+import winners from "../lib/winners.json";
+import { useArrivals } from "./arrive";
 import { raceOf, raceOfDay, untimedSay } from "../lib/races";
 import { lineUpOf, Outline, useData } from "./bits";
 import { RacePicker } from "./RacePicker";
@@ -26,7 +29,26 @@ const start = (race: string | null) => raceOf(race)?.id ?? raceOf(recall("race")
 export function useShown(race: string | null): Shown | null {
   const id = start(race), it = useData<HomeRace>(`home/${id}.json`), circuit = useData<Circuit>(`circuits/${id}.json`);
   const people = useMemo(() => (it ? lineUpOf(it) : null), [it]);
+  // Nobody chosen yet: open with the winner, and not with whoever comes first in the alphabet.
+  const won = (winners as Record<string, string>)[id];
+  if (people && won && people.has(won) && (recall("driver") === null || (hinted("driver") && !people.has(recall("driver")!)))) hint("driver", won);
   return it && circuit && people ? { race: it, circuit, people } : null;
+}
+
+const wide = matchMedia("(min-width: 701px)");
+/** True on anything wider than a phone. */
+export const useWide = () => useSyncExternalStore((f) => (wide.addEventListener("change", f), () => wide.removeEventListener("change", f)), () => wide.matches);
+/** A caution that is always named. On a phone its text opens with a tap, so that the chart is not pushed off the screen. */
+function Warned({ word, text }: { word: string; text: string }) {
+  const [open, set] = useState(false), all = useWide() || open;
+  return <div className={all ? "warned" : "warned shut"}><b>{word}</b><span>{text}</span>{!useWide() && <button aria-expanded={open} onClick={() => set(!open)}>{open ? "Less" : "More"}<span className="hide"> about: {word}</span></button>}</div>;
+}
+/** The answer in words. On a phone only its first sentences are shown, and the rest with a tap. */
+function Said({ say }: { say: ReactNode }) {
+  const [open, set] = useState(false), whole = useWide();
+  if (typeof say !== "string") return <p className="lead said" aria-live="polite">{say}</p>;
+  const text = say.replace(/(\d) (s|laps?|km\/h)\b/g, "$1\u00a0$2"), [first, rest] = opening(text);
+  return <p className="lead said" aria-live="polite">{whole || !rest ? text : <>{open ? text : first} <button className="more" aria-expanded={open} onClick={() => set(!open)}>{open ? "Less" : "Read on"}</button></>}</p>;
 }
 
 /** The frame of a feature page: question, answer in words, the feature itself, a red band with facts, and how far to trust it. */
@@ -43,9 +65,10 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
   });
   useEffect(() => { keep("race", at); }, [at]);
   useEffect(() => { if (!inside) document.title = `${f.name} | Race Investigator`; }, [f, inside]);
-  const words = <p className="lead said" aria-live="polite">{typeof say === "string" ? say.replace(/(\d) (s|laps?|km\/h)\b/g, "$1\u00a0$2") : say}</p>;
-  const fell = tests?.locked === "failed" && <p className="warned fell"><b>Failed on 2026</b><span>{tests.line}</span></p> || f.lost && <p className="warned fell"><b>Missed its limit on 2026</b><span>{f.lost}</span></p>, careful = warn && <p className="warned"><b>Caution</b><span>{warn}</span></p>;
-  const gone = untimedSay(id, at), less = gone && <p className="warned"><b>Missing</b><span>{gone}</span></p>;
+  const words = <Said key={at} say={say} />;
+  useArrivals(page);
+  const fell = tests?.locked === "failed" && <p className="warned fell"><b>Failed on 2026</b><span>{tests.line}</span></p> || f.lost && <p className="warned fell"><b>Missed its limit on 2026</b><span>{f.lost}</span></p>, careful = warn && <Warned word="Caution" text={warn} />;
+  const gone = untimedSay(id, at), less = gone && <Warned word="Missing" text={gone} />;
   if (inside) return <div className="feature" ref={page}><h2 className="title">{title}</h2>{words}{fell}{less}{careful}{children}</div>;
   return (
     <>
@@ -64,7 +87,7 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
       </div>
       {facts && (
         <div className="strip">
-          <div className="in">{facts.map((x) => <div key={x.label}><b>{x.value}</b><span>{x.label}</span>{x.mark}</div>)}</div>
+          <div className="in">{facts.filter((x) => x.value !== "–").map((x) => <div key={x.label}><b>{x.value}</b><span>{x.label}</span>{x.mark}</div>)}</div>
         </div>
       )}
       <Suspense fallback={<div className="block" style={{ minHeight: 700 }} />}><Trust id={id} race={at} notes={notes} /></Suspense>

@@ -27,8 +27,8 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Turning; q
   const at = turns.find((t) => t.lap === lap)?.code;
   useShows([at ?? (turns.length ? null : top)], turns.length ? turns.map((t) => t.code) : [top]);
   const color = (c: string) => { const p = people.get(c); return p ? onBlack(teamOf(year, p.team).main) : "#a3a1a6"; };
-  const cars = useMemo<Runner[]>(() => data.order[lap - 1].slice(0, 4).flatMap((c, i) => { const p = people.get(c), gap = data.gaps[lap - 1][i] / data.lap_times[lap - 1]; return p && gap < 0.95 ? [{ code: c, team: teamOf(year, p.team), second: p.second, ghost: false, at: 0.99 - gap }] : []; }), [data, lap, people, year]);
-  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, [58, 34], cars);
+  const cars = useMemo<Runner[]>(() => data.order[lap - 1].slice(0, 4).flatMap((c, i) => { const p = people.get(c), gap = data.gaps[lap - 1][i] / data.lap_times[lap - 1]; return p && gap < 0.95 ? [{ code: c, team: teamOf(year, p.team), second: p.second, ghost: false, from: 0.6 - gap, at: 0.99 - gap }] : []; }), [data, lap, people, year]);
+  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, [58, 34], cars, { key: race.id });
   const slow = useMemo(() => [...data.states].flatMap((s, i) => (s === "g" || s === "y" ? [] : [i + 1])), [data]);
   return (
     <Feature id="turning" race={race.id} title={TITLE} say={turningSay(data, lap, last)}
@@ -44,7 +44,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Turning; q
       </details>}>
       <div className="chase">
         <div className="pad">
-          <div className="plot tilt">
+          <div className="plot tilt trace-in">
             <span className="up">100%</span><span className="down">0%</span>
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Chance to win, lap by lap. After lap ${lap}: ${now.map(([c, v]) => `${last(c)} ${Math.round(v * 100)}%`).join(", ")}`}>
               {slow.map((l) => <rect key={l} x={X(l) - W / data.total / 2} width={W / data.total} y={0} height={H} fill="#3a3006" />)}

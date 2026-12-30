@@ -26,8 +26,8 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Overtake; 
   const [k, look] = useState(0), q = run[Math.min(k, run.length - 1)], codes = [...people.keys()].filter((c) => runs.some((r) => r[0].back === c || r[0].front === c));
   useShows([q.back, q.front], codes);
   const take = (r: Duel[]) => { choose(r); look(0); };
-  const cars = useMemo<Runner[]>(() => [[q.front, 0.02 + q.gap / 80], [q.back, 0.02]].flatMap(([c, at]) => { const p = people.get(c as string); return p ? [{ code: p.code, team: teamOf(year, p.team), second: p.second, ghost: false, at: at as number }] : []; }), [q, people, year]);
-  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, ROOM, cars);
+  const cars = useMemo<Runner[]>(() => [[q.front, 0.02 + q.gap / 80], [q.back, 0.02]].flatMap(([c, at]) => { const p = people.get(c as string); return p ? [{ code: p.code, team: teamOf(year, p.team), second: p.second, ghost: false, from: (at as number) - 0.25, at: at as number }] : []; }), [q, people, year]);
+  const nothing = useMemo(() => [], []), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, nothing, none, ROOM, cars, { key: `${q.lap}${q.back}${q.front}` });
   const all = data.laps.length, passes = data.laps.filter((l) => l.passed).length, sum = data.laps.reduce((s, l) => s + l.chance, 0);
   return (
     <Feature id="overtake" race={race.id} title={TITLE} say={overtakeSay(q, last)}

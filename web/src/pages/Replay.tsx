@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import type { Circuit, RaceFile, Traces } from "../lib/data";
 import { day, lapTime } from "../lib/format";
 import { personOf } from "../lib/grid";
-import { BEHIND, Replay as Engine, type Snapshot } from "../lib/replay";
+import { BEHIND, type Replay as Engine, type Snapshot } from "../lib/replay";
 import { replayLink } from "../lib/route";
 import { keep, recall, useSettings } from "../lib/settings";
 import drawn from "../lib/drawn.json";
@@ -17,6 +17,7 @@ import { Official } from "../ui/Official";
 import { PaceNote, Trust } from "../ui/Feature";
 import { ReplayPanel } from "../ui/ReplayPanel";
 import { Telemetry, type Entry } from "../ui/Telemetry";
+import { useRace } from "../ui/useRace";
 import { useWall } from "../ui/useWall";
 
 type Drawn = { middle: number; nine: number };
@@ -29,10 +30,11 @@ function drawnSay(id: string): string {
 const go = (id: string) => { location.hash = replayLink(id); };
 
 export default function Replay({ race, query }: { race: string; query: URLSearchParams }) {
-  const file = useData<RaceFile>(`races/${race}.json`);
+  // A link to a moment later in the race needs all of it at once.
+  const { file, engine, whole } = useRace(race, query.has("lap") || query.has("t") ? null : 0);
   const circuit = useData<Circuit>(`circuits/${race}.json`);
   useEffect(() => { keep("race", race); }, [race]);
-  if (file && circuit) return <Race key={query.toString()} file={file} circuit={circuit} query={query} />;
+  if (file && engine && circuit) return <Race key={query.toString()} file={file} engine={engine} whole={whole} circuit={circuit} query={query} />;
   // The title and the circuit come first; the race itself is a larger file.
   return (
     <div className="in page">
@@ -42,8 +44,7 @@ export default function Replay({ race, query }: { race: string; query: URLSearch
   );
 }
 
-function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; query: URLSearchParams }) {
-  const engine = useMemo(() => new Engine(file), [file]);
+function Race({ file, engine, whole, circuit, query }: { file: RaceFile; engine: Engine; whole: boolean; circuit: Circuit; query: URLSearchParams }) {
   const { motion } = useSettings();
   const begin = useMemo(() => {
     if (query.get("lap") === "end") return engine.end;
@@ -57,7 +58,7 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
     return d && engine.codes.includes(d) ? d : engine.at(begin).cars[0].code;
   });
   const [rival, setRival] = useState<string | null>(query.get("vs"));
-  const traces = useData<Traces>(`races/${file.id}-traces.json`);
+  const traces = useData<Traces>(whole ? `races/${file.id}-traces.json` : null);
   useEffect(() => { document.title = `${file.event} ${file.year} replay | Race Investigator`; }, [file]);
   const pick = useCallback((c: string) => { setPicked(c); keep("driver", c); }, []);
   // Best laps so far change only when a lap ends, so this list is worked out again only then.
@@ -82,7 +83,7 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
           </div>
           <RacePicker chosen={file.id} choose={go} />
         </div>
-        <ReplayPanel file={file} circuit={circuit} engine={engine} begin={begin} picked={picked} pick={pick} onSnap={setSnap} />
+        <ReplayPanel file={file} circuit={circuit} engine={engine} whole={whole} begin={begin} picked={picked} pick={pick} onSnap={setSnap} />
         <p className="lead said">{replaySay(snap, picked, last, file.total_laps)}{snap.over && ` ${officialSay(file.id, picked, last) ?? ""}`}</p>
         {snap.over && <Official race={file.id} people={people} last={last} picked={picked} pick={pick} />}
       </div>
@@ -109,7 +110,7 @@ function Race({ file, circuit, query }: { file: RaceFile; circuit: Circuit; quer
       ) : (
         <section className="block tel"><div className="in"><h2>Two laps compared</h2><p className="lead">{traces ? "No timed lap yet. Play the race on, and the best laps so far will appear here." : "Loading the laps"}</p></div></section>
       )}
-      <Trust id="replay" race={file.id} notes={<Notes id={file.id as keyof typeof accuracy} />} />
+      <Suspense fallback={null}><Trust id="replay" race={file.id} notes={<Notes id={file.id as keyof typeof accuracy} />} /></Suspense>
     </>
   );
 }

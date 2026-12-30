@@ -25,7 +25,7 @@ function Corner({ m, step }: { m: Mistake; step: number }) {
   const path = (s: (number | null)[]) => s.map((v, i) => (v === null ? "" : `${i && s[i - 1] !== null ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`)).join("");
   const side = Math.round(((n - 1) / 2) * step / 10) * 10;
   return (
-    <figure className="corner">
+    <figure className="corner trace-in">
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`Speed around turn ${m.corner}: slowest ${Math.min(...m.now.filter((v): v is number => v !== null))} km/h on this lap, ${Math.min(...m.usual.filter((v): v is number => v !== null))} km/h usually`}>
         <line x1={W / 2} x2={W / 2} y1={0} y2={H} stroke="#5c5b63" vectorEffect="non-scaling-stroke" />
         <path d={path(m.usual)} fill="none" stroke="#a3a1a6" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
@@ -42,8 +42,8 @@ function Page({ race, circuit, people, data }: Shown & { data: Data }) {
   useShows([m?.code], data.laps.map((l) => l.code));
   const pieces = useMemo(() => (m ? [{ from: Math.max(0, m.at - data.before / circuit.length), to: Math.min(1, m.at + data.after / circuit.length), color: "#ff3b2e", wide: 11 }] : []), [m, data, circuit]);
   const strong = useMemo(() => new Set(m ? [m.corner] : []), [m]);
-  const who = m && people.get(m.code), car = useMemo<Runner[]>(() => (m && who ? [{ code: m.code, team: teamOf(year, who.team), second: who.second, ghost: false, at: m.at }] : []), [m, who, year]);
-  const { canvas } = useTrack(circuit, pieces, strong, undefined, car);
+  const who = m && people.get(m.code), car = useMemo<Runner[]>(() => (m && who ? [{ code: m.code, team: teamOf(year, who.team), second: who.second, ghost: false, from: 0, at: m.at }] : []), [m, who, year]);
+  const { canvas } = useTrack(circuit, pieces, strong, undefined, car, { key: `${at}`, ms: 1200 });
   return (
     <Feature id="mistakes" race={race.id} title={TITLE} say={m ? mistakeSay(m, last) : mistakesSay(data)}
       facts={[{ value: data.laps.length, label: `Laps that stand out, of ${data.searched.toLocaleString("en")} searched` }, { value: m ? secs(m.lost) : "–", label: "Lost around this corner" }, { value: m ? secs(Math.max(0, m.next)) : "–", label: "Lost at the next worst corner of the lap" }]}
@@ -72,7 +72,7 @@ function Page({ race, circuit, people, data }: Shown & { data: Data }) {
             <a className="b dark" href={replayLink(race.id, { lap: m.lap, d: m.code })}>Watch the lap</a>
           </div>}
           <canvas ref={canvas} className="plan" role="img" aria-label={m ? `The circuit, with turn ${m.corner} in red` : "The circuit"} />
-          {m && <Corner m={m} step={data.step} />}
+          {m && <Corner key={at} m={m} step={data.step} />}
         </div>
       </div>
     </Feature>

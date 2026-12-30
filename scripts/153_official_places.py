@@ -139,6 +139,9 @@ def main():
             out[i] = dict(reasons=sorted(reasons, key=lambda x: x["road"]), others=sorted((m for m in moved if m["code"] not in blamed), key=lambda m: m["official"]))
             print(i, *[f"\n   {x}" for x in out[i]["reasons"]], f"\n   {len(out[i]['others'])} others moved")
     (ROOT / "web" / "src" / "lib" / "official.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    # The first car at the flag, with whom a page opens for someone who has not chosen a driver yet.
+    first = {r["id"]: json.loads((ROOT / "web" / "public" / "data" / "races" / f"{r['id']}-turning.json").read_text(encoding="utf-8"))["winner"] for r in shown}
+    (ROOT / "web" / "src" / "lib" / "winners.json").write_text(json.dumps(first, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(len(out), "of", len(shown), "races have a car whose official place differs")
 
 

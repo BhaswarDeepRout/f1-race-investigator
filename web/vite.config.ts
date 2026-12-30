@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { early as first } from "./src/early.js";
+import { startOf } from "./src/lib/start.js";
 
 const BASE = "/f1-race-investigator/";
 /** The title of a page is there before the main code, and the page's own code and data are asked for together with it: a small script in index.html looks at the address. See src/early.js. */
@@ -34,17 +35,32 @@ function early(): Plugin {
         if (!m) throw new Error(`no title in the page ${page}`);
         return [features[id].path, JSON.parse(m[1]) as string];
       }));
+      // The data that a page asks for first, read from its own code. Files that only some races have are left to the page.
+      const wants = Object.fromEntries(Object.entries(file).filter(([id]) => id !== "replay").map(([id, page]) => {
+        const code = readFileSync(`src/pages/${page}.tsx`, "utf8"), paths = [...code.matchAll(/useData<\w+(?:\[\])?>\([^`"]*[`"]([\w-]+(?:\/\$\{[\w.]+\}(?:-\w+)?)?\.json)[`"]/g)].map((m) => m[1].replace(/\$\{[\w.]*year\}/, "{year}").replace(/\$\{[\w.]*id\}/, "{id}"));
+        return [features[id].path, [...new Set(paths)].filter((p) => !p.includes("$") && !p.includes("-before"))];
+      }));
       const list = JSON.parse(readFileSync("src/lib/races.json", "utf8")) as { id: string; name: string; place: string; event: string }[], calendar = JSON.parse(readFileSync("public/data/calendar.json", "utf8")).races as { date: string; name: string; circuit: string | null }[];
       const place = (event: string) => list.find((r) => r.event === event)?.place ?? event.replace(" Grand Prix", "");
-      const data = { base: BASE, files: all.map((f) => f.replace("assets/", "")), routes: map, titles, races: list.map((r) => [r.id, r.name, r.place]), calendar: calendar.map((r) => [r.date, place(r.name), r.circuit]) };
+      const data = { base: BASE, files: all.map((f) => f.replace("assets/", "")), routes: map, wants, titles, races: list.map((r) => [r.id, r.name, r.place]), calendar: calendar.map((r) => [r.date, place(r.name), r.circuit]) };
       return { html, tags: [...(font ? [{ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `${BASE}${font}` }, injectTo: "head" as const }] : []),
         { tag: "script", children: `(${first.toString()})(${JSON.stringify(data).replaceAll("<", "\\u003c")})`, injectTo: "body" as const }] };
     } },
   };
 }
 
+/** Beside every race, a small file with its first minutes. It is cut here and not saved in the repository, so the race data is there only once. */
+function starts(): Plugin {
+  const cut = (id: string) => JSON.stringify(startOf(JSON.parse(readFileSync(`public/data/races/${id}.json`, "utf8"))));
+  return {
+    name: "starts",
+    generateBundle() { for (const r of JSON.parse(readFileSync("src/lib/races.json", "utf8")) as { id: string }[]) this.emitFile({ type: "asset", fileName: `data/races/${r.id}-start.json`, source: cut(r.id) }); },
+    configureServer(server) { server.middlewares.use((req, res, next) => { const m = req.url?.match(/\/data\/races\/([\w-]+)-start\.json$/); if (m) { res.setHeader("Content-Type", "application/json"); res.end(cut(m[1])); } else next(); }); },
+  };
+}
+
 export default defineConfig({
   base: BASE,
-  plugins: [react(), early()],
+  plugins: [react(), early(), starts()],
   test: { environment: "node" },
 });

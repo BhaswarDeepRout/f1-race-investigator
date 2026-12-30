@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Not found | Race Investigator</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: #0a0a0b; color: #fff; font: 600 18px/1.5 Archivo, "Segoe UI", system-ui, sans-serif; padding: clamp(28px, 7vw, 96px); }
+      i { display: inline-block; width: 26px; height: 16px; background: #e10600; transform: skewX(-20deg); margin-right: 12px; }
+      h1 { font-size: clamp(44px, 9vw, 104px); line-height: 1; margin: 12vh 0 18px; font-weight: 900; }
+      p { max-width: 56ch; color: #cfccce; }
+      a { color: #fff; }
+      a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+      ul { list-style: none; padding: 0; margin: 32px 0; display: flex; flex-wrap: wrap; gap: 12px; }
+      li a { display: block; padding: 14px 22px; background: #1b1b1f; text-decoration: none; }
+      li:first-child a { background: #e10600; }
+    </style>
+  </head>
+  <body>
+    <div><i></i>Race Investigator</div>
+    <h1>Off the track</h1>
+    <p>There is no page at this address. The app itself is fine, and everything starts from here:</p>
+    <ul>
+      <li><a href="/f1-race-investigator/">Start</a></li>
+      <li><a href="/f1-race-investigator/#/drivers">Drivers</a></li>
+      <li><a href="/f1-race-investigator/#/constructors">Constructors</a></li>
+      <li><a href="/f1-race-investigator/#/races">Races</a></li>
+      <li><a href="/f1-race-investigator/#/incidents">Incidents</a></li>
+      <li><a href="/f1-race-investigator/#/how-well">How well does it work?</a></li>
+    </ul>
+    <p>Unofficial. Not connected to Formula 1, the FIA or any team.</p>
+    <script>
+      // A link without the # still finds its page: /f1-race-investigator/drivers/pace becomes /f1-race-investigator/#/drivers/pace.
+      var m = location.pathname.match(/^\/f1-race-investigator\/((?:incidents|drivers|constructors|races|replay|how-well)(?:\/[\w-]+)*)\/?$/);
+      if (m) location.replace("/f1-race-investigator/#/" + m[1] + location.search);
+    </script>
+  </body>
+</html>

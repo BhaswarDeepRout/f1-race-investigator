@@ -176,9 +176,10 @@ describe("links", () => {
     for (const id of ["teammates", "pace", "ghost", "strengths"]) expect(parse(featureLink(id, "2025-monaco", { d: "NOR" }))).toMatchObject({ page: "feature", feature: id, race: "2025-monaco" });
     expect(parse("#/drivers")).toEqual({ page: "group", group: "drivers", race: null });
     expect(parse("#/drivers/2025-monaco")).toEqual({ page: "group", group: "drivers", race: "2025-monaco" });
-    expect(parse("#/drivers/strengths")).toEqual({ page: "group", group: "drivers", race: null });
+    expect(parse("#/drivers/strengths")).toEqual({ page: "lost" });
     expect(parse("#/how-well?state=failed")).toMatchObject({ page: "works" });
-    expect(parse("#/nothing")).toEqual({ page: "home" });
+    for (const wrong of ["#/nothing", "#/replay/2025-nowhere", "#/drivers/pace/2025-nowhere", "#/drivers/2019-monaco"]) expect(parse(wrong)).toEqual({ page: "lost" });
+    expect(parse("")).toEqual({ page: "home" });
     expect(parse(featureLink("replay", "2025-monaco"))).toMatchObject({ page: "replay", race: "2025-monaco" });
   });
   it("every feature names its check, its needs and its weakness, and two others that exist", () => {

@@ -13,7 +13,7 @@ export const DEFENDED = 10; // laps before defending is shown as a share
 export function racecraftSay(d: Racecraft, code: string, last: Name): string {
   const who = last(code), s = d.starts[code], t = d.drivers[code];
   const start = !s ? (d.not_on_grid.includes(code) ? `${who} did not start from the grid, or stopped on lap 1, so there is no start to measure.` : `${who} did not finish lap 1.`)
-    : `${who} started ${ordinal(s.grid)} and ended lap 1 ${ordinal(s.after)}: ${s.won === 0 ? "no place won or lost" : `${n(Math.abs(s.won), "place")} ${s.won > 0 ? "won" : "lost"}`} against the cars that got through it.`;
+    : `${who} started ${ordinal(s.grid)} and was ${ordinal(s.after)} after lap 1: ${s.won === 0 ? "no place won or lost" : `${n(Math.abs(s.won), "place")} ${s.won > 0 ? "won" : "lost"}`} against the cars that got through it.`;
   const passes = `After that, ${who} made ${n(t.made, "overtake")} and was ${t.lost === 0 ? "never overtaken" : t.lost === 1 ? "overtaken once" : `overtaken ${t.lost} times`}.`;
   const { laps, held } = t.defending;
   return `${start} ${passes} ${laps ? `${n(laps, "lap")} began with another car less than a second behind${laps >= DEFENDED ? `, and ${who} was still ahead after ${held === laps ? "all of them" : `${held} of them, ${pct(held / laps)}`}` : `, too few for a share`}.` : "No lap on a clear track began with another car less than a second behind."}`;
@@ -55,7 +55,7 @@ function followingNumbers(d: Following, team: string | null): string {
   const mean = seen.length ? seen.reduce((s, [, t]) => s + t.close!.lost, 0) / seen.length : null;
   const field = mean === null ? "" : ` The average team lost ${secs(mean)} here. In earlier seasons it was ${secs(d.earlier.close)}.`;
   if (!q?.close) return `${team} has too few laps less than a second behind another car, or too few on a clear road, to compare.${field}`;
-  const { lost, held } = q.close, way = lost > 0 ? `lost ${secs(lost)} a lap` : `lost no time (${secs(lost)} a lap quicker)`;
+  const { lost, held } = q.close, way = lost > 0 ? `lost ${secs(lost)} a lap` : `was ${secs(lost)} a lap quicker`;
   const why = lost <= 0.05 ? "" : held >= lost ? " All of that can be explained by the pace of the car ahead: a car that is stuck behind a slower one can at best do its lap time." : held > 0.05 ? ` The pace of the car ahead explains ${secs(held)} of it.` : " The pace of the car ahead explains almost none of it.";
   return `Less than a second behind another car, ${team} ${way}, against the same cars' laps on a clear road with the same tyres and tyre age.${why}${field}`;
 }

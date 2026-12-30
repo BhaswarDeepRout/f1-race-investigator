@@ -20,9 +20,9 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Upgrades; 
   const { year } = race, names = Object.keys(data.teams).sort((a, b) => Number(data.teams[b].reported ?? false) - Number(data.teams[a].reported ?? false) || a.localeCompare(b)), [team, pick] = useTeam(people, names, query.get("t"));
   const here = data.days.findIndex((d) => d.here), [i, look] = useState(here), t = data.teams[team], c = t.reported ? t.change : null, found = names.filter((n) => data.teams[n].reported);
   const lead = c ? Math.min(0.45, (Math.abs(c.size) / 100) * LAPS) : 0;
-  const cars = useMemo<Runner[]>(() => { const p = [...people.values()].find((x) => x.team === team); if (!p) return []; const car = { code: p.code, team: teamOf(year, team), second: false };
+  const cars = useMemo<Runner[]>(() => { const p = [...people.values()].find((x) => x.team === team); if (!p) return []; const car = { from: 0.02, code: p.code, team: teamOf(year, team), second: false };
     return c ? [{ ...car, code: "1ST HALF", ghost: true, at: c.size < 0 ? 0.02 : 0.02 + lead }, { ...car, code: "2ND HALF", ghost: false, at: c.size < 0 ? 0.02 + lead : 0.02 }] : [{ ...car, ghost: false, at: 0.02 }]; }, [people, team, year, c, lead]);
-  const pieces = useMemo(() => (c ? [{ from: 0.02, to: 0.02 + lead, color: "#ff3b2e", wide: 9 }] : []), [c, lead]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars);
+  const pieces = useMemo(() => (c ? [{ from: 0.02, to: 0.02 + lead, color: "#ff3b2e", wide: 9 }] : []), [c, lead]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars, { key: team });
   const end = data.days.length - 1, before = c ? dayBefore(t.pace, c.at) : 0, metres = Math.round((lead * circuit.length) / 10) * 10;
   return (
     <Feature id="upgrades" race={race.id} title={TITLE} say={changeSay(data, team)} warn={changeWarn(data) ?? oddSay("upgrades", raceOf(race.id))}

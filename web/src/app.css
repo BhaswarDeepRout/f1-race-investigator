@@ -319,14 +319,14 @@ body:has(.races[open]) { overflow: hidden; }
 .tools .zoom { margin: 0; }
 .paces .cap { margin: 14px 0; }
 .paces ol { position: relative; height: calc(var(--rows) * 40px); }
-.paces li { position: absolute; inset: 0 0 auto; height: 40px; transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.paces li { will-change: transform; position: absolute; inset: 0 0 auto; height: 40px; transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .paces li button { width: 100%; height: 40px; display: grid; grid-template-columns: 24px 32px 74px 120px minmax(0, 1fr) 82px 58px; gap: 12px; align-items: center; padding: 0 10px; }
 .paces .hm { width: 32px; height: 28px; }
 .paces .n { text-align: right; font-weight: 700; color: var(--quiet); }
 .paces .nm { font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .paces small { color: var(--quiet); text-align: right; white-space: nowrap; }
 .paces [aria-pressed="true"] :is(.n, small) { color: #fff; }
-.paces .axis i { left: 0; }
+.paces .axis i { left: 0; width: 100%; transform-origin: 0 50%; transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .chase { padding-bottom: 22px; margin-top: 30px; background: var(--panel); border-top: 4px solid var(--red); }
 .chase .who, .chase > .cap { margin: 0; padding: 18px 26px 0; }
 .choose { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-left: auto; }
@@ -783,7 +783,9 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .plan { height: 330px; }
   .plan.tall { height: 380px; }
   .ribbon { height: 160px; }
-  .ribbon span { font-size: 11px; }
+  .ribbon span { font-size: 12px; }
+  .ribbon { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); grid-auto-rows: 118px; gap: 8px 2px; height: auto; background: none; }
+  .ribbon button { background: linear-gradient(var(--line), var(--line)) no-repeat center 50% / 100% 1px; }
   .bars { padding: 0 16px 20px; }
   .paces { padding: 16px 16px 20px; }
   .paces li button { grid-template-columns: 20px 28px 88px minmax(0, 1fr) 70px; gap: 8px; padding: 0 6px; }
@@ -1103,3 +1105,65 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .official .hm { width: 46px; height: 42px; align-self: start; }
   .official .why { grid-column: 2; }
 }
+
+/* Arrivals: bars, lines and rows grow once, when they come into view. Motion off shows the finished picture. */
+[data-motion="on"] .feature .axis { animation: from-left 0.7s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+[data-motion="on"] .feature :is(.bars > ol:not(.lane, .turns), .changes) .axis { animation-name: from-middle; }
+[data-motion="on"] .feature .stints { animation: from-left 0.8s linear both; }
+[data-motion="on"] .feature .lane .axis { animation: none; }
+[data-motion="on"] .feature .lane .axis i { animation: from-left var(--long, 0.8s) linear both; }
+[data-motion="on"] .feature .ribbon i { animation: rise 0.4s cubic-bezier(0.3, 0.8, 0.3, 1) var(--wait, 0s) both; }
+[data-motion="on"] .feature .past li { animation: gather 0.45s cubic-bezier(0.3, 0.8, 0.3, 1) calc(var(--i, 0) * 110ms) both; }
+[data-motion="on"] .feature .trace-in:not(figure) { animation: from-left 1.1s cubic-bezier(0.4, 0, 0.4, 1) both; }
+[data-motion="on"] .feature figure.trace-in svg { animation: from-left 1.1s cubic-bezier(0.4, 0, 0.4, 1) both; }
+[data-motion="on"] .feature .fan { animation: from-left 0.6s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+[data-motion="on"] .feature .wear circle + circle { animation: wear 1.1s cubic-bezier(0.4, 0, 0.4, 1) both; }
+[data-motion="on"] .feature [data-wait]:not(#_), [data-motion="on"] .feature [data-wait] * { animation-play-state: paused !important; }
+@keyframes from-left { from { clip-path: inset(-12px 100% -12px 0); } to { clip-path: inset(-12px -12px -12px 0); } }
+@keyframes from-middle { from { clip-path: inset(-4px 50%); } to { clip-path: inset(-4px -4px); } }
+@keyframes rise { from { transform: scaleY(0); } }
+@keyframes gather { from { opacity: 0; transform: translateX(46px); } }
+@keyframes wear { from { stroke-dashoffset: var(--gone, 0); stroke-dasharray: 1 1; } }
+.wear { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 20px; margin: 16px 0 6px; }
+.wear > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; }
+.wear svg { width: 56px; height: 56px; }
+.wear circle { fill: none; stroke: #36363d; stroke-width: 9; }
+.wear text { fill: #fff; font-weight: 850; font-size: 20px; }
+.wear b { display: block; font-size: 20px; font-weight: 850; font-stretch: 78%; line-height: 1.15; }
+.wear span { font-size: 14px; color: #cfccce; line-height: 1.3; display: block; }
+.play-all { height: 44px; margin-top: 12px; }
+.past + .zoom, .sub + .zoom.left { margin: 10px 0 14px; }
+.said .more { display: inline; }
+.said .more, .warned > button { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; padding: 4px 6px; margin: -4px 0; white-space: nowrap; }
+.said .more:hover, .warned > button:hover { color: #ff8d83; }
+@media (max-width: 700px) {
+  /* The map takes the height of its own circuit, so the page below it starts sooner. */
+  .plan[style*="--shape"] { height: clamp(190px, calc((100vw - 92px) * var(--shape) + 76px), 330px); }
+  .field .plan[style*="--shape"], .diagnose .plan[style*="--shape"], .stage .plan.tall[style*="--shape"] { height: clamp(190px, calc((100vw - 92px) * var(--shape) + 76px), 350px); }
+  .warned:not(.fell) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; margin: 14px 0 16px; }
+  .warned:not(.fell) + .warned { margin-top: -10px; }
+  .warned.shut { align-items: center; gap: 12px; }
+  .warned.shut > span { padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+  .warned > button { min-height: 44px; padding: 0 14px 0 4px; margin: 0; align-self: start; }
+  .warned.fell { margin: 14px 0 16px; }
+  .warned.fell span { font-size: 15px; line-height: 1.4; padding: 6px 14px 10px; }
+  .said { min-height: 0; }
+  /* The list names the driver already, so the name is not written twice. */
+  .chase .who.picker { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 0 14px; align-items: start; }
+  .picker > .duo > span:not(.hm) { display: none; }
+  .picker > .duo .hm { width: 58px; height: 52px; }
+  .picker .choose { gap: 8px; }
+  .picker .zoom { flex-wrap: wrap; }
+}
+.switches input { width: 24px; height: 24px; }
+.cap a, .past a { display: inline-block; padding: 5px 0; margin: -5px 0; min-height: 24px; }
+.lost-page { position: relative; padding-bottom: 60px; }
+.lost-race { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 26px 0; }
+.lost-race .b { height: 52px; display: inline-flex; align-items: center; }
+.lost-page ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; }
+.lost-page li a { display: block; height: 100%; padding: 20px 22px 22px; background: var(--panel2); text-decoration: none; }
+.lost-page li a:hover { background: var(--red); }
+.lost-page li b { display: block; font-size: 24px; font-weight: 850; font-stretch: 78%; }
+.lost-page li span { color: #cfccce; font-size: 16px; }
+.lost-page li a:hover span { color: #fff; }
+.lost-page > svg { display: block; width: min(100%, 560px); height: 240px; margin: 34px 0 0; color: #36363d; }

@@ -9,6 +9,8 @@ import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { StintBar, tyreColor } from "../ui/stints";
 import { useShows } from "../ui/shows";
 
+/** Seconds a lap lost at which a ring is empty: the top of the chart. */
+const RING = 3;
 const TITLE = "How fast did the tyres wear?";
 export default function Tyres({ race }: { race: string | null }) {
   const shown = useShown(race), data = useData<File>(shown && `races/${shown.race.id}-tyres.json`);
@@ -50,7 +52,11 @@ function Page({ race, people, data }: Shown & { data: File }) {
         <div className="stage">
           {data.dry ? <>
             <div className="zoom" role="group" aria-label="Kind of tyre">{[null, ...kinds].map((k) => <button key={k ?? "all"} aria-pressed={kind === k} onClick={() => look(k)}>{k ? TYRES[k] : "All tyres"}</button>)}</div>
-            <svg className="graph" viewBox="0 0 700 600" role="img" aria-label={`Seconds lost with tyre age. ${tyresSay(data, me, last)}`}>
+            <div className="wear" key={`${me}${kind}`}>{shown.map((k) => { const cost = data.wear![k], left = Math.min(1, Math.max(0, 1 - cost / RING)); return <div key={k}>
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" /><circle cx="32" cy="32" r="25" pathLength="1" strokeDasharray={`${left} 1`} transform="rotate(-90 32 32)" stroke={tyreColor(k)} style={{ "--gone": left - 1 } as React.CSSProperties} /><text x="32" y="39" textAnchor="middle">{k}</text></svg>
+              <p><b>{cost < 0.005 ? "No loss seen" : `${cost.toFixed(2)} s a lap`}</b><span>lost after 10 laps on {TYRES[k].toLowerCase()} tyres</span></p>
+            </div>; })}</div>
+            <svg className="graph trace-in" key={`graph${me}${kind}`} viewBox="0 0 700 600" role="img" aria-label={`Seconds lost with tyre age. ${tyresSay(data, me, last)}`}>
               {[-1, 0, 1, 2, 3].map((v) => <g key={v}><line x1="46" x2="690" y1={Y(v)} y2={Y(v)} className={v ? "grid" : "zero"} /><text x="38" y={Y(v) + 5} textAnchor="end">{v > 0 ? `+${v}` : v < 0 ? `−${-v}` : 0}</text></g>)}
               {Array.from({ length: Math.floor(old / 10) + 1 }, (_, i) => <text key={i} x={X(i * 10)} y="576" textAnchor="middle">{i * 10}</text>)}
               <text x="690" y="596" textAnchor="end">Laps on the tyres</text>
@@ -58,7 +64,7 @@ function Page({ race, people, data }: Shown & { data: File }) {
               {mine.filter(([, k]) => shown.includes(k)).map(([n, k, a, v]) => <circle key={n} cx={X(a)} cy={Y(v)} r="4.5" fill={tyreColor(k)} fillOpacity=".72"><title>{`Lap ${n}, ${TYRES[k].toLowerCase()}, ${a} laps old: ${signed(v)} s`}</title></circle>)}
               {shown.map((k) => { const far = Math.max(...Object.values(data.laps!).flat().filter((x) => x[1] === k).map((x) => x[2])), end = (data.wear![k] * far) / 10; return <g key={k}><line x1={X(0)} y1={Y(0)} x2={X(far)} y2={Y(end)} stroke="#0a0a0b" strokeWidth="7" /><line x1={X(0)} y1={Y(0)} x2={X(far)} y2={Y(end)} stroke={tyreColor(k)} strokeWidth="3" /><text x={Math.min(676, X(far) + 6)} y={Y(end) - 8} className="mark-word" textAnchor="end">{TYRES[k]}</text></g>; })}
             </svg>
-            <p className="cap">Dots are {last(me)}'s clean laps, lines are the field. {secs(data.wear![kinds[0]])} for 10 laps means that each lap costs that much more after 10 laps.</p>
+            <p className="cap">The more of a ring is gone, the more pace is gone after 10 laps: an empty ring would be {RING} s a lap. Dots are {last(me)}'s clean laps, lines are the field. {secs(data.wear![kinds[0]])} for 10 laps means that each lap costs that much more after 10 laps.</p>
           </> : <p className="none">Rain: the track changes faster than the tyres, so no wear is shown here.</p>}
         </div>
         <ol className="sets" aria-label="Drivers and their tyres">

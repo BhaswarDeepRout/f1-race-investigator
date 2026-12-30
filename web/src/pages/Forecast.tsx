@@ -68,9 +68,9 @@ function Dry({ race, people, data, last }: Pick<Shown, "race" | "people"> & { da
         </div>
         <svg className="graph wide" viewBox="0 0 1180 400" preserveAspectRatio="none" role="img" aria-label={forecastSay(data, me, lap, last)}>
           {Array.from({ length: Math.floor((high - low) / every) + 1 }, (_, i) => Math.ceil(low / every) * every + i * every).filter((v) => v < high).map((v) => <line key={v} x1="64" x2="1164" y1={Y(v)} y2={Y(v)} className="grid" />)}
-          <polygon points={path([...fan, ...back])} fill="#e10600" fillOpacity=".34" />
+          <g className="fan" key={`${me}${running ? "" : lap}`}><polygon points={path([...fan, ...back])} fill="#e10600" fillOpacity=".34" />
           <line x1={X(lap + 1)} y1={Y(m.last + m.line[0])} x2={X(end)} y2={Y(m.last + m.line[1])} stroke="#a3a1a6" strokeWidth="2" strokeDasharray="7 7" vectorEffect="non-scaling-stroke" />
-          <polyline points={path([[lap, m.last], ...m.change.map((c, i) => [lap + i + 1, m.last + c] as const)])} fill="none" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+          <polyline points={path([[lap, m.last], ...m.change.map((c, i) => [lap + i + 1, m.last + c] as const)])} fill="none" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke" /></g>
           <line x1={X(lap)} x2={X(lap)} y1="10" y2="360" stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         </svg>
         <div className="over-graph" aria-hidden="true">

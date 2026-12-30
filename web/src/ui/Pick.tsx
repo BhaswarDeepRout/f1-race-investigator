@@ -21,7 +21,7 @@ export function firstOf<T>(list: T[], codes: (x: T) => (string | null)[], good: 
 export function Pick({ people, year, code, codes, pick, children }: { people: Shown["people"]; year: number; code: string; codes: string[]; pick: (c: string) => void; children?: ReactNode }) {
   const who = people.get(code)!;
   return (
-    <div className="who">
+    <div className="who picker">
       <span className="duo"><Helmet who={who} number /><span><b>{personOf(year, code).last}</b><br /><Plate year={year} team={who.team} /></span></span>
       <div className="choose">
         <label className="versus"><span>Driver</span><select value={code} onChange={(e) => pick(e.target.value)}>{codes.map((c) => <option key={c} value={c}>{personOf(year, c).last}</option>)}</select></label>

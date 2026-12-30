@@ -33,7 +33,7 @@ function Page({ race, circuit, people, data, traces, query }: Shown & { data: Al
       return { from: i / PARTS, to: (i + 1) / PARTS, color: Math.abs(sum) < APART ? "#4b4a52" : sum > 0 ? "#ff3b2e" : "#f7f5f4", wide: Math.abs(sum) < APART ? 6 : 11 };
     });
   }, [mine, other]);
-  const none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none);
+  const none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, undefined, undefined, { key: `${code}${lap}${k}`, ms: 1000 });
   return (
     <Feature id="similar" race={race.id} title={TITLE} say={alikeSay(data, code, lap, last)}
       facts={[{ value: `${q.near[0][2].toFixed(1)} km/h`, label: "Typical difference in speed to the closest lap" }, { value: `${q.usual.toFixed(1)} km/h`, label: "To the middle lap of all that were searched" }, { value: q.of, label: "Laps searched, by other teams on the same kind of tyre" }]}

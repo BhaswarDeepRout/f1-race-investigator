@@ -41,7 +41,7 @@ function Page({ race, circuit, people, data, brain, query }: Shown & { data: Slo
   const alone = useMemo(() => investigate(brain, l), [brain, l]);
   const pieces = useMemo(() => (l.where ? l.where.map((v, i) => ({ from: i / l.where!.length, to: (i + 1) / l.where!.length, color: lossColor(v), wide: v > 0.15 ? 11 : 6 })) : []), [l]);
   const strong = useMemo(() => new Set(l.where ? circuit.corners.filter((c) => l.where![Math.min(l.where!.length - 1, Math.floor(c.at * l.where!.length))] > 0.15).map((c) => c.name) : []), [l, circuit]);
-  const { canvas } = useTrack(circuit, pieces, strong), who = people.get(code)!;
+  const { canvas } = useTrack(circuit, pieces, strong, undefined, undefined, { key: `${code}${lap}`, ms: 1000 }), who = people.get(code)!;
   const at = names.map((_, k) => data.opening + Object.values(data.checks).slice(0, k).reduce((a, b) => a + b, 0));
   const pick = (c: string) => { driver(c); keep("driver", c); const q = slowest(data, c); choose((q.find((x) => !x.facts.length && x.where) ?? q[0]).lap); clear(); };
   return (

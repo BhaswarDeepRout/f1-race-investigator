@@ -84,7 +84,7 @@ function Cross({ c, map }: { c: Change; map: Circuit | null }) {
   );
 }
 function Two({ map, quick, slow, gap, time }: { map: Circuit; quick: string; slow: string; gap: number; time: number }) {
-  const behind = Math.min(0.9, gap / time), cars = useMemo<Runner[]>(() => [[quick, 0.96], [slow, 0.96 - behind]].map(([k, at]) => ({ code: TYRE[k as string].toUpperCase(), team: paint(k as string), second: false, ghost: false, at: at as number })), [quick, slow, behind]);
-  const pieces = useMemo(() => [{ from: 0.96 - behind, to: 0.96, color: "#ff3b2e", wide: 9 }], [behind]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(map, pieces, none, [58, 34], cars);
+  const behind = Math.min(0.9, gap / time), cars = useMemo<Runner[]>(() => [[quick, 0.96], [slow, 0.96 - behind]].map(([k, at]) => ({ code: TYRE[k as string].toUpperCase(), team: paint(k as string), second: false, ghost: false, from: 0, at: at as number })), [quick, slow, behind]);
+  const pieces = useMemo(() => [{ from: 0.96 - behind, to: 0.96, color: "#ff3b2e", wide: 9 }], [behind]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(map, pieces, none, [58, 34], cars, { key: `${quick}${gap}`, ms: 1200 });
   return <><canvas ref={canvas} className="plan" role="img" aria-label={`The circuit: the ${TYRE[slow]} tyre is ${gap.toFixed(1)} seconds behind after one lap`} /><p className="cap">The gap after this one lap, on this race's circuit. The cars are our own drawings, in the colour of their tyres.</p></>;
 }

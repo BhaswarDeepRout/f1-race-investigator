@@ -22,7 +22,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Setup; que
   useEffect(() => { if (!motion) return; const k = setTimeout(() => show("straight"), 900); return () => clearTimeout(k); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const most = Math.max(1, ...names.flatMap((n) => [data.teams[n].straight, corner(data.teams[n])].map(Math.abs))), X = (v: number) => 50 + (v / most) * 42;
   const cars = useMemo<Runner[]>(() => { const p = [...people.values()].find((x) => x.team === team); return p ? [{ code: p.code, team: teamOf(year, team), second: false, ghost: false, at: 0.02 }] : []; }, [people, team, year]);
-  const pieces = useMemo(() => data.sections.map((s) => ({ from: s.start, to: s.end, color: COLOR[s.kind], wide: 8 })), [data]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars);
+  const pieces = useMemo(() => data.sections.map((s) => ({ from: s.start, to: s.end, color: COLOR[s.kind], wide: 8 })), [data]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars, { key: team });
   return (
     <Feature id="setup" race={race.id} title={TITLE} say={setupSay(data, team)}
       facts={[{ value: t ? `${signed(t.straight, 1)}` : "–", label: "km/h on the straights, against the middle team" }, { value: t && t.slow !== null ? signed(t.slow, 1) : "–", label: "km/h in slow corners" }, { value: t && t.fast !== null ? signed(t.fast, 1) : "–", label: t && t.fast === null ? "No fast corners measured here" : "km/h in fast corners" }, { value: t ? t.laps : "–", label: `Laps on a clear road by ${team}` }]}

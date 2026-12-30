@@ -20,7 +20,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Perfect; q
   const codes = [...people.keys()].filter((c) => Object.values(data.sessions).every((s) => s.some((b) => b.code === c)));
   const [code, pick] = useDriver(codes, query.get("d")), b = rows.find((x) => x.code === code)!, [p, q] = data.sectors;
   const pieces = useMemo(() => [[0, p], [p, q], [q, 1]].map(([from, to], i) => ({ from, to, color: PART[i], wide: 11 })), [p, q]), none = useMemo(() => new Set<string>(), []);
-  const { canvas } = useTrack(circuit, pieces, none);
+  const { canvas } = useTrack(circuit, pieces, none, undefined, undefined, { key: `${code}${session}`, way: "join", ms: 1000 });
   const real = [...rows].sort((x, y) => x.real - y.real), best = [...rows].sort((x, y) => x.perfect - y.perfect), most = Math.max(0.001, ...rows.map(gain));
   const place = (list: typeof rows) => list.findIndex((x) => x.code === code) + 1, first = best[0];
   return (

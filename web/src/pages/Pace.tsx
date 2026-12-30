@@ -11,9 +11,9 @@ import { useShows } from "../ui/shows";
 
 const STEPS: { name: string; words: string; of: (d: PaceRow) => number }[] = [
   { name: "Plain average", words: "The average of each driver's clean laps, with nothing taken out.", of: (d) => d.raw },
-  { name: "Without tyres", words: "The effect of the kind and age of the tyres is taken out.", of: (d) => d.raw - d.tyre },
-  { name: "and fuel", words: "Fuel burnt off and the track changing are taken out too. The two cannot be told apart, so this is an estimate.", of: (d) => d.raw - d.tyre - d.lap },
-  { name: "and traffic", words: "Laps spent close behind another car are corrected as well. This is true race pace.", of: (d) => d.pace },
+  { name: "Minus tyres", words: "The effect of the kind and age of the tyres is taken out.", of: (d) => d.raw - d.tyre },
+  { name: "Minus fuel", words: "Fuel burnt off and the track changing are taken out too. The two cannot be told apart, so this is an estimate.", of: (d) => d.raw - d.tyre - d.lap },
+  { name: "Minus traffic", words: "Laps spent close behind another car are corrected as well. This is true race pace.", of: (d) => d.pace },
 ];
 
 const TITLE = "Who was really fastest?";
@@ -79,7 +79,7 @@ function Page({ race, people, data }: Shown & { data: File }) {
               <li key={d.code} style={{ transform: `translateY(${(order.get(d.code)! - 1) * 100}%)` }}>
                 <button aria-pressed={d.code === picked} onClick={() => { pick(d.code); keep("driver", d.code); }} aria-label={`${ordinal(order.get(d.code)!)}: ${last(d.code)}, ${v.toFixed(2)} seconds a lap behind the fastest, from ${d.laps} laps`}>
                   <span className="n">{order.get(d.code)}</span><Helmet who={people.get(d.code)!} /><Plate year={year} team={people.get(d.code)!.team} /><span className="nm">{last(d.code)}</span>
-                  <span className="axis"><i style={{ width: `max(3px, ${X(v)}%)`, background: d.code === picked ? "#fff" : teamOf(year, people.get(d.code)!.team).main }} />{final && <em style={{ left: `${X(d.low - base)}%`, width: `${X(d.high - base) - X(d.low - base)}%` }} />}</span>
+                  <span className="axis"><i style={{ transform: `scaleX(${Math.max(0.012, X(v) / 100)})`, background: d.code === picked ? "#fff" : teamOf(year, people.get(d.code)!.team).main }} />{final && <em style={{ left: `${X(d.low - base)}%`, width: `${X(d.high - base) - X(d.low - base)}%` }} />}</span>
                   <b>{v < 0.005 ? lapTime(of(d)) : `+${v.toFixed(2)}`}</b><small>{d.laps} laps</small>
                 </button>
               </li>

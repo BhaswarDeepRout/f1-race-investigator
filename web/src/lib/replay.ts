@@ -39,9 +39,18 @@ export class Replay {
   /** Cars that began in the pit lane, and the reading at which every car from the grid was past them. Until then they are last, although the pit exit is further along the lap. */
   private pitLane = new Map<string, number>();
 
+  private part: number | undefined;
+
   constructor(file: RaceFile) {
     this.file = file;
     this.codes = file.drivers.map((d) => d.code);
+    this.fill(file);
+  }
+
+  /** Takes the movements of the cars from a file. A replay that began with the first minutes gets the rest of the race in this way. */
+  fill(file: RaceFile) {
+    this.part = file.part;
+    this.pitLane.clear();
     for (const d of file.drivers) {
       const moves = bytes(d.moves);
       const out = new Float64Array(moves.length + 1);
@@ -70,6 +79,11 @@ export class Replay {
   /** Last moment of the replay in seconds. */
   get end(): number {
     return (this.file.moments - 1) / this.file.hz + BEHIND;
+  }
+
+  /** Up to this moment the movements are there. */
+  get ready(): number {
+    return this.part ? Math.min(this.end, this.part - BEHIND) : this.end;
   }
 
   /** Laps driven by a car, from readings at or before the clock. */

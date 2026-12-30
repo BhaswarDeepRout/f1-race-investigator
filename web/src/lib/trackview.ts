@@ -5,8 +5,12 @@ import { cornerNumbers, labelBox, layTrack, onTrack, startLine, type Box } from 
 import { Surface, type } from "./surface";
 import { Track } from "./track";
 
+/** How the parts of a lap arrive: `lap` colours them in driving order, `swell` lets them grow on the spot, `join` lifts them out and puts them together. */
+export type Way = "lap" | "swell" | "join";
 export type Piece = { from: number; to: number; color: string; wide?: number };
-export type Runner = { code: string; team: Team; second: boolean; ghost: boolean; at: number };
+/** `from`: where the car starts when the picture arrives, in laps, so that it drives to its place. */
+export type Runner = { code: string; team: Team; second: boolean; ghost: boolean; at: number; from?: number };
+const ease = (x: number) => 1 - (1 - x) ** 3;
 const N = 400;
 
 /** The circuit from above with parts of the lap in their own colour, and up to two cars on it. */
@@ -24,6 +28,9 @@ export class TrackView {
   /** Corner numbers that stand out. */
   strong: Set<string> = new Set();
   runners: () => Runner[] = () => [];
+  /** 0 to 1 while the picture arrives. Always 1 with motion off. */
+  private grown = 1;
+  private way: Way = "lap";
   /** Called before every frame while running. Returns false to stop. */
   step: ((ms: number) => boolean) | null = null;
 
@@ -35,6 +42,20 @@ export class TrackView {
   destroy() {
     cancelAnimationFrame(this.frame);
     this.s.destroy();
+  }
+  /** Lets the parts and the cars arrive. It starts when the map is seen, and a tap ends it. */
+  arrive(way: Way, ms: number) {
+    this.way = way;
+    this.grown = 0;
+    this.step = (t) => { this.grown = Math.min(1, this.grown + t / ms); return this.grown < 1; };
+    this.paint();
+    if (this.s.seen) this.run();
+  }
+  finish() {
+    if (this.grown >= 1) return;
+    this.grown = 1;
+    this.step = null;
+    this.paint();
   }
   run() {
     if (this.frame || !this.step) return;
@@ -65,13 +86,16 @@ export class TrackView {
   /** The track, its colours and its numbers. Drawn once, and again only when one of them or the size changes. */
   private lay() {
     const { w, h, q } = this.s, m = this.xy, key = [w, h, q].join();
-    if (key === this.key && this.shown?.[0] === this.pieces && this.shown[1] === this.strong) return;
-    this.key = key;
+    if (this.grown >= 1 && key === this.key && this.shown?.[0] === this.pieces && this.shown[1] === this.strong) return;
+    this.key = this.grown < 1 ? "" : key;
     this.shown = [this.pieces, this.strong];
-    this.still.width = this.s.canvas.width;
-    this.still.height = this.s.canvas.height;
+    if (this.still.width !== this.s.canvas.width || this.still.height !== this.s.canvas.height) {
+      this.still.width = this.s.canvas.width;
+      this.still.height = this.s.canvas.height;
+    }
     const c = this.still.getContext("2d")!;
-    c.scale(q, q);
+    c.setTransform(q, 0, 0, q, 0, 0);
+    c.clearRect(0, 0, w, h);
     layTrack(this.round, m, w, h, this.room[0], this.room[1], w < 520 ? 30 : 42);
     c.lineJoin = c.lineCap = "round";
     c.beginPath();
@@ -84,17 +108,25 @@ export class TrackView {
       c.stroke();
     }
     c.lineCap = "butt";
+    const g = ease(this.grown);
     for (const p of this.pieces) {
-      const a = p.from * N, b = p.to * N;
+      const end = this.way === "lap" ? Math.min(p.to, g) : p.to, a = p.from * N, b = end * N;
+      if (end <= p.from) continue;
+      c.save();
+      if (this.way === "join" && g < 1) {
+        const [x, y] = onTrack(m, (p.from + p.to) / 2), far = Math.hypot(x - w / 2, y - h / 2) || 1;
+        c.translate(((x - w / 2) / far) * 26 * (1 - g), ((y - h / 2) / far) * 26 * (1 - g));
+      }
       c.beginPath();
       c.moveTo(...(onTrack(m, a / N).slice(0, 2) as [number, number]));
       for (let i = Math.floor(a) + 1; i < b; i++) c.lineTo(m[i * 2], m[i * 2 + 1]);
       // The end of the lap is the last point itself, not the first one again.
-      if (p.to >= 1) c.lineTo(m[N * 2], m[N * 2 + 1]);
+      if (end >= 1) c.lineTo(m[N * 2], m[N * 2 + 1]);
       else c.lineTo(...(onTrack(m, b / N).slice(0, 2) as [number, number]));
       c.strokeStyle = p.color;
-      c.lineWidth = (p.wide ?? 8) * thin;
+      c.lineWidth = (p.wide ?? 8) * thin * (this.way === "swell" ? g : 1);
       c.stroke();
+      c.restore();
     }
     startLine(c, m);
     cornerNumbers(c, m, this.corners, w < 520, (n) => this.strong.has(n));
@@ -108,7 +140,7 @@ export class TrackView {
     c.clearRect(0, 0, canvas.width, canvas.height);
     c.drawImage(this.still, 0, 0);
     this.s.reset();
-    const cars = this.runners(), taken: Box[] = [];
+    const g = ease(this.grown), cars = this.runners().map((r) => (g < 1 && r.from !== undefined ? { ...r, at: r.from + (r.at - r.from) * g } : r)), taken: Box[] = [];
     for (const r of cars) {
       const [x, y, dx, dy] = onTrack(m, r.at);
       c.save();

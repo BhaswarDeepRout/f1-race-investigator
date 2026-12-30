@@ -25,10 +25,10 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Racecraft;
   const t = data.drivers[code], s = data.starts[code], shown = motion ? step : 1;
   const cars = useMemo<Runner[]>(() => {
     if (!p || p.at === null) return [];
-    return [[p.by, shown ? 0.014 : -0.014], [p.on, shown ? -0.014 : 0.014]].flatMap(([c, off]) => { const who = people.get(c as string); return who ? [{ code: who.code, team: teamOf(year, who.team), second: who.second, ghost: false, at: (p.at! + (off as number) + 1) % 1 }] : []; });
+    return [[p.by, shown ? 0.014 : -0.014], [p.on, shown ? -0.014 : 0.014]].flatMap(([c, off]) => { const who = people.get(c as string); return who ? [{ code: who.code, team: teamOf(year, who.team), second: who.second, ghost: false, from: p.at! - (off as number), at: p.at! + (off as number) }] : []; });
   }, [p, shown, people, year]);
   const pieces = useMemo(() => mine.flatMap((q) => (q.at === null ? [] : [{ from: Math.max(0, q.at - 0.008), to: Math.min(1, q.at + 0.008), color: q === p ? "#fff" : q.by === code ? "#ff3b2e" : "#6a6972", wide: q === p ? 15 : 11 }])), [mine.length, code, p]); // eslint-disable-line react-hooks/exhaustive-deps
-  const none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars), out = Object.entries(data.not_counted);
+  const none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars, { key: `${p?.lap}${p?.by}${p?.on}${shown}`, ms: 700 }), out = Object.entries(data.not_counted);
   return (
     <Feature id="racecraft" race={race.id} title={TITLE} say={racecraftSay(data, code, last)}
       facts={[{ value: s ? `${s.won > 0 ? "+" : s.won < 0 ? "−" : ""}${Math.abs(s.won)}` : "–", label: "Places won at the start" }, { value: `${t.made} / ${t.lost}`, label: "Overtakes made and lost" },

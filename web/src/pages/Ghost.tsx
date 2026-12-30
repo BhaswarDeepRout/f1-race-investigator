@@ -72,7 +72,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; qu
       type(c, 13, 650);
       c.fillStyle = "#c4c1c6";
       c.fillText(`${last(you)} ahead`, 0, 12);
-      c.fillText(`Ghost of ${last(ghost)} ahead`, 0, h - 3);
+      c.fillText(`${last(ghost)} ahead`, 0, h - 3);
       c.textAlign = "right";
       if (high > 0.05) c.fillText(`+${high.toFixed(2)} s`, w, 12);
       if (deep < -0.05) c.fillText(secs(deep), w, h - 3);

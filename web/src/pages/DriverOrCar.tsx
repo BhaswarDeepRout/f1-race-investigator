@@ -29,10 +29,10 @@ function Page({ race, circuit, people, data, query }: Shown & { data: DriverCar;
   const [cars, pieces] = useMemo(() => {
     if (!me.driver || !me.car) return [[] as Runner[], []];
     const car = (-me.car[0] / 100) * LAPS, own = (-me.driver[0] / 100) * LAPS, base = 0.03 - Math.min(0, car, car + own), a = base + car, b = a + own, who = people.get(code)!, team = teamOf(year, who.team);
-    const run: Runner[] = [{ code: "MIDDLE", team, second: false, ghost: true, at: base }, { code, team, second: who.second, ghost: false, at: b }];
+    const run: Runner[] = [{ code: "MIDDLE", team, second: false, ghost: true, at: base }, { code, team, second: who.second, ghost: false, from: base, at: b }];
     return [run, [{ from: Math.min(base, a), to: Math.max(base, a), color: WHITE, wide: 11 }, { from: Math.min(a, b), to: Math.max(a, b), color: RED, wide: 6 }]];
   }, [me, people, code, year]);
-  const none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars), sum = me.driver && me.car ? me.driver[0] + me.car[0] : 0, metres = Math.round(((Math.abs(sum) / 100) * LAPS * circuit.length) / 10) * 10;
+  const none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars, { key: code, ms: 1200 }), sum = me.driver && me.car ? me.driver[0] + me.car[0] : 0, metres = Math.round(((Math.abs(sum) / 100) * LAPS * circuit.length) / 10) * 10;
   const rows: Split[] = of === "driver" ? [...known].sort((a, b) => a.driver![0] - b.driver![0]) : known.filter((d, i) => known.findIndex((x) => x.team === d.team) === i).sort((a, b) => a.car![0] - b.car![0]);
   return (
     <Feature id="driver-or-car" race={race.id} title={TITLE} say={splitSay(data, code, last)} warn={splitWarn(data) ?? oddSay("driver-or-car", raceOf(race.id))}

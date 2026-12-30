@@ -1,8 +1,8 @@
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import type { Circuit, HomeRace, RaceFile } from "../lib/data";
+import type { Circuit, HomeRace } from "../lib/data";
 import { personOf } from "../lib/grid";
 import { ENTRIES, fan, featuresOf, nameOf, oneDriver, turn, word, type Id, type Shows } from "../lib/groups";
-import { BEHIND, Replay as Engine } from "../lib/replay";
+import { useRace } from "../ui/useRace";
 import { featureLink, groupLink, type Group } from "../lib/route";
 import { hint, hinted, keep, recall, useKept } from "../lib/settings";
 import { Helmet, lineUpOf, Outline, pathOf, useData } from "../ui/bits";
@@ -85,7 +85,11 @@ function Opener({ id, race }: { id: Id; race: string }) {
 }
 
 function OpenReplay({ race }: { race: string }) {
-  const file = useData<RaceFile>(`races/${race}.json`), circuit = useData<Circuit>(`circuits/${race}.json`), it = useData<HomeRace>(`home/${race}.json`), engine = useMemo(() => file && new Engine(file), [file]);
+  const circuit = useData<Circuit>(`circuits/${race}.json`), it = useData<HomeRace>(`home/${race}.json`);
+  return <OpenRace race={race} circuit={circuit} it={it} />;
+}
+function OpenRace({ race, circuit, it }: { race: string; circuit: Circuit | null; it: HomeRace | null }) {
+  const { file, engine, whole } = useRace(race, 0);
   const [picked, pick] = useState<string | null>(() => recall("driver"));
   const code = engine && it ? (picked && engine.codes.includes(picked) ? picked : it.climb.code) : null;
   useShows([code], engine?.codes ?? []);
@@ -94,7 +98,7 @@ function OpenReplay({ race }: { race: string }) {
       <h2 className="title">Who was where?</h2>
       <p className="lead said">Press play, or move along the line below the map. Pick a driver to follow.</p>
       {file && circuit && engine && it && code
-        ? <ReplayPanel file={file} circuit={circuit} engine={engine} begin={it.incident ? it.incident.at - 8 + BEHIND : 0} picked={code} pick={(c) => { pick(c); keep("driver", c); }} />
+        ? <ReplayPanel file={file} circuit={circuit} engine={engine} whole={whole} begin={0} picked={code} pick={(c) => { pick(c); keep("driver", c); }} />
         : <div className="rep"><div className="wait" style={{ gridColumn: "1 / -1", height: 686 }} role="status">Loading the race</div></div>}
     </div>
   );

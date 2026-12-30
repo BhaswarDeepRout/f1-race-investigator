@@ -1,12 +1,13 @@
-import { lazy, StrictMode, Suspense, useEffect } from "react";
+import { startTransition, StrictMode, Suspense, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "./app.css";
-import { GROUPS, useRoute } from "./lib/route";
+import { lazy } from "./lib/lazy";
+import { GROUPS, parse, useRoute } from "./lib/route";
 import { keep, recall, SettingsProvider, useSettings } from "./lib/settings";
 import { Moves, Still } from "./ui/bits";
 import { FEATURES } from "./ui/pages";
 
-const Home = lazy(() => import("./pages/Home")), Replay = lazy(() => import("./pages/Replay")), GroupPage = lazy(() => import("./pages/Group")), HowWell = lazy(() => import("./pages/HowWell"));
+const Home = lazy(() => import("./pages/Home")), Replay = lazy(() => import("./pages/Replay")), GroupPage = lazy(() => import("./pages/Group")), HowWell = lazy(() => import("./pages/HowWell")), Lost = lazy(() => import("./pages/Lost"));
 
 /** What index.html wrote stays until the first page is there. After that a page that is still on its way says so. */
 let first: string | null = (window as { __first?: string }).__first ?? null;
@@ -32,7 +33,7 @@ function App() {
       </nav>
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
         <Suspense fallback={<Waiting />}>
-            {route.page === "home" ? <Home /> : route.page === "group" ? <GroupPage key={route.group} group={route.group} race={route.race} /> : route.page === "works" ? <HowWell query={route.query} />
+            {route.page === "home" ? <Home /> : route.page === "lost" ? <Lost /> : route.page === "group" ? <GroupPage key={route.group} group={route.group} race={route.race} /> : route.page === "works" ? <HowWell query={route.query} />
               : route.page === "replay" ? <Replay key={route.race} race={route.race} query={route.query} /> : One && <One key={`${route.feature} ${route.race}`} race={route.race} query={route.query} />}
         </Suspense>
       </main>
@@ -54,4 +55,7 @@ addEventListener("vite:preloadError", (e) => {
   location.reload();
 });
 
-createRoot(document.getElementById("root")!).render(<StrictMode><SettingsProvider><App /></SettingsProvider></StrictMode>);
+// The first page is drawn when its code is there. Until then the title that index.html wrote stays: a waiting screen would be kept by React for a third of a second.
+const to = parse(location.hash), page = to.page === "home" ? Home : to.page === "lost" ? Lost : to.page === "group" ? GroupPage : to.page === "works" ? HowWell : to.page === "replay" ? Replay : FEATURES[to.feature];
+const root = createRoot(document.getElementById("root")!);
+page.load().catch(() => {}).then(() => startTransition(() => root.render(<StrictMode><SettingsProvider><App /></SettingsProvider></StrictMode>)));

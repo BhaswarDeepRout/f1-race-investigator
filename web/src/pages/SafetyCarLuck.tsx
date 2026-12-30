@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { freeSay, lateSay, periodName, safetySay, stopNote } from "../lib/chain";
 import type { Lucky, Safety } from "../lib/data";
 import { personOf, teamOf } from "../lib/grid";
 import { replayLink } from "../lib/route";
-import { keep, recall } from "../lib/settings";
+import { keep, recall, useSettings } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
 import { Helmet, useData } from "../ui/bits";
 import { SeeOne } from "../ui/RacePicker";
@@ -18,7 +18,9 @@ export default function SafetyCarLuck({ race, query }: { race: string | null; qu
 }
 
 function Page({ race, circuit, people, data, query }: Shown & { data: Safety; query: URLSearchParams }) {
-  const { year } = race, last = (c: string) => personOf(year, c).last, [k, choose] = useState(0), p = data.periods[k] as Safety["periods"][number] | undefined, [after, show] = useState(true);
+  const { year } = race, last = (c: string) => personOf(year, c).last, [k, choose] = useState(0), p = data.periods[k] as Safety["periods"][number] | undefined, [after, show] = useState(true), { motion } = useSettings();
+  // The field bunches up: first as it was before, then as it was after.
+  useEffect(() => { if (!motion || !p) return; show(false); const t = setTimeout(() => show(true), 1300); return () => clearTimeout(t); }, [k, motion]); // eslint-disable-line react-hooks/exhaustive-deps
   const best = (q: Lucky[]) => [...q].sort((a, b) => Math.abs(b.places) - Math.abs(a.places))[0]?.drv ?? null;
   const [asked, pick] = useState(() => query.get("d") ?? recall("driver")), code = p ? (p.cars.some((c) => c.drv === asked) ? asked : best(p.cars)) : null, me = p?.cars.find((c) => c.drv === code);
   useShows([code], p ? p.cars.map((c) => c.drv) : []);
@@ -26,10 +28,10 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Safety; qu
   // The field on the real circuit, spread by the gaps at the line: strung out before, bunched up after.
   const cars = useMemo<Runner[]>(() => {
     if (!p || !me) return [];
-    const first = p.cars.find((c) => (after ? c.after : c.before) === 1)!, gap = after ? me.gap_after : me.gap_before;
-    return [[first.drv, 0.99], [me.drv, 0.99 - Math.min(0.9, gap / data.lap_time)]].filter(([c], i) => i === 0 || c !== first.drv).flatMap(([c, at]) => { const w = people.get(c as string); return w ? [{ code: w.code, team: teamOf(year, w.team), second: w.second, ghost: false, at: at as number }] : []; });
+    const first = p.cars.find((c) => (after ? c.after : c.before) === 1)!, gap = after ? me.gap_after : me.gap_before, was = after ? me.gap_before : me.gap_after;
+    return [[first.drv, 0.99], [me.drv, 0.99 - Math.min(0.9, gap / data.lap_time)]].filter(([c], i) => i === 0 || c !== first.drv).flatMap(([c, at]) => { const w = people.get(c as string); return w ? [{ code: w.code, team: teamOf(year, w.team), second: w.second, ghost: false, from: c === first.drv ? 0.99 : 0.99 - Math.min(0.9, was / data.lap_time), at: at as number }] : []; });
   }, [p, me, after, people, year, data]);
-  const pieces = useMemo(() => (cars.length === 2 ? [{ from: cars[1].at, to: cars[0].at, color: "#ff3b2e", wide: 9 }] : []), [cars]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars);
+  const pieces = useMemo(() => (cars.length === 2 ? [{ from: cars[1].at, to: cars[0].at, color: "#ff3b2e", wide: 9 }] : []), [cars]), none = useMemo(() => new Set<string>(), []), { canvas } = useTrack(circuit, pieces, none, [58, 34], cars, { key: `${k}${code}${after}` });
   const usual = data.usual_stop, under = data.periods.reduce((s, q) => s + q.stops, 0), late = p && lateSay(p, last), free = p && freeSay(p, data.just, last);
   return (
     <Feature id="safety" race={race.id} title={TITLE} say={safetySay(data, k, code, last)}
