@@ -47,7 +47,7 @@ def test_the_score_is_the_same_to_the_last_digit(name):
 
 
 def test_the_seal_holds_every_file_of_the_results():
-    assert len(sealed) > 110 and {k for k in now_once() if k.startswith("results/")} - set(sealed) <= {"results/site_races.json"}  # the data checks of the added races
+    assert len(sealed) > 110 and {k for k in now_once() if k.startswith("results/")} - set(sealed) <= {"results/site_races.json", "results/facts_2026.json"}  # the data checks of the added races, and the 18 checks against facts of 2026
 
 
 def test_the_three_races_left_out_of_the_scores_are_the_same():

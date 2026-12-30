@@ -109,3 +109,26 @@ def test_two_seasons_of_one_circuit_are_two_races():
     assert len(set(names)) == len(names) and all(r["name"].endswith(str(r["year"])) and re.match(str(r["year"]), r["id"]) for r in RACES)
     for i in NEW:
         assert json.loads((DATA / "circuits" / f"{i}.json").read_text(encoding="utf-8"))["year"] == 2026
+
+
+FACTS = json.loads((ROOT / "results" / "facts_2026.json").read_text(encoding="utf-8")) if (ROOT / "results" / "facts_2026.json").exists() else None
+
+
+@pytest.mark.skipif(not FACTS, reason="the 18 checks have not run yet")
+def test_the_18_checks_are_apart_from_the_locked_test():
+    locked = json.loads((ROOT / "results" / "locked_2026.json").read_text(encoding="utf-8"))["features"]
+    said = json.loads((ROOT / "web" / "src" / "lib" / "facts.json").read_text(encoding="utf-8"))
+    every = {x["id"] for x in json.loads((ROOT / "configs" / "features.json").read_text(encoding="utf-8")) if x.get("id")}
+    assert len(FACTS["checks"]) == 18 and set(FACTS["checks"]) == every - set(locked) and set(said["features"]) == set(FACTS["checks"])
+    assert "not a second locked test" in said["note"]
+    for k, r in FACTS["checks"].items():
+        assert said["features"][k]["answer"] == r["answer"] and r["answer"] in ("agrees", "does not agree", "too few to tell")
+        assert r["cases"] >= 10 or r["answer"] == "too few to tell"
+
+
+@pytest.mark.skipif(not FACTS, reason="the 18 checks have not run yet")
+def test_the_words_of_the_18_checks_come_from_the_results():
+    M = importlib.import_module("152_facts_words")
+    said = json.loads((ROOT / "web" / "src" / "lib" / "facts.json").read_text(encoding="utf-8"))["features"]
+    for k, r in FACTS["checks"].items():
+        assert (said[k]["against"], said[k]["said"]) == M.words(k, r)

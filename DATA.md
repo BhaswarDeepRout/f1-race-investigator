@@ -12,7 +12,7 @@ No raw data, FIA document or document text is stored in this repository. The scr
 | TracingInsights/2025 and 2026 | Same | Apache-2.0 |
 | [TracingInsights/DDocs](https://github.com/TracingInsights/DDocs) | FIA decision documents as text: **labels only, read locally, not republished** | None found |
 | [Jolpica](https://github.com/jolpica/jolpica-f1) | Published lap times, positions on every lap and results: **checks only, kept outside this repository** | CC BY-NC-SA 4.0 |
-| [F1DB](https://github.com/f1db/f1db) | Finishing places, starting places, laps, fastest laps and reasons for stopping, 2018 to 2025: the season what-if and the race report | CC BY 4.0 |
+| [F1DB](https://github.com/f1db/f1db) | Finishing places, starting places, laps, fastest laps and reasons for stopping, 2018 to 2026: the season what-if and the race report | CC BY 4.0 |
 | [fia.com documents](https://www.fia.com/documents) | The original of each decision. Linked, never hosted | Site terms: personal, non-commercial use with credit |
 
 Thanks to TracingInsights and F1DB for collecting and sharing this data.
@@ -34,7 +34,7 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
   where on the track's width. Speed and position clocks can also be apart: about 0.1 seconds, and almost half a second in the 2019 German race.
 - **Frozen speeds.** Sometimes the source repeats an old speed and then jumps. The rule that finds them is in `docs/how-it-is-worked-out.md`.
 - **Stray speeds.** Now and then one reading is impossible, for example 131, 220 and 86 km/h within half a second under braking. Laps with one are not compared.
-- **Six races have full telemetry here:** the three in the app, and the same circuits in the other of the seasons 2024 and 2025, which are used for checks and as ghosts (`configs/check_races.json`).
+- **Six races have full telemetry for the checks:** the first three of the app, and the same circuits in the other of the seasons 2024 and 2025, which are used for checks and as ghosts (`configs/check_races.json`).
 - Fields are the same in every season from 2018 to 2025. A driver has no file for a lap that was not completed, so the lap of a crash is
   sometimes missing.
 - The document repo has no documents for the 2021 Styrian Grand Prix. There are no race control files for the 2018 Australian Grand Prix, and no telemetry for the 2018 Bahrain Grand Prix.
@@ -42,5 +42,8 @@ Each exists only in the repo named here, so nothing was replaced by a newer vers
 - **Links to FIA documents.** The app links to fia.com where the document was found under its usual address, which worked for every document it needs up to 2024 and for few of 2025. The others link to the copy in the document repo, and the app says so.
 - **Deleted lap times** come from race control messages, which name car, turn and time from 2020. The FIA's own lists are read only to check them.
 - **The positions in the lap data are not an official source.** FastF1 works them out from the same finishing times that we use. So the order of the cars is checked against the positions that Jolpica publishes, never against that column.
-- **Starting grids** are the FIA's own documents, from the document repo, for 2020 to 2025. Only car numbers and places are read from them. A car that starts from the pit lane has no place.
-- **2026 is locked.** Only lists of file names have been fetched, and the 2026 names were not read.
+- **Starting grids** are the FIA's own documents, from the document repo, for 2020 to 2026. Only car numbers and places are read from them. A car that starts from the pit lane has no place.
+- **2026 was locked until the test on it had run,** on 29 December 2026. Since then its races may be shown. No model learns from it, and no setting was chosen on it.
+- **The ready-made tables of official qualifying times end with 2025.** For 2026 the source has the FIA's qualifying classifications only as documents. They are read as facts for two checks, and no page uses them.
+- **Bahrain 2026 was run at Sepang in Malaysia,** and Spain 2026 in Madrid. For both circuits the source has no list of corners. Their corners have our own letters.
+- **One clock of 2026 is wrong.** In the timing data of Bahrain 2026, the clock of Charles Leclerc's car begins 19.6 seconds after everyone else's. No other car in any race since 2018 is off by more than 2.2 seconds. The lap times are right. The replay would show the car up to ten places too low, so this race is not in the app.
