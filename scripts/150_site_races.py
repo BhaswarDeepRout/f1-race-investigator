@@ -83,6 +83,8 @@ def newer():
     write(REPO / "configs" / "teams.json", teams | {k: v for k, v in more.items() if k.isdigit()} | dict(names=teams["names"] | more["names"]))
     last = REPO / "web" / "src" / "lib" / "last-names.json"
     write(last, read(last) | {c: n.partition(" ")[2] for c, n in more["names"].items()})  # a new driver's name, for the race report
+    old, later = read(ROOT / "configs" / "official_standings.json"), read(ROOT / "configs" / "site" / "standings-later.json")
+    write(REPO / "configs" / "official_standings.json", old | dict(seasons=old["seasons"] | later["seasons"]))
     for f, old, new in [
         ("src/f1ri/report.py", "(d.year <= 2025)", "(d.year <= g.LAST)"),
         # Without the new teams, their parts would go to the team before them in the document.
@@ -192,7 +194,10 @@ def add(race):
              ((s / "52_feature_data.py",), (s / "56_tyres.py", "app"), (s / "94_season_data.py",)), ((s / "66_incident_data.py", "links"),),
              ((s / "66_incident_data.py",), (s / "72_driver_data.py",), (s / "83_chain_data.py",)), ((s / "26_home_examples.py",),),
              ((s / "100_round_data.py", "drivercar", "rain", "report"),)]
-    mark = WORK / f"step-{race['id']}.txt"  # after a power cut the race goes on where it stopped
+    mark, last = WORK / f"step-{race['id']}.txt", WORK / "last-race.txt"  # after a power cut the race goes on where it stopped
+    if mark.exists() and (not last.exists() or last.read_text() != race["id"]):
+        mark.unlink()  # another race was built since then, and the races share some files: begin again
+    last.write_text(race["id"])
     for n in range(int(mark.read_text()) if mark.exists() else 0, len(steps)):
         together(*steps[n])
         mark.write_text(str(n + 1))
@@ -352,6 +357,8 @@ def share():
         ends, homes[i] = {c["drv"]: c["end"] for c in cars}, read(folder / "home.json")
         if also := {c["drv"]: c["team"] for c in cars if c["drv"] not in homes[i]["teams"]}:  # no full lap, but an incident may be about them
             homes[i]["also"] = film["also"] = also
+        # A car that never left the garage has no file in the source, but the results name it.
+        film["did_not_start"] += sorted(c for c, end in ends.items() if end == "did not start" and c not in film["did_not_start"])
         film["pit_lane"] = from_the_pit_lane(film, r)
         small(PUBLIC / "races" / f"{i}.json", film)
         if out := [c for c in film["did_not_start"] if ends.get(c, "did not start") != "did not start"]:  # without a full lap, but they did start
@@ -557,7 +564,13 @@ def in_calendar():
     for e in names:
         key, i = t.event_key(g.LAST, e), C.name_of(g.LAST, t.event_key(g.LAST, e))
         in_corners(dict(year=g.LAST, event=e))
-        x, f = C.build((g.LAST, e)), REPO / "web" / "public" / "data" / "circuits" / f"{i}.json"
+        try:
+            x = C.build((g.LAST, e))
+        except IndexError:  # no lap has car positions, so there is nothing to draw
+            out[i] = dict(id=i, known_as=known_as(g.LAST, key), ok=False, corners=0, why="no car positions in the source")
+            print(i, out[i], flush=True)
+            continue
+        f = REPO / "web" / "public" / "data" / "circuits" / f"{i}.json"
         off = 100 * (x["outline_m"] / x["official_m"] - 1)
         d = read(f)
         if d["corners"] and d["corners"][0]["name"] == "A":
@@ -623,6 +636,8 @@ if __name__ == "__main__":
     elif todo == "add":
         for name in rest:
             season(listed[name]["year"])
+            if YEAR > 2025:
+                newer()
             if battery() <= 22:
                 sys.exit("battery at 22% or less: stopped before the next race")
             if shutil.disk_usage(MAIN).free / 2**30 < 12.3:

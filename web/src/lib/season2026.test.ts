@@ -4,8 +4,7 @@ import { understand } from "./ask";
 import { ENTRIES } from "./groups";
 import { FACTS, NOT_A_TEST } from "./facts";
 import grid from "./grid.json";
-import { awaySay, LEFT_OUT, LIST, oddSay, untimedSay, type Race } from "./races";
-import { matching } from "../ui/RacePicker";
+import { awaySay, LEFT_OUT, LIST, matching, oddSay, untimedSay, type Race } from "./races";
 
 type Season = { teams: Record<string, { code: string; main: string }>; drivers: Record<string, { name: string; last: string; number: number }> };
 const now = (grid as unknown as Record<string, Season>)["2026"], old = (grid as unknown as Record<string, Season>)["2025"], races = LIST.filter((r) => r.year === 2026);
@@ -17,7 +16,7 @@ describe("the season 2026", () => {
     for (const t of ["Audi", "Cadillac"]) { expect(now.teams[t]).toBeDefined(); expect(old.teams[t]).toBeUndefined(); }
     expect([now.drivers.NOR.number, now.drivers.VER.number, now.drivers.LIN.number, now.drivers.HAD.number]).toEqual([1, 3, 41, 6]);
     expect([old.drivers.NOR.number, old.drivers.VER.number]).toEqual([4, 1]);
-    expect(["LIN", "PER", "BOT"].map((c) => now.drivers[c].last)).toEqual(["Lindblad", "Perez", "Bottas"]);
+    expect(["LIN", "PER", "BOT"].map((c) => now.drivers[c].last)).toEqual(["Lindblad", "Pérez", "Bottas"]);
     expect(new Set(Object.values(now.teams).map((t) => t.main)).size).toBe(11);
     expect(new Set(Object.values(now.teams).map((t) => t.code)).size).toBe(11);
   });

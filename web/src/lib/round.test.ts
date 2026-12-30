@@ -155,9 +155,8 @@ describe.each(ids)("race report, %s", (id) => {
   });
   it("shows only places on the track", () => { for (const s of all as Sentence[]) for (const [c, at] of s.spots) { expect(r.cars.map((x) => x.code)).toContain(c); expect(at).toBeGreaterThanOrEqual(0); expect(at).toBeLessThanOrEqual(1); } });
 });
-it("loads no file of 2026 outside the replay", () => {
-  expect(readdirSync("public/data/seasons").sort()).toEqual(YEARS.map((y) => `${y}.json`));
-  expect(readdirSync("public/data/races").filter((f) => f.startsWith("2026"))).toEqual([]);
+it("has one file for each season", () => {
+  expect(readdirSync("public/data/seasons").sort()).toEqual([...YEARS, 2026].map((y) => `${y}.json`));
 });
 
 it("puts a lead beside what a win gives, because a point is not worth the same in every table", () => {

@@ -53,10 +53,10 @@ describe("the five pages of batch 6", () => {
     const o = orderAfter(d, 10);
     expect(d.teams[o[0]].form[10]).toBe(Math.min(...o.map((t) => d.teams[t].form[10]!)));
   });
-  it("load no file of 2026 and small files only", () => {
+  it("load small files only, and no page of an older race knows 2026", () => {
     for (const x of readdirSync(DIR).filter((n) => /-(fit|before|upgrades|development|setup|reliability)\.json$/.test(n))) {
       const text = readFileSync(`${DIR}/${x}`, "utf8");
-      expect(text).not.toMatch(/2026/);
+      if (!x.startsWith("2026")) expect(text).not.toMatch(/2026/);
       expect(text.length).toBeLessThan(40_000);
     }
   });

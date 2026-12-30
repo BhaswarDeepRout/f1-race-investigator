@@ -46,3 +46,10 @@ export function seeOne(page: string, id: string, list = LIST): Race | undefined 
 }
 /** The race to open with when the visitor has chosen none: another one every day. */
 export const raceOfDay = (day = Math.floor(Date.now() / 864e5)) => LIST[(day * 7) % LIST.length].id;
+
+const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/** Races whose name, circuit, country, year or round holds every typed word. */
+export const matching = <T extends Pick<Race, "event" | "place" | "words" | "year">>(typed: string, list: T[]) => {
+  const want = plain(typed).split(/\s+/).filter(Boolean);
+  return list.filter((r) => { const has = `${plain(`${r.event} ${r.place} ${r.words.join(" ")}`)} ${r.year}`.split(/\s+/); return want.every((w) => has.some((x) => x.startsWith(w))); });
+};

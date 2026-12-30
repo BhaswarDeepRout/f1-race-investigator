@@ -1,14 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { featureLink, type Page } from "../lib/route";
-import { awaySay, LEFT_OUT, LIST, nameOfRace, raceOf, seeOne, type Race } from "../lib/races";
+import { awaySay, LEFT_OUT, LIST, matching, nameOfRace, raceOf, seeOne } from "../lib/races";
 import { Outline, useData } from "./bits";
 
-const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-/** Races whose name, circuit, country, year or round holds every typed word. */
-export const matching = <T extends Pick<Race, "event" | "place" | "words" | "year">>(typed: string, list: T[]) => {
-  const want = plain(typed).split(/\s+/).filter(Boolean);
-  return list.filter((r) => { const has = `${plain(`${r.event} ${r.place} ${r.words.join(" ")}`)} ${r.year}`.split(/\s+/); return want.every((w) => has.some((x) => x.startsWith(w))); });
-};
 const SEASONS = [...new Set(LIST.map((r) => r.year))].sort((a, b) => b - a);
 
 /** True after a choice: the page of the new race puts the focus back on this button. */

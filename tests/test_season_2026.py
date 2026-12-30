@@ -101,7 +101,7 @@ def test_a_race_of_2026_shows_that_season(race):
     assert len({x["team"] for x in d["drivers"]}) == 11 and {x["team"] for x in d["drivers"]} <= set(grid["teams"])
     assert grid["drivers"]["NOR"]["number"] == 1 and grid["drivers"]["VER"]["number"] == 3
     f = page(race, "fingerprint")
-    assert f.get("silent") and not f["answers"] and not f["traces"]
+    assert f.get("silent") and not f["answers"] and not f["drivers"]  # the page still draws the corner of the driver that a visitor picks
 
 
 def test_two_seasons_of_one_circuit_are_two_races():
