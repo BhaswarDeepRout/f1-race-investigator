@@ -34,6 +34,10 @@ def many(n, one, more=None):
 KINDS = dict(behind="with a car close behind", last="in the last laps", rain="in the rain")
 
 
+def place(i):
+    return next(r["place"] for r in json.loads((ROOT / "web" / "src" / "lib" / "races.json").read_text(encoding="utf-8")) if r["id"] == i)
+
+
 def words(k, r):  # noqa: PLR0911, PLR0912
     if k == "consistency":
         return ("The outcomes of 2026 themselves: of the five most similar older cases for the same offence, how many ended as the new case did.",
@@ -111,13 +115,14 @@ def words(k, r):  # noqa: PLR0911, PLR0912
                 f"The field's usual lap misses by {s(r['usual_lap_s'], 3)}. {gain(r['better_by']).capitalize()}.")
     if k == "perfect":
         b, own = r["best_laps"], r["sectors"]
-        off = [x["off_s"] for x in own.values()]
+        off, miss = [x["off_s"] for x in own.values()], [i for i, ok in r["sectors_ok"].items() if not ok]
+        over = "".join(f" In {place(i)} {i[:4]} nine of ten sectors are within {own[i]['nine_of_ten_within_s']:.3f} s, where the limit was 0.2 s." for i in miss)
         return ("The FIA's qualifying classifications and the fastest laps that Jolpica publishes. In the app's races, also the measured positions of the cars. The FIA's lists of best "
                 "sectors exist for 2018 only.",
                 f"{b['same']:,} of {r['cases']:,} best laps ({pc(b['share'])}) are the same to the thousandth: {pc(b['by_session']['Qualifying'])} in qualifying and "
                 f"{pc(b['by_session']['Race'])} in the race. The limit was 99%. "
                 f"The best sectors by the cars' own speed are typically {min(off):.2f} to {max(off):.2f} s off, depending on the race; {sum(r['sectors_ok'].values())} of {len(own)} "
-                f"races keep both limits.")
+                f"races keep both limits.{over}")
     if k == "setup":
         return ("The speed trap and the slow sector in the FIA's qualifying. The set-up itself is secret.",
                 f"In {many(r['cases'], 'dry race')} the order of the teams from straight-line cars to corner cars agrees with qualifying at {r['agrees']['value']:.2f} on average (1 is "

@@ -51,6 +51,8 @@ def test_a_race_without_a_measured_safety_car_period_really_has_none(race):
 @pytest.mark.parametrize("race", RACES)
 def test_deleted_laps_are_those_of_formula_1_drivers(race):
     """After practice in Italy 2025 the messages went on with Formula 3."""
-    grid = json.loads((DATA.parents[1] / "src" / "lib" / "grid.json").read_text(encoding="utf-8"))[race[:4]]["drivers"]
+    lib = DATA.parents[1] / "src" / "lib"
+    grid, names = (json.loads((lib / f).read_text(encoding="utf-8")) for f in ("grid.json", "last-names.json"))
     laps = json.loads((DATA / "races" / f"{race}-limits.json").read_text(encoding="utf-8"))["laps"]
-    assert {x["code"] for x in laps} <= set(grid)
+    assert {x["code"] for x in laps if not x["session"].startswith("Practice")} <= set(grid[race[:4]]["drivers"])
+    assert {x["code"] for x in laps} <= set(grid[race[:4]]["drivers"]) | set(names)  # some drove in practice only

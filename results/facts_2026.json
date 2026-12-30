@@ -1,0 +1,860 @@
+{
+ "note": "Checks of the 18 features that were not in the locked test, against facts of 2026. Rules: DECISIONS.md, 2026-12-30. Not a second locked test.",
+ "races": {
+  "lap_tables": 23,
+  "quickest_laps": [
+   "abu-dhabi-grand-prix",
+   "australian-grand-prix",
+   "austrian-grand-prix",
+   "azerbaijan-grand-prix",
+   "bahrain-grand-prix",
+   "barcelona-grand-prix",
+   "belgian-grand-prix",
+   "british-grand-prix",
+   "canadian-grand-prix",
+   "dutch-grand-prix",
+   "italian-grand-prix",
+   "mexico-city-grand-prix",
+   "miami-grand-prix",
+   "qatar-grand-prix",
+   "sao-paulo-grand-prix",
+   "singapore-grand-prix",
+   "spanish-grand-prix",
+   "united-states-grand-prix"
+  ],
+  "left_out_of_the_quickest_laps": {
+   "chinese-grand-prix": {
+    "missing_percent": 11.8,
+    "length_off_percent": -0.17
+   },
+   "hungarian-grand-prix": {
+    "missing_percent": 48.3,
+    "length_off_percent": -25.18
+   },
+   "japanese-grand-prix": {
+    "missing_percent": 5.9,
+    "length_off_percent": -0.6
+   },
+   "las-vegas-grand-prix": {
+    "missing_percent": 5.7,
+    "length_off_percent": -0.81
+   }
+  },
+  "in_the_app": [
+   "2026-miami",
+   "2026-canadian",
+   "2026-british",
+   "2026-belgian",
+   "2026-italian",
+   "2026-azerbaijan",
+   "2026-mexico-city",
+   "2026-sao-paulo",
+   "2026-las-vegas",
+   "2026-abu-dhabi"
+  ]
+ },
+ "checks": {
+  "consistency": {
+   "answer": "does not agree",
+   "cases": 361,
+   "too_few_older_cases": 4,
+   "similar_share": 0.6122,
+   "any_share": 0.615,
+   "better_by": {
+    "value": -0.0028,
+    "low": -0.029,
+    "high": 0.0221,
+    "cases": 361,
+    "groups": 23
+   }
+  },
+  "teammates": {
+   "answer": "agrees",
+   "cases": 12,
+   "values": 916,
+   "races": 18,
+   "miss_s": 0.0708,
+   "even_s": 0.2133,
+   "better_by": {
+    "value": 0.1425,
+    "low": 0.1178,
+    "high": 0.169,
+    "cases": 12
+   }
+  },
+  "pace": {
+   "answer": "agrees",
+   "cases": 22,
+   "stints": 406,
+   "stints_without_a_published_time": 0,
+   "miss_s": {
+    "model": 0.3547,
+    "plain": 1.4423,
+    "moved": 0.4398
+   },
+   "better_than": {
+    "plain": {
+     "value": 1.0876,
+     "low": 0.9335,
+     "high": 1.2533,
+     "cases": 22
+    },
+    "moved": {
+     "value": 0.0851,
+     "low": 0.0387,
+     "high": 0.1406,
+     "cases": 22
+    }
+   },
+   "largest_difference_of_the_two_sources_s": 0.0
+  },
+  "racecraft": {
+   "answer": "does not agree",
+   "cases": 977,
+   "share": {
+    "starting_places": 0.9711,
+    "after_lap_1": 0.9736
+   },
+   "starting_places": [
+    470,
+    484
+   ],
+   "after_lap_1": [
+    480,
+    493
+   ],
+   "from_the_pit_lane_in_both": 13,
+   "races_without_a_readable_list": [
+    "barcelona-grand-prix"
+   ],
+   "differ": [
+    [
+     "australian-grand-prix",
+     "SAI",
+     null,
+     21
+    ],
+    [
+     "australian-grand-prix",
+     "STR",
+     null,
+     22
+    ],
+    [
+     "australian-grand-prix",
+     "PIA",
+     null,
+     5
+    ],
+    [
+     "australian-grand-prix",
+     "HUL",
+     null,
+     11
+    ],
+    [
+     "british-grand-prix",
+     "ALO",
+     21,
+     23
+    ],
+    [
+     "canadian-grand-prix",
+     "LIN",
+     null,
+     9
+    ],
+    [
+     "chinese-grand-prix",
+     "PER",
+     null,
+     21
+    ],
+    [
+     "chinese-grand-prix",
+     "PIA",
+     null,
+     5
+    ],
+    [
+     "chinese-grand-prix",
+     "NOR",
+     null,
+     6
+    ],
+    [
+     "chinese-grand-prix",
+     "BOR",
+     null,
+     16
+    ],
+    [
+     "las-vegas-grand-prix",
+     "LAW",
+     7,
+     23
+    ],
+    [
+     "monaco-grand-prix",
+     "BOR",
+     16,
+     23
+    ],
+    [
+     "sao-paulo-grand-prix",
+     "PER",
+     null,
+     22
+    ],
+    [
+     "sao-paulo-grand-prix",
+     "BOT",
+     null,
+     17
+    ]
+   ]
+  },
+  "pressure": {
+   "answer": "does not agree",
+   "cases": 20969,
+   "behind": {
+    "same_share": 0.9943,
+    "laps": 20969,
+    "close_in_one_of_them": 5100,
+    "of_these_same": 4980
+   },
+   "kinds": {
+    "behind": {
+     "races": 23,
+     "figures": 424,
+     "miss_s": {
+      "no_change": 0.2547,
+      "field": 0.2183,
+      "driver": 0.2175
+     },
+     "better_than": {
+      "no_change": {
+       "value": 0.0372,
+       "low": 0.0246,
+       "high": 0.0489,
+       "cases": 23
+      },
+      "field": {
+       "value": 0.0008,
+       "low": -0.0045,
+       "high": 0.0061,
+       "cases": 23
+      }
+     },
+     "answer": "does not agree"
+    },
+    "last": {
+     "races": 23,
+     "figures": 407,
+     "miss_s": {
+      "no_change": 0.2593,
+      "field": 0.2599,
+      "driver": 0.2669
+     },
+     "better_than": {
+      "no_change": {
+       "value": -0.0075,
+       "low": -0.0127,
+       "high": -0.0022,
+       "cases": 23
+      },
+      "field": {
+       "value": -0.0069,
+       "low": -0.012,
+       "high": -0.0016,
+       "cases": 23
+      }
+     },
+     "answer": "does not agree"
+    },
+    "rain": {
+     "races": 1,
+     "figures": 20,
+     "miss_s": {
+      "no_change": 0.3596,
+      "field": 0.3596,
+      "driver": 0.3394
+     },
+     "better_than": {
+      "no_change": {
+       "value": 0.0202,
+       "low": 0.0202,
+       "high": 0.0202,
+       "cases": 1
+      },
+      "field": {
+       "value": 0.0202,
+       "low": 0.0202,
+       "high": 0.0202,
+       "cases": 1
+      }
+     },
+     "answer": "too few to tell"
+    }
+   }
+  },
+  "strengths": {
+   "answer": "agrees",
+   "cases": 17,
+   "agrees": {
+    "value": 0.6187,
+    "low": 0.4845,
+    "high": 0.7346,
+    "cases": 17
+   },
+   "middle_gap_kmh": 11.0
+  },
+  "upgrades": {
+   "answer": "too few to tell",
+   "cases": 3,
+   "same_way": 3,
+   "share": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "cases": 3
+   },
+   "teams": 11,
+   "all_teams": [
+    {
+     "team": "Alpine",
+     "reported": false,
+     "chance": 0.7896,
+     "race": -0.151,
+     "qualifying": -0.078
+    },
+    {
+     "team": "Aston Martin",
+     "reported": true,
+     "chance": 0.005,
+     "race": -1.085,
+     "qualifying": -0.696
+    },
+    {
+     "team": "Audi",
+     "reported": false,
+     "chance": 0.7936,
+     "race": -0.018,
+     "qualifying": -0.526
+    },
+    {
+     "team": "Cadillac",
+     "reported": false,
+     "chance": 0.2979,
+     "race": -0.176,
+     "qualifying": 0.136
+    },
+    {
+     "team": "Ferrari",
+     "reported": false,
+     "chance": 0.081,
+     "race": 0.214,
+     "qualifying": 0.31
+    },
+    {
+     "team": "Haas F1 Team",
+     "reported": false,
+     "chance": 0.0495,
+     "race": -0.165,
+     "qualifying": 0.083
+    },
+    {
+     "team": "McLaren",
+     "reported": false,
+     "chance": 0.5947,
+     "race": 0.288,
+     "qualifying": 0.175
+    },
+    {
+     "team": "Mercedes",
+     "reported": true,
+     "chance": 0.0245,
+     "race": 0.327,
+     "qualifying": 0.217
+    },
+    {
+     "team": "Racing Bulls",
+     "reported": true,
+     "chance": 0.0025,
+     "race": -0.096,
+     "qualifying": -0.004
+    },
+    {
+     "team": "Red Bull Racing",
+     "reported": false,
+     "chance": 0.0655,
+     "race": -0.057,
+     "qualifying": -0.051
+    },
+    {
+     "team": "Williams",
+     "reported": false,
+     "chance": 0.2309,
+     "race": 0.037,
+     "qualifying": 0.177
+    }
+   ],
+   "documents_not_readable": [
+    "barcelona-grand-prix"
+   ]
+  },
+  "replay": {
+   "answer": "agrees",
+   "cases": 11192,
+   "races": {
+    "2026-miami": {
+     "places": 1038,
+     "places_wrong_percent": 0.0,
+     "flag_order_right": true,
+     "laps": 791,
+     "middle_m": 6.5,
+     "nine_of_ten_within_m": 14.0,
+     "one_speed_nine_of_ten_within_m": 218.7,
+     "ok": true
+    },
+    "2026-canadian": {
+     "places": 1206,
+     "places_wrong_percent": 0.0,
+     "flag_order_right": true,
+     "laps": 929,
+     "middle_m": 5.0,
+     "nine_of_ten_within_m": 10.9,
+     "one_speed_nine_of_ten_within_m": 269.0,
+     "ok": true
+    },
+    "2026-british": {
+     "places": 1111,
+     "places_wrong_percent": 0.0,
+     "flag_order_right": true,
+     "laps": 823,
+     "middle_m": 5.4,
+     "nine_of_ten_within_m": 11.1,
+     "one_speed_nine_of_ten_within_m": 198.6,
+     "ok": true
+    },
+    "2026-belgian": {
+     "places": 871,
+     "places_wrong_percent": 0.23,
+     "flag_order_right": true,
+     "laps": 684,
+     "middle_m": 4.7,
+     "nine_of_ten_within_m": 11.6,
+     "one_speed_nine_of_ten_within_m": 234.0,
+     "ok": true
+    },
+    "2026-italian": {
+     "places": 1052,
+     "places_wrong_percent": 0.19,
+     "flag_order_right": true,
+     "laps": 888,
+     "middle_m": 11.1,
+     "nine_of_ten_within_m": 33.2,
+     "one_speed_nine_of_ten_within_m": 226.2,
+     "ok": true
+    },
+    "2026-azerbaijan": {
+     "places": 976,
+     "places_wrong_percent": 0.2,
+     "flag_order_right": true,
+     "laps": 701,
+     "middle_m": 10.4,
+     "nine_of_ten_within_m": 17.8,
+     "one_speed_nine_of_ten_within_m": 586.5,
+     "ok": true
+    },
+    "2026-mexico-city": {
+     "places": 1364,
+     "places_wrong_percent": 0.0,
+     "flag_order_right": true,
+     "laps": 1070,
+     "middle_m": 4.6,
+     "nine_of_ten_within_m": 9.1,
+     "one_speed_nine_of_ten_within_m": 426.8,
+     "ok": true
+    },
+    "2026-sao-paulo": {
+     "places": 1435,
+     "places_wrong_percent": 0.0,
+     "flag_order_right": true,
+     "laps": 1223,
+     "middle_m": 5.1,
+     "nine_of_ten_within_m": 10.7,
+     "one_speed_nine_of_ten_within_m": 231.5,
+     "ok": true
+    },
+    "2026-las-vegas": {
+     "places": 985,
+     "places_wrong_percent": 0.0,
+     "flag_order_right": true,
+     "laps": 782,
+     "middle_m": 7.5,
+     "nine_of_ten_within_m": 19.9,
+     "one_speed_nine_of_ten_within_m": 456.9,
+     "ok": true
+    },
+    "2026-abu-dhabi": {
+     "places": 1154,
+     "places_wrong_percent": 0.26,
+     "flag_order_right": true,
+     "laps": 1013,
+     "middle_m": 7.7,
+     "nine_of_ten_within_m": 15.9,
+     "one_speed_nine_of_ten_within_m": 271.5,
+     "ok": true
+    }
+   }
+  },
+  "ask": {
+   "answer": "agrees",
+   "cases": 80,
+   "right": 77,
+   "wrong": 3,
+   "cannot": 0,
+   "best_word_match_right": 0,
+   "races": 10,
+   "not_right": [
+    {
+     "race": "2026-italian",
+     "kind": "stops",
+     "q": "How many stops did Antonelli make at Italy 2026?",
+     "result": "wrong",
+     "said": "Antonelli started on hard tyres and made 1 pit stop in Italy 2026: on lap 28 for medium tyres. While the race was stopped on lap 3, the car got medium tyres.",
+     "baseline": false,
+     "fact": 2
+    },
+    {
+     "race": "2026-azerbaijan",
+     "kind": "stops",
+     "q": "How many stops did Russell make at Azerbaijan 2026?",
+     "result": "wrong",
+     "said": "Russell started on medium tyres and made 1 pit stop in Azerbaijan 2026: on lap 31 for soft tyres.",
+     "baseline": false,
+     "fact": 2
+    },
+    {
+     "race": "2026-mexico-city",
+     "kind": "stops",
+     "q": "How many stops did Verstappen make at Mexico City 2026?",
+     "result": "wrong",
+     "said": "Verstappen started on medium tyres and made 1 pit stop in Mexico City 2026: on lap 27 for soft tyres. While the race was stopped on lap 45, the car got soft tyres.",
+     "baseline": false,
+     "fact": 2
+    }
+   ]
+  },
+  "report": {
+   "answer": "agrees",
+   "cases": 23,
+   "winners": 23,
+   "podiums": 23,
+   "starting_places": 23,
+   "leaders": {
+    "right": 1386,
+    "laps": 1386,
+    "share": 1.0
+   },
+   "numbers": 1037,
+   "numbers_without_a_source": 0,
+   "winners_stops_same": 22,
+   "differ": [],
+   "stops_differ": [
+    "azerbaijan-grand-prix"
+   ]
+  },
+  "limits": {
+   "answer": "does not agree",
+   "cases": 554,
+   "found": 494,
+   "share": 0.8917,
+   "sessions": 52,
+   "only_in_messages": 18,
+   "lists_not_readable": 3,
+   "missing": [
+    [
+     "austrian-grand-prix",
+     "Race",
+     1
+    ],
+    [
+     "barcelona-catalunya-grand-prix",
+     "Qualifying",
+     3
+    ],
+    [
+     "barcelona-catalunya-grand-prix",
+     "Race",
+     13
+    ],
+    [
+     "british-grand-prix",
+     "Race",
+     8
+    ],
+    [
+     "canadian-grand-prix",
+     "Race",
+     17
+    ],
+    [
+     "chinese-grand-prix",
+     "Sprint Qualifying",
+     1
+    ],
+    [
+     "las-vegas-grand-prix",
+     "Race",
+     1
+    ],
+    [
+     "miami-grand-prix",
+     "Race",
+     16
+    ]
+   ]
+  },
+  "ghost": {
+   "answer": "agrees",
+   "cases": 18,
+   "laps": 2780,
+   "miss_s": 0.0513,
+   "usual_lap_s": 0.1691,
+   "better_by": {
+    "value": 0.1178,
+    "low": 0.0811,
+    "high": 0.1514,
+    "cases": 18
+   }
+  },
+  "perfect": {
+   "answer": "does not agree",
+   "cases": 567,
+   "best_laps": {
+    "same": 566,
+    "share": 0.9982,
+    "by_session": {
+     "Qualifying": 0.9969,
+     "Race": 1.0
+    }
+   },
+   "documents_not_readable": [
+    "barcelona-grand-prix"
+   ],
+   "rows_that_lost_a_cell": 18,
+   "differ": [
+    [
+     "Qualifying",
+     "azerbaijan-grand-prix",
+     "BOT",
+     107.147,
+     108.29
+    ]
+   ],
+   "sectors": {
+    "2026-miami": {
+     "sectors": 66,
+     "off_s": 0.029,
+     "nine_of_ten_within_s": 0.074,
+     "among_the_quickest_tenth": 0.97
+    },
+    "2026-canadian": {
+     "sectors": 63,
+     "off_s": 0.025,
+     "nine_of_ten_within_s": 0.08,
+     "among_the_quickest_tenth": 0.968
+    },
+    "2026-british": {
+     "sectors": 66,
+     "off_s": 0.03,
+     "nine_of_ten_within_s": 0.072,
+     "among_the_quickest_tenth": 1.0
+    },
+    "2026-belgian": {
+     "sectors": 63,
+     "off_s": 0.03,
+     "nine_of_ten_within_s": 0.076,
+     "among_the_quickest_tenth": 1.0
+    },
+    "2026-italian": {
+     "sectors": 63,
+     "off_s": 0.021,
+     "nine_of_ten_within_s": 0.129,
+     "among_the_quickest_tenth": 0.952
+    },
+    "2026-azerbaijan": {
+     "sectors": 66,
+     "off_s": 0.019,
+     "nine_of_ten_within_s": 0.088,
+     "among_the_quickest_tenth": 0.97
+    },
+    "2026-mexico-city": {
+     "sectors": 66,
+     "off_s": 0.022,
+     "nine_of_ten_within_s": 0.074,
+     "among_the_quickest_tenth": 0.985
+    },
+    "2026-sao-paulo": {
+     "sectors": 63,
+     "off_s": 0.018,
+     "nine_of_ten_within_s": 0.078,
+     "among_the_quickest_tenth": 1.0
+    },
+    "2026-las-vegas": {
+     "sectors": 63,
+     "off_s": 0.091,
+     "nine_of_ten_within_s": 0.201,
+     "among_the_quickest_tenth": 0.905
+    },
+    "2026-abu-dhabi": {
+     "sectors": 63,
+     "off_s": 0.036,
+     "nine_of_ten_within_s": 0.111,
+     "among_the_quickest_tenth": 1.0
+    }
+   },
+   "sectors_ok": {
+    "2026-miami": true,
+    "2026-canadian": true,
+    "2026-british": true,
+    "2026-belgian": true,
+    "2026-italian": true,
+    "2026-azerbaijan": true,
+    "2026-mexico-city": true,
+    "2026-sao-paulo": true,
+    "2026-las-vegas": false,
+    "2026-abu-dhabi": true
+   }
+  },
+  "setup": {
+   "answer": "agrees",
+   "cases": 22,
+   "agrees": {
+    "value": 0.3334,
+    "low": 0.2017,
+    "high": 0.4659,
+    "cases": 22
+   },
+   "with_the_speed_trap": {
+    "value": 0.4147,
+    "low": 0.3025,
+    "high": 0.5249,
+    "cases": 22
+   },
+   "with_the_slow_sector": {
+    "value": 0.0864,
+    "low": -0.0796,
+    "high": 0.2486,
+    "cases": 22
+   }
+  },
+  "strategist": {
+   "answer": "agrees",
+   "cases": 20,
+   "finishers": 354,
+   "miss_places": 1.006,
+   "keeping_the_places": 2.303,
+   "better_by": {
+    "value": 1.2965,
+    "low": 1.067,
+    "high": 1.5298,
+    "cases": 20
+   },
+   "range_holds": 0.8051
+  },
+  "safety": {
+   "answer": "does not agree",
+   "cases": 1332,
+   "same": 1306,
+   "share": 0.9805,
+   "periods": 35,
+   "races": 22,
+   "differ": [
+    [
+     "bahrain-grand-prix",
+     8,
+     3
+    ],
+    [
+     "bahrain-grand-prix",
+     12,
+     3
+    ],
+    [
+     "bahrain-grand-prix",
+     42,
+     4
+    ],
+    [
+     "bahrain-grand-prix",
+     51,
+     14
+    ],
+    [
+     "monaco-grand-prix",
+     70,
+     2
+    ]
+   ]
+  },
+  "rain-switch": {
+   "answer": "too few to tell",
+   "cases": 2,
+   "races_with_both_kinds": 2,
+   "races_measured": 1,
+   "pairs": 83,
+   "right": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "cases": 1
+   },
+   "most_used": {
+    "value": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "cases": 1
+   },
+   "better_by": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "cases": 1
+   },
+   "stops_same": [
+    131,
+    131
+   ],
+   "each": [
+    {
+     "race": "bahrain-grand-prix",
+     "changes": 2,
+     "measured": 2,
+     "pairs": 83,
+     "right": 1.0,
+     "most": 1.0
+    },
+    {
+     "race": "sao-paulo-grand-prix",
+     "changes": 2,
+     "measured": 0,
+     "pairs": 0,
+     "right": null,
+     "most": null
+    }
+   ]
+  },
+  "season": {
+   "answer": "agrees",
+   "cases": 36,
+   "drivers": 25,
+   "teams": 11,
+   "wrong": 0,
+   "differ": [],
+   "without_the_real_points_rules_wrong": 23
+  }
+ }
+}

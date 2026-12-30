@@ -1,0 +1,95 @@
+{
+ "note": "These are checks against facts, not a second locked test. They change no result of a check.",
+ "features": {
+  "consistency": {
+   "answer": "does not agree",
+   "against": "The outcomes of 2026 themselves: of the five most similar older cases for the same offence, how many ended as the new case did.",
+   "said": "For 361 incidents the five most similar older cases ended the same way in 61.2%. All older cases for the same offence did in 61.5%. 95% range of the advantage −2.9 to +2.2 points, so it can be chance. 4 incidents had too few older cases."
+  },
+  "teammates": {
+   "answer": "agrees",
+   "against": "The official sector times of 2026.",
+   "said": "For 12 pairs of teammates, the gap in the first two sectors comes out with a miss of 0.071 s. Spreading the gap evenly over the lap misses by 0.213 s. 95% range of the advantage +0.118 to +0.169 s."
+  },
+  "pace": {
+   "answer": "agrees",
+   "against": "The lap times that Jolpica publishes, for a last stint that was left out. Nobody publishes a true pace, so only this prediction can be checked.",
+   "said": "In 22 dry races with 406 stints, the average lap of the stint left out is missed by 0.35 s. The driver's plain average so far misses by 1.44 s, and the average moved with the field by 0.44 s. Against the last one: 95% range of the advantage +0.039 to +0.141 s."
+  },
+  "racecraft": {
+   "answer": "does not agree",
+   "against": "The starting places and the places after lap 1 that Jolpica publishes. No official list of overtakes or of defending exists.",
+   "said": "470 of 484 starting places (97.1%) and 480 of 493 places after lap 1 (97.4%) are the same. The limit was 99.5% for each. For 1 race the FIA's grid could not be read."
+  },
+  "pressure": {
+   "answer": "does not agree",
+   "against": "Who had a car less than a second behind, from the lap times that Jolpica publishes. And the drivers' own changes in 2026, foretold from the seasons before. No source says that a driver is good under pressure.",
+   "said": "The first part is the same on 99.4% of 20,969 laps. For the second part, a driver's own earlier change had to foretell the new one better than \"no change\" and than the field's change. With a car close behind: a miss of 0.217 s, against 0.255 s for \"no change\" and 0.218 s for the field's change (does not agree); in the last laps: a miss of 0.267 s, against 0.259 s for \"no change\" and 0.260 s for the field's change (does not agree); in the rain: too few races (1)."
+  },
+  "strengths": {
+   "answer": "agrees",
+   "against": "The FIA's speed trap in the race. Only the top speed has a fact. Time won in slow, medium and fast corners has none.",
+   "said": "In 17 races the order of the teams by our top speed agrees with the speed trap at 0.62 on average (1 is the same order, 0 is chance; 95% range 0.48 to 0.73)."
+  },
+  "upgrades": {
+   "answer": "too few to tell",
+   "against": "The FIA's qualifying classifications of 2026, which the page does not read. No source says that a part caused a change.",
+   "said": "The page reports a change of pace for 3 teams of 11 in 2026, and they go the same way in qualifying. That is too few to tell: 10 were needed."
+  },
+  "replay": {
+   "answer": "agrees",
+   "against": "The places that Jolpica publishes for every lap, and the measured positions of the cars, which the drawing leaves out for this check.",
+   "said": "In the 10 races of 2026 in the app, 9 of 11,192 places differ. Nine of ten moments are drawn within 9 to 33 m of the measured place, depending on the race. A car drawn at one even speed would need 199 to 586 m."
+  },
+  "ask": {
+   "answer": "agrees",
+   "against": "Results, stops and lap times that Jolpica publishes, for eight questions on every race of 2026 in the app.",
+   "said": "77 of 80 answers are right, 3 differ and 0 times it says that it cannot answer. By question: stops 3. The page whose words fit best would give 0 right, so that comparison says little."
+  },
+  "report": {
+   "answer": "agrees",
+   "against": "Results and lap charts that Jolpica publishes.",
+   "said": "Winner right in 23 of 23 races, podium in 23, the winner's starting place in 23. The leader is right on 1,386 of 1,386 laps. Of 1,037 numbers in the reports, none is without a source. The winner's stops are the same in 22 races."
+  },
+  "limits": {
+   "answer": "does not agree",
+   "against": "The FIA's own lists of deleted lap times. No list names the turn for every lap, so the turn has no fact.",
+   "said": "494 of 554 lap times on the lists of 52 sessions are found (89.2%). The limit was 95%. 3 lists could not be read."
+  },
+  "ghost": {
+   "answer": "agrees",
+   "against": "The official time of the second sector.",
+   "said": "In 18 races with 2,780 laps, the time in the second sector, worked out from the car's own speed, misses by 0.051 s. The field's usual lap misses by 0.169 s. 95% range of the advantage +0.081 to +0.151 s."
+  },
+  "perfect": {
+   "answer": "does not agree",
+   "against": "The FIA's qualifying classifications and the fastest laps that Jolpica publishes. In the app's races, also the measured positions of the cars. The FIA's lists of best sectors exist for 2018 only.",
+   "said": "566 of 567 best laps (99.8%) are the same to the thousandth: 99.7% in qualifying and 100.0% in the race. The limit was 99%. The best sectors by the cars' own speed are typically 0.02 to 0.09 s off, depending on the race; 9 of 10 races keep both limits. In Las Vegas 2026 nine of ten sectors are within 0.201 s, where the limit was 0.2 s."
+  },
+  "setup": {
+   "answer": "agrees",
+   "against": "The speed trap and the slow sector in the FIA's qualifying. The set-up itself is secret.",
+   "said": "In 22 dry races the order of the teams from straight-line cars to corner cars agrees with qualifying at 0.33 on average (1 is the same order, 0 is chance; 95% range 0.20 to 0.47)."
+  },
+  "strategist": {
+   "answer": "agrees",
+   "against": "The real finishing places.",
+   "said": "With the plan that was really driven, the simulation misses the finishing place by 1.01 places in 20 races. Keeping the places of the first lap that can be judged misses by 2.30. 95% range of the advantage +1.07 to +1.53 places. Its range of 8 in 10 runs holds the real place in 81%. This part was already known from the locked test when the rules were written."
+  },
+  "safety": {
+   "answer": "does not agree",
+   "against": "The places that Jolpica publishes for every lap.",
+   "said": "1,306 of 1,332 places before and after 35 periods behind a safety car or a red flag are the same (98.0%). The limit was 99%."
+  },
+  "rain-switch": {
+   "answer": "too few to tell",
+   "against": "Two cars that were left out, and the pit stops that Jolpica publishes. No second source names the kind of tyre.",
+   "said": "Only 2 changes of tyres in 2 races could be measured. That is too few to tell: 10 were needed. 131 of 131 stops are on the lap that Jolpica gives."
+  },
+  "season": {
+   "answer": "agrees",
+   "against": "The FIA's championship points document after the last race of 2026.",
+   "said": "36 of 36 rows of both championships have the same place and the same points: 25 drivers and 11 teams."
+  }
+ }
+}

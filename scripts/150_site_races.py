@@ -424,6 +424,8 @@ def calendar(shown):
             if new["id"] not in shown:
                 shutil.copy2(now / f"{new['id']}.json", PUBLIC / "circuits" / f"{new['id']}.json")
     c["note"] = "Outlines come from the latest race held on that circuit whose data passes the outline check, up to the season of 2026."
+    path, keep_ = ROOT / "results" / "site_races.json", ("official_m", "off_percent", "worst_corner_m", "corners", "corners_left_out", "ok", "why")
+    write(path, read(path) | dict(circuits={i: {k: x[k] for k in keep_ if k in x} for i, x in read(now / "circuits.json").items()}))  # the outline check of every circuit of 2026
     (PUBLIC / "calendar.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
 

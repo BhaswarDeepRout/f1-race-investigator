@@ -59,7 +59,7 @@ describe("the season 2026", () => {
   });
   it("holds the other 18 features against facts, apart from the locked test", () => {
     expect(Object.keys(FACTS)).toHaveLength(18);
-    for (const [id, f] of Object.entries(FACTS)) { expect(ENTRIES[id as keyof typeof ENTRIES].tests, id).toBeUndefined(); expect(f.said.length).toBeGreaterThan(40); expect(f.said).not.toMatch(/undefined|NaN|null/); }
+    for (const [id, f] of Object.entries(FACTS)) { expect(ENTRIES[id as keyof typeof ENTRIES].tests?.locked ?? "no verdict", id).toMatch(/^no verdict/); expect(f.said.length).toBeGreaterThan(40); expect(f.said).not.toMatch(/undefined|NaN|null/); }
     expect(NOT_A_TEST).toContain("not a second locked test");
   });
 });

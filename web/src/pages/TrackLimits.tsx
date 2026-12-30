@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Limits } from "../lib/data";
 import { count, limitsSay } from "../lib/cases";
 import { lapTime } from "../lib/format";
-import { personOf } from "../lib/grid";
+import { lastOf } from "../lib/grid";
 import { Helmet, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
@@ -17,13 +17,13 @@ const shade = (v: number) => (v > 0.66 ? "#ff3b2e" : v > 0.33 ? "#d11008" : "#8f
 
 function Page({ race, circuit, people, data }: Shown & { data: Limits }) {
   const sessions = [...new Set(data.laps.map((l) => l.session))], [session, choose] = useState<string | null>(null), [turn, look] = useState<string | null>(null);
-  const last = (c: string) => (personOf(race.year, c) as ReturnType<typeof personOf> | undefined)?.last ?? c, by = useMemo(() => count(data, session), [data, session]), most = Math.max(1, ...by.values());
+  const last = (c: string) => lastOf(race.year, c), by = useMemo(() => count(data, session), [data, session]), most = Math.max(1, ...by.values());
   const rows = [...by].sort((a, b) => b[1] - a[1]), n = rows.reduce((s, [, v]) => s + v, 0), picked = turn && by.has(turn) ? turn : (rows[0]?.[0] ?? null);
   const pieces = useMemo(() => circuit.corners.filter((c) => by.get(c.name)).map((c) => ({ from: Math.max(0, c.at - 0.022), to: Math.min(1, c.at + 0.022), color: c.name === picked ? "#fff" : shade(by.get(c.name)! / most), wide: 9 + 7 * (by.get(c.name)! / most) })), [circuit, by, most, picked]);
   const strong = useMemo(() => new Set(circuit.corners.filter((c) => by.get(c.name)).map((c) => c.name)), [circuit, by]);
   const { canvas } = useTrack(circuit, pieces, strong), mine = data.laps.filter((l) => (l.turn ?? "?") === picked && (!session || l.session === session));
   const years = Object.entries(data.years).map(([y, t]) => ({ y, n: Object.values(t).reduce((a, b) => a + b, 0), top: Object.entries(t).sort((a, b) => b[1] - a[1])[0] }));
-  const drivers = new Set(data.laps.map((l) => l.code)).size, name = (t: string) => (t === "?" ? "Not named" : `Turn ${t}`);
+  const practice = data.laps.filter((l) => l.session.startsWith("Practice")).length, drivers = new Set(data.laps.map((l) => l.code)).size, name = (t: string) => (t === "?" ? "Not named" : `Turn ${t}`);
   return (
     <Feature id="limits" race={race.id} title={TITLE} say={limitsSay(data, session, last)}
       facts={[{ value: data.laps.length, label: "Lap times deleted over the weekend" }, { value: picked ? name(picked) : "–", label: `${by.get(picked ?? "") ?? 0} deleted here${session ? `, ${session.toLowerCase()}` : ""}` }, { value: drivers, label: "Drivers who lost at least one lap time" }]}
@@ -34,7 +34,7 @@ function Page({ race, circuit, people, data }: Shown & { data: Limits }) {
             <thead><tr><th scope="col">Season</th><th scope="col">Deleted lap times</th><th scope="col">Most at</th></tr></thead>
             <tbody>{years.map((q) => <tr key={q.y}><th scope="row">{q.y}</th><td>{q.n}</td><td>{q.top[0] === "not named" ? "not named" : `turn ${q.top[0]}`}, {q.top[1]}</td></tr>)}</tbody>
           </table>
-          <p>These numbers cannot be compared from year to year. The rules, the way they are enforced, the kerbs and the gravel changed in between{data.since > 2020 ? `, and before ${data.since} this circuit had other turns` : ""}.</p>
+          <p>These numbers cannot be compared from year to year. The rules, the way they are enforced, the kerbs and the gravel changed in between{data.since > 2020 ? `, and before ${data.since} this circuit had other turns` : ""}.{practice > 0 && ` Of those of ${race.year}, ${practice} were in practice. Race control does not name the laps of practice in every season.`}</p>
           <p>A deleted lap time in a race is a strike on the way to a penalty. In qualifying the lap itself is lost.</p>
         </div>
       </details>}>
@@ -54,7 +54,7 @@ function Page({ race, circuit, people, data }: Shown & { data: Limits }) {
           {picked && <p className="cap">{name(picked)}{n ? `, ${Math.round((by.get(picked)! / n) * 100)}% of them` : ""}:</p>}
           <ul className="deleted">
             {[...new Set(mine.map((l) => l.code))].map((c) => { const q = mine.filter((l) => l.code === c); return (
-              <li key={c} title={q.map((l) => `${l.session} ${lapTime(l.time)}`).join(", ")}>{people.get(c) && <Helmet who={people.get(c)!} />}<b>{c}</b><small>{q.length > 1 ? `${q.length} laps` : q[0].time ? lapTime(q[0].time) : "1 lap"}</small></li>
+              <li key={c} title={q.map((l) => `${l.session} ${lapTime(l.time)}`).join(", ")}>{people.get(c) && <Helmet who={people.get(c)!} />}<b>{people.get(c) ? c : last(c)}</b><small>{q.length > 1 ? `${q.length} laps` : q[0].time ? lapTime(q[0].time) : "1 lap"}</small></li>
             ); })}
           </ul>
         </div>

@@ -172,7 +172,7 @@ def test_the_real_rules_give_the_official_standings_and_a_simpler_table_does_not
 def test_the_season_files_hold_no_points():
     for p in (DATA / "seasons").glob("*.json"):
         s = read(p)
-        assert s["year"] <= 2025 and "points" not in json.dumps(s["races"])
+        assert s["year"] <= 2026 and "points" not in json.dumps(s["races"])
 
 
 # --- Ask about a race ---

@@ -1441,3 +1441,44 @@ The program ([151_facts_2026.py](scripts/151_facts_2026.py)) was first run on 20
 ## 2026-12-30: the run of the 18 checks on 2026
 
 **One stop, before the results were saved.** The first start stopped with a program error in the second check. The list of circuits holds Monaco 2026 without an outline, because the source has no car positions for that race, and the step that reads the lengths of the outlines did not expect that. By then the first check (2, consistency) had printed its answer, "does not agree". It does not use that step. The step now passes over a race without an outline. No race enters or leaves a list by this: Monaco has no saved quickest laps at all, so it was never on list B. No rule and no limit was changed, and all 18 checks then ran in one go.
+
+**The results.** These are checks against facts, not a second locked test. No verdict of the locked test changes, and nothing is tuned on 2026. They come from `results/facts_2026.json`. Ten agree (5, 6, 10, 16, 19, 20, 23, 28, 31 and 35), six do not (2, 8, 9, 22, 24 and 33), and for two there are too few cases (12 and 34).
+
+| No. | Feature | Answer | What came out |
+| --- | --- | --- | --- |
+| 2 | Penalty consistency | does not agree | For 361 incidents the five most similar older cases ended the same way in 61.2%. All older cases for the same offence did in 61.5%. 95% range of the advantage −2.9 to +2.2 points, so it can be chance. 4 incidents had too few older cases. |
+| 5 | Teammate comparison | agrees | For 12 pairs of teammates, the gap in the first two sectors comes out with a miss of 0.071 s. Spreading the gap evenly over the lap misses by 0.213 s. 95% range of the advantage +0.118 to +0.169 s. |
+| 6 | True race pace | agrees | In 22 dry races with 406 stints, the average lap of the stint left out is missed by 0.35 s. The driver's plain average so far misses by 1.44 s, and the average moved with the field by 0.44 s. Against the last one: 95% range of the advantage +0.039 to +0.141 s. |
+| 8 | Racecraft: starts, overtakes, defending | does not agree | 470 of 484 starting places (97.1%) and 480 of 493 places after lap 1 (97.4%) are the same. The limit was 99.5% for each. For 1 race the FIA's grid could not be read. |
+| 9 | Pressure and rain | does not agree | The first part is the same on 99.4% of 20,969 laps. For the second part, a driver's own earlier change had to foretell the new one better than "no change" and than the field's change. With a car close behind: a miss of 0.217 s, against 0.255 s for "no change" and 0.218 s for the field's change (does not agree); in the last laps: a miss of 0.267 s, against 0.259 s for "no change" and 0.260 s for the field's change (does not agree); in the rain: too few races (1). |
+| 10 | Car strengths | agrees | In 17 races the order of the teams by our top speed agrees with the speed trap at 0.62 on average (1 is the same order, 0 is chance; 95% range 0.48 to 0.73). |
+| 12 | Upgrade tracker | too few to tell | The page reports a change of pace for 3 teams of 11 in 2026, and they go the same way in qualifying. That is too few to tell: 10 were needed. |
+| 16 | Race replay | agrees | In the 10 races of 2026 in the app, 9 of 11,192 places differ. Nine of ten moments are drawn within 9 to 33 m of the measured place, depending on the race. A car drawn at one even speed would need 199 to 586 m. |
+| 19 | Ask about a race | agrees | 77 of 80 answers are right, 3 differ and 0 times it says that it cannot answer. By question: stops 3. The page whose words fit best would give 0 right, so that comparison says little. |
+| 20 | Race report | agrees | Winner right in 23 of 23 races, podium in 23, the winner's starting place in 23. The leader is right on 1,386 of 1,386 laps. Of 1,037 numbers in the reports, none is without a source. The winner's stops are the same in 22 races. |
+| 22 | Track limits map | does not agree | 494 of 554 lap times on the lists of 52 sessions are found (89.2%). The limit was 95%. 3 lists could not be read. |
+| 23 | Ghost lap | agrees | In 18 races with 2,780 laps, the time in the second sector, worked out from the car's own speed, misses by 0.051 s. The field's usual lap misses by 0.169 s. 95% range of the advantage +0.081 to +0.151 s. |
+| 24 | Perfect lap | does not agree | 566 of 567 best laps (99.8%) are the same to the thousandth: 99.7% in qualifying and 100.0% in the race. The limit was 99%. The best sectors by the cars' own speed are typically 0.02 to 0.09 s off, depending on the race; 9 of 10 races keep both limits. In Las Vegas 2026 nine of ten sectors are within 0.201 s, where the limit was 0.2 s. |
+| 28 | Set-up guess | agrees | In 22 dry races the order of the teams from straight-line cars to corner cars agrees with qualifying at 0.33 on average (1 is the same order, 0 is chance; 95% range 0.20 to 0.47). |
+| 31 | Beat the strategist | agrees | With the plan that was really driven, the simulation misses the finishing place by 1.01 places in 20 races. Keeping the places of the first lap that can be judged misses by 2.30. 95% range of the advantage +1.07 to +1.53 places. Its range of 8 in 10 runs holds the real place in 81%. This part was already known from the locked test when the rules were written. |
+| 33 | Safety car luck | does not agree | 1,306 of 1,332 places before and after 35 periods behind a safety car or a red flag are the same (98.0%). The limit was 99%. |
+| 34 | Rain switch point | too few to tell | Only 2 changes of tyres in 2 races could be measured. That is too few to tell: 10 were needed. 131 of 131 stops are on the lap that Jolpica gives. |
+| 35 | Season what-if | agrees | 36 of 36 rows of both championships have the same place and the same points: 25 drivers and 11 teams. |
+
+**One feature with the state "passed" does not agree: 24, Perfect lap.** Its state is not decided here (rule 6). The case, for the owner: the first half, the best laps, keeps its limit. The second half needs both limits in every race of the app. Nine races keep them. In Las Vegas, nine of ten best sectors are within 0.201 s of the time from the car's own speed, and the limit was 0.2 s. The middle miss there is 0.091 s, limit 0.1 s. Las Vegas has more laps with missing speed readings than any other race of 2026 in the app, and missing readings make the time from the speed less exact. That was found after the result, so it explains the case and does not change the answer.
+
+**What lies behind some of the others.** Looked up after the results. No answer changes.
+
+- 33, safety car luck: 24 of the 26 places that differ are in Bahrain, the race with the wrong clock for Leclerc's car. The check counts all races with a lap table, by its rule, so they stay in. The page itself does not show Bahrain.
+- 19, ask about a race: the three answers that differ are about stops. In Italy and Mexico City Jolpica counts a change of tyres while the race was stopped as a stop, and our answer names that change apart. In Azerbaijan the safety car led all cars through the pit lane on lap 36, and Jolpica counts that as a stop. The same lap is the one difference in the winner's stops of 20.
+- 22, track limits: most of the 60 laps that are missing are in four races (Canada 17, Miami 16, Barcelona 13, Britain 8). We found no message of race control for them. Why has not been looked into.
+- 2, 8 and 9 did not agree in the rehearsal on 2025 either. 22, 24 and 33 agreed there and do not now.
+
+**Two races are left out of the app** by the limits of 2026-12-29, unchanged, and none takes their place.
+
+- **Bahrain 2026, run at Sepang:** 32.31% of the places are wrong, limit 0.5%, and the order at the flag is not the published one. In the timing source the clock of Leclerc's car begins 19.564 s after the others. The lap times of the car are right. Nothing was repaired.
+- **Netherlands 2026:** 8.13% of the places are wrong. The race was stopped in its opening laps. From there on the published order of some cars, most often Sainz, is not the order in which the source says they crossed the line. The lap times are equal and the order at the flag is right.
+
+**Two circuits of 2026 are not on the home page,** which shows them as they were in 2025. Monaco has no car positions in the source. The outline of Hungary is 25% too short.
+
+**A sentence that was wrong.** The pages of 11 and 29 said that the source has no official qualifying for 2026. The FIA's classification documents of 2026 are there. Only the ready-made tables that these two features read end with 2025. The pages now say that. The two features were tested as they were frozen, without those times, and their verdicts stay.
