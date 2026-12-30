@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { onBlack } from "../lib/color";
 import { teamOf } from "../lib/grid";
 import { growthSay, growthWarn, middle, orderAfter, type Development } from "../lib/season";
+import { raceOf } from "../lib/races";
 import { ordinal, signed } from "../lib/say";
 import { useSettings } from "../lib/settings";
 import type { Runner } from "../lib/trackview";
@@ -32,7 +33,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Developmen
       notes={<details>
         <summary>How it is worked out, and all teams as a table</summary>
         <div>
-          <p>Every dry race gives one figure for each team: its true race pace against the middle team, in percent of the lap time. Recent form is the average so far, in which a race {data.half} races ago counts half, and {Math.round(100 * data.quali)}% of it comes from the qualifyings in the same way. It foretells the next race a little better than a plain average does. The whole season is used, also the races after this weekend.</p>
+          <p>Every dry race gives one figure for each team: its true race pace against the middle team, in percent of the lap time. Recent form is the average so far, in which a race {data.half} races ago counts half{raceOf(race.id)?.untimed ? "" : `, and ${Math.round(100 * data.quali)}% of it comes from the qualifyings in the same way`}. It foretells the next race a little better than a plain average does. The whole season is used, also the races after this weekend.</p>
           <p>The trend is a straight line through the races of the season, without what the kind of circuit usually changes for the team. It is only called clear when at most {Math.round(100 * data.sure)}% of random orders of the same races have one as steep. Everything is measured against the middle team, so a team that stands still goes backwards when the others improve.</p>
           <table>
             <thead><tr><th scope="col">Team</th><th scope="col">Trend</th><th scope="col">In random orders</th><th scope="col">In qualifying</th><th scope="col">Dry races</th></tr></thead>

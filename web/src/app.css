@@ -97,6 +97,7 @@ section.block { padding-block: clamp(52px, 5.4vw, 84px); }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 24px 40px; flex-wrap: wrap; }
 .race-now { display: flex; align-items: center; gap: 14px; flex: none; height: 64px; padding: 0 20px 0 14px; background: var(--panel2); text-align: left; transition: background-color 0.15s; }
 .race-now:hover { background: #2a2a30; }
+.away { flex: 1 0 100%; grid-column: 1 / -1; max-width: 74ch; margin: 0; color: var(--soft, #cfccce); font-size: 16px; }
 .race-now svg { width: 84px; height: 40px; flex: none; color: #ff5a4e; }
 .race-now b { display: block; font-size: 19px; font-weight: 800; font-stretch: 82%; line-height: 1.15; white-space: nowrap; }
 .race-now small { display: block; font-size: 14px; font-weight: 600; color: #cfccce; text-decoration: underline; text-underline-offset: 3px; }

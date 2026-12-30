@@ -1,7 +1,9 @@
 {
  "note": "Our own colours for the seasons after 2025, in the form of configs/teams.json, which is part of the freeze and stays as it is. Audi and Cadillac are new; their colours are the furthest from those of the other teams.",
  "names": {
-  "LIN": "Arvid Lindblad"
+  "LIN": "Arvid Lindblad",
+  "HIR": "Ryo Hirakawa",
+  "CAM": "Rafael Câmara"
  },
  "2026": {
   "Red Bull Racing": [

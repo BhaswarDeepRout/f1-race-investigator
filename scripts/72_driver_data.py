@@ -45,7 +45,8 @@ def fingerprint(race, y, e):
         i = v.index[len(v) // 2]
         x = car[i]
         traces.setdefault(d, {})[int(c)] = dict(lap=int(v.lap[i]), speed=[round(float(a)) for a in x[0]], throttle=[round(float(a)) for a in np.clip(x[1], 0, 100)], brake=[int(a > 0.5) for a in x[2]])
-    write(race, "fingerprint", dict(**(dict(silent=True) if silent else {}), learned=[] if silent else list(P4.SEASONS[y]), drivers=drivers, before=P4.BEFORE, step=W.STEP_M, corners=corners, answers=answers, traces=traces,
+    told = dict(silent=True) if silent else {}
+    write(race, "fingerprint", dict(**told, learned=[] if silent else list(P4.SEASONS[y]), drivers=drivers, before=P4.BEFORE, step=W.STEP_M, corners=corners, answers=answers, traces=traces,
                                     new=[] if silent else sorted(set(mine.driver) - set(drivers))))
     return len(here)
 

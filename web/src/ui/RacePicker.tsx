@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { featureLink, type Page } from "../lib/route";
-import { LEFT_OUT, LIST, nameOfRace, raceOf, seeOne, type Race } from "../lib/races";
+import { awaySay, LEFT_OUT, LIST, nameOfRace, raceOf, seeOne, type Race } from "../lib/races";
 import { Outline, useData } from "./bits";
 
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -15,7 +15,7 @@ const SEASONS = [...new Set(LIST.map((r) => r.year))].sort((a, b) => b - a);
 let back = false;
 /** The chosen race, and behind it all races: the season first, then its circuits in the order of the calendar. */
 export function RacePicker({ chosen, choose }: { chosen: string; choose: (id: string) => void }) {
-  const box = useRef<HTMLDialogElement>(null), [open, set] = useState(false), it = raceOf(chosen), now = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDialogElement>(null), [open, set] = useState(false), it = raceOf(chosen), away = awaySay(it), now = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (back) { back = false; now.current!.focus({ preventScroll: true }); } }, [chosen]);
   // With a mouse and a keyboard, typing searches at once. On a touch screen the keyboard would cover the circuits, so there the heading gets the focus.
   useEffect(() => {
@@ -26,6 +26,7 @@ export function RacePicker({ chosen, choose }: { chosen: string; choose: (id: st
   return (
     <>
       <button ref={now} className="race-now" onClick={() => set(true)} aria-haspopup="dialog"><Outline id={chosen} /><span><b>{it?.name ?? "Choose a race"}</b><small>Change race</small></span></button>
+      {away && <p className="away">{away}</p>}
       <dialog ref={box} className="races" aria-label="Choose a race" onClose={() => set(false)} onClick={(e) => { if (e.target === box.current) box.current!.close(); }}>
         {open && <Races chosen={chosen} choose={(id) => { box.current!.close(); if (id !== chosen) { back = true; choose(id); } }} close={() => box.current!.close()} />}
       </dialog>
@@ -60,7 +61,7 @@ function Races({ chosen, choose, close }: { chosen: string; choose: (id: string)
       </div>
       <p className="hide" role="status">{found.length} {found.length === 1 ? "race" : "races"}</p>
       <ul ref={list}>{found.map((r) => <li key={r.id}><button aria-current={r.id === chosen || undefined} onClick={() => choose(r.id)}>
-        <svg viewBox="0 0 260 112" aria-hidden="true">{lines?.[r.id] && <path d={lines[r.id]} />}</svg><b>{typed.trim() ? r.name : r.place}</b><small>Round {r.round}</small></button></li>)}</ul>
+        <svg viewBox="0 0 260 112" aria-hidden="true">{lines?.[r.id] && <path d={lines[r.id]} />}</svg><b>{typed.trim() ? r.name : r.place}</b><small>Round {r.round}{r.circuit && `, at ${r.circuit}`}</small></button></li>)}</ul>
       {!found.length && !gone.length && <p className="none">No race for "{typed.trim()}". Try a country, a city or a circuit.</p>}
       {gone.length > 0 && <p className={found.length ? "gone" : "none"}>Left out: {gone.map((r) => `${r.place} ${r.year}, because ${r.why}`).join("; ")}.</p>}
     </div>

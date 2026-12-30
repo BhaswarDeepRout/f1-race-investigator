@@ -81,6 +81,8 @@ def newer():
     teams = read(ROOT / "configs" / "teams.json")
     more = read(ROOT / "configs" / "site" / "teams-later.json")
     write(REPO / "configs" / "teams.json", teams | {k: v for k, v in more.items() if k.isdigit()} | dict(names=teams["names"] | more["names"]))
+    last = REPO / "web" / "src" / "lib" / "last-names.json"
+    write(last, read(last) | {c: n.partition(" ")[2] for c, n in more["names"].items()})  # a new driver's name, for the race report
     for f, old, new in [
         ("src/f1ri/report.py", "(d.year <= 2025)", "(d.year <= g.LAST)"),
         # Without the new teams, their parts would go to the team before them in the document.
@@ -121,7 +123,8 @@ def fetch():
     for name, get in (("standings", S.standings), ("sprints", S.sprints)):
         if not (f := ref / f"{name}-{YEAR}.json").exists():
             write(f, get(YEAR))
-    store, sha, names = MAIN / "f1db", read(ROOT / "configs" / "data.json")["f1db"], ("sprint-race-results.yml", "fastest-laps.yml", "pit-stops.yml", "driver-standings.yml", "constructor-standings.yml")
+    store, sha = MAIN / "f1db", read(ROOT / "configs" / "data.json")["f1db"]
+    names = ("sprint-race-results.yml", "fastest-laps.yml", "pit-stops.yml", "driver-standings.yml", "constructor-standings.yml")
     listed = subprocess.run(["git", "-C", str(store), "ls-tree", "-r", "--name-only", sha, "--", f"src/data/seasons/{YEAR}/races"], capture_output=True, check=True, text=True).stdout.split()
     for p in listed:
         if Path(p).name in names and not (f := WORK / "f1db" / p).exists():
@@ -152,6 +155,23 @@ def run(*args, env=None):
         raise RuntimeError(f"{args[0]} stopped:\n{p.stdout[-1500:]}\n{p.stderr[-3000:]}")
     TIMES[" ".join(Path(str(a)).stem for a in args)] = round(time.time() - began, 1)
     return p.stdout
+
+
+def facts(names):
+    """The checks of the 18 features against facts of 2026, once all races are built and shared. The website's own files are read from here."""
+    season(2026)
+    newer()
+    for f in ("151_facts_2026.py", "151_facts_2026.mjs"):
+        shutil.copy2(ROOT / "scripts" / f, REPO / "scripts" / f)
+    event = {r["id"]: r["event"] for r in read(ROOT / "configs" / "site" / "races.json")["races"]}
+    shown = [dict(id=r["id"], year=YEAR, event=event[r["id"]], why="") for r in read(ROOT / "web" / "src" / "lib" / "races.json") if r["year"] == YEAR]
+    assert shown, "share comes first"
+    write(REPO / "configs" / "replay_races.json", shown)
+    for r in shown:
+        shutil.copy2(ROOT / "web" / "public" / "data" / "circuits" / f"{r['id']}.json", REPO / "web" / "public" / "data" / "circuits" / f"{r['id']}.json")
+    print(run(REPO / "scripts" / "151_facts_2026.py", YEAR, *names, env=ENV | {"F1_PAGES": str(ROOT)}))
+    if not names:
+        shutil.copy2(WORK / "shared" / "facts-all.json", ROOT / "results" / "facts_2026.json")
 
 
 ENV = {}
@@ -312,6 +332,7 @@ def share():
     old = {r["id"] for r in read(ROOT / "configs" / "replay_races.json")}
     homes, rain, checks = {}, read(PUBLIC / "rain.json"), {}
     for r in listed:
+        season(r["year"])
         i, folder = r["id"], DONE / r["id"]
         if i in old:
             homes[i] = read(PUBLIC / "home" / f"{i}.json")
@@ -340,12 +361,14 @@ def share():
         rain["app"][i] = read(folder / "rain-here.json")
         small(PUBLIC / "home" / f"{i}.json", homes[i])
     shown, slowed = [r for r in listed if r["id"] in homes], {tuple(x) for x in read(ROOT / "configs" / "site" / "unusual.json")["slowed"]}
-    index = []
+    index, untimed = [], without_qualifying({r["year"] for r in shown})
     for r in shown:
         i = r["id"]
         tyres = {k for d in read(PUBLIC / "races" / f"{i}.json")["drivers"] for k in d["laps"]["tyre"]}
         index.append({"id": i, "name": f"{r['place']} {r['year']}", "place": r["place"], "event": r["event"], "year": r["year"], "round": r["round"], "date": r["date"], "words": r["words"],
                       "empty": nothing_for(i),
+                      **{k: r[k] for k in ("circuit", "land") if k in r}, **({"own": True} if read(PUBLIC / "circuits" / f"{i}.json").get("own") else {}),
+                      **({"untimed": True} if r["year"] in untimed else {}),
                       **({"wet": True} if tyres & {"I", "W"} else {}), **({"slowed": True} if (r["year"], i[5:]) in slowed else {})})
     write(ROOT / "web" / "src" / "lib" / "races.json", index)
     write(ROOT / "web" / "src" / "lib" / "left-out.json", [
@@ -359,9 +382,36 @@ def share():
     write(ROOT / "web" / "src" / "lib" / "simulated-more.json", {i: v | dict(within_range=held(i)) for i, v in json.loads(out).items()})
     path = ROOT / "results" / "site_races.json"
     write(path, dict(note="Data checks of the races that only the website shows. The limits are in DECISIONS.md, 2026-12-29. No published score uses this file.", races=checks))
-    for f in ("96_season_points.py", "27_grid.py"):  # the season page links to every circuit in the app, and every driver needs a name, a number and a helmet
-        subprocess.run([sys.executable, str(ROOT / "scripts" / f)], cwd=ROOT, env=os.environ | {"PYTHONUTF8": "1"}, stdin=subprocess.DEVNULL, capture_output=True, check=True)
+    calendar({r["id"] for r in shown})
+    season(max(r["year"] for r in shown))  # its tables hold the older seasons too
+    # The season page links to every circuit in the app, and every driver needs a name, a number and a helmet. The names of new drivers come from the second one, so the first runs again.
+    for f in ("96_season_points.py", "27_grid.py", "96_season_points.py"):
+        subprocess.run([sys.executable, str(ROOT / "scripts" / f)], cwd=ROOT, env=ENV | ({} if YEAR > 2025 else {"F1DATA": str(MAIN)}), stdin=subprocess.DEVNULL, capture_output=True, check=True)
     print(len(shown), "races:", ", ".join(r["id"] for r in shown))
+
+
+def without_qualifying(years):
+    """Seasons for which the source has no table of official qualifying times."""
+    import pandas as pd
+    season(max(years))
+    return set(years) - set(pd.read_parquet(BASE / "shared" / "season_qualifying.parquet", columns=["year"]).year)
+
+
+def calendar(shown):
+    """The circuits of the home page: from the last season raced so far if its outline passes the check and has as many corners, else the ones of configs/calendar.json."""
+    from f1ri.text import event_key
+    c, now = read(ROOT / "configs" / "calendar.json"), SITE / "2026" / "calendar"
+    for r in c["races"]:
+        y, e = r.pop("outline_year"), r.pop("outline_event")
+        r["circuit"] = f"{y}-{event_key(y, e).replace('-grand-prix', '')}" if y else None
+        key = event_key(y, e) if y else f"{event_key(2026, r['name'])} on a new circuit"
+        had = len(read(PUBLIC / "circuits" / f"{r['circuit']}.json")["corners"]) if y else 0
+        if new := next((x for x in read(now / "circuits.json").values() if x["known_as"] == key and x["ok"] and x["corners"] >= had), None):
+            r["circuit"] = new["id"]
+            if new["id"] not in shown:
+                shutil.copy2(now / f"{new['id']}.json", PUBLIC / "circuits" / f"{new['id']}.json")
+    c["note"] = "Outlines come from the latest race held on that circuit whose data passes the outline check, up to the season of 2026."
+    (PUBLIC / "calendar.json").write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
 
 def small(p, data):
@@ -421,15 +471,16 @@ def in_then():
     print(len(want), "laps of", r["id"])
 
 
-def in_corners():
+def in_corners(r=None):
     """Corners of our own for a circuit without a list in the source: every place where the middle of the quickest laps is slowest between two faster parts.
     They get letters, so that nobody takes them for the turn numbers in the messages of race control."""
     from f1ri import gitstore as g
     from f1ri import laps as L
     from f1ri import telemetry as tel
-    r, f = L.races("replay_races")[0], WORK / "circuits" / "own-corners.json"
+    r, f = r or L.races("replay_races")[0], WORK / "circuits" / "own-corners.json"
     f.unlink(missing_ok=True)
     y, p = str(r["year"]), f"{r['event']}/Race/corners.json"
+    g.fetch(y, [g.tree(y)[p]])
     if tel.read_json(y, g.tree(y), [p])[p]["X"]:
         return
     import numpy as np
@@ -462,12 +513,51 @@ def in_circuits():
     import pandas as pd
 
     from f1ri import laps as L
+    from f1ri import text as t
     in_corners()
     C = importlib.import_module("24_circuits")
     rows = pd.DataFrame([C.build((r["year"], r["event"])) for r in L.races("replay_races") + L.races("check_races")])
+    for r in L.races("replay_races"):
+        f = REPO / "web" / "public" / "data" / "circuits" / f"{r['id']}.json"
+        if (d := read(f))["corners"] and d["corners"][0]["name"] == "A":
+            small(f, own(d, r["year"], t.event_key(r["year"], r["event"])))
     rows["difference_%"] = (100 * (rows.outline_m / rows.official_m - 1)).round(2)
     rows.to_json(REPO / "results" / "circuits.json", orient="records", indent=1)
     print(rows.to_string())
+
+
+def own(d, year, key):
+    """A circuit with letters for corners says so, with the number of turns that F1DB gives."""
+    import re
+    for f in (WORK / "f1db" / "src" / "data" / "seasons" / str(year) / "races").glob("*/race.yml"):
+        q = dict(re.findall(r"^(\w+): (.+)$", f.read_text(encoding="utf-8"), re.M))
+        if q["grandPrixId"] == {"spanish-grand-prix": "spain"}.get(key, key.replace("-grand-prix", "")):
+            return d | dict(own=True, turns=int(q["turns"]))
+    raise RuntimeError(key)
+
+
+def in_calendar():
+    """Every circuit of the season, for the home page and the season page: a few laps of each race."""
+    from f1ri import gitstore as g
+    from f1ri import text as t
+    from f1ri.places import known_as, races
+    C, out, to = importlib.import_module("24_circuits"), {}, SITE / str(g.LAST) / "calendar"
+    to.mkdir(exist_ok=True)
+    names = sorted({p.split("/")[0] for p in g.tree(str(g.LAST)) if p.endswith("/Race/corners.json")})
+    for e in names:
+        key, i = t.event_key(g.LAST, e), C.name_of(g.LAST, t.event_key(g.LAST, e))
+        in_corners(dict(year=g.LAST, event=e))
+        x, f = C.build((g.LAST, e)), REPO / "web" / "public" / "data" / "circuits" / f"{i}.json"
+        off = 100 * (x["outline_m"] / x["official_m"] - 1)
+        d = read(f)
+        if d["corners"] and d["corners"][0]["name"] == "A":
+            small(f, own(d, g.LAST, key))
+        shutil.copy2(f, to / f.name)
+        day = races()
+        out[i] = x | dict(known_as=known_as(g.LAST, key), off_percent=round(off, 2), ok=abs(off) <= 2 and x["worst_corner_m"] <= 10 and not x["corners_left_out"],
+                          at=day[(day.year == g.LAST) & (day.name == key)].circuit_name.iloc[0])
+        print(i, out[i], flush=True)
+    write(to / "circuits.json", out)
 
 
 def in_full():
@@ -511,6 +601,11 @@ if __name__ == "__main__":
     elif todo == "fetch":
         tables()
         fetch()
+    elif todo == "calendar":
+        season(2026)
+        run(REPO / "scripts" / "150_site_races.py", "inside", "calendar")
+    elif todo == "facts":
+        facts(rest)
     elif todo == "share":
         share()
     elif todo == "unusual":

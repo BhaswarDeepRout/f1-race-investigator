@@ -14,7 +14,7 @@ export type Part = [number, number, number];
 /** `apart` is true when the range of the driver's part leaves out the usual driver. */
 export type Split = { code: string; team: string; races: number; driver: Part | null; car: Part | null; day: number | null; apart: boolean };
 export type DriverCar = { dry: boolean; least: number; checked: [number, number]; links: { pairs: number; changed: number; drivers: number; races: number }; slowed: boolean; without_monaco: number | null; drivers: Split[] };
-export const linksSay = (d: DriverCar) => `In the ${d.links.races} qualifyings before this race, ${d.links.pairs} pairs of teammates and ${d.links.changed} drivers who changed teams tell the drivers and the cars apart.`;
+export const linksSay = (d: DriverCar) => `In the ${d.links.races} qualifyings before this race that our source has official times for, ${d.links.pairs} pairs of teammates and ${d.links.changed} drivers who changed teams tell the drivers and the cars apart.`;
 export function splitSay(d: DriverCar, code: string | null, last: Name): string {
   const s = d.drivers.find((x) => x.code === code);
   if (!s) return linksSay(d);

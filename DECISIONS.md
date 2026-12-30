@@ -1411,3 +1411,29 @@ The locked test had 17 features. The other 18 (2, 5, 6, 8, 9, 10, 12, 16, 19, 20
 **The questions for 19,** asked for every race of 2026 in the app, with the race and the names filled in: Who won {race} 2026? Who was on the podium at {race} 2026? Where did {winner} start at {race} 2026? Where did {tenth} finish at {race} 2026? How many stops did {winner} make at {race} 2026? Who set the fastest lap at {race} 2026? How many laps did {race} 2026 have? Who retired at {race} 2026? The matching is not changed for them.
 
 **A mistake of ours, found while writing this.** The pages of 11 and 29 and the section on the locked test say that our source has no qualifying results of the FIA for 2026. That is only true of its ready-made tables, which end with 2025 and which those two features read. The same source does hold the FIA's qualifying classifications of all 23 weekends of 2026, as documents that were turned into text. They were not looked for. The locked test stays as it was run, and so do its scores and verdicts: 11 and 29 were tested without qualifying. Here these documents are used only as facts for 12 and 24. No page and no forecast reads them.
+
+### 2026-12-30: details of the 18 checks, settled on 2025 before the run on 2026
+
+The program ([151_facts_2026.py](scripts/151_facts_2026.py)) was first run on 2025, where most answers are known, to find mistakes in it. No result of 2026 existed when this was written. The rules above stay as they are. These details were missing in them:
+
+- **8:** a car that starts from the pit lane is not on the FIA's grid, while Jolpica gives it a place at the back. Where F1DB says "pit lane" and the FIA's grid leaves the car out, both sources say the same, and it counts so. In 2025 that was true for 22 of the 25 differences.
+- **12 and 24:** the FIA's documents were turned into text by a program, and a row sometimes lost a time. The place says how many times a row needs (three for places 1 to 10, two in the second part of qualifying). A row with fewer is left out and counted. A document counts as unread if fewer than 80% of its best times are within a second of the timing feed.
+- **24:** "a lap of the driver was deleted" is decided for the driver and the session, from race control's messages.
+- **12:** the page's own comparison is used: the first half of the season against the second.
+- **31:** the strategy files are the very files of the locked test, only read. The files that the app shows have the same numbers, plus the tyre rule in words.
+- **5 and 28:** the older checks leave out the races of the app. Here they count, as rule A says.
+- **19:** the page whose words fit best gets none of these questions right in 2025, because the questions hardly share a word with any page. To beat it says little. The share of wrong answers is what counts here.
+
+**What the program says about 2025.** Not new evidence, only a test of the program:
+
+| No. | 2025 | No. | 2025 |
+| --- | --- | --- | --- |
+| 2 | does not agree (61.8% against 62.2%) | 20 | agrees (24 of 24 races, 1,444 of 1,444 leaders) |
+| 5 | agrees (0.050 s against 0.206 s) | 22 | agrees (99.5% of 444 deleted laps) |
+| 6 | agrees (0.34 s against 2.04 s and 0.43 s) | 23 | agrees (0.033 s against 0.176 s) |
+| 8 | does not agree (99.4% of the starting places, all after lap 1) | 24 | agrees (99.3% of 605 best laps) |
+| 9 | does not agree (99.8% of the laps, but no kind of lap is better than "no change") | 28 | agrees (0.40) |
+| 10 | agrees (0.69) | 31 | agrees (1.16 places against 2.17, range holds 87%) |
+| 12 | too few to tell (1 reported change) | 33 | agrees (614 of 614 places) |
+| 16 | agrees (nine of ten moments within 15 m) | 34 | too few to tell (none measured) |
+| 19 | agrees (172 of 176 right, 4 wrong) | 35 | agrees (all 31 rows) |

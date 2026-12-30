@@ -5,7 +5,7 @@ import { ENTRIES } from "../lib/groups";
 import { featureLink, type Page } from "../lib/route";
 import { lapAndPaceSay } from "../lib/say";
 import { keep, recall } from "../lib/settings";
-import { raceOf, raceOfDay } from "../lib/races";
+import { raceOf, raceOfDay, untimedSay } from "../lib/races";
 import { lineUpOf, Outline, useData } from "./bits";
 import { RacePicker } from "./RacePicker";
 
@@ -45,7 +45,8 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
   useEffect(() => { if (!inside) document.title = `${f.name} | Race Investigator`; }, [f, inside]);
   const words = <p className="lead said" aria-live="polite">{typeof say === "string" ? say.replace(/(\d) (s|laps?|km\/h)\b/g, "$1\u00a0$2") : say}</p>;
   const fell = tests?.locked === "failed" && <p className="warned fell"><b>Failed on 2026</b><span>{tests.line}</span></p>, careful = warn && <p className="warned"><b>Caution</b><span>{warn}</span></p>;
-  if (inside) return <div className="feature" ref={page}><h2 className="title">{title}</h2>{words}{fell}{careful}{children}</div>;
+  const gone = untimedSay(id, at), less = gone && <p className="warned"><b>Missing</b><span>{gone}</span></p>;
+  if (inside) return <div className="feature" ref={page}><h2 className="title">{title}</h2>{words}{fell}{less}{careful}{children}</div>;
   return (
     <>
       <div className="in page feature" ref={page}>
@@ -57,6 +58,7 @@ export function Feature({ id, race, title, say, children, facts, notes, warn }: 
           <RacePicker chosen={at} choose={(r) => { location.hash = featureLink(id, r); }} />
         </div>
         {fell}
+        {less}
         {careful}
         {children}
       </div>

@@ -47,12 +47,12 @@ export const growthWarn = (d: Development) => (d.slowed ? holds(d.teams, "trend"
 // --- Track fit ---
 export type By = "last" | "forecast" | "real";
 export const orderBy = (d: Fit, by: By): FitTeam[] => [...d.teams].sort((a, b) => (a[by] ?? 99) - (b[by] ?? 99));
-export function fitSay(d: Fit, team: string): string {
+export function fitSay(d: Fit, team: string, untimed = false): string {
   const order = orderBy(d, "forecast"), first = order[0], me = d.teams.find((t) => t.team === team) ?? first, at = order.indexOf(me) + 1;
   const lead = `Before ${the(d.here.name)}, ${first.team} was expected to be the quickest car, ${middle(first.forecast)}.`;
   const mine = me === first ? "" : ` ${me.team} was expected to be ${ordinal(at)}, ${middle(me.forecast)}.`;
   const real = d.wet ? " It rained in the race, so it cannot show whether that was right." : me.real === null ? ` ${me.team} has too few clean laps in the race to compare.` : ` In the race ${me.team} was ${ordinal(orderBy(d, "real").indexOf(me) + 1)}, ${middle(me.real)}.`;
-  return `${lead}${mine}${real}${d.uses_circuit ? "" : " This comes from the races and qualifyings of this season so far. The kind of circuit is shown, but counting it did not make the expected order better."}`;
+  return `${lead}${mine}${real}${d.uses_circuit ? "" : ` This comes from the ${untimed ? "races" : "races and qualifyings"} of this season so far. The kind of circuit is shown, but counting it did not make the expected order better.`}`;
 }
 
 // --- Upgrade tracker ---

@@ -31,7 +31,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Upgrades; 
         <summary>How a change is found, and all declared parts of {team}</summary>
         <div>
           <p>Every race gives one figure: the team's true race pace against the middle team, in percent of the lap time. What this kind of circuit usually changes for the team is taken out first. Races with rain are left out. The whole season is used, also the races after this weekend.</p>
-          <p>Then every way to split the season is tried, with at least {data.least} races on each side. A change is only reported when at most {Math.round(100 * data.sure)}% of random orders of the same races show one as clear. With ten teams, a season still brings a false one now and then.</p>
+          <p>Then every way to split the season is tried, with at least {data.least} races on each side. A change is only reported when at most {Math.round(100 * data.sure)}% of random orders of the same races show one as clear. With {names.length} teams, a season still brings a false one now and then.</p>
           <p>A pace against others also changes when the others change. And the race after which it changed could not be found: the clearest race explained qualifying no better than simply taking the middle of the season. So the page compares the two halves of the season and names no race. It never says that a part caused a change.</p>
           <p>The parts are what the team itself declared to the FIA for each weekend. Many are made for one kind of circuit only. The team's own explanations are in the documents:</p>
           <ul>{data.days.map((d, k) => <li key={d.event}>{data.links[k] ? <a href={data.links[k]!}>{partsSay(data, team, k)}</a> : partsSay(data, team, k)}</li>)}</ul>
