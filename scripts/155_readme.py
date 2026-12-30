@@ -132,15 +132,15 @@ npm run build
 npm run preview
 ```
 
-Then open the address that the last command prints. The Python tests need Python 3.12. From the main folder, on Windows:
+Then open the address that the last command prints. The Python tests need [Python](https://www.python.org/downloads/) 3.12: `python --version` must say so. From the main folder, on Windows:
 
 ```
-py -3.12 -m venv .venv
+python -m venv .venv
 .venv\\Scripts\\python -m pip install -r requirements.txt
 .venv\\Scripts\\python -m pytest
 ```
 
-On Linux or macOS, use `python3.12` for `py -3.12` and `.venv/bin/python` for `.venv\\Scripts\\python`. Tests that need the raw data are skipped, with the reason. Making all data and models again: [docs/reproduce.md](docs/reproduce.md).
+On Linux or macOS, use `python3.12` for `python` and `.venv/bin/python` for `.venv\\Scripts\\python`. Tests that need the raw data are skipped, with the reason. Making all data and models again: [docs/reproduce.md](docs/reproduce.md).
 
 ## Credits and licences
 

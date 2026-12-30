@@ -3,7 +3,7 @@
 The scripts in `scripts/`, in the order in which they run. They were used with Python 3.12 on Windows and fetch about 700 MB at first, and several GB for all features, into a folder outside this repository (see [DATA.md](../DATA.md)).
 
 ```powershell
-py -3.12 -m venv .venv
+python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 $env:PYTHONUTF8 = "1"
 .venv\Scripts\python scripts\01_fetch_small.py
