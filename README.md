@@ -98,7 +98,7 @@ More in [docs/results.md](docs/results.md#limits-in-detail).
 - **Python** (pandas, scikit-learn, LightGBM, PyTorch on a laptop's processor) turns public timing data into tables, trains and checks the models, and writes small JSON files.
 - **React, TypeScript and canvas** show them. The site is static, on GitHub Pages.
 - **In the browser** run a race simulation and a decision tree with 69 nodes, which gives the same answers as Python on 200 test cases. The neural network does not run there: its answers were worked out beforehand.
-- **Tests** run on every push, for [Python](.github/workflows/tests.yml) and for [the website](.github/workflows/pages.yml). One of them fails if any published score changes.
+- **Tests** run on every push for [Python](.github/workflows/tests.yml), and for [the website](.github/workflows/pages.yml) whenever its files, the settings or the results change. One of them fails if any published score changes.
 
 Every rule and every choice, with its date: [DECISIONS.md](DECISIONS.md). Calculations: [docs/how-it-is-worked-out.md](docs/how-it-is-worked-out.md).
 
