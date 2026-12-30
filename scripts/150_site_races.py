@@ -256,7 +256,8 @@ def share():
     for r in shown:
         i = r["id"]
         tyres = {k for d in read(PUBLIC / "races" / f"{i}.json")["drivers"] for k in d["laps"]["tyre"]}
-        index.append({"id": i, "name": f"{r['place']} {r['year']}", "place": r["place"], "event": r["event"], "year": r["year"], "round": r["round"], "words": r["words"], "empty": nothing_for(i),
+        index.append({"id": i, "name": f"{r['place']} {r['year']}", "place": r["place"], "event": r["event"], "year": r["year"], "round": r["round"], "date": r["date"], "words": r["words"],
+                      "empty": nothing_for(i),
                       **({"wet": True} if tyres & {"I", "W"} else {}), **({"slowed": True} if (r["year"], i[5:]) in slowed else {})})
     write(ROOT / "web" / "src" / "lib" / "races.json", index)
     write(ROOT / "web" / "src" / "lib" / "left-out.json", [

@@ -6,6 +6,7 @@
   "event": "São Paulo Grand Prix",
   "year": 2024,
   "round": 21,
+  "date": "2024-11-03",
   "words": [
    "sao paulo",
    "brazil",
@@ -27,6 +28,7 @@
   "event": "Australian Grand Prix",
   "year": 2025,
   "round": 1,
+  "date": "2025-03-16",
   "words": [
    "australia",
    "australian",
@@ -49,6 +51,7 @@
   "event": "Chinese Grand Prix",
   "year": 2025,
   "round": 2,
+  "date": "2025-03-23",
   "words": [
    "china",
    "chinese",
@@ -67,6 +70,7 @@
   "event": "Japanese Grand Prix",
   "year": 2025,
   "round": 3,
+  "date": "2025-04-06",
   "words": [
    "japan",
    "japanese",
@@ -84,6 +88,7 @@
   "event": "Saudi Arabian Grand Prix",
   "year": 2025,
   "round": 5,
+  "date": "2025-04-20",
   "words": [
    "saudi arabia",
    "saudi arabian",
@@ -101,6 +106,7 @@
   "event": "Emilia Romagna Grand Prix",
   "year": 2025,
   "round": 7,
+  "date": "2025-05-18",
   "words": [
    "emilia romagna",
    "imola"
@@ -114,6 +120,7 @@
   "event": "Monaco Grand Prix",
   "year": 2025,
   "round": 8,
+  "date": "2025-05-25",
   "words": [
    "monaco",
    "monte carlo"
@@ -130,6 +137,7 @@
   "event": "Spanish Grand Prix",
   "year": 2025,
   "round": 9,
+  "date": "2025-06-01",
   "words": [
    "spain",
    "spanish",
@@ -144,6 +152,7 @@
   "event": "Canadian Grand Prix",
   "year": 2025,
   "round": 10,
+  "date": "2025-06-15",
   "words": [
    "canada",
    "canadian",
@@ -160,6 +169,7 @@
   "event": "Austrian Grand Prix",
   "year": 2025,
   "round": 11,
+  "date": "2025-06-29",
   "words": [
    "austria",
    "austrian",
@@ -176,6 +186,7 @@
   "event": "British Grand Prix",
   "year": 2025,
   "round": 12,
+  "date": "2025-07-06",
   "words": [
    "britain",
    "british",
@@ -196,6 +207,7 @@
   "event": "Belgian Grand Prix",
   "year": 2025,
   "round": 13,
+  "date": "2025-07-27",
   "words": [
    "belgium",
    "belgian",
@@ -216,6 +228,7 @@
   "event": "Hungarian Grand Prix",
   "year": 2025,
   "round": 14,
+  "date": "2025-08-03",
   "words": [
    "hungary",
    "hungarian",
@@ -233,6 +246,7 @@
   "event": "Dutch Grand Prix",
   "year": 2025,
   "round": 15,
+  "date": "2025-08-31",
   "words": [
    "netherlands",
    "dutch",
@@ -247,6 +261,7 @@
   "event": "Italian Grand Prix",
   "year": 2025,
   "round": 16,
+  "date": "2025-09-07",
   "words": [
    "italy",
    "italian",
@@ -263,6 +278,7 @@
   "event": "Azerbaijan Grand Prix",
   "year": 2025,
   "round": 17,
+  "date": "2025-09-21",
   "words": [
    "azerbaijan",
    "baku"
@@ -278,6 +294,7 @@
   "event": "Singapore Grand Prix",
   "year": 2025,
   "round": 18,
+  "date": "2025-10-05",
   "words": [
    "singapore"
   ],
@@ -292,6 +309,7 @@
   "event": "United States Grand Prix",
   "year": 2025,
   "round": 19,
+  "date": "2025-10-19",
   "words": [
    "united states",
    "austin",
@@ -306,6 +324,7 @@
   "event": "Mexico City Grand Prix",
   "year": 2025,
   "round": 20,
+  "date": "2025-10-26",
   "words": [
    "mexico city",
    "mexico",
@@ -322,6 +341,7 @@
   "event": "São Paulo Grand Prix",
   "year": 2025,
   "round": 21,
+  "date": "2025-11-09",
   "words": [
    "sao paulo",
    "brazil",
@@ -338,6 +358,7 @@
   "event": "Las Vegas Grand Prix",
   "year": 2025,
   "round": 22,
+  "date": "2025-11-23",
   "words": [
    "las vegas",
    "vegas"
@@ -351,6 +372,7 @@
   "event": "Qatar Grand Prix",
   "year": 2025,
   "round": 23,
+  "date": "2025-11-30",
   "words": [
    "qatar",
    "lusail"
@@ -364,6 +386,7 @@
   "event": "Abu Dhabi Grand Prix",
   "year": 2025,
   "round": 24,
+  "date": "2025-12-07",
   "words": [
    "abu dhabi",
    "yas marina",

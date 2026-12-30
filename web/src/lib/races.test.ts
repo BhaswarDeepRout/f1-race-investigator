@@ -22,6 +22,21 @@ describe("the list of races", () => {
     for (const r of LIST) for (const k of KINDS) if (nothingFor(k, r.id)) expect(nothingFor(k, seeOne(k, r.id)!.id)).toBe(false);
     for (const r of LIST) expect(placeOf(r.event)).toBe(r.place);
   });
+  it("takes the nearest race by its date, and one of the same season first", () => {
+    const has = (id: string) => LIST.some((r) => r.id === id), au = "2025-australian";
+    if (has(au) && has("2025-saudi-arabian")) expect(seeOne("fit", au)!.id).toBe("2025-saudi-arabian");
+    for (const r of LIST) for (const k of KINDS) {
+      const it = seeOne(k, r.id)!, far = (x: { date: string }) => Math.abs(Date.parse(x.date) - Date.parse(r.date)), all = LIST.filter((x) => !nothingFor(k, x.id)), same = all.filter((x) => x.year === r.year);
+      expect(Number.isFinite(far(it)), r.id).toBe(true);
+      if (same.length) expect(it.year, `${k} ${r.id}`).toBe(r.year);
+      for (const x of same.length ? same : all) expect(far(it), `${k} ${r.id}: ${it.id} or ${x.id}`).toBeLessThanOrEqual(far(x));
+    }
+    // Where a whole season has nothing, the nearest date decides, not the place in the list.
+    const made = (id: string, year: number, date: string, empty: string[] = []) => ({ ...LIST[0], id, year, date, empty });
+    const list = [made("a", 2024, "2024-11-03"), made("b", 2025, "2025-03-16", ["fit"]), made("c", 2026, "2026-03-08")];
+    expect(seeOne("fit", "b", list)!.id).toBe("a");
+    expect(seeOne("fit", "b", [made("a", 2024, "2024-03-01"), list[1], list[2]])!.id).toBe("c");
+  });
 });
 
 describe.each(LIST.map((r) => [r.id, r] as const))("%s", (id, r) => {
