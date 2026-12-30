@@ -61,7 +61,7 @@ def test_locked_season_fails(data):
 
 
 TABLES = g.DATA / "tables"
-real = pytest.mark.skipif(not (TABLES / "incidents.parquet").exists(), reason="local data not built")
+real = pytest.mark.skipif(not (TABLES / "incidents.parquet").exists(), reason="needs the local data, which is not in the repository")
 
 
 @real

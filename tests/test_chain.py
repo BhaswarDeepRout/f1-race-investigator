@@ -21,7 +21,7 @@ from f1ri import text as t
 sys.path.insert(0, str(g.ROOT / "scripts"))
 WEB, RESULTS, SHARED = g.ROOT / "web" / "public" / "data" / "races", g.ROOT / "results", g.DATA / "shared"
 APP = {r["id"]: (r["year"], t.event_key(r["year"], r["event"])) for r in L.races("replay_races")}
-HERE = pytest.mark.skipif(not (SHARED / "chain_win.parquet").exists(), reason="no data here")
+HERE = pytest.mark.skipif(not (SHARED / "chain_win.parquet").exists(), reason="needs the race tables on this computer")
 
 
 def upto(rows, n):

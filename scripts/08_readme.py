@@ -1,4 +1,4 @@
-"""Write the results in README.md from the saved results files, so no number is typed by hand."""
+"""Write the results in docs/results.md from the saved results files, so no number is typed by hand."""
 
 import importlib
 import json
@@ -146,6 +146,6 @@ for f in sorted(features, key=lambda f: (f["state"] == "not started", order.inde
 out += ["", f"A lap is compared with others only if at most {pct(limit['limit'])} of its speed readings are missing. "
         "Laps removed by this in each race with full telemetry: "
         + ", ".join(f"{names[r]} {v['removed']} of {v['laps']:,}" for r, v in removed.items()) + "."]
-p = ROOT / "README.md"
+p = ROOT / "docs" / "results.md"
 text = p.read_text(encoding="utf-8")
-p.write_text(re.sub(r"(<!-- results -->\n).*(<!-- /results -->)", lambda m: m[1] + "\n".join(out) + "\n" + m[2], text, flags=re.S), encoding="utf-8")
+p.write_text(re.sub(r"(<!-- results -->\n).*(<!-- /results -->)", lambda m: m[1] + "\n".join(out) + "\n" + m[2], text, flags=re.S), encoding="utf-8", newline="\n")

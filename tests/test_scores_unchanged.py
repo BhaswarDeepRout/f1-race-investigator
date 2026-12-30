@@ -1,4 +1,4 @@
-"""No race that is added for the website may change a published score: every results file and every score on the site and in the README is the same as before the first one was added."""
+"""No race that is added for the website may change a published score: every results file and every score on the site and in docs/results.md is the same as before the first one was added."""
 
 import hashlib
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+# The key "the results in the README" keeps its name, because the sealed file may not change. The block moved to docs/results.md on 2026-12-30.
 SEAL = ROOT / "configs" / "site" / "scores_before_part2.json"
 MEASURED_AGAIN = {"results/site_checks.json"}  # loading times and frame rates of the website: no score of a feature
 SHOWN = ("accuracy", "ask-score", "chain-scores", "drawn", "looks", "simulated")
@@ -47,7 +48,7 @@ def now():
     out = {p: checksum(as_sealed(p, f.read_bytes())) for f in files if (p := f.relative_to(ROOT).as_posix()) not in MEASURED_AGAIN}
     site, readme = "what the site says about the 35 features", "the results in the README"
     out[site] = checksum(as_sealed(site, shown_features()))
-    out[readme] = checksum(as_sealed(readme, re.search(r"<!-- results -->\r?\n(.*)<!-- /results -->", (ROOT / "README.md").read_text(encoding="utf-8"), re.S)[1].encode()))
+    out[readme] = checksum(as_sealed(readme, re.search(r"<!-- results -->\r?\n(.*)<!-- /results -->", (ROOT / "docs" / "results.md").read_text(encoding="utf-8"), re.S)[1].encode()))
     return dict(sorted(out.items()))
 
 

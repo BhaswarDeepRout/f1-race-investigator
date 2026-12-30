@@ -211,7 +211,14 @@ def test_the_usual_guess_never_contains_the_race_itself():
 def test_the_set_up_page_never_reads_a_speed_trap_or_a_sector_time():
     X = (ROOT / "scripts" / "94_season_data.py").read_text(encoding="utf-8")
     assert '"trap"' not in X and '"sectors"' not in X
-    assert not {"trap", "vfl", "vst"} & set(pd.read_parquet(importlib.import_module("f1ri.gitstore").DATA / "shared" / "season_telemetry.parquet").columns)
+
+
+SEASON_TELEMETRY = importlib.import_module("f1ri.gitstore").DATA / "shared" / "season_telemetry.parquet"
+
+
+@pytest.mark.skipif(not SEASON_TELEMETRY.exists(), reason="needs the season tables on this computer")
+def test_the_season_tables_hold_no_speed_trap():
+    assert not {"trap", "vfl", "vst"} & set(pd.read_parquet(SEASON_TELEMETRY).columns)
 
 
 # --- Reliability ---

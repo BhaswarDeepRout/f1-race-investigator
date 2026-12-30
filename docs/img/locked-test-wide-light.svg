@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" width="900" height="720" role="img" aria-label="Chart of the locked test: how much smaller the error of each feature was than that of its closest baseline, in 2025 and in 2026. Of the features that had passed before, Find similar laps and Pit crew and strategy held in 2026. These failed: Following another car (+45% to +24%), Overtake chance (+19% to +10%), Development race (+2% to +1%), Driver fingerprint (+23% to 0%), What if they&#x27;d pitted earlier? (+15% to 0%)." font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif">
+<line x1="288.8" x2="288.8" y1="100" y2="662" stroke="#d1d9e0" stroke-width="1"/>
+<line x1="383.4" x2="383.4" y1="100" y2="662" stroke="#d1d9e0" stroke-width="1"/>
+<line x1="478.0" x2="478.0" y1="100" y2="662" stroke="#59636e" stroke-width="1.5"/>
+<line x1="572.6" x2="572.6" y1="100" y2="662" stroke="#d1d9e0" stroke-width="1"/>
+<line x1="667.2" x2="667.2" y1="100" y2="662" stroke="#d1d9e0" stroke-width="1"/>
+<text x="16.0" y="24.0" fill="#1f2328" text-anchor="start" font-weight="700" font-size="17" stroke="#ffffff" stroke-width="0" paint-order="stroke">2025 against 2026: did it still beat its closest baseline?</text>
+<g transform="translate(-454.0 0)"><circle cx="478.0" cy="46" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/></g>
+<text x="38.0" y="51.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">2025</text>
+<g transform="translate(-372.0 0)"><circle cx="478.0" cy="46" r="6" fill="#0969da"/></g>
+<text x="120.0" y="51.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">2026, passed</text>
+<g transform="translate(-238.0 0)"><path d="M473.0 41l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/></g>
+<text x="254.0" y="51.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">2026, failed</text>
+<g transform="translate(-110.0 0)"><rect x="473.0" y="41" width="10" height="10" fill="#6e7781"/></g>
+<text x="382.0" y="51.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">2026, no verdict</text>
+<text x="16.0" y="70.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">Pale bar: 95% range in 2026. Left of the line: worse than the baseline. A bar across the line: it could be chance.</text>
+<text x="16.0" y="116.0" fill="#1f2328" text-anchor="start" font-weight="700" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Had passed on 2024 and 2025</text>
+<text x="16.0" y="141.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Find similar laps</text>
+<text x="742.0" y="141.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">passed</text>
+<rect x="533.3" y="132" width="48.7" height="8" rx="4" fill="#0969da" fill-opacity="0.25"/>
+<line x1="545.5" x2="555.3" y1="136" y2="136" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="545.5" cy="136" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<circle cx="555.3" cy="136" r="6" fill="#0969da"/>
+<text x="16.0" y="169.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Pit crew and strategy</text>
+<text x="742.0" y="169.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">passed</text>
+<rect x="491.5" y="160" width="46.8" height="8" rx="4" fill="#0969da" fill-opacity="0.25"/>
+<line x1="501.9" x2="514.4" y1="164" y2="164" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="501.9" cy="164" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<circle cx="514.4" cy="164" r="6" fill="#0969da"/>
+<text x="16.0" y="197.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Following another car</text>
+<text x="742.0" y="197.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed</text>
+<rect x="437.0" y="188" width="258.7" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="646.6" x2="569.2" y1="192" y2="192" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="646.6" cy="192" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M564.2 187l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="225.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Overtake chance</text>
+<text x="742.0" y="225.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed another rule</text>
+<rect x="485.6" y="216" width="56.4" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="551.0" x2="515.4" y1="220" y2="220" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="551.0" cy="220" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M510.4 215l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="253.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Development race</text>
+<text x="742.0" y="253.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed</text>
+<rect x="469.1" y="244" width="26.6" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="485.5" x2="482.6" y1="248" y2="248" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="485.5" cy="248" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M477.6 243l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="281.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Driver fingerprint</text>
+<text x="742.0" y="281.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed</text>
+<rect x="476.5" y="272" width="5.8" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="566.4" x2="479.5" y1="276" y2="276" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="566.4" cy="276" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M474.5 271l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="309.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">What if they&#x27;d pitted earlier?</text>
+<text x="742.0" y="309.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed</text>
+<rect x="397.3" y="300" width="143.8" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="534.5" x2="476.7" y1="304" y2="304" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="534.5" cy="304" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M471.7 299l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="337.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Driver or car</text>
+<text x="742.0" y="337.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">too few cases</text>
+<rect x="340.6" y="328" width="328.3" height="8" rx="4" fill="#6e7781" fill-opacity="0.25"/>
+<line x1="280.8" x2="480.0" y1="332" y2="332" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="280.8" cy="332" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<rect x="475.0" y="327" width="10" height="10" fill="#6e7781"/>
+<text x="16.0" y="370.0" fill="#1f2328" text-anchor="start" font-weight="700" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Had not passed before</text>
+<text x="16.0" y="395.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Turning points</text>
+<text x="742.0" y="395.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">passed</text>
+<rect x="531.5" y="386" width="123.2" height="8" rx="4" fill="#0969da" fill-opacity="0.25"/>
+<line x1="538.3" x2="588.9" y1="390" y2="390" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="538.3" cy="390" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<circle cx="588.9" cy="390" r="6" fill="#0969da"/>
+<text x="16.0" y="423.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Reliability</text>
+<text x="742.0" y="423.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">passed</text>
+<rect x="492.8" y="414" width="21.1" height="8" rx="4" fill="#0969da" fill-opacity="0.25"/>
+<line x1="484.9" x2="503.4" y1="418" y2="418" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="484.9" cy="418" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<circle cx="503.4" cy="418" r="6" fill="#0969da"/>
+<text x="16.0" y="451.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Tyre management</text>
+<text x="742.0" y="451.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">passed</text>
+<rect x="482.4" y="442" width="15.5" height="8" rx="4" fill="#0969da" fill-opacity="0.25"/>
+<line x1="466.7" x2="489.5" y1="446" y2="446" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="466.7" cy="446" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<circle cx="489.5" cy="446" r="6" fill="#0969da"/>
+<text x="16.0" y="479.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Track fit</text>
+<text x="742.0" y="479.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">passed</text>
+<rect x="478.7" y="470" width="6.6" height="8" rx="4" fill="#0969da" fill-opacity="0.25"/>
+<line x1="475.6" x2="481.9" y1="474" y2="474" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="475.6" cy="474" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<circle cx="481.9" cy="474" r="6" fill="#0969da"/>
+<text x="16.0" y="507.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Tyre-wear forecast</text>
+<text x="742.0" y="507.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed another rule</text>
+<rect x="504.6" y="498" width="21.0" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="511.7" x2="515.1" y1="502" y2="502" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="511.7" cy="502" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M510.1 497l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="535.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Steward agent</text>
+<text x="742.0" y="535.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed</text>
+<rect x="429.6" y="526" width="78.6" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="501.7" x2="467.1" y1="530" y2="530" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="501.7" cy="530" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M462.1 525l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="563.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Does telemetry help?</text>
+<text x="742.0" y="563.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed</text>
+<rect x="259.8" y="554" width="362.3" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="547.4" x2="450.1" y1="558" y2="558" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="547.4" cy="558" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M445.1 553l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="591.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Driver progress</text>
+<text x="742.0" y="591.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">failed</text>
+<rect x="301.1" y="582" width="194.4" height="8" rx="4" fill="#cf222e" fill-opacity="0.25"/>
+<line x1="524.0" x2="403.5" y1="586" y2="586" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="524.0" cy="586" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<path d="M398.5 581l10 10m0 -10l-10 10" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round"/>
+<text x="16.0" y="619.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Why is this car slow?</text>
+<text x="742.0" y="619.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">artificial faults only</text>
+<line x1="612.7" x2="649.8" y1="614" y2="614" stroke="#59636e" stroke-width="1.5"/>
+<circle cx="612.7" cy="614" r="4.5" fill="#ffffff" stroke="#59636e" stroke-width="2"/>
+<rect x="644.8" y="609" width="10" height="10" fill="#6e7781"/>
+<text x="16.0" y="647.0" fill="#1f2328" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">Mistake finder</text>
+<text x="742.0" y="647.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="14" stroke="#ffffff" stroke-width="0" paint-order="stroke">too few cases</text>
+<text x="488.0" y="647.0" fill="#59636e" text-anchor="start" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">no lap to test it on</text>
+<text x="288.8" y="680.0" fill="#59636e" text-anchor="middle" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">−50%</text>
+<text x="383.4" y="680.0" fill="#59636e" text-anchor="middle" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">−25%</text>
+<text x="478.0" y="680.0" fill="#59636e" text-anchor="middle" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">0</text>
+<text x="572.6" y="680.0" fill="#59636e" text-anchor="middle" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">+25%</text>
+<text x="667.2" y="680.0" fill="#59636e" text-anchor="middle" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">+50%</text>
+<text x="478.0" y="702.0" fill="#59636e" text-anchor="middle" font-weight="400" font-size="13" stroke="#ffffff" stroke-width="0" paint-order="stroke">How much smaller the error is than that of the closest baseline that counts. Right is better.</text>
+</svg>

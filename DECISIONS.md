@@ -2,6 +2,21 @@
 
 Every rule fixed in advance, and every choice made after seeing a result, with its date.
 
+## Where to look first
+
+This is the project's log in the order of time, and it is long. Entries are not rewritten later: where one turned out wrong, a later one says so. The results are in [docs/results.md](docs/results.md).
+
+| Question | Entry |
+|---|---|
+| Which seasons were used for what? | [Splits](#splits-copied-from-the-plan) |
+| Does telemetry help to predict penalties? | [the plan, before the score](#2026-12-25-milestone-2-step-2-fixed-before-the-first-score), [the result](#2026-12-25-milestone-2-result), [asked again on 2026](#milestone-2-asked-again) |
+| Can a network tell who is driving? | [the rules](#2026-12-26-milestone-4-fixed-before-the-first-fingerprint-score), [what the score showed](#2026-12-26-milestone-4-after-the-fingerprint-score) |
+| Why did many features lose "passed" before 2026? | [the audit](#2026-12-27-round-2-part-3-the-audit-of-the-20-features-without-a-second-round-written-before-anything-new-was-run), [the one look afterwards](#2026-12-27-round-2-part-3-the-one-look-at-2024-and-2025) |
+| What counted as a pass on 2026? | [the rules](#2026-12-27-what-counts-as-a-pass-in-the-locked-test-on-2026), [six more features](#2026-12-28-six-more-features-in-the-locked-test-and-what-counts-as-a-pass-for-them), [the freeze](#2026-12-28-the-six-are-in-the-test-a-made-up-season-and-a-second-freeze) |
+| What did the locked test show? | [the run, with one repair before any score](#2026-12-29-the-locked-test-on-2026), [the result](#the-result), [what was wrong with the data](#what-was-wrong-with-the-data-found-after-the-scores-were-seen) |
+| Why did Perfect lap lose "passed"? | [18 checks against facts of 2026](#2026-12-30-the-run-of-the-18-checks-on-2026), [the decision](#2026-12-30-part-2b-accepted-and-what-changed-before-the-push) |
+| Why is Bahrain 2026 not in the app? | [a rule that would have repaired the wrong clock](#2026-12-30-the-rule-for-repairing-a-cars-clock-written-before-it-is-used) |
+
 ## Splits (copied from the plan)
 
 | Part | Seasons | Use |
@@ -1526,3 +1541,12 @@ The winner's lap clock ends at 15,176.3 s, and the source has the race finished 
 Taking 19.565 s from Leclerc's car would give the published order and could pass the data checks, because they compare the cars only with each other. But it would make the one right clock wrong too: every lap would then end 19.6 s before the pit stops, the messages of race control and the positions on the track. That is not a repair.
 
 A true repair moves 21 cars later and cuts their speed and position readings into laps again. It touches more than one car, so by the order it is shown to the owner before it is used. Until then the race stays out. Nothing was repaired and no file for the race was built with a changed clock. The locked test ran on the data as it is, and its scores stay.
+
+**The owner's decision (2026-12-30):** Bahrain 2026 at Sepang stays out and is named. No new rule is written.
+
+## 2026-12-30: the write-up (Milestone 9)
+
+- **The results moved** from the README to `docs/results.md`, between the same two marks and without changing a character. The seal test reads them there. The sealed file itself is unchanged, so it still calls them "the results in the README". Links inside the block count from the main folder, and the page says so above it.
+- **A sentence of the README was wrong** and is gone: "Small models only, all of them running in the visitor's browser". Only a decision tree and the race simulation run there. The answers of the neural network were worked out beforehand.
+- **The chart** (`scripts/154_locked_chart.py`) puts all features on one scale: how much smaller the error is than that of the closest baseline that counts, in percent of that baseline's error. "Closest" is the one with the smallest gain, chosen for each season on its own. Where higher is better, the error is what is missing to 1. This scale was chosen after the results were known, only to draw them. The verdicts are those of the locked test.
+- **No score, verdict, model or frozen file changed.**

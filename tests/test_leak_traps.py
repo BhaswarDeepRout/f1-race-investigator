@@ -111,7 +111,7 @@ def test_both_cars_are_treated_the_same():
 saved = g.DATA / "tables" / "features.parquet"
 
 
-@pytest.mark.skipif(not saved.exists(), reason="local data not built")
+@pytest.mark.skipif(not saved.exists(), reason="needs the local data, which is not in the repository")
 def test_saved_features_are_clean():
     f = pd.read_parquet(saved)
     I.check_features(f)

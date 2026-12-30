@@ -88,7 +88,7 @@ def test_similar_laps_on_file_are_from_other_teams_and_closest_first(race):
 def test_only_clean_laps_without_a_flag_or_a_stop_are_offered_or_matched(race):
     table = g.DATA / "shared" / "laps.parquet"
     if not table.exists():
-        pytest.skip("no data here")
+        pytest.skip("needs the driver tables on this computer")
     d, (y, e) = pd.read_parquet(table), APP[race]
     d = d[(d.year == y) & (d.event == e) & (d.session == "Race")].set_index(["drv", "lap"])
     shown = read(WEB / f"{race}-similar.json")["laps"]
@@ -165,7 +165,7 @@ def test_a_driver_with_few_races_is_pulled_to_the_field():
 
 
 def test_teammates_mirror_each_other_in_the_rain():
-    c = pd.read_parquet(g.DATA / "shared" / "form_change.parquet") if (g.DATA / "shared" / "form_change.parquet").exists() else pytest.skip("no data here")
+    c = pd.read_parquet(g.DATA / "shared" / "form_change.parquet") if (g.DATA / "shared" / "form_change.parquet").exists() else pytest.skip("needs the driver tables on this computer")
     assert c.year.max() <= 2025
     r = c[c.kind == "rain"].set_index(["year", "event", "drv", "mate"]).change
     for (y, e, a, b), v in r.items():

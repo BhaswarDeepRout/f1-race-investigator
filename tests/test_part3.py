@@ -5,6 +5,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from f1ri import racecraft as K
 from f1ri.gitstore import ROOT
@@ -78,7 +79,10 @@ def test_the_forecast_of_the_page_does_not_see_the_tyres():
 
 
 def test_pit_figures_come_from_stops_before_the_race():
-    d = pd.read_parquet(__import__("f1ri.gitstore", fromlist=["DATA"]).DATA / "shared" / "normal_stops.parquet")
+    stops = __import__("f1ri.gitstore", fromlist=["DATA"]).DATA / "shared" / "normal_stops.parquet"
+    if not stops.exists():
+        pytest.skip("needs the table of pit stops on this computer")
+    d = pd.read_parquet(stops)
     for race, (y, e) in {"2025-monaco": (2025, "monaco-grand-prix"), "2025-abu-dhabi": (2025, "abu-dhabi-grand-prix"), "2024-sao-paulo": (2024, "sao-paulo-grand-prix")}.items():
         n = d[(d.year == y) & (d.event == e)]["round"].iloc[0]
         for team, c in read(f"web/public/data/races/{race}-pits.json")["crews"].items():
