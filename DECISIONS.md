@@ -1351,3 +1351,63 @@ Result, the same day: only Monaco, with 8.2% slow laps. The next are Azerbaijan 
 **Laps of another series (2026-12-30).** After the first practice in Italy 2025 and in Hungary 2023, the messages of race control go on with Formula 3, and 3 and 19 lap times deleted there were counted as Formula 1. The page data now ends a practice session where the pit exit opens again behind the chequered flag. The published check (the share of the laps on the lists of the FIA that is also found in the messages) does not depend on such extra laps, so it stays as it is.
 
 **"The three races of the app" (2026-12-30).** Four texts under the pages and one line of the README speak of the three races that the app had when they were measured. They are part of the sealed results, so the files stay as they are. The pages say "the first three races" when they show them, and the README names the three above its results.
+
+## 2026-12-30: the 18 features that were not in the locked test, held against facts of 2026 (rules, written before any result)
+
+The locked test had 17 features. The other 18 (2, 5, 6, 8, 9, 10, 12, 16, 19, 20, 22, 23, 24, 28, 31, 33, 34 and 35) are now held against facts of 2026. **These are checks against facts, not a second locked test.** No verdict of the locked test changes, nothing is tuned on 2026, and the check runs once.
+
+**What was known when these rules were written.** The results of the locked test are known, and one of them touches this list: it worked out the game of 31 "for information" (1.00 places off, and 2.30 for keeping the places, in 20 races). Also known are how many rows the tables of 2026 have, how much is missing in each race, and that the documents named below can be read. Nothing else of these 18 was worked out for 2026.
+
+**Rules for all of them**
+
+1. The feature is used exactly as its page uses it, with the settings of 2025. Models learn from the seasons before 2026.
+2. The measure is the one of its first check, where the fact exists for 2026. The limit is not made easier.
+3. Four answers are possible: **agrees**, **does not agree**, **too few to tell** (fewer than 10 cases), and **no fact**, where no source outside the feature exists. If only a part has a fact, only that part gets an answer, and the page names the part without one.
+4. Every 95% range comes from drawing whole races again (weekends for 2, pairs of teammates for 5), 10,000 times, with seed 0.
+5. A mistake in the program of the check may be corrected, and is then written down here with both results. A result that is not liked is not a mistake.
+6. If a feature with the state "passed" (5, 6, 16, 19, 23, 24, 31 and 35) does not agree, its state is not decided here. The case is shown to the owner.
+
+**Which races count**
+
+- **A, lap tables:** all 23 races of 2026.
+- **B, the saved quickest laps of every driver:** the races of A in which the middle saved lap misses at most 5% of its speed readings and the length of the circuit is right within 2%. Known before: Hungary (43% missing), China and Japan (15%) fail this.
+- **C, every lap with speed and position:** only the races of 2026 that the app shows, because the approved download of 0.6 GB holds no more. The seven other races with sound data would need about 0.4 GB more. So 16 and one half of 24 rest on at most 12 races.
+
+**How far the sources are independent.** Jolpica, F1DB, the FIA's documents and the timing feed are kept by different people, but most of their numbers were measured by the same timing loops. Agreement shows that we read, joined and calculated correctly. It does not show that the loops were right.
+
+| | Feature | Held against | Source of the fact, not used by the feature | Races | It agrees if |
+| --- | --- | --- | --- | --- | --- |
+| 2 | Penalty consistency | whether the stewards gave a penalty | the FIA's decisions of 2026. The outcome of a case is hidden from the choice of the cases like it | A, all sessions; at least 6 older cases | the 5 most similar older cases share the outcome more often than all older cases with the same offence, range above zero |
+| 5 | Teammate comparison | the gap between teammates at the end of sectors 1 and 2 | official sector times, hidden from the feature, which gets the speed and the lap time | B; pairs with at least 10 values | it misses by less than the lap gap spread evenly, range above zero |
+| 6 | True race pace | the average lap of each driver's last stint, which is left out | lap times published by Jolpica | A, dry races | it misses by less than the plain average, and by less than the plain average moved by what the others gained, both ranges above zero |
+| 8 | Racecraft | starting places, and places at the end of lap 1 | Jolpica | A | at least 99.5% of each are the same |
+| 9 | Pressure and rain | (a) which laps began with a car less than a second behind, (b) how much time each driver gained or lost in 2026 | (a) lap times published by Jolpica, added up; (b) races later than all those the expectation comes from | A | (a) at least 95% of the laps are the same, and (b) for a kind of lap, the driver's own earlier change predicts better than no change and than the field's change, both ranges above zero |
+| 10 | Car strengths | order of the teams by top speed | the official speed trap in the race | B; at least 8 teams | the average rank correlation has a range above zero. 2024 and 2025 gave 0.69 |
+| 12 | Upgrade tracker | whether a reported change in race pace goes the same way in qualifying | the FIA's final qualifying classifications | A, dry races | of at least 10 changes, the share that goes the same way has a range above one half |
+| 16 | Race replay | (a) the place of every car at the end of every lap, (b) where a car is within the lap | (a) Jolpica, (b) the car's own speed, which the replay does not use | C | in every race (a) at most 0.5% of the places differ and the order at the flag is right, and (b) nine of ten moments are within 50 m, and nearer than for a car that goes round at one speed |
+| 19 | Ask about a race | answers to the eight questions below | Jolpica | C, because it answers only for races in the app | it has more right answers than the page whose words fit best, and at most 5% are wrong. "I cannot answer that" is counted apart |
+| 20 | Race report | winner, podium, the winner's starting place, the leader of every lap, the winner's stops | Jolpica | A | all winners, podiums and starting places are right, at least 99% of the leaders, and no number is without a source. The stops are reported beside it |
+| 22 | Track limits map | lap times deleted for track limits | the FIA's own lists of deleted lap times; the feature reads the messages of race control | A; qualifying, sprints and races with a list that can be read | at least 95% of the listed laps are found. 2024 and 2025 gave 99.3% |
+| 23 | Ghost lap | the time at the end of sector 2, with only sector 1 and the lap time known | official sector times | B | it misses by less than the field's usual lap stretched to the same times, range above zero |
+| 24 | Perfect lap | (a) each driver's best lap of a session, (b) the time of each best sector | (a) the FIA's final qualifying classifications, and Jolpica's fastest laps for the race; (b) the time from the car's own speed | (a) A, (b) C | (a) at least 99% are the same to the thousandth, where race control deleted no lap of that driver in the session, and (b) in every race the middle miss is at most 0.1 s, and nine of ten at most 0.2 s |
+| 28 | Set-up guess | the order of the teams from straight-line speed to grip | speed trap and sector times of qualifying; the feature reads speeds in the race | A, dry races with telemetry | the average rank correlation has a range above zero. 2024 and 2025 gave 0.46 for the newer version and are given beside it |
+| 31 | Beat the strategist | the finishing place of every finisher, when the game drives the plan that was really used | official results published by Jolpica | A, races on one kind of weather | it misses by less than keeping the places, range above zero, and its range, which should hold 80% of the places, holds at least 80% |
+| 33 | Safety car luck | places before and after every period | Jolpica | A | at least 99% are the same |
+| 34 | Rain switch point | (a) which tyre was quicker for two cars that are left out, (b) the laps on which tyres were changed | (a) other cars, (b) pit stops published by Jolpica | A, races with both kinds of tyre | (a) at least 10 changes are measured, and it is right more often than the tyre most cars were on, range above zero. (b) is reported beside it |
+| 35 | Season what-if | every place and every total of both championships after the last race | the FIA's championship points document, in its last revised form | the whole season | everything is the same. One wrong point means that it does not agree |
+
+**What has no fact outside the feature,** and is said on the page:
+
+- 6: nobody publishes a "true" pace. Only the prediction of a stint can be checked.
+- 8: no official list of overtakes or of defending exists. The 59 events labelled by eye are from 2024 and 2025, and none of 2026 was labelled.
+- 9: no source says that a driver is good under pressure or in the rain.
+- 10: only the top speed has a fact. Time won in slow, medium and fast corners has none.
+- 12: no source says that a part caused a change.
+- 22: no list names the turn for every deleted lap. The turn comes from the same messages.
+- 24: the FIA's lists of best sector times are in our source for 2018 only.
+- 28: the set-up itself is secret. The facts say only how the car behaved in qualifying.
+- 34: no second source names the kind of tyre.
+
+**The questions for 19,** asked for every race of 2026 in the app, with the race and the names filled in: Who won {race} 2026? Who was on the podium at {race} 2026? Where did {winner} start at {race} 2026? Where did {tenth} finish at {race} 2026? How many stops did {winner} make at {race} 2026? Who set the fastest lap at {race} 2026? How many laps did {race} 2026 have? Who retired at {race} 2026? The matching is not changed for them.
+
+**A mistake of ours, found while writing this.** The pages of 11 and 29 and the section on the locked test say that our source has no qualifying results of the FIA for 2026. That is only true of its ready-made tables, which end with 2025 and which those two features read. The same source does hold the FIA's qualifying classifications of all 23 weekends of 2026, as documents that were turned into text. They were not looked for. The locked test stays as it was run, and so do its scores and verdicts: 11 and 29 were tested without qualifying. Here these documents are used only as facts for 12 and 24. No page and no forecast reads them.
