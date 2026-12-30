@@ -67,7 +67,7 @@ def body():
 - **One season was locked away.** The rules, models and settings were frozen and published first. Then the test on 2026 ran once, and every result was kept.
 - **Failures stay on the page.** {count['passed']} features passed, {count['failed']} failed, {count['few']} had too few cases to tell, and {count['artificial']} can only be tested on artificial faults.
 - **Every feature is held against something simple,** such as the average, the last race or a coin toss. Where the simple answer did as well, the page says so.
-- **Text on the pages is filled in from saved numbers.** No language model writes it, so it cannot make anything up.
+- **No language model runs in the app.** Sentences are fixed templates, filled in from saved numbers or from a simulation.
 
 ## Main findings
 
@@ -144,7 +144,7 @@ On Linux or macOS, use `python3.12` for `python` and `.venv/bin/python` for `.ve
 
 ## Credits and licences
 
-**Data:** [TracingInsights](https://github.com/TracingInsights) (timing, telemetry, race control; MIT and Apache-2.0), [F1DB](https://github.com/f1db/f1db) (results; CC BY 4.0), [Jolpica](https://github.com/jolpica/jolpica-f1) (checks only; CC BY-NC-SA 4.0) and the [FIA's decision documents](https://www.fia.com/documents), which are linked and not republished. Details in [DATA.md](DATA.md).
+**Data:** [TracingInsights](https://github.com/TracingInsights) (timing, telemetry, race control; MIT and Apache-2.0), [F1DB](https://github.com/f1db/f1db) (results; CC BY 4.0), [Jolpica](https://github.com/jolpica/jolpica-f1) (checks only; CC BY-NC-SA 4.0) and the [FIA's decision documents](https://www.fia.com/documents), which are linked and not republished. Their text came from [DDocs](https://github.com/TracingInsights/DDocs) (no licence found; used only to read outcomes and to measure the wording). Details in [DATA.md](DATA.md).
 
 **Similar projects:**
 
