@@ -1492,3 +1492,18 @@ The program ([151_facts_2026.py](scripts/151_facts_2026.py)) was first run on 20
 **Sealed texts that changed because of this, and nothing else.** Three sealed places hold the state in words: `results/features.json`, the texts of the 35 features on the site, and the results in the README. `configs/site/changed-texts.json` lists each changed text beside the sealed one. The seal test puts the sealed texts back and must then find the old checksums, so no other change can hide behind this one.
 
 **Official places at the flag** (`scripts/153_official_places.py`, `web/src/lib/official.json`). In 19 of the 33 races some cars have another official place than on the road. The replay now says so after the flag. The size of a time penalty is measured: the official race time minus the time at the line, against the winner. For a car that was a lap down, F1DB's figure is used. The reason comes from race control or from the stewards' document about that car, and the program stops if none fits. In two cases F1DB gives 10 s where the times and the stewards say 5 s (Hamilton in Singapore 2025, Bearman in Abu Dhabi 2025). There the measured size counts. In Qatar 2025 two cars stopped near the end, and the official list puts them in another order.
+
+## 2026-12-30: the rule for repairing a car's clock, written before it is used
+
+For the website only. Locked test, facts check and published scores stay as they were run.
+
+**What is known already.** The late clock of Leclerc's car in Bahrain 2026 was found while the race was built, so the rule is not blind to it. Until now it was only seen that no other car since 2018 is more than 2.2 s off. The limits below come from that and from the format of the source, not from what the repair does to any race.
+
+1. **Where a clock begins.** The timing source gives, for every car, the clock time at the end of lap 1 and the time that lap 1 took. The first minus the second is the moment at which the car's own clock began. All cars start together, so this moment must be the same for all. The shift of a car is its moment minus the middle one of all the other cars in the race.
+2. **From which size on.** A clock counts as shifted if the shift is 5 s or more in either direction. Less than that is left alone, however clear it looks.
+3. **Two more conditions, both from the timing source.** (a) After lap 1, the clock time at the end of each lap minus that at its start is the lap time, within 0.1 s, on every lap that has a time. Otherwise the clock jumps, and one shift cannot repair it. (b) At least ten other cars have a lap 1 with both values, and nine of ten of them are within 1 s of the middle.
+4. **The repair.** The shift, to the thousandth, is taken from every clock time of that car: the ends and starts of its laps, except the common start of lap 1, and its pit entries and exits. Lap times, sectors, speeds and positions do not change.
+5. **Never used:** the published order, the published lap chart, the result, or any gap to another car.
+6. A car without a time for lap 1 cannot be judged. It is named and not repaired.
+7. The rule runs over every race in the app and every race that was left out. If it touches any car but Leclerc's at Sepang, nothing is repaired until the owner has seen the list.
+8. A repaired race must pass the same data checks with the same limits as every other race. Its pages say which clock was repaired and by how much.
