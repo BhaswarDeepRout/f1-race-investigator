@@ -3,7 +3,7 @@ import { onBlack, pairColors } from "../lib/color";
 import type { Mates } from "../lib/data";
 import { personOf, teamOf } from "../lib/grid";
 import { keep, recall } from "../lib/settings";
-import { disagree, matesSay, secs } from "../lib/say";
+import { disagree, matesSay, secs, signed } from "../lib/say";
 import { Helmet, Plate, useData } from "../ui/bits";
 import { slowed } from "../lib/season";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
@@ -68,7 +68,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Mates; que
             <thead><tr><th scope="col">Turn</th><th scope="col">{last(a)}, slowest km/h</th><th scope="col">{last(b)}, slowest km/h</th><th scope="col">Faster around it</th></tr></thead>
             <tbody>{t.corners?.map((c) => <tr key={c.name}><th scope="row">{c.name}</th><td>{Math.round(c.a)}</td><td>{Math.round(c.b)}</td><td>{Math.abs(c.gap) < 0.005 ? "level" : `${last(c.gap > 0 ? a : b)} by ${secs(c.gap)}`}</td></tr>)}</tbody>
           </table>
-          <p>Each number is the middle one of {t.laps} shared laps. A corner's part of the lap reaches halfway to its neighbours. The sectors are the official times. The 95% range of the lap gap is {t.low === undefined ? "not known" : `${t.low.toFixed(2)} to ${t.high!.toFixed(2)} s`}, where a plus means that {last(a)} was faster.</p>
+          <p>Each number is the middle one of {t.laps} shared laps. A corner's part of the lap reaches halfway to its neighbours. The sectors are the official times. The 95% range of the lap gap is {t.low === undefined ? "not known" : `${signed(t.low)} to ${signed(t.high!)} s`}, where a plus means that {last(a)} was faster.</p>
         </div>
       </details>}>
       <div className="split">

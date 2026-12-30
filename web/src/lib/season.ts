@@ -65,10 +65,12 @@ export function changeSay(d: Upgrades, team: string): string {
   return t.reported ? `${team}'s pace changed during the season. In the second half of its dry races the car was ${pc(c.size)} of a lap ${way(c.size)} against the middle team than in the first half. Only ${chance(t.chance)} of random orders of the same races show a change as clear. After which race it changed cannot be told.`
     : `No change in ${team}'s pace stands out from the usual ups and downs between races: ${chance(t.chance)} of random orders of the same races show one as clear.`;
 }
+/** A part as the team wrote it, without a word that stands there twice. */
+export const partName = (p: string) => p.replace(/\b(\w+) \1\b/g, "$1");
 export function partsSay(d: Upgrades, team: string, i: number): string {
   const p = d.teams[team].parts[i], where = d.days[i].name;
   if (!d.links[i]) return `${where}: there is no document in our source for this race.`;
-  return p === null ? `${where}: the page of ${team} could not be read.` : p.length ? `${where}: ${team} declared ${list(p)}.` : `${where}: ${team} declared no new part.`;
+  return p === null ? `${where}: the page of ${team} could not be read.` : p.length ? `${where}: ${team} declared ${list(p.map(partName))}.` : `${where}: ${team} declared no new part.`;
 }
 
 // --- Development race ---

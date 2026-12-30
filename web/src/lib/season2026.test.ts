@@ -4,6 +4,7 @@ import { understand } from "./ask";
 import { ENTRIES } from "./groups";
 import { FACTS, NOT_A_TEST } from "./facts";
 import grid from "./grid.json";
+import { partName } from "./season";
 import { awaySay, LEFT_OUT, LIST, matching, oddSay, untimedSay, type Race } from "./races";
 
 type Season = { teams: Record<string, { code: string; main: string }>; drivers: Record<string, { name: string; last: string; number: number }> };
@@ -62,4 +63,9 @@ describe("the season 2026", () => {
     for (const [id, f] of Object.entries(FACTS)) { expect(ENTRIES[id as keyof typeof ENTRIES].tests?.locked ?? "no verdict", id).toMatch(/^no verdict/); expect(f.said.length).toBeGreaterThan(40); expect(f.said).not.toMatch(/undefined|NaN|null/); }
     expect(NOT_A_TEST).toContain("not a second locked test");
   });
+});
+
+it("writes no word of a part twice", () => {
+  expect(partName("Floor Floor Board")).toBe("Floor Board");
+  expect(partName("Rear Corner")).toBe("Rear Corner");
 });

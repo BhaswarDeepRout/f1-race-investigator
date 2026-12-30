@@ -137,7 +137,7 @@ body:has(.races[open]) { overflow: hidden; }
 
 /* Replay */
 .rep { display: grid; grid-template-columns: 300px minmax(0, 1fr) 290px; margin-top: 22px; background: var(--panel); border-top: 4px solid var(--red); --high: 612px; }
-.tower { position: relative; height: var(--high); border-right: 1px solid var(--line); overflow: hidden; }
+.tower { position: relative; height: var(--high); border-right: 1px solid var(--line); overflow: hidden auto; }
 .tower li { position: absolute; inset: 0 0 auto; height: var(--row); will-change: transform; transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
 .row { width: 100%; height: var(--row); display: grid; grid-template-columns: 22px 27px 46px 20px 24px 1fr; gap: 9px; align-items: center; padding: 0 14px 0 4px; font-size: 15px; transition: background-color 0.2s; }
 .row:hover { background: var(--panel2); }
@@ -1160,7 +1160,7 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
 .cap a, .past a { display: inline-block; padding: 5px 0; margin: -5px 0; min-height: 24px; }
 .lost-page { position: relative; padding-bottom: 60px; }
 .lost-race { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 26px 0; }
-.lost-race .b { height: 52px; display: inline-flex; align-items: center; }
+.lost-race .b { min-height: 52px; display: inline-flex; align-items: center; }
 .lost-page ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; }
 .lost-page li a { display: block; height: 100%; padding: 20px 22px 22px; background: var(--panel2); text-decoration: none; }
 .lost-page li a:hover { background: var(--red); }
@@ -1177,4 +1177,17 @@ ol.sets { padding: 18px 14px; border-left: 1px solid var(--line); }
   .none-here { padding: 6px 16px 24px; }
   .none-here .none { padding: 14px 0 6px; }
   .feed { height: auto; max-height: 240px; min-height: 96px; padding-bottom: 14px; }
+}
+.past { overflow-x: clip; }
+
+/* Text at 200%: boxes grow with their words, the menu slides, and long words break instead of leaving the screen. */
+.race-now { height: auto; min-height: 56px; }
+@media (max-width: 720px) {
+  .links { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .links a { flex: 1 0 auto; padding-inline: 6px; }
+  .b { white-space: normal; height: auto; min-height: 52px; line-height: 1.1; text-align: center; }
+  .bar .b { min-height: 46px; }
+  .hero h1, .banner h1 { overflow-wrap: anywhere; }
+  .strip b, .race-now b, .brand { white-space: normal; }
+  .race-now > span, .brand { min-width: 0; }
 }

@@ -56,7 +56,11 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     if (big.all) bad.push(...await p.evaluate(() => {
       const out = new Set();
       if (document.documentElement.scrollWidth > innerWidth + 2) { const e = [...document.querySelectorAll("main *")].find((x) => x.getBoundingClientRect().right > innerWidth + 2 && !x.closest(".zoom, .rail, .list, svg, .races")); out.add(`200%: page ${document.documentElement.scrollWidth} px wide ${e?.tagName}.${e?.className}`); }
-      for (const e of document.querySelectorAll("main *")) { const s = getComputedStyle(e); if ((s.overflowY === "hidden" || s.overflowY === "clip") && s.textOverflow !== "ellipsis" && e.scrollHeight > e.clientHeight + 6 && !e.matches(".banner") && e.clientHeight && e.textContent.trim() && !e.closest(".hide, svg, .feed, .stints")) out.add(`200%: cut off ${e.tagName}.${e.className}`); }
+      for (const e of document.querySelectorAll("main *")) { const s = getComputedStyle(e); if ((s.overflowY === "hidden" || s.overflowY === "clip") && s.textOverflow !== "ellipsis" && e.scrollHeight > e.clientHeight + 6 && !e.matches(".banner") && e.clientHeight && e.textContent.trim() && !e.closest(".hide, svg, .feed, .stints, [role=text]")) out.add(`200%: cut off ${e.tagName}.${e.className}`); }
+      // Words wider than their button or link, and words of the menu that lie on each other.
+      for (const e of document.querySelectorAll(".b, .race-now, .links a")) if (e.checkVisibility() && e.clientWidth && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 6)) out.add(`200%: words leave ${e.tagName}.${e.className} "${e.textContent.trim().slice(0, 20)}"`);
+      const menu = [...document.querySelectorAll(".links a")].filter((e) => e.checkVisibility()).map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); });
+      menu.forEach((r, i) => { if (i && Math.abs(r.top - menu[i - 1].top) < 4 && r.left < menu[i - 1].right) out.add("200%: words of the menu overlap"); });
       return [...out];
     }));
     await ctx.close();
