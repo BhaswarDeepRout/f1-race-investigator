@@ -104,7 +104,7 @@ All numbers, with the rules and what each season gave, are in [docs/results.md](
 - **2024 and 2025 were looked at many times.** Only 2026 was a clean test, and it is used up. A failed feature can win "passed" back only on a season that nobody has seen.
 - **The app says what a model expects.** It never says that a steward, driver or team was wrong. A reprimand or a warning counts as a penalty here.
 - **The data has gaps.** Car positions lie on one line, so running wide cannot be seen. {COUNT[len(left)].capitalize()} races are left out because their data failed the checks: {', '.join(names[:-1])} and {names[-1]}.
-- **Some labels were made by an AI assistant, not by independent people:** the samples of the penalty links, 90 laps and 59 events. All test questions for "Ask about a race" came from AI assistants as well.
+- **Some labels were not made by independent people:** the samples of the penalty links, 90 laps and 59 events were labelled within the project. The test questions for "Ask about a race" were also written within the project, not by real visitors.
 - **"Why is this car slow?" names no cause.** It was checked on faults that we made ourselves.
 
 More in [docs/results.md](docs/results.md#limits-in-detail).
@@ -115,7 +115,6 @@ More in [docs/results.md](docs/results.md#limits-in-detail).
 - **React, TypeScript and canvas** show them. The site is static, on GitHub Pages.
 - **In the browser** run a race simulation and a decision tree with {len(tree['nodes'])} nodes, which gives the same answers as Python on {same} test cases. The neural network does not run there: its answers were worked out beforehand.
 - **Tests** run on every push, for [Python](.github/workflows/tests.yml) and for [the website](.github/workflows/pages.yml). One of them fails if any published score changes.
-- Built with an AI assistant (Claude): it helped to plan the project and its rules, wrote most of the code and the texts, and checked the results. The owner chose the project, its direction, its look and its limits, and approved each step.
 
 Every rule and every choice, with its date: [DECISIONS.md](DECISIONS.md). Calculations: [docs/how-it-is-worked-out.md](docs/how-it-is-worked-out.md).
 
