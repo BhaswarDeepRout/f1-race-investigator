@@ -28,6 +28,7 @@ from f1ri import mistakes as M
 from f1ri import slow as S
 from f1ri import steward as W
 from f1ri import text as t
+from f1ri.places import known_as
 
 T, OUT, LINKS = g.DATA / "tables", g.ROOT / "web" / "public" / "data" / "races", g.DATA / "tables" / "fia_links.json"
 BINS, AROUND = 40, 30  # parts of the lap in which the loss is given; places of 8 m on each side of a possible mistake
@@ -175,7 +176,8 @@ def limits(race, year, key):
     d = pd.read_parquet(T / "deleted.parquet")
     d = d[~of_another_series(d)]
     since = {"abu-dhabi-grand-prix": 2021}.get(key, 2020)  # another layout before, with other turn numbers
-    here = d[(d.key == key) & (d.year <= year) & (d.year >= since)].sort_values("at", kind="stable")
+    same = ((d.year == year) & (d.key == key)) | ((d.year < year) & (d.key == known_as(year, key)))  # turn numbers of the same circuit only
+    here = d[same & (d.year <= year) & (d.year >= since)].sort_values("at", kind="stable")
     now = here[here.year == year]
     known = lambda v: None if pd.isna(v) else str(int(v)) if isinstance(v, float) else str(v)  # noqa: E731
     write(race, "limits", dict(laps=[dict(session=r.session, code=r.code, turn=known(r.turn), time=r.time) for r in now.itertuples()], since=since,

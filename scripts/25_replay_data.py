@@ -180,7 +180,8 @@ if __name__ == "__main__":
     checks = {name: c for name, c, *_ in made[: len(app)]} | {"unseen_races": {name: c for name, c, *_ in made[len(app) :]}}
     GHOSTS.mkdir(exist_ok=True)
     for race in app:
-        now, then = (next(m[4] for m in made if m[0] == i) for i in (race["id"], next(r["id"] for r in unseen if r["same_circuit_as"] == race["id"])))
+        other = next((r["id"] for r in unseen if r["same_circuit_as"] == race["id"]), None)  # none for a circuit without another season
+        now, then = (next((m[4] for m in made if m[0] == i), None) for i in (race["id"], other))
         (GHOSTS / f"{race['id']}.json").write_text(json.dumps(dict(now=now, then=then), ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     cr = pd.DataFrame([r for _, _, rows, *_ in made[: len(app)] for r in rows])
     cr.to_parquet(g.DATA / "shared" / "corners.parquet")

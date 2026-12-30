@@ -1,0 +1,74 @@
+{
+ "note": "Our own colours for the seasons after 2025, in the form of configs/teams.json, which is part of the freeze and stays as it is. Audi and Cadillac are new; their colours are the furthest from those of the other teams.",
+ "names": {
+  "LIN": "Arvid Lindblad"
+ },
+ "2026": {
+  "Red Bull Racing": [
+   "RBR",
+   "#4f8dff",
+   "#0c1430",
+   "#ffc21f"
+  ],
+  "McLaren": [
+   "MCL",
+   "#ff8000",
+   "#16181c",
+   "#ffffff"
+  ],
+  "Ferrari": [
+   "FER",
+   "#ff2a3c",
+   "#12090a",
+   "#ffe14a"
+  ],
+  "Mercedes": [
+   "MER",
+   "#27f4d2",
+   "#0f1416",
+   "#d5dade"
+  ],
+  "Aston Martin": [
+   "AMR",
+   "#2bb58a",
+   "#08231b",
+   "#d8ff3e"
+  ],
+  "Alpine": [
+   "ALP",
+   "#ff87bc",
+   "#0c2a55",
+   "#3aa0ff"
+  ],
+  "Williams": [
+   "WIL",
+   "#64c4ff",
+   "#0a1c4a",
+   "#ffffff"
+  ],
+  "Haas F1 Team": [
+   "HAA",
+   "#d2d6da",
+   "#17181b",
+   "#ff3b30"
+  ],
+  "Racing Bulls": [
+   "RCB",
+   "#6c98ff",
+   "#11172c",
+   "#ffffff"
+  ],
+  "Audi": [
+   "AUD",
+   "#b0705f",
+   "#151314",
+   "#ece6df"
+  ],
+  "Cadillac": [
+   "CAD",
+   "#f0d060",
+   "#0d0d0f",
+   "#ffffff"
+  ]
+ }
+}

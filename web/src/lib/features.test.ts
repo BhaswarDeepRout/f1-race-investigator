@@ -19,7 +19,7 @@ const SOURCE = process.env.F1_TRACE_SOURCE ?? join(homedir(), "f1data", "shared"
 const whole = (s: string) => { expect(s).not.toMatch(/undefined|NaN|null|Infinity|\{|\}|\b(his|her|he|she)\b/); expect(s).toMatch(/\.$/); };
 
 describe.each(ids)("features of %s", (id) => {
-  const mates = read<Mates>(`races/${id}-mates.json`), cars = read<Cars>(`races/${id}-cars.json`), pace = read<Pace>(`races/${id}-pace.json`), { now, then: ghosts } = read<Ghosts>(`ghosts/${id}.json`);
+  const mates = read<Mates>(`races/${id}-mates.json`), cars = read<Cars>(`races/${id}-cars.json`), pace = read<Pace>(`races/${id}-pace.json`), { now, then: ghosts } = read<Required<Ghosts> & { then: NonNullable<Ghosts["then"]> }>(`ghosts/${id}.json`);
   const traces = read<Traces>(`races/${id}-traces.json`), circuit = read<Circuit>(`circuits/${id}.json`), file = read<RaceFile>(`races/${id}.json`), race = home.find((r) => r.id === id)!;
   const last = (c: string) => personOf(race.year, c).last;
 
@@ -123,7 +123,7 @@ describe.each(ids)("features of %s", (id) => {
 
 describe.skipIf(!existsSync(join(SOURCE, "2024-monaco.json"))).each([["2024-sao-paulo", "2025-sao-paulo"], ["2025-abu-dhabi", "2024-abu-dhabi"], ["2025-monaco", "2024-monaco"]])("saved ghosts for %s", (id, from) => {
   it("are within 0.1 km/h of the source at every point", () => {
-    const g = read<Ghosts>(`ghosts/${id}.json`).then, source = JSON.parse(readFileSync(join(SOURCE, `${from}.json`), "utf8")) as Record<string, { speed: number[] }>;
+    const g = read<Ghosts>(`ghosts/${id}.json`).then!, source = JSON.parse(readFileSync(join(SOURCE, `${from}.json`), "utf8")) as Record<string, { speed: number[] }>;
     expect(g.id).toBe(from);
     for (const [c, t] of Object.entries(g.laps)) {
       const { speed } = lapOf(t, g.sectors), want = source[`${c} ${t.lap}`].speed;

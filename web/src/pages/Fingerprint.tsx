@@ -50,14 +50,15 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Prints; qu
   const mateWins = mate && here.length ? here.filter((a) => a[2] === mate).length : 0;
   return (
     <Feature id="fingerprint" race={race.id} title={TITLE} say={printSay(data, code, corner, mate, last)}
-      facts={[{ value: answers ? `${Math.round((total / answers.length) * 100)}%` : "–", label: `${last(code)} named right in this race` }, { value: `${Math.round(100 / data.drivers.length)}%`, label: `By guessing among ${data.drivers.length} drivers` },
+      facts={data.silent ? [{ value: "0", label: "Drivers named: it failed on this season" }, { value: data.corners.length, label: "Corners of this circuit that can be compared" }, { value: codes.length, label: "Drivers with a clean lap to show" }] : [{ value: answers ? `${Math.round((total / answers.length) * 100)}%` : "–", label: `${last(code)} named right in this race` }, { value: `${Math.round(100 / data.drivers.length)}%`, label: `By guessing among ${data.drivers.length} drivers` },
         { value: answers ? answers.length : 0, label: "Corners read, from up to six laps" }]}
       notes={<details>
         <summary>What it has learned, and what it has not</summary>
         <div>
           <p><b>It knows a driver in a familiar car, not a driving style.</b> When both teammates of the season before stayed, it told them apart in about three of four corners. When a driver had joined a new team, it mostly picked the teammate who was already there. It is never used here to say who is better.</p>
           <p>The two cars of a team are not exactly the same, and small differences between them may help it. It reads speed, throttle, brake, gear and engine speed from 320 metres before a corner to 192 metres after it, and no names, numbers or teams.</p>
-          <p>For this race it learned from {data.learned.join(" and ")} only. All answers were worked out beforehand on a laptop, and none was chosen or improved after seeing these races.{data.new.length > 0 && ` No answer: ${data.new.map(last).join(", ")}, who drove too few races in those seasons.`}</p>
+          {data.silent ? <p>For 2026 it had learned from 2024 and 2025. The season was used once to test it, and it failed. So its answers for these races are not shown, and it will not be changed and tried on 2026 again.</p>
+            : <p>For this race it learned from {data.learned.join(" and ")} only. All answers were worked out beforehand on a laptop, and none was chosen or improved after seeing these races.{data.new.length > 0 && ` No answer: ${data.new.map(last).join(", ")}, who drove too few races in those seasons.`}</p>}
         </div>
       </details>}>
       <div className="chase">
@@ -65,13 +66,15 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Prints; qu
           <label className="versus"><span>Turn</span><select value={corner} onChange={(e) => look(Number(e.target.value))}>{data.corners.map((c, i) => <option key={i} value={i}>{c.name}{share[i] === null ? "" : `, ${Math.round(share[i]! * 100)}% right`}</option>)}</select></label>
         </Pick>
         <div className="diagnose">
-          <div className="field"><canvas ref={canvas} className="plan" role="img" aria-label={`The circuit. White: turn ${data.corners[corner].name}. The redder a corner, the more often the network names ${last(code)} there`} />
-            <p className="cap">More red: named right more often there. White: the turn shown.</p></div>
+          <div className="field"><canvas ref={canvas} className="plan" role="img" aria-label={`The circuit. White: turn ${data.corners[corner].name}.${data.silent ? "" : ` The redder a corner, the more often the network names ${last(code)} there`}`} />
+            <p className="cap">{data.silent ? "White: the turn shown." : "More red: named right more often there. White: the turn shown."}</p></div>
           <div className="causes" aria-live="polite">
+            {data.silent ? <><h3 className="sub">It names nobody</h3><p className="none">On this season it was no better than guessing. Choose a turn to see how {last(code)} drove through it{mate ? `, next to ${last(mate)} in the same car` : ""}.</p></> : <>
             <h3 className="sub">{answers ? `Turn ${data.corners[corner].name}: who does it name?` : "Not learned"}</h3>
             {top.length ? <ol className="named">{top.map(([c, v]) => <li key={c} className={c === code ? "top" : undefined}><span className="nm">{people.get(c) ? <Helmet who={people.get(c)!} /> : null}{c}</span><i><em style={{ width: `${v * 100}%` }} /></i><b>{Math.round(v * 100)}%</b></li>)}</ol>
               : <p className="none">{answers ? "No lap without missing readings here." : "The network has not learned this driver."}</p>}
             {top.length > 0 && <p className="cap">Average over {here.length} {here.length === 1 ? "lap" : "laps"}. The real driver is in red.{mateWins > 0 ? ` It named the teammate ${mateWins === 1 ? "once" : `${mateWins} times`}.` : ""}</p>}
+            </>}
           </div>
         </div>
         {one && <div className="pad"><Shape one={one} two={mate ? data.traces[mate]?.[corner] : undefined} name={data.corners[corner].name} before={data.before} step={data.step} last={last(code)} mate={mate && last(mate)} /></div>}

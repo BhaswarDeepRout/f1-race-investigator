@@ -33,8 +33,8 @@ export default function Ghost({ race, query }: { race: string | null; query: URL
 }
 
 function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; query: URLSearchParams }) {
-  const other = data.then, { motion } = useSettings(), then = useMemo(() => lineUp(other.year, Object.fromEntries(Object.entries(other.laps).map(([c, l]) => [c, l.team]))), [other]);
-  const mine = useMemo(() => picks(data.now, people), [data, people]), theirs = useMemo(() => picks(other, then), [other, then]);
+  const other = data.then, { motion } = useSettings(), then = useMemo(() => (other ? lineUp(other.year, Object.fromEntries(Object.entries(other.laps).map(([c, l]) => [c, l.team]))) : new Map() as typeof people), [other]);
+  const mine = useMemo(() => picks(data.now, people), [data, people]), theirs = useMemo(() => (other ? picks(other, then) : []), [other, then]);
   const [me, setMe] = useState(() => { const d = query.get("d") ?? recall("driver"); return mine.some((x) => x.code === d) ? d! : mine[0].code; });
   useShows([me], mine.map((x) => x.code));
   const [it, setIt] = useState(() => query.get("vs") ?? `now ${mine.find((x) => x.code !== me)!.code}`);
@@ -176,7 +176,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; qu
               {row("Track and air", (p) => `${Math.round(p.trace.track)} °C and ${Math.round(p.trace.air)} °C`)}
               {row("Weather", (p) => (p.trace.rain ? "Rain" : "No rain"))}
               {row("Fuel", (p) => `Not published. The car had done ${p.trace.lap - 1} laps`)}
-              {row("Car rules", (p) => `${p.year}, the rules of 2022 to 2025`)}
+              {row("Car rules", (p) => `${p.year}, the rules ${p.year > 2025 ? "that began in 2026" : "of 2022 to 2025"}`)}
             </tbody>
           </table>
           <p>Both laps are each driver's best race lap that can be compared. The time is exact at the end of each official sector. In between it comes from the cars' own speed, and was typically {offBy(race.id)}. So a lead of less than {SURE} s in the middle of the lap is called level here. {ghost.year !== race.year ? `The circuit had the same layout in ${ghost.year}, but the cars were a year ${ghost.year < race.year ? "older" : "newer"}.` : ""}</p>
@@ -189,7 +189,7 @@ function Page({ race, circuit, people, data, query }: Shown & { data: Ghosts; qu
             <label className="versus">Lap<select value={me} onChange={(e) => { setMe(e.target.value); keep("driver", e.target.value); }}>{mine.map((x) => <option key={x.code} value={x.code}>{last(x)}, {lapTime(x.trace.time)}</option>)}</select></label>
             <label className="versus">Ghost<select value={it} onChange={(e) => setIt(e.target.value)}>
               <optgroup label={`${place(race)} ${race.year}`}>{mine.map((x) => <option key={x.code} value={`now ${x.code}`}>{last(x)}, {lapTime(x.trace.time)}</option>)}</optgroup>
-              <optgroup label={`${place(race)} ${other.year}`}>{theirs.map((x) => <option key={x.code} value={`then ${x.code}`}>{last(x)}, {lapTime(x.trace.time)}</option>)}</optgroup>
+              {other && <optgroup label={`${place(race)} ${other.year}`}>{theirs.map((x) => <option key={x.code} value={`then ${x.code}`}>{last(x)}, {lapTime(x.trace.time)}</option>)}</optgroup>}
             </select></label>
           </div>
         </div>

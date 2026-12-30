@@ -43,8 +43,11 @@ export const setRaces = (list: Known[]) => { races = list; };
 export const askRaces = () => races;
 const raceBy = (id: string) => races.find((r) => r.id === id)!;
 /** Every circuit once, with the words for it: a circuit can have a race in more than one year. */
-const places = (): [string, string[]][] => [...new Map(races.map((r) => [r.place, r.words]))];
-const have = (place: string) => races.filter((r) => r.place === place);
+const places = (): [string, string[]][] => [...new Set(races.map((r) => r.place))].map((p) => [p, [...new Set(races.filter((r) => r.place === p).flatMap((r) => r.words))]]);
+/** The races of a place that go by this word: "Sakhir" is Bahrain 2025, but not Bahrain 2026, which was run at Sepang. */
+const have = (p: { id: string; name: string }) => races.filter((r) => r.place === p.id && r.words.includes(p.name));
+/** Of races on one circuit, the open one, then the one of the same season, then the latest. */
+const nearest = (list: Known[], open: string) => list.find((r) => r.id === open) ?? list.find((r) => r.year === races.find((x) => x.id === open)?.year) ?? list.at(-1)!;
 /** Such as "São Paulo 2024 and 24 races of 2025". */
 export function knownRaces(): string {
   const years = [...new Set(races.map((r) => r.year))].map((y) => races.filter((r) => r.year === y));
@@ -57,6 +60,7 @@ const OTHER_RACES = ["bahrain", "sakhir", "jeddah", "saudi", "saudi arabia", "me
 const TEAMS: Record<string, string[]> = {
   McLaren: ["mclaren", "mclarens"], Ferrari: ["ferrari", "ferraris", "scuderia"], Mercedes: ["mercedes", "merc", "silver arrows"], "Red Bull Racing": ["red bull racing", "red bull", "redbull", "red bulls"], "Aston Martin": ["aston martin", "aston martins", "aston"],
   Alpine: ["alpine", "alpines"], Williams: ["williams"], "Haas F1 Team": ["haas"], "Kick Sauber": ["kick sauber", "sauber", "stake"], RB: ["racing bulls", "visa rb", "rb"], "Racing Bulls": ["racing bulls", "visa rb", "rb"],
+  Audi: ["audi", "audis"], Cadillac: ["cadillac", "cadillacs", "caddy"],
 };
 const plain = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const LAST = names as Record<string, string>, PEOPLE = grid as unknown as Record<string, { drivers: Record<string, { name: string; last: string }> }>;
@@ -219,16 +223,16 @@ export function understand(question: string, open: string): Plan | Refusal {
   if (race && findPlace(rest, places().filter(([place]) => place !== race.id))) return no("Please ask about one race at a time.");
   text = rest;
   // A circuit without a year means the race that is open, else its latest one. A year without a circuit means the last race of it.
-  const same = race ? have(race.id) : races, that = years.length ? same.filter((r) => r.year === years[0]) : same;
+  const same = race ? have(race) : races, that = years.length ? same.filter((r) => r.year === years[0]) : same;
   if (race && !that.length) return no(`I only know ${list(same.map((r) => r.name))}, not ${years[0]}.`);
-  const id = that.find((r) => r.id === open)?.id ?? that.at(-1)!.id, year = raceBy(id).year;
+  const id = nearest(that, open).id, year = raceBy(id).year;
   // "in the rain" only describes a race that was wet
   if (raceBy(id).wet) text = text.replace(/\b(the race )?(with|in) (all )?the rain\b/, " ");
   // teams, then drivers
   const squads = Object.entries(TEAMS).filter(([t]) => t in (grid as unknown as Record<string, { teams: object }>)[year].teams), team = findPlace(text, squads);
   if (team) text = text.replace(team.said, " ~t ");
   if (team && findPlace(text, squads.filter(([t]) => t !== team.id))) return no("Please ask about one team at a time.");
-  const here = PEOPLE[year].drivers, everyone = { ...PEOPLE["2024"].drivers, ...PEOPLE["2025"].drivers }, out: string[] = [], shape: string[] = [], found: string[] = [], first = (c: string) => plain(everyone[c]?.name ?? "").split(" ")[0];
+  const here = PEOPLE[year].drivers, everyone = Object.assign({}, ...Object.values(PEOPLE).map((s) => s.drivers)) as Record<string, { name: string }>, out: string[] = [], shape: string[] = [], found: string[] = [], first = (c: string) => plain(everyone[c]?.name ?? "").split(" ")[0];
   let before: string | null = null, n: number | undefined, either = false;
   const take = () => { if (before) { const c = Object.keys(here).find((x) => first(x) === before)!; if (!found.includes(c)) found.push(c); shape.push("~d"); before = null; } };
   for (const w of text.trim().split(" ").filter(Boolean)) {
@@ -293,15 +297,15 @@ const rosters: Record<string, Record<string, string>> = {};
 export const setRosters = (r: { id: string; teams: Record<string, string> }[]) => r.forEach((x) => { rosters[x.id] = x.teams; });
 const teamOfDriver = (race: string, c: string) => rosters[race]?.[c] ?? "";
 /** The longest name in the text, allowing small spelling mistakes in long words. */
-function findPlace(text: string, all: [string, string[]][]): { id: string; said: string } | null {
+function findPlace(text: string, all: [string, string[]][]): { id: string; name: string; said: string } | null {
   const tokens = text.trim().split(" ");
-  let best: { id: string; said: string; size: number } | null = null;
+  let best: { id: string; name: string; said: string; size: number } | null = null;
   const whole = new Set([...OTHER_RACES, ...all.flatMap(([, x]) => x)]);  // Austin is not a misspelt Austria
   for (const [id, names] of all) for (const n of names) {
     const k = n.split(" ").length;
     for (let i = 0; i + k <= tokens.length; i++) {
       const w = tokens.slice(i, i + k).join(" "), ok = w === n || (!whole.has(w) && n.length >= 5 && w[0] === n[0] && mistakes(w, n) <= allowed(n) && !VOCABULARY.has(w) && !REAL.has(w));
-      if (ok && n.length > (best?.size ?? 0)) best = { id, said: w, size: n.length };
+      if (ok && n.length > (best?.size ?? 0)) best = { id, name: n, said: w, size: n.length };
     }
   }
   return best;
@@ -330,7 +334,7 @@ const RACE_ASKS: [string, string][] = [
 ];
 /** The questions with an answer that are closest to this one, for the same driver, team and race. */
 export function instead(question: string, open: string, size = 3): string[] {
-  const asked = plain(question).replace(/['’`]s\b/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(), race = findPlace(` ${asked} `, places()), id = !race || have(race.id).some((r) => r.id === open) ? open : have(race.id).at(-1)!.id, year = raceBy(id).year;
+  const asked = plain(question).replace(/['’`]s\b/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(), race = findPlace(` ${asked} `, places()), id = race ? nearest(have(race), open).id : open, year = raceBy(id).year;
   let text = race ? ` ${asked} `.replace(race.said, " ") : ` ${asked} `;
   const other = findPlace(text, others().map((w) => [w, [w]]));
   if (other) text = text.replace(other.said, " ");

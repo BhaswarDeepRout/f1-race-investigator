@@ -20,6 +20,7 @@ from f1ri import gitstore as g
 from f1ri import reliability as Y
 from f1ri import season as N
 from f1ri import windows as W
+from f1ri.places import known_as
 
 place = N.place
 save = importlib.import_module("66_incident_data").write
@@ -29,7 +30,7 @@ CHOSEN = json.loads((g.ROOT / "results" / "round2_part2_choices.json").read_text
 
 def table(name, year):
     d = pd.read_parquet(g.DATA / "shared" / f"season_{name}.parquet")
-    return d[d.year <= min(year, 2025)].reset_index(drop=True)
+    return d[d.year <= min(year, g.LAST)].reset_index(drop=True)
 
 
 def num(x, digits=3):
@@ -60,7 +61,7 @@ def fit(year, event, date, level, quali, circuits, raw, rain, uses_circuit):
     f, less = ahead(level, quali), ahead(normal(level), normal(quali)).set_index("team").forecast
     slowed = (year, event) == N.SLOWED or bool(len(f) and (f.set_index("team").forecast - less).abs().max() > 0)
     real = level[(level.year == year) & (level.event == event)].set_index("team").v
-    old = raw[(raw.event == event) & (raw.date < date)].sort_values("date").iloc[-1]
+    old = raw[(raw.event == known_as(year, event)) & (raw.date < date)].sort_values("date")  # a race that moved to another circuit has no past there
     before = raw[(raw.year == year) & (raw.date < date)].sort_values("date").iloc[-1]
     last = level[(level.year == year) & (level.date < date)].sort_values("date").event.iloc[-1]
 
@@ -69,7 +70,7 @@ def fit(year, event, date, level, quali, circuits, raw, rain, uses_circuit):
 
     return dict(slowed=slowed, uses_circuit=uses_circuit, half=s["half"], quali=s["quali"], wet=rain, last_dry=place(last),
         previous=dict(name=place(before.event), event=before.event, year=int(before.year), **shares(before)),
-                here=dict(name=place(event), year=int(old.year), **shares(old)),
+                here=dict(name=place(event), year=int(old.iloc[-1].year), **shares(old.iloc[-1])) if len(old) else None,
                 teams=[dict(team=r.team, last=num(r.last), average=num(r.average), forecast=num(r.forecast),
                             suits=num(r.suits), without=num(less.get(r.team)) if slowed else None, races=int(r.races), real=num(real.get(r.team))) for r in f.itertuples()])
 
@@ -165,7 +166,8 @@ def reliability(year, event, date, cars):
 def outline_before(race, year, event):
     """The circuit of the race before, for the outline that turns into this one."""
     f = g.ROOT / "web" / "public" / "data" / "circuits"
-    old = json.loads((f / f"{year}-{event.replace('-grand-prix', '')}.json").read_text(encoding="utf-8"))
+    drawn = [q for y in (year, year - 1) if (q := f / f"{y}-{(event if y == year else known_as(year, event)).replace('-grand-prix', '')}.json").exists()]  # the same circuit, a year older if need be
+    old = json.loads(drawn[0].read_text(encoding="utf-8"))
     save(race, "before", dict(name=place(event), points=[round(x) for x in old["points"][: len(old["points"]) // 8 * 8]]), 0)
 
 
@@ -175,7 +177,8 @@ def one(race, year, event, write):
     date, C, season = cars[(cars.year == year) & (cars.event == event)].date.iloc[0], N.Circuits(circuits), level[level.year == year]
     days, check = calendar(cars, wet, year, event), json.loads((g.ROOT / "results" / "fit_check_2.json").read_text(encoding="utf-8"))
     timed = N.qualifying_level(table("qualifying", year))
-    done, quali = N.without_circuit(season, C), N.without_circuit(timed[timed.year == year], C)
+    now = timed[timed.year == year]  # empty where the source has no table of official qualifying, as in 2026
+    done, quali = N.without_circuit(season, C), N.without_circuit(now, C) if len(now) else now
     less = N.without_circuit(normal(season), C) if year == N.SLOWED[0] else None
     lean, helps = N.leaning(table("telemetry", year)), check["better_than_without_circuit"]["low"] > 0
     parts = json.loads((g.DATA / "shared" / "season_parts.json").read_text(encoding="utf-8"))
@@ -185,7 +188,7 @@ def one(race, year, event, write):
         if len(earlier):
             outline_before(race, year, earlier.iloc[-1])
     write(race, "upgrades", upgrades(year, days, done, less, quali, parts), 6)  # six digits, so that the page rounds only once
-    write(race, "development", development(days, season, timed[timed.year == year], done, less, quali), 6)
+    write(race, "development", development(days, season, now, done, less, quali), 6)
     write(race, "setup", setup(year, event, lean, race))
     write(race, "reliability", reliability(year, event, date, cars))
 

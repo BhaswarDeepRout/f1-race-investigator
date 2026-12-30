@@ -15,10 +15,13 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from f1ri import circuit as C
+from f1ri import f1db as F
 from f1ri import gitstore as g
+from f1ri import places as W
 from f1ri import replay as R
 from f1ri import telemetry as tel
 from f1ri import text as t
+from f1ri.places import known_as
 
 OUT = g.ROOT / "web" / "public" / "data"
 KEEP = g.DATA / "circuits"
@@ -31,6 +34,15 @@ fia = json.loads((g.DATA / "reference" / "fia.json").read_text(encoding="utf-8")
 
 def name_of(y, key):
     return f"{y}-{key.replace('-grand-prix', '')}"
+
+
+def f1db_length(y, key):
+    """The official length of the circuit of one race, in metres. By the date of the race and not by its name."""
+    for f in sorted((g.DATA / "f1db" / "src" / "data" / "seasons" / str(y) / "races").glob("*/race.yml")):
+        r = F.read(f)[0]
+        if W.named(y, r["date"], F.event(y, f.parent.name[3:])) == key:
+            return 1000 * float(r["courseLength"])
+    return None
 
 
 def speed_trace(line, d, lap_time, length):
@@ -60,11 +72,13 @@ def build(job):
                      np.vstack([C.real_readings(d["x"], d["y"]) for d in lap.values()]))
     official = official_year = None
     for back in range(y, 2017, -1):  # the latest year up to this one whose FIA page is consistent
-        tabs = {re.sub(r"^RACE ?- ?", "", k).replace("_", " "): v for k, v in fia.get(f"{back}/{key}", {}).get("race_classification", {}).items()}
+        tabs = {re.sub(r"^RACE ?- ?", "", k).replace("_", " "): v for k, v in fia.get(f"{back}/{key if back == y else known_as(y, key)}", {}).get("race_classification", {}).items()}
         official = C.lap_length(tabs.get("FASTEST LAPS", []))
         if official:
             official_year = back
             break
+    if official is None and y == g.LAST:  # a circuit without a past in the FIA's pages: the length that F1DB gives for this race
+        official, official_year = f1db_length(y, key), y
     good, bad = C.corners_on(line, raw[cf])
     np.save(KEEP / f"{name_of(y, key)}.npy", line)
     best = mine[[k in lap for k in zip(mine.drv, mine.lap)]].iloc[0]
@@ -88,7 +102,7 @@ if __name__ == "__main__":
     jobs = dict.fromkeys([(r["outline_year"], r["outline_event"]) for r in calendar["races"] if r["outline_year"]] + [(r["year"], r["event"]) for r in races + unseen] + BEFORE + RAIN)
     only = "rain" in sys.argv
     jobs = RAIN if only else list(jobs)
-    assert max(y for y, _ in jobs) <= 2025, "2026 is locked"
+    assert max(y for y, _ in jobs) <= g.LAST, f"{g.LAST + 1} is locked"
     (OUT / "circuits").mkdir(parents=True, exist_ok=True)
     KEEP.mkdir(exist_ok=True)
     g.check_disk(0.1)

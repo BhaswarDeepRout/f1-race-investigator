@@ -12,19 +12,21 @@ from f1ri import telemetry as tel
 from f1ri import text as t
 
 WEB = g.ROOT / "web"
-own = json.loads((g.ROOT / "configs" / "teams.json").read_text(encoding="utf-8"))
+own, later = (json.loads((g.ROOT / "configs" / f).read_text(encoding="utf-8")) for f in ("teams.json", "site/teams-later.json"))
+own |= {k: v for k, v in later.items() if k.isdigit()} | dict(names=own["names"] | later["names"])
+SHOWN = [y for y in range(2024, g.LAST + 1) if str(y) in own]  # seasons of which the app shows races
 laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet", columns=["year", "event", "session", "drv", "dNum", "team"])
 laps = laps[laps.session == "Race"].drop_duplicates()
 names = dict(own["names"])
-for y in range(2018, 2026):
+for y in range(2018, g.LAST + 1):
     tree = g.tree(str(y))
     for d in tel.read_json(str(y), tree, [p for p in tree if p.endswith("/Race/drivers.json")]).values():
         names |= {x["driver"]: f"{x['fn']} {x['ln']}" for x in d["drivers"] if x.get("ln") and x["driver"] not in own["names"]}
-order = {y: {r["event"]: i for i, r in enumerate(json.loads((WEB / "public" / "data" / "seasons" / f"{y}.json").read_text(encoding="utf-8"))["races"])} for y in (2024, 2025)}
+order = {y: {r["event"]: i for i, r in enumerate(json.loads((WEB / "public" / "data" / "seasons" / f"{y}.json").read_text(encoding="utf-8"))["races"])} for y in SHOWN}
 need = {}  # season -> driver -> events shown in the app
 for r in json.loads((WEB / "src" / "lib" / "races.json").read_text(encoding="utf-8")):
     race, ghosts = (json.loads((WEB / "public" / "data" / k / f"{r['id']}.json").read_text(encoding="utf-8")) for k in ("races", "ghosts"))
-    for d, codes in ((race, [x["code"] for x in race["drivers"]]), (ghosts["then"], ghosts["then"]["laps"])):
+    for d, codes in ((race, [x["code"] for x in race["drivers"]]), *([(ghosts["then"], ghosts["then"]["laps"])] if ghosts["then"] else [])):
         for c in codes:
             need.setdefault(d["year"], {}).setdefault(c, set()).add(t.event_key(d["year"], d["event"]))
 for f in (WEB / "public" / "data" / "circuits").glob("*.json"):
@@ -32,9 +34,9 @@ for f in (WEB / "public" / "data" / "circuits").glob("*.json"):
     if str(d["year"]) not in own:  # only a map on the rain page, without a driver
         continue
     need.setdefault(d["year"], {}).setdefault(d["lap"]["driver"], set()).add(t.event_key(d["year"], d["event"]))
-for y in (2024, 2025):  # the season what-if draws everyone who raced, with the number of the last race
+for y in SHOWN:  # the season what-if draws everyone who raced, with the number of the last race
     for c, q in laps[laps.year == y].groupby("drv"):
-        need[y].setdefault(c, {q.sort_values("event", key=lambda e: e.map(order[y])).event.iloc[-1]})
+        need.setdefault(y, {}).setdefault(c, {q.sort_values("event", key=lambda e: e.map(order[y])).event.iloc[-1]})
 out = {}
 for y in sorted(need):
     drivers = {}
@@ -49,7 +51,7 @@ for y in sorted(need):
             drivers[c]["with"] = other
     used = sorted(set(laps[(laps.year == y) & laps.drv.isin(drivers) & laps.event.isin(set().union(*need[y].values()))].team))
     out[y] = dict(teams={k: dict(zip(("code", "main", "dark", "accent"), own[str(y)][k])) for k in used}, drivers=drivers)
-raced = laps[laps.year.between(2018, 2025)].drv.unique()
+raced = laps[laps.year.between(2018, g.LAST)].drv.unique()
 last_names = {c: own["last_names"].get(c, names[c].partition(" ")[2]) for c in sorted(raced) if c in names}
 missing = sorted(set(raced) - set(names))
 (WEB / "src" / "lib" / "last-names.json").write_text(json.dumps(last_names, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

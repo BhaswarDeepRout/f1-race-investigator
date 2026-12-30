@@ -19,7 +19,7 @@ OUT = g.DATA / "shared" / "season_parts.json"
 
 if __name__ == "__main__":
     tree = g.tree("DDocs")
-    docs = {p: b for p, b in tree.items() if re.fullmatch(r"extracted/202[45]/[^/]+/car-presentation-submissions\.md", p)}  # 2026 is locked
+    docs = {p: b for p, b in tree.items() if p < f"extracted/{g.LAST + 1}" and re.fullmatch(r"extracted/202[4-9]/[^/]+/car-presentation-submissions\.md", p)}  # later ones only once they are open
     g.fetch("DDocs", list(docs.values()))
     if sys.argv[1:] == ["links"]:
         importlib.import_module("66_incident_data").find_links(set(docs))

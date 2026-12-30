@@ -15,6 +15,7 @@ from f1ri import season as N
 LAST = json.loads((g.ROOT / "web" / "src" / "lib" / "last-names.json").read_text(encoding="utf-8"))
 NEW_TEAM = (2018, 13)  # Force India's team was excluded and began again as a new one in Belgium
 TAKEN = {2020: [dict(team="racing-point", points=15, **{"from": 5}, why="Racing Point lost 15 points for its brake ducts. Its drivers kept theirs.")]}
+F.NAMES |= {"audi": "Audi", "cadillac": "Cadillac"}  # new in 2026; the names of the checked seasons stay in the frozen file
 OUT = {2018: [dict(team="force-india", **{"from": 13}, why="Force India was excluded and lost its points. The new team began in Belgium. The drivers kept theirs.")]}
 
 
@@ -46,6 +47,8 @@ for y in F.YEARS:
     write(g.ROOT / "web" / "public" / "data" / "seasons" / f"{y}.json", dict(year=y, drivers=drivers, teams=teams, races=out, taken=TAKEN.get(y, []), excluded=OUT.get(y, [])))
     print(y, len(out), "races", len(drivers), "drivers", len(teams), "teams", sum(bool(r["sprint"]) for r in out), "sprints", [d for d in drivers if d not in codes])
 
+if g.LAST > 2025:  # the list for the check belongs to the checked seasons
+    sys.exit()
 official = json.loads((g.DATA / "reference" / "official.json").read_text(encoding="utf-8"))
 data = dict(note="Final standings from the FIA's championship points documents after the last race of each season. In the order of the documents. Used for a check only.", seasons=official)
 (g.ROOT / "configs" / "official_standings.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")

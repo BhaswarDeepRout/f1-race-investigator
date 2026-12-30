@@ -16,6 +16,7 @@ export function guesses(answers: Answer[]): [string, number][] {
   return [...sum].map(([c, v]) => [c, v / answers.length] as [string, number]).sort((a, b) => b[1] - a[1]);
 }
 export function printSay(d: Prints, code: string, corner: number, mate: string | null, last: Name): string {
+  if (d.silent) return `For this season the network names nobody, because on the races of 2026 it was no better than guessing. Below is only what it would read: how ${last(code)}${mate ? ` and ${last(mate)}, the teammate,` : ""} drove through turn ${d.corners[corner].name}.`;
   const who = last(code), all = d.answers[code];
   if (!all) return `The network has no answer for ${who}: it learned from ${list(d.learned.map(String))}, and ${who} drove too few races then. It can only name drivers whom it has seen often enough before.`;
   const here = all.filter((a) => a[1] === corner), hit = here.filter((a) => right(a, code)).length, total = all.filter((a) => right(a, code)).length;

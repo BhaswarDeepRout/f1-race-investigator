@@ -26,7 +26,8 @@ OUT = g.ROOT / "web" / "public" / "data" / "races"
 
 def fingerprint(race, y, e):
     """The saved answers for every corner of this race: the three likeliest drivers, and one lap's speed and pedals for each driver and corner."""
-    q, drivers, p = C.saved(y)
+    silent = y not in P4.SEASONS  # on 2026 it was no better than guessing, so from then on it names nobody and only the corners are shown
+    q, drivers, p = (pd.DataFrame(dict(event=[])), [], None) if silent else C.saved(y)
     rows = pd.read_parquet(g.DATA / "models" / f"corners-{y}.parquet")
     car = np.load(g.DATA / "models" / f"corners-{y}.npz")["car"]
     z = np.load(g.DATA / "points" / str(y) / f"{e}.npz")
@@ -44,8 +45,8 @@ def fingerprint(race, y, e):
         i = v.index[len(v) // 2]
         x = car[i]
         traces.setdefault(d, {})[int(c)] = dict(lap=int(v.lap[i]), speed=[round(float(a)) for a in x[0]], throttle=[round(float(a)) for a in np.clip(x[1], 0, 100)], brake=[int(a > 0.5) for a in x[2]])
-    write(race, "fingerprint", dict(learned=list(P4.SEASONS[y]), drivers=drivers, before=P4.BEFORE, step=W.STEP_M, corners=corners, answers=answers, traces=traces,
-                                    new=sorted(set(mine.driver) - set(drivers))))
+    write(race, "fingerprint", dict(**(dict(silent=True) if silent else {}), learned=[] if silent else list(P4.SEASONS[y]), drivers=drivers, before=P4.BEFORE, step=W.STEP_M, corners=corners, answers=answers, traces=traces,
+                                    new=[] if silent else sorted(set(mine.driver) - set(drivers))))
     return len(here)
 
 

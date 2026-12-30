@@ -26,7 +26,8 @@ export type GhostLap = Trace & { quicker: LeftOut | null; team: string; age: num
 /** Best laps of one race. `quicker` is a faster lap of the same driver that has too many missing readings. */
 export type BestLaps = { id: string; event: string; year: number; sectors: [number, number]; laps: Record<string, GhostLap> };
 /** This race, and the same circuit in the other season. */
-export type Ghosts = { now: BestLaps; then: BestLaps };
+/** `then` is missing for a circuit on which no other season of the data raced. */
+export type Ghosts = { now: BestLaps; then: BestLaps | null };
 
 export type Mates = {
   edges: number[]; sectors: [number, number];
@@ -109,7 +110,9 @@ export type Slow = { slow: number; checks: Record<string, number>; causes: strin
 /** One answer: lap, number of the corner, then three times a driver and the chance given to them, and the chance given to the one who really drove. */
 export type Answer = [number, number, string, number, string, number, string, number, number];
 export type CornerTrace = { lap: number; speed: number[]; throttle: number[]; brake: number[] };
+/** `silent`: a season on which the network was no better than guessing. It names nobody there, and the file holds the corners only. */
 export type Prints = {
+  silent?: true;
   learned: number[]; drivers: string[]; before: number; step: number; corners: { name: string; at: number; start: number; end: number }[];
   answers: Record<string, Answer[]>; traces: Record<string, Record<string, CornerTrace>>; new: string[];
 };

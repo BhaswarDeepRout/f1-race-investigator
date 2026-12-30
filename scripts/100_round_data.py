@@ -48,10 +48,10 @@ CHOSEN = json.loads((g.ROOT / "results" / "round2_part2_choices.json").read_text
 def drivercar():
     """The driver's part comes from qualifying, as checked in round 2, and the car's part is what is left of the race pace of this season."""
     assert CHOSEN["drivercar"]["setting"] == dict(qualifying=1, believed=D.BELIEVED)
-    timed = D.quali_table(pd.read_parquet(g.DATA / "shared" / "season_qualifying.parquet").query("year <= 2025"))
+    timed = D.quali_table(pd.read_parquet(g.DATA / "shared" / "season_qualifying.parquet").query(f"year <= {g.LAST}"))
     checked = json.loads((g.ROOT / "results" / "round2_part2_doubts.json").read_text(encoding="utf-8"))["ranges"]
     pace = pd.read_parquet(g.DATA / "shared" / "season_pace.parquet")
-    pace = pace[pace.year <= 2025]
+    pace = pace[pace.year <= g.LAST]
     for race, (y, e) in APP.items():
         date = pace[(pace.year == y) & (pace.event == e)].date.iloc[0] if ((pace.year == y) & (pace.event == e)).any() else read(DATA / "races" / f"{race}.json")["date"]
         everything = D.table(pace[pace.date <= date])
@@ -92,7 +92,7 @@ def rain():
     """The lap from which most cars were on another kind of tyre. In round 2 that said which tyre was quicker about as well as our own calculation, so the page uses it."""
     clear = CHOSEN["rain"]["setting"]["clear"]
     laps = pd.read_parquet(g.DATA / "shared" / "laps.parquet")
-    laps = laps[(laps.session == "Race") & (laps.year <= 2025)]
+    laps = laps[(laps.session == "Race") & (laps.year <= g.LAST)]
     out, app = [], {}
     for (y, e), q in laps.groupby(["year", "event"]):
         mine = [k for k, v in APP.items() if v == (y, e)]

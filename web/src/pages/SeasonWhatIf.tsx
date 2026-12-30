@@ -11,7 +11,7 @@ import { everyone, Helmet, Plate, useData } from "../ui/bits";
 import { Feature, Loading, useShown, type Shown } from "../ui/Feature";
 import { useTrack } from "../ui/useTrack";
 
-const TITLE = "Would someone else be champion?", YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], ROW = 38, ORDER: Table[] = ["real", 2003, 1991, "wins"];
+const TITLE = "Would someone else be champion?", YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], ROW = 38, ORDER: Table[] = ["real", 2003, 1991, "wins"];
 export default function SeasonWhatIf({ race }: { race: string | null }) {
   const shown = useShown(race), [asked, choose] = useState<number | null>(null), year = asked ?? shown?.race.year, arrived = useData<SeasonFile>(year ? `seasons/${year}.json` : null), [data, keep] = useState<SeasonFile | null>(null);
   useEffect(() => { if (arrived) keep(arrived); }, [arrived]);  // the season on screen stays until the next one is there
